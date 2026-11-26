@@ -604,7 +604,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.5.0";
+var APP_VERSION = "7.6.0";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -2456,7 +2456,7 @@ var S9_KEYS = [
   "Что умеет программа", "Профили процессора", "Ограничение частоты ЦП для тишины и меньшего нагрева или полная мощность для игр", "Очистка памяти и диска",
   "Сжатие памяти процессов, кэш браузеров и временные файлы с предпросмотром", "Профиль «Турбо» и пауза фоновых служб Windows на время игры", "Сеть",
   "Fast DNS, проверка пинга и сетевой радар процессов", "Автозагрузка и аудит", "Управление автозагрузкой с возможностью вернуть всё назад", "Фокус-режим",
-  "Помодоро-таймер 25 минут и сворачивание отвлекающих сайтов", "Что нового в версии 7.5", "Интерфейс больше не подлагивает: показатели собираются в фоне",
+  "Помодоро-таймер 25 минут и сворачивание отвлекающих сайтов", "Что нового в версии 7.6", "Интерфейс больше не подлагивает: показатели собираются в фоне",
   "Новое окно профиля: смена пароля, настройки и обновления в отдельных вкладках", "Честный локальный профиль и проверка лицензии прямо в программе",
   "Кнопка «Отменить все изменения системы» и полноценное удаление программы", "ВЕРСИЯ", "ЛИЦЕНЗИЯ", "ДАННЫЕ", "Поддержка"
 ];
@@ -2594,7 +2594,7 @@ var S12_KEYS = [
   "Внимание: на диске C: осталось мало места ({0} ГБ) — откройте «Очистку диска»", "Проверка здоровья", "Очистка диска", "Проверка здоровья ПК", "Повторить",
   "Отметьте, что удалить — размер посчитан заранее", "Очистить выбранное", "(Отключено в Диспетчере задач)", "(Планировщик задач)", "нужны права администратора",
   "Проверка Планировщика задач...", "Открыть Cool PC Pro", "Выход", "Запускать свёрнутым", "При автозапуске окно не разворачивается на весь экран",
-  "Значок в области уведомлений", "Показывает нагрузку; двойной щелчок открывает окно", "Что нового в версии 7.5",
+  "Значок в области уведомлений", "Показывает нагрузку; двойной щелчок открывает окно", "Что нового в версии 7.6",
   "Проверка здоровья ПК: диски, антивирус, обновления, устройства и батарея", "Очистка диска по категориям с размерами до удаления",
   "Полная автозагрузка: для всех пользователей, Диспетчер задач и Планировщик", "Точка восстановления, запуск свёрнутым и значок в области уведомлений"
 ];
@@ -2711,6 +2711,66 @@ var S12_VALUES = {
     "Avvio completo: tutti gli utenti, Gestione attività e Utilità di pianificazione", "Punto di ripristino, avvio ridotto e icona nell'area di notifica"]
 };
 mergeI18n(mergeKeyed(S12_KEYS, S12_VALUES));
+// Версия 7.6: трей, «Исправить всё», очистка по расписанию, отчёт с журналом ошибок
+var S13_KEYS = [
+  "Сворачивать в область уведомлений", "Свёрнутое окно убирается с панели задач и открывается двойным щелчком по значку",
+  "Cool PC Pro работает в области уведомлений — дважды щёлкните значок, чтобы открыть окно", "Прошлая проверка {0}: проблем {1}, предупреждений {2}",
+  "Исправить всё", "Исправление... очистка временных файлов и обновление баз", "базы Защитника обновляются", "для обновления баз Защитника нужны права администратора",
+  "открыт Центр обновлений Windows", "Исправлено: освобождено {0} МБ{1}", "Исправить всё: -{0} МБ", "Последняя автоочистка {0}: освобождено {1} МБ",
+  "Воскресенье, 12:00 (или при ближайшем включении компьютера)", "Очистка по расписанию", "Не удалось изменить задачу Планировщика",
+  "Очистка по расписанию включена: раз в неделю", "Очистка по расписанию выключена", "Очистка по расписанию включена", "Очищать автоматически раз в неделю",
+  "Сбор отчёта: сведения о ПК и журнал ошибок Windows...", "Последняя проверка здоровья", "Ошибки Windows за 7 дней", "Не удалось прочитать журнал событий",
+  "Критических ошибок и ошибок не найдено", "Время", "Источник", "Сообщение", "Что нового в версии 7.6", "Сворачивание окна в область уведомлений",
+  "«Исправить всё» и история в проверке здоровья", "Очистка диска по расписанию раз в неделю", "Отчёт с ошибками из журнала Windows"
+];
+var S13_VALUES = {
+  en: ["Minimize to the notification area", "A minimized window leaves the taskbar and opens with a double-click on the icon",
+    "Cool PC Pro is running in the notification area — double-click the icon to open the window", "Previous check {0}: {1} problems, {2} warnings",
+    "Fix all", "Fixing... cleaning temporary files and updating definitions", "Defender definitions are updating", "updating Defender definitions needs administrator rights",
+    "Windows Update opened", "Fixed: freed {0} MB{1}", "Fix all: -{0} MB", "Last automatic cleanup {0}: freed {1} MB",
+    "Sunday, 12:00 (or the next time the computer is on)", "Scheduled cleanup", "Could not change the Task Scheduler task",
+    "Scheduled cleanup on: once a week", "Scheduled cleanup off", "Scheduled cleanup on", "Clean up automatically once a week",
+    "Building the report: PC details and Windows error log...", "Last health check", "Windows errors in the last 7 days", "Could not read the event log",
+    "No critical errors or errors found", "Time", "Source", "Message", "What's new in 7.6", "Minimizing the window to the notification area",
+    "\"Fix all\" and history in the health check", "Weekly scheduled disk cleanup", "Report with errors from the Windows log"],
+  fr: ["Réduire dans la zone de notification", "La fenêtre réduite quitte la barre des tâches et s'ouvre par double-clic sur l'icône",
+    "Cool PC Pro fonctionne dans la zone de notification — double-cliquez sur l'icône pour ouvrir la fenêtre", "Vérification précédente {0} : {1} problèmes, {2} avertissements",
+    "Tout corriger", "Correction... nettoyage des fichiers temporaires et mise à jour des définitions", "les définitions de Defender se mettent à jour", "la mise à jour des définitions de Defender nécessite les droits administrateur",
+    "Windows Update ouvert", "Corrigé : {0} Mo libérés{1}", "Tout corriger : -{0} Mo", "Dernier nettoyage automatique {0} : {1} Mo libérés",
+    "Dimanche, 12:00 (ou au prochain démarrage de l'ordinateur)", "Nettoyage planifié", "Impossible de modifier la tâche planifiée",
+    "Nettoyage planifié activé : une fois par semaine", "Nettoyage planifié désactivé", "Nettoyage planifié activé", "Nettoyer automatiquement une fois par semaine",
+    "Création du rapport : infos du PC et journal d'erreurs Windows...", "Dernière vérification de santé", "Erreurs Windows des 7 derniers jours", "Impossible de lire le journal des événements",
+    "Aucune erreur critique ni erreur trouvée", "Heure", "Source", "Message", "Nouveautés de la version 7.6", "Réduction de la fenêtre dans la zone de notification",
+    "« Tout corriger » et historique dans la vérification de santé", "Nettoyage du disque planifié chaque semaine", "Rapport avec les erreurs du journal Windows"],
+  de: ["In den Infobereich minimieren", "Ein minimiertes Fenster verschwindet aus der Taskleiste und öffnet sich per Doppelklick auf das Symbol",
+    "Cool PC Pro läuft im Infobereich — Doppelklick auf das Symbol öffnet das Fenster", "Vorherige Prüfung {0}: {1} Probleme, {2} Warnungen",
+    "Alles beheben", "Wird behoben... temporäre Dateien bereinigen und Signaturen aktualisieren", "Defender-Signaturen werden aktualisiert", "das Aktualisieren der Defender-Signaturen braucht Administratorrechte",
+    "Windows Update geöffnet", "Behoben: {0} MB freigegeben{1}", "Alles beheben: -{0} MB", "Letzte automatische Bereinigung {0}: {1} MB freigegeben",
+    "Sonntag, 12:00 (oder beim nächsten Einschalten des Computers)", "Geplante Bereinigung", "Die geplante Aufgabe konnte nicht geändert werden",
+    "Geplante Bereinigung an: einmal pro Woche", "Geplante Bereinigung aus", "Geplante Bereinigung an", "Einmal pro Woche automatisch bereinigen",
+    "Bericht wird erstellt: PC-Daten und Windows-Fehlerprotokoll...", "Letzte Gesundheitsprüfung", "Windows-Fehler der letzten 7 Tage", "Ereignisprotokoll konnte nicht gelesen werden",
+    "Keine kritischen Fehler oder Fehler gefunden", "Zeit", "Quelle", "Meldung", "Neu in Version 7.6", "Minimieren des Fensters in den Infobereich",
+    "„Alles beheben“ und Verlauf in der Gesundheitsprüfung", "Wöchentliche geplante Datenträgerbereinigung", "Bericht mit Fehlern aus dem Windows-Protokoll"],
+  es: ["Minimizar al área de notificación", "La ventana minimizada sale de la barra de tareas y se abre con doble clic en el icono",
+    "Cool PC Pro funciona en el área de notificación: haz doble clic en el icono para abrir la ventana", "Comprobación anterior {0}: {1} problemas, {2} avisos",
+    "Arreglar todo", "Arreglando... limpiando temporales y actualizando definiciones", "las definiciones de Defender se están actualizando", "actualizar las definiciones de Defender requiere permisos de administrador",
+    "Windows Update abierto", "Arreglado: liberados {0} MB{1}", "Arreglar todo: -{0} MB", "Última limpieza automática {0}: liberados {1} MB",
+    "Domingo, 12:00 (o la próxima vez que se encienda el equipo)", "Limpieza programada", "No se pudo cambiar la tarea programada",
+    "Limpieza programada activada: una vez por semana", "Limpieza programada desactivada", "Limpieza programada activada", "Limpiar automáticamente una vez por semana",
+    "Creando el informe: datos del PC y registro de errores de Windows...", "Última comprobación de salud", "Errores de Windows de los últimos 7 días", "No se pudo leer el registro de eventos",
+    "No se encontraron errores críticos ni errores", "Hora", "Origen", "Mensaje", "Novedades de la versión 7.6", "Minimizar la ventana al área de notificación",
+    "«Arreglar todo» e historial en la comprobación de salud", "Limpieza de disco programada semanal", "Informe con errores del registro de Windows"],
+  it: ["Riduci nell'area di notifica", "La finestra ridotta lascia la barra delle applicazioni e si apre con un doppio clic sull'icona",
+    "Cool PC Pro è attivo nell'area di notifica: fai doppio clic sull'icona per aprire la finestra", "Controllo precedente {0}: {1} problemi, {2} avvisi",
+    "Correggi tutto", "Correzione... pulizia dei file temporanei e aggiornamento delle definizioni", "le definizioni di Defender si stanno aggiornando", "aggiornare le definizioni di Defender richiede i diritti di amministratore",
+    "Windows Update aperto", "Corretto: liberati {0} MB{1}", "Correggi tutto: -{0} MB", "Ultima pulizia automatica {0}: liberati {1} MB",
+    "Domenica, 12:00 (o alla prossima accensione del computer)", "Pulizia pianificata", "Impossibile modificare l'attività pianificata",
+    "Pulizia pianificata attiva: una volta a settimana", "Pulizia pianificata disattivata", "Pulizia pianificata attiva", "Pulisci automaticamente una volta a settimana",
+    "Creazione del report: dati del PC e registro errori di Windows...", "Ultimo controllo salute", "Errori di Windows negli ultimi 7 giorni", "Impossibile leggere il registro eventi",
+    "Nessun errore critico o errore trovato", "Ora", "Origine", "Messaggio", "Novità della versione 7.6", "Riduzione della finestra nell'area di notifica",
+    "«Correggi tutto» e cronologia nel controllo salute", "Pulizia disco pianificata settimanale", "Report con gli errori del registro di Windows"]
+};
+mergeI18n(mergeKeyed(S13_KEYS, S13_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -3271,6 +3331,7 @@ function applyUserUI() {
   syncAutoBoostBtn();
   applySavedAvatar();
   byId("rowRunAdmin").style.display = isAdmin() ? "none" : "";
+  if (!isPro && CFG.prefs.schedClean && !schedBusy) setSchedClean(false);   // PRO закончился — снимаем задачу расписания
   var pm = byId("popMail");   // у профиля без почты логин совпадает с именем — показываем тип профиля
   if (acc.login && acc.login !== acc.name) { pm.removeAttribute("data-ru"); pm.innerText = acc.login; } else setTxt(pm, "Локальный профиль");
   var ps = byId("hubPassState");   // честно: хэш PBKDF2 или пароль ещё не задан (профиль прошлой версии)
@@ -3545,12 +3606,18 @@ function syncPrefSwitches() {
   if (!CFG) return;
   byId("btnStartMin").className = CFG.prefs.startMin ? "switch on" : "switch";
   byId("btnTray").className = CFG.prefs.trayIcon === false ? "switch" : "switch on";
+  byId("btnMinTray").className = (CFG.prefs.minToTray && CFG.prefs.trayIcon !== false) ? "switch on" : "switch";
 }
 function toggleStartMin() {
   CFG.prefs.startMin = !CFG.prefs.startMin; saveConfig(); syncPrefSwitches();
   try { var lnk = startupLnkPath(); if (fsoObj().FileExists(lnk)) { var sc = shellObj().CreateShortcut(lnk); sc.WindowStyle = autostartStyle(); sc.Save(); } } catch (e) {}
 }
-function toggleTrayIcon() { CFG.prefs.trayIcon = (CFG.prefs.trayIcon === false); saveConfig(); syncPrefSwitches(); restartSampler(); }
+function toggleTrayIcon() { CFG.prefs.trayIcon = (CFG.prefs.trayIcon === false); if (CFG.prefs.trayIcon === false) CFG.prefs.minToTray = false; saveConfig(); syncPrefSwitches(); restartSampler(); }
+function toggleMinTray() {
+  CFG.prefs.minToTray = !(CFG.prefs.minToTray && CFG.prefs.trayIcon !== false);
+  if (CFG.prefs.minToTray) CFG.prefs.trayIcon = true;   // сворачивание в трей невозможно без значка
+  saveConfig(); syncPrefSwitches(); restartSampler();
+}
 function toggleWinStartup() {
   try {
     var fso = fsoObj(), lnk = startupLnkPath();
@@ -3577,7 +3644,22 @@ function wmiRows(q, fields) {
   } catch (e) {}
   return rows;
 }
+/* Отчёт: журнал ошибок Windows за 7 дней собирается в фоне (имя пользователя в сообщениях
+   заменяется на <user>), затем добавляется к сведениям о ПК и последней проверке здоровья. */
+var EVENTS_PS = "param([string]$Out)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'; $u = $env:USERNAME\r\n" +
+  "$ev = @(Get-WinEvent -FilterHashtable @{ LogName = @('System', 'Application'); Level = @(1, 2); StartTime = (Get-Date).AddDays(-7) } -MaxEvents 20 | ForEach-Object {\r\n" +
+  "  $m = ([string]$_.Message).Split([char]10)[0].Trim(); if ($u) { $m = $m.Replace($u, '<user>') }; if ($m.Length -gt 180) { $m = $m.Substring(0, 180) + '...' }\r\n" +
+  "  @{ t = $_.TimeCreated.ToString('yyyy-MM-dd HH:mm'); s = [string]$_.ProviderName; id = $_.Id; m = $m } })\r\n" +
+  "[IO.File]::WriteAllText($Out, (ConvertTo-Json @{ ev = $ev } -Depth 4 -Compress))\r\n";
+var reportBusy = false;
 function exportReport() {
+  if (reportBusy) return;
+  reportBusy = true;
+  setStatus("Сбор отчёта: сведения о ПК и журнал ошибок Windows...");
+  runPsJob("events", EVENTS_PS, "", function (r) { reportBusy = false; buildReport(r ? asArr(r.ev) : null); }, 60000);
+}
+function buildReport(events) {
   try {
     var h = [], i, d = new Date();
     function row(k, v) { h.push("<tr><th>" + escHtml(T(k)) + "</th><td>" + escHtml(v) + "</td></tr>"); }
@@ -3605,7 +3687,20 @@ function exportReport() {
     row("Устройства с ошибками", bad.length ? "" : "0");
     for (i = 0; i < bad.length && i < 15; i++) row("  •", bad[i].Name + " (код " + bad[i].ConfigManagerErrorCode + ")");
     h.push("</table>");
-    var html = "<!doctype html><html><head><meta charset=\"utf-8\"><title>Cool PC Pro</title><style>body{font-family:Segoe UI,Arial;margin:24px;color:#0f172a}th{text-align:left;padding:6px 16px 6px 0;color:#475569;font-weight:600}td{padding:6px 0}table{border-collapse:collapse}tr{border-bottom:1px solid #e2e8f0}</style></head><body>" + h.join("") + "</body></html>";
+    if (lastHealthRows.length) {
+      h.push("<h2>" + escHtml(T("Последняя проверка здоровья")) + "</h2><ul>");
+      for (i = 0; i < lastHealthRows.length; i++) h.push("<li>" + escHtml(lastHealthRows[i]) + "</li>");
+      h.push("</ul>");
+    }
+    h.push("<h2>" + escHtml(T("Ошибки Windows за 7 дней")) + "</h2>");
+    if (events === null) h.push("<p>" + escHtml(T("Не удалось прочитать журнал событий")) + "</p>");
+    else if (!events.length) h.push("<p>" + escHtml(T("Критических ошибок и ошибок не найдено")) + "</p>");
+    else {
+      h.push("<table class=\"ev\"><tr><th>" + escHtml(T("Время")) + "</th><th>" + escHtml(T("Источник")) + "</th><th>ID</th><th>" + escHtml(T("Сообщение")) + "</th></tr>");
+      for (i = 0; i < events.length; i++) h.push("<tr><td>" + escHtml(events[i].t) + "</td><td>" + escHtml(events[i].s) + "</td><td>" + escHtml(String(events[i].id)) + "</td><td>" + escHtml(events[i].m) + "</td></tr>");
+      h.push("</table>");
+    }
+    var html = "<!doctype html><html><head><meta charset=\"utf-8\"><title>Cool PC Pro</title><style>body{font-family:Segoe UI,Arial;margin:24px;color:#0f172a}th{text-align:left;padding:6px 16px 6px 0;color:#475569;font-weight:600}td{padding:6px 0}table{border-collapse:collapse}tr{border-bottom:1px solid #e2e8f0}h2{font-size:16px;margin-top:24px}.ev th,.ev td{padding:5px 12px 5px 0;vertical-align:top;font-size:12.5px}</style></head><body>" + h.join("") + "</body></html>";
     var path = shellObj().SpecialFolders("Desktop") + "\\CoolPC_Report.html";
     if (!writeUtf8(path, html)) throw new Error("write");
     addLog("Отчет сохранен на рабочий стол");
@@ -3693,7 +3788,7 @@ function addFreed(mb) { freedTotal = Math.round((freedTotal + mb) * 10) / 10; se
    stats_<время>.json, а окно только читает файл (~1 мс). Процесс сам
    завершается, когда закрывается окно-родитель (mshta).
    --------------------------------------------------------------------- */
-var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [string]$Ico = '', [string]$TOpen = 'Open', [string]$TExit = 'Exit')\r\n" +
+var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [string]$Ico = '', [string]$TOpen = 'Open', [string]$TExit = 'Exit', [string]$MinTray = '', [string]$TTip = '')\r\n" +
   "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
   "$parent = (Get-CimInstance Win32_Process -Filter \"ProcessId=$PID\").ParentProcessId\r\n" +
   "try { $pp = [Diagnostics.Process]::GetProcessById([int]$parent) } catch { exit }\r\n" +   // без родителя — сразу выходим
@@ -3707,11 +3802,15 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "$ni = $null\r\n" +
   "if ($Tray -eq '1') {\r\n" +   // значок в области уведомлений: двойной щелчок — открыть окно, меню — открыть/выход
   "  Add-Type -AssemblyName System.Windows.Forms, System.Drawing\r\n" +
-  "  Add-Type -Name WinApi -Namespace CoolPC -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool ShowWindow(System.IntPtr h, int c); [DllImport(\"user32.dll\")] public static extern bool SetForegroundWindow(System.IntPtr h);'\r\n" +
+  "  Add-Type -Name WinApi -Namespace CoolPC -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool ShowWindow(System.IntPtr h, int c); [DllImport(\"user32.dll\")] public static extern bool SetForegroundWindow(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern bool IsIconic(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern bool IsWindowVisible(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern uint GetWindowThreadProcessId(System.IntPtr h, out uint p);'\r\n" +
+  // окно, спрятанное прошлым процессом (например, он завершился), показываем снова
+  "  $script:hwnd = [IntPtr]::Zero; $hf = Join-Path (Split-Path -Parent $Out) 'window.hwnd'\r\n" +
+  "  try { $old = [IntPtr][long](Get-Content -LiteralPath $hf -ErrorAction Stop); [uint32]$op = 0; [void][CoolPC.WinApi]::GetWindowThreadProcessId($old, [ref]$op); if ($op -eq $pp.Id) { $script:hwnd = $old; if (-not [CoolPC.WinApi]::IsWindowVisible($old)) { [void][CoolPC.WinApi]::ShowWindow($old, 9) } } } catch {}\r\n" +
   "  $ni = New-Object Windows.Forms.NotifyIcon\r\n" +
   "  try { $ni.Icon = New-Object Drawing.Icon $Ico } catch { $ni.Icon = [Drawing.SystemIcons]::Application }\r\n" +
   "  $ni.Text = 'Cool PC Pro'\r\n" +
-  "  $show = { $pp.Refresh(); $h = $pp.MainWindowHandle; if ($h -ne [IntPtr]::Zero) { [void][CoolPC.WinApi]::ShowWindow($h, 9); [void][CoolPC.WinApi]::SetForegroundWindow($h) } }\r\n" +
+  "  $show = { $h = $script:hwnd; if ($h -eq [IntPtr]::Zero) { $pp.Refresh(); $h = $pp.MainWindowHandle }; if ($h -ne [IntPtr]::Zero) { [void][CoolPC.WinApi]::ShowWindow($h, 5); [void][CoolPC.WinApi]::ShowWindow($h, 9); [void][CoolPC.WinApi]::SetForegroundWindow($h) } }\r\n" +
+  "  $tipShown = $false\r\n" +
   "  $menu = New-Object Windows.Forms.ContextMenuStrip\r\n" +
   "  [void]$menu.Items.Add($TOpen, $null, $show); [void]$menu.Items.Add($TExit, $null, { [void]$pp.CloseMainWindow() })\r\n" +
   "  $ni.ContextMenuStrip = $menu; $ni.add_MouseDoubleClick($show); $ni.Visible = $true\r\n" +
@@ -3732,9 +3831,23 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "  $o = @{ t = [long][DateTimeOffset]::Now.ToUnixTimeMilliseconds(); cpu = [int][math]::Round($cpu.NextValue()); perf = $pv; mhz = $mhz; tot = [long]$ci.TotalPhysicalMemory; free = [long]$ci.AvailablePhysicalMemory; game = $game; admin = $admin; heavy = $heavy }\r\n" +
   "  try { [IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $o -Depth 5 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force } catch {}\r\n" +
   "  if ($ni) { $tip = 'Cool PC Pro — CPU ' + $o.cpu + '% / RAM ' + [int](100 * ($o.tot - $o.free) / [math]::Max(1, $o.tot)) + '%'; $ni.Text = $tip.Substring(0, [math]::Min(63, $tip.Length)) }\r\n" +
-  "  $tick++; for ($w = 0; $w -lt 10; $w++) { if ($ni) { [Windows.Forms.Application]::DoEvents() }; Start-Sleep -Milliseconds 200 }\r\n" +
+  "  if ($ni -and $script:hwnd -eq [IntPtr]::Zero -and $pp.MainWindowHandle -ne [IntPtr]::Zero) { $script:hwnd = $pp.MainWindowHandle; Set-Content -LiteralPath $hf -Value ([long]$script:hwnd) -Encoding ASCII }\r\n" +
+  "  $tick++; for ($w = 0; $w -lt 10; $w++) {\r\n" +
+  "    if ($ni) {\r\n" +
+  "      [Windows.Forms.Application]::DoEvents()\r\n" +
+  // свёрнутое окно прячется в трей (исчезает с панели задач); вернуть — двойным щелчком по значку
+  "      if ($MinTray -eq '1' -and $script:hwnd -ne [IntPtr]::Zero -and [CoolPC.WinApi]::IsIconic($script:hwnd) -and [CoolPC.WinApi]::IsWindowVisible($script:hwnd)) {\r\n" +
+  "        [void][CoolPC.WinApi]::ShowWindow($script:hwnd, 0)\r\n" +
+  "        if (-not $tipShown -and $TTip) { $ni.ShowBalloonTip(4000, 'Cool PC Pro', $TTip, [Windows.Forms.ToolTipIcon]::Info); $tipShown = $true }\r\n" +
+  "      }\r\n" +
+  "    }\r\n" +
+  "    Start-Sleep -Milliseconds 200\r\n" +
+  "  }\r\n" +
   "}\r\n" +
-  "if ($ni) { $ni.Visible = $false; $ni.Dispose() }\r\n" +
+  "if ($ni) {\r\n" +
+  "  if ($script:hwnd -ne [IntPtr]::Zero -and -not $pp.HasExited -and -not [CoolPC.WinApi]::IsWindowVisible($script:hwnd)) { [void][CoolPC.WinApi]::ShowWindow($script:hwnd, 7) }\r\n" +   // не оставляем окно спрятанным
+  "  $ni.Visible = $false; $ni.Dispose()\r\n" +
+  "}\r\n" +
   "Remove-Item -LiteralPath $Out -Force -ErrorAction SilentlyContinue\r\n";
 var statsFile = "", legacyTick = 0, lastFreshAt = new Date().getTime(), lastSamplerStart = 0;
 function startSampler() {
@@ -3751,7 +3864,8 @@ function startSampler() {
     if (!p) return;
     statsFile = dir + "\\stats_" + now + ".json";
     lastSamplerStart = now;
-    var tray = (CFG && CFG.prefs.trayIcon === false) ? "" : " -Tray 1 -Ico \"" + getAppDir() + "\\coolpc.ico\" -TOpen \"" + T("Открыть Cool PC Pro").replace(/"/g, "") + "\" -TExit \"" + T("Выход").replace(/"/g, "") + "\"";
+    var tray = (CFG && CFG.prefs.trayIcon === false) ? "" : " -Tray 1 -Ico \"" + getAppDir() + "\\coolpc.ico\" -TOpen \"" + T("Открыть Cool PC Pro").replace(/"/g, "") + "\" -TExit \"" + T("Выход").replace(/"/g, "") + "\"" +
+      ((CFG && CFG.prefs.minToTray) ? " -MinTray 1 -TTip \"" + T("Cool PC Pro работает в области уведомлений — дважды щёлкните значок, чтобы открыть окно").replace(/"/g, "") + "\"" : "");
     shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Out \"" + statsFile + "\" -Games \"" + games.join(",") + "\"" + tray, 0, false);
   } catch (e) { statsFile = ""; }
 }
@@ -4707,7 +4821,33 @@ var HEALTH_PS = "param([string]$Out)\r\n" +
   "$c = New-Object IO.DriveInfo 'C'; $r.cFreePct = [int](100 * $c.AvailableFreeSpace / $c.TotalSize); $r.cFreeGb = [int]($c.AvailableFreeSpace / 1GB)\r\n" +
   "$r.upDays = [math]::Round(((Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalDays, 1)\r\n" +
   "[IO.File]::WriteAllText($Out, (ConvertTo-Json $r -Depth 4 -Compress))\r\n";
-var healthBusy = false;
+var healthBusy = false, lastHealth = null, lastHealthRows = [], fixBusy = false;
+/* «Исправить всё» (PRO): очистка безопасных категорий, обновление баз Защитника (с правами
+   администратора) и открытие Центра обновлений, если Windows давно не обновлялась */
+var DEFENDER_UPD_PS = "param([string]$Out)\r\ntry { Update-MpSignature -ErrorAction Stop; [IO.File]::WriteAllText($Out, '{\"ok\":true}') } catch { [IO.File]::WriteAllText($Out, '{\"ok\":false}') }\r\n";
+function fixAllHealth() {
+  if (!checkPro("Исправить всё")) return;
+  if (fixBusy || !lastHealth) return;
+  fixBusy = true;
+  byId("healthSummary").innerHTML = trTag("span", "Исправление... очистка временных файлов и обновление баз");
+  var notes = [];
+  if (lastHealth.defAge > 3) {
+    if (isAdmin()) { runPsJob("defupd", DEFENDER_UPD_PS, "", function () {}, 600000); notes.push(T("базы Защитника обновляются")); }
+    else notes.push(T("для обновления баз Защитника нужны права администратора"));
+  }
+  if (lastHealth.updDays > 30) { openUri("ms-settings:windowsupdate"); notes.push(T("открыт Центр обновлений Windows")); }
+  runPsJob("cleanup", CLEAN_PS, " -Mode clean -Cats \"temp,thumbs,crash\"", function (res) {
+    fixBusy = false;
+    var freed = 0, k = ["temp", "thumbs", "crash"];
+    for (var i = 0; i < k.length; i++) if (res && res[k[i]]) freed += Number(res[k[i]].b) || 0;
+    var mb = fmtMB(freed);
+    addFreed(mb);
+    setStatusF("Исправлено: освобождено {0} МБ{1}", [mb, notes.length ? "; " + notes.join("; ") : ""]);
+    addLogF("Исправить всё: -{0} МБ", [mb]);
+    healthBusy = false;
+    setTimeout(openHealthCheck, 1500);   // повторная проверка показывает результат
+  }, 300000);
+}
 function runPsJob(name, body, args, done, timeoutMs) {   // общий запуск фонового PowerShell с результатом в файле
   var out, p;
   try { out = getConfigDir() + "\\" + name + "_result.json"; } catch (e) { done(null); return; }
@@ -4788,8 +4928,15 @@ function renderHealth(r) {
   if (act > 10) add("warn", "Программ в автозагрузке: {0}", [act], T("Из-за них компьютер дольше включается"), "Открыть", function () { hideModal("healthModal"); openStartupManager(); });
   else add("ok", "Программ в автозагрузке: {0}", [act]);
   byId("healthList").innerHTML = html;
+  lastHealth = r;
+  var hist = (CFG && CFG.prefs.healthHist) || [], prev = hist.length ? hist[hist.length - 1] : null;
+  if (CFG) { hist.push({ t: new Date().getTime(), bad: bad, warn: warn }); if (hist.length > 10) hist.shift(); CFG.prefs.healthHist = hist; saveConfig(); }
   var sum = (bad || warn) ? TF("Найдено проблем: {0}, предупреждений: {1}", [bad, warn]) : T("Всё в порядке — проблем не найдено");
+  if (prev) sum += "  •  " + TF("Прошлая проверка {0}: проблем {1}, предупреждений {2}", [fmtDate(Math.floor(prev.t / 1000)), prev.bad, prev.warn]);
   byId("healthSummary").innerHTML = "<span class=\"" + (bad ? "t-bad" : (warn ? "t-gold" : "t-ok")) + "\" data-notr=\"1\">" + escHtml(sum) + "</span>";
+  lastHealthRows = [];
+  var rows = byId("healthList").getElementsByTagName("div");
+  for (var ri = 0; ri < rows.length; ri++) if (rows[ri].className === "hc-t") lastHealthRows.push(rows[ri].innerText);
   addLogF("Проверка здоровья: проблем {0}, предупреждений {1}", [bad, warn]);
 }
 
@@ -4829,6 +4976,56 @@ var CLEAN_PS = "param([string]$Out, [string]$Mode, [string]$Cats)\r\n" +
   "  $res.bin = $acc\r\n" +
   "}\r\n" +
   "[IO.File]::WriteAllText($Out, (ConvertTo-Json $res -Depth 4 -Compress))\r\n";
+/* Очистка по расписанию (PRO): задача Планировщика \CoolPC\Cleanup раз в неделю (воскресенье, 12:00,
+   или при ближайшем включении) запускает тот же скрипт очистки для безопасных категорий. */
+var SCHED_PS = "param([string]$Out, [string]$Mode, [string]$Script, [string]$Res)\r\n" +
+  "try {\r\n" +
+  "  if ($Mode -eq 'on') {\r\n" +
+  "    $a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"' + $Script + '\" -Out \"' + $Res + '\" -Mode clean -Cats temp,thumbs,crash')\r\n" +
+  "    $tr = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 12:00\r\n" +
+  "    $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30)\r\n" +
+  "    Register-ScheduledTask -TaskName 'Cleanup' -TaskPath '\\CoolPC\\' -Action $a -Trigger $tr -Settings $s -Description 'Cool PC Pro: weekly cleanup' -Force -ErrorAction Stop | Out-Null\r\n" +
+  "  } else { Unregister-ScheduledTask -TaskName 'Cleanup' -TaskPath '\\CoolPC\\' -Confirm:$false -ErrorAction SilentlyContinue }\r\n" +
+  "  [IO.File]::WriteAllText($Out, '{\"ok\":true}')\r\n" +
+  "} catch { [IO.File]::WriteAllText($Out, '{\"ok\":false}') }\r\n";
+var schedBusy = false;
+function schedResultPath() { return getConfigDir() + "\\scheduled_clean_last.json"; }
+function syncSchedClean() {
+  var b = byId("btnSchedClean");
+  if (!b || !CFG) return;
+  b.className = CFG.prefs.schedClean ? "switch on" : "switch";
+  var info = "";
+  try {
+    var f = schedResultPath(), r = JSON.parse(readUtf8(f) || "null");
+    if (r) {
+      var freed = 0, k = ["temp", "thumbs", "crash"];
+      for (var i = 0; i < k.length; i++) if (r[k[i]]) freed += Number(r[k[i]].b) || 0;
+      info = TF("Последняя автоочистка {0}: освобождено {1} МБ", [fmtDate(Math.floor(new Date(fsoObj().GetFile(f).DateLastModified).getTime() / 1000)), fmtMB(freed)]);
+    }
+  } catch (e) {}
+  byId("schedInfo").innerText = info || T("Воскресенье, 12:00 (или при ближайшем включении компьютера)");
+}
+function setSchedClean(on, done) {
+  var script = writeTempScript("scheduled_clean.ps1", CLEAN_PS);
+  if (!script) { if (done) done(false); return; }
+  schedBusy = true;
+  runPsJob("sched", SCHED_PS, " -Mode " + (on ? "on" : "off") + " -Script \"" + script + "\" -Res \"" + schedResultPath() + "\"", function (r) {
+    schedBusy = false;
+    var ok = !!(r && r.ok);
+    if (ok) { CFG.prefs.schedClean = on; saveConfig(); }
+    syncSchedClean();
+    if (done) done(ok);
+  }, 60000);
+}
+function toggleSchedClean() {
+  if (schedBusy) return;
+  if (!CFG.prefs.schedClean && !checkPro("Очистка по расписанию")) return;
+  var on = !CFG.prefs.schedClean;
+  setSchedClean(on, function (ok) {
+    if (!ok) setStatus("Не удалось изменить задачу Планировщика");
+    else { setStatus(on ? "Очистка по расписанию включена: раз в неделю" : "Очистка по расписанию выключена"); addLog(on ? "Очистка по расписанию включена" : "Очистка по расписанию выключена"); }
+  });
+}
 var CLEAN_CATS = [
   { k: "temp", t: "Временные файлы", d: "Файлы старше суток в папке Temp" },
   { k: "bin", t: "Корзина", d: "Удалённые файлы, которые ещё лежат в корзине" },
@@ -4840,6 +5037,7 @@ var cleanBusy = false, cleanScan = null;
 function fmtMB(b) { return Math.round((Number(b) || 0) / 104857.6) / 10; }
 function openCleanup() {
   showModal("cleanModal");
+  syncSchedClean();
   if (cleanBusy) return;
   cleanBusy = true;
   byId("cleanList").innerHTML = trTag("div", "Подсчёт занятого места...", "class=\"t-sub\" style=\"font-size:12px;padding:10px 0;\"");
@@ -5442,6 +5640,7 @@ window.onload = function () {
           <div class="set-row" onclick="toggleWinStartup()"><div class="set-txt"><div class="set-t">Автозапуск с Windows</div><div class="set-d">Cool PC Pro откроется при входе в систему</div></div><div id="btnWinStart" class="switch"><div class="switch-dot"></div></div></div>
           <div class="set-row" onclick="toggleStartMin()"><div class="set-txt"><div class="set-t">Запускать свёрнутым</div><div class="set-d">При автозапуске окно не разворачивается на весь экран</div></div><div id="btnStartMin" class="switch"><div class="switch-dot"></div></div></div>
           <div class="set-row" onclick="toggleTrayIcon()"><div class="set-txt"><div class="set-t">Значок в области уведомлений</div><div class="set-d">Показывает нагрузку; двойной щелчок открывает окно</div></div><div id="btnTray" class="switch on"><div class="switch-dot"></div></div></div>
+          <div class="set-row" onclick="toggleMinTray()"><div class="set-txt"><div class="set-t">Сворачивать в область уведомлений</div><div class="set-d">Свёрнутое окно убирается с панели задач и открывается двойным щелчком по значку</div></div><div id="btnMinTray" class="switch"><div class="switch-dot"></div></div></div>
           <div class="set-row" onclick="toggleAppSound()"><div class="set-txt"><div class="set-t">Звук уведомлений</div><div class="set-d">Короткий сигнал по завершении операций</div></div><div id="btnSoundToggle" class="switch on"><div class="switch-dot"></div></div></div>
           <div id="rowRunAdmin" class="set-row"><div class="set-txt"><div class="set-t">Права администратора</div><div class="set-d">Нужны для Fast DNS, остановки служб в Game Boost и бенчмарка диска</div></div><button id="btnRunAdmin" class="clean-btn no-m" onclick="relaunchAsAdmin()">Перезапустить</button></div>
           <div class="set-row"><div class="set-txt"><div class="set-t">Точка восстановления Windows</div><div class="set-d">Создаётся автоматически перед первым изменением системы (нужны права администратора)</div></div><button class="clean-btn no-m" onclick="createRestorePoint(true)">Создать</button></div>
@@ -5504,10 +5703,10 @@ window.onload = function () {
     </div>
     <div class="soft-box ab-new">
       <div class="t-acc" style="font-weight:700;font-size:12px;margin-bottom:6px;">Что нового в версии 7.3</div>
-      <div>• <span>Проверка здоровья ПК: диски, антивирус, обновления, устройства и батарея</span></div>
-      <div>• <span>Очистка диска по категориям с размерами до удаления</span></div>
-      <div>• <span>Полная автозагрузка: для всех пользователей, Диспетчер задач и Планировщик</span></div>
-      <div>• <span>Точка восстановления, запуск свёрнутым и значок в области уведомлений</span></div>
+      <div>• <span>Сворачивание окна в область уведомлений</span></div>
+      <div>• <span>«Исправить всё» и история в проверке здоровья</span></div>
+      <div>• <span>Очистка диска по расписанию раз в неделю</span></div>
+      <div>• <span>Отчёт с ошибками из журнала Windows</span></div>
     </div>
     <div class="ab-info">
       <div class="ab-cell"><div class="hub-k">ВЕРСИЯ</div><div id="aboutVer2" class="hub-v" data-notr="1">7.3.0</div></div>
@@ -5566,7 +5765,7 @@ window.onload = function () {
   <div class="modal-card" style="width:620px;padding:28px;">
     <div class="m-head">
       <div><div class="m-title">Проверка здоровья ПК</div><div id="healthSummary" class="t-sub" style="font-size:12px;margin-top:2px;"></div></div>
-      <div><button class="clean-btn" style="margin:0 6px 0 0;" onclick="healthBusy=false;openHealthCheck()">Повторить</button><button class="clean-btn no-m" onclick="hideModal('healthModal')">Закрыть</button></div>
+      <div><button class="clean-btn" data-pro="1" style="margin:0 6px 0 0;" onclick="fixAllHealth()">Исправить всё</button><button class="clean-btn" style="margin:0 6px 0 0;" onclick="healthBusy=false;openHealthCheck()">Повторить</button><button class="clean-btn no-m" onclick="hideModal('healthModal')">Закрыть</button></div>
     </div>
     <div id="healthList" class="m-list" style="max-height:420px;"></div>
   </div>
@@ -5580,6 +5779,7 @@ window.onload = function () {
       <button class="clean-btn no-m" onclick="hideModal('cleanModal')">Закрыть</button>
     </div>
     <div id="cleanList" class="m-list" style="max-height:360px;margin-bottom:12px;"></div>
+    <div class="set-row" style="padding:10px 2px;" onclick="toggleSchedClean()"><div class="set-txt"><div class="set-t" data-pro="1">Очищать автоматически раз в неделю</div><div id="schedInfo" class="set-d">Воскресенье, 12:00 (или при ближайшем включении компьютера)</div></div><div id="btnSchedClean" class="switch"><div class="switch-dot"></div></div></div>
     <div class="dev-row"><span id="cleanTotal" class="t-acc" style="font-size:13px;font-weight:700;"></span><button id="btnCleanGo" class="primary-btn" style="width:auto;margin:0 0 0 auto;padding:10px 22px;" onclick="runCleanup()">Очистить выбранное</button></div>
   </div>
 </div>
