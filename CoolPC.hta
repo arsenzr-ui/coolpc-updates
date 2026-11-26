@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>Cool PC Pro v7.0</title>
-<HTA:APPLICATION ID="CoolApp" APPLICATIONNAME="CoolPC" BORDER="thin" BORDERSTYLE="normal" CAPTION="yes" MAXIMIZEBUTTON="yes" MINIMIZEBUTTON="yes" SHOWINTASKBAR="yes" SINGLEINSTANCE="yes" ICON="C:\Users\Dell\AI_Scripts\coolpc.ico" SYSMENU="yes" SCROLL="no" WINDOWSTATE="maximize" />
+<HTA:APPLICATION ID="CoolApp" APPLICATIONNAME="CoolPC" BORDER="thin" BORDERSTYLE="normal" CAPTION="yes" MAXIMIZEBUTTON="yes" MINIMIZEBUTTON="yes" SHOWINTASKBAR="yes" SINGLEINSTANCE="yes" ICON="coolpc.ico" SYSMENU="yes" SCROLL="no" WINDOWSTATE="maximize" />
 <style>
 /* =====================================================================
    Cool PC Pro v7.0 — единая таблица стилей (IE11 / mshta)
@@ -137,8 +137,8 @@ button, input { font-family: inherit; }
 .soft-box { background: #070b14; border: 1px solid #1e293b; border-radius: 16px; color: #cbd5e1; }
 .icon-badge { width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; font-size: 21px; font-weight: 800; line-height: 54px; margin: 0 auto 12px auto; text-align: center; }
 .pro-showcase { background: linear-gradient(155deg, #111827, #090d16); border: 2px solid #facc15; border-radius: 24px; padding: 30px; text-align: left; color: #f8fafc; }
-.plan-free { background: #070a11; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; vertical-align: top; display: table-cell; }
-.plan-pro { background: rgba(250, 204, 21, 0.06); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 14px; padding: 14px; vertical-align: top; display: table-cell; }
+.pm-free { background: #070a11; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; vertical-align: top; display: table-cell; }
+.pm-pro { background: rgba(250, 204, 21, 0.06); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 14px; padding: 14px; vertical-align: top; display: table-cell; }
 .btn-buy { width: 100%; height: 38px; background: linear-gradient(135deg, #0284c7, #38bdf8); border: none; color: #fff; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 .btn-activate { width: 100%; height: 38px; background: #eab308; border: none; color: #090b10; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
 
@@ -261,6 +261,13 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .back-link { display: inline-block; font-size: 12.5px; color: #38bdf8; cursor: pointer; margin-bottom: 14px; font-weight: 600; }
 .pv-head { display: flex; align-items: center; margin-bottom: 16px; }
 .pv-badge { width: 46px; height: 46px; border-radius: 12px; background: #111827; border: 1px solid #1e293b; font-size: 20px; font-weight: 800; line-height: 44px; text-align: center; margin-right: 12px; flex-shrink: 0; }
+.legal-box { max-height: 52vh; overflow-y: auto; font-size: 12.5px; line-height: 1.6; color: #cbd5e1; text-align: left; padding-right: 8px; }
+.legal-box h3 { font-size: 15px; margin: 0 0 8px 0; color: #f8fafc; }
+.legal-box h4 { font-size: 13px; margin: 14px 0 6px 0; color: #38bdf8; }
+.legal-box p { margin: 0 0 8px 0; }
+.legal-box ul { margin: 0 0 8px 0; padding-left: 20px; }
+body.theme-light .legal-box { color: #334155; }
+body.theme-light .legal-box h3 { color: #0f172a; }
 .info-box { font-size: 12px; line-height: 1.5; color: #93c5fd; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
 .phone-row { display: flex; }
 .phone-row .inp { flex: 1; width: auto; min-width: 0; }
@@ -425,10 +432,10 @@ body.theme-light .t-gold, body.theme-light .link-gold { color: #b45309; }
 body.theme-light .t-err, body.theme-light .form-msg { color: #dc2626; }
 body.theme-light .auth-inp, body.theme-light .inp-field { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
 body.theme-light .auth-inp:focus, body.theme-light .inp-field:focus { border-color: #0284c7; }
-body.theme-light .soft-box, body.theme-light .plan-free { background: #f1f5f9; border-color: #e2e8f0; color: #334155; }
+body.theme-light .soft-box, body.theme-light .pm-free { background: #f1f5f9; border-color: #e2e8f0; color: #334155; }
 body.theme-light .hint-box { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
 body.theme-light .pro-showcase { background: linear-gradient(155deg, #fffbeb, #ffffff); border-color: #eab308; color: #0f172a; }
-body.theme-light .plan-pro { background: #fefce8; border-color: #facc15; }
+body.theme-light .pm-pro { background: #fefce8; border-color: #facc15; }
 body.theme-light #profilePopover { background: rgba(15, 23, 42, 0.45); }
 body.theme-light .hub-box { background: #ffffff; box-shadow: 0 30px 70px rgba(15, 23, 42, 0.18); }
 body.theme-light .hub-side { background: #f1f5f9; border-right-color: #e2e8f0; }
@@ -439,6 +446,8 @@ body.theme-light .hub-tab.hub-tab-active { background: #e0f2fe; border-color: #7
 body.theme-light .hub-tab.danger { color: #dc2626; }
 body.theme-light .hub-card { background: #f8fafc; border-color: #e2e8f0; }
 body.theme-light .hub-v { color: #0f172a; }
+.hub-v.t-ok { color: #34d399; }
+body.theme-light .hub-v.t-ok { color: #047857; }
 body.theme-light .divider-r { border-right-color: #e2e8f0; }
 body.theme-light .divider-t { border-top-color: #e2e8f0; }
 body.theme-light #popAvatar { background: #e2e8f0; color: #0f172a; }
@@ -476,12 +485,12 @@ body.acc-gold .hub-box { border-color: #f59e0b; }
 /* ---------------------------------------------------------------------
    1. Константы и состояние
    --------------------------------------------------------------------- */
-var VALID_KEYS = ",COOLPRO-2026,COOL-2026-0373-3857,COOL-2026-7828-5098,COOL-2026-5561-8481,COOL-2026-2734-5396,COOL-2026-5084-9809,";
+
 var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.1.1";
+var APP_VERSION = "7.2.0";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -520,8 +529,8 @@ var I18N = {
       "ID устройства": "Device ID",
       "ID устройства:": "Device ID:",
       "PRO ЛИЦЕНЗИЯ": "PRO LICENSE",
-      "PRO • 250 ⭐ ($4.99)": "PRO • 250 ⭐ ($4.99)",
-      "Windows 10 / 11 (64-bit), минимальная нагрузка на ЦП и менее 35 МБ ОЗУ в фоне.": "Windows 10 / 11 (64-bit), minimal CPU footprint and under 35 MB RAM in background.",
+      "PRO • 250 ⭐ (≈ $4.99)": "PRO • 250 ⭐ (≈ $4.99)",
+      "Windows 10 / 11 (64-bit), работает, пока открыто окно программы.": "Windows 10 / 11 (64-bit), runs while the program window is open.",
       "» доступен в PRO.": "» is available in PRO.",
       "АКТИВНА": "ACTIVE",
       "АКТИВНА (HASH)": "Active (HASH)",
@@ -560,7 +569,7 @@ var I18N = {
       "Вход через Telegram": "Sign in with Telegram",
       "Выберите аккаунт ": "Choose an account ",
       "Выйти из аккаунта": "Sign Out",
-      "Выполнена ИИ-диагностика ПК": "AI Diagnostics Complete",
+      "Выполнена быстрая проверка ПК": "Quick check complete",
       "ГБ": "GB",
       "ГГц": "GHz",
       "Глубокая оптимизация памяти и диска:": "Deep Memory & Disk Optimization:",
@@ -585,11 +594,11 @@ var I18N = {
       "Звук уведомлений: Выкл": "Notification Sound: Off",
       "Здоровье АКБ:": "Battery Health:",
       "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ": "Change Display Name",
-      "ИИ-Автопилот (PRO)": "AI Autopilot (PRO)",
-      "ИИ-Автопилот нагрева": "AI Thermal Autopilot",
-      "ИИ-Автопилот: Вкл": "AI Autopilot: On",
-      "ИИ-Автопилот: Выкл": "AI Autopilot: Off",
-      "ИИ-Диагностика": "AI Diagnostics",
+      "Автопилот ОЗУ (PRO)": "RAM Autopilot (PRO)",
+      "Автопилот очистки ОЗУ": "RAM Cleanup Autopilot",
+      "Автопилот ОЗУ: Вкл": "RAM Autopilot: On",
+      "Автопилот ОЗУ: Выкл": "RAM Autopilot: Off",
+      "Быстрая проверка": "Quick Check",
       "Игровой и сетевой буст:": "Gaming & Network Boost:",
       "Игровой режим (Макс. FPS)": "Gaming (Max FPS)",
       "Изменить отображаемое имя": "Change Display Name",
@@ -717,7 +726,7 @@ var I18N = {
       "ID устройства": "ID appareil",
       "ID устройства:": "ID appareil:",
       "PRO ЛИЦЕНЗИЯ": "LICENCE PRO",
-      "Windows 10 / 11 (64-bit), минимальная нагрузка на ЦП и менее 35 МБ ОЗУ в фоне.": "Windows 10 / 11 (64 bits), charge CPU minimale et moins de 35 Mo de RAM en arrière-plan.",
+      "Windows 10 / 11 (64-bit), работает, пока открыто окно программы.": "Windows 10 / 11 (64 bits), fonctionne tant que la fenêtre du programme est ouverte.",
       "АКТИВНА": "ACTIF",
       "АКТИВНА (HASH)": "Active (HASH)",
       "Автозагрузка": "Démarrage",
@@ -754,7 +763,7 @@ var I18N = {
       "Вход через Telegram": "Connexion Telegram",
       "Выберите аккаунт ": "Choisir un compte ",
       "Выйти из аккаунта": "Déconnexion",
-      "Выполнена ИИ-диагностика ПК": "Diagnostic IA terminé",
+      "Выполнена быстрая проверка ПК": "Vérification rapide terminée",
       "ГБ": "Go",
       "ГГц": "GHz",
       "Глубокая оптимизация памяти и диска:": "Optimisation mémoire et disque :",
@@ -778,10 +787,10 @@ var I18N = {
       "Звук уведомлений: Выкл": "Son notifications : Désactivé",
       "Здоровье АКБ:": "Santé batterie :",
       "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ": "Modifier le nom",
-      "ИИ-Автопилот (PRO)": "Autopilote IA (PRO)",
-      "ИИ-Автопилот: Вкл": "Autopilote IA: Activé",
-      "ИИ-Автопилот: Выкл": "Autopilote IA: Désactivé",
-      "ИИ-Диагностика": "Diagnostic IA",
+      "Автопилот ОЗУ (PRO)": "Autopilote RAM (PRO)",
+      "Автопилот ОЗУ: Вкл": "Autopilote RAM: Activé",
+      "Автопилот ОЗУ: Выкл": "Autopilote RAM: Désactivé",
+      "Быстрая проверка": "Vérification rapide",
       "Игровой и сетевой буст:": "Boost Jeu et Réseau :",
       "Игровой режим (Макс. FPS)": "Jeu (Max FPS)",
       "Изменить отображаемое имя": "Modifier le nom",
@@ -904,7 +913,7 @@ var I18N = {
       "ID устройства": "Geräte-ID",
       "ID устройства:": "Geräte-ID:",
       "PRO ЛИЦЕНЗИЯ": "PRO-LIZENZ",
-      "Windows 10 / 11 (64-bit), минимальная нагрузка на ЦП и менее 35 МБ ОЗУ в фоне.": "Windows 10 / 11 (64-Bit), minimale CPU-Last und unter 35 MB RAM im Hintergrund.",
+      "Windows 10 / 11 (64-bit), работает, пока открыто окно программы.": "Windows 10 / 11 (64-Bit), arbeitet, solange das Programmfenster geöffnet ist.",
       "АКТИВНА": "AKTIV",
       "АКТИВНА (HASH)": "Aktiv (HASH)",
       "Автозагрузка": "Autostart",
@@ -941,7 +950,7 @@ var I18N = {
       "Вход через Telegram": "Telegram-Anmeldung",
       "Выберите аккаунт ": "Konto auswählen ",
       "Выйти из аккаунта": "Abmelden",
-      "Выполнена ИИ-диагностика ПК": "KI-Diagnose fertig",
+      "Выполнена быстрая проверка ПК": "Schnellprüfung fertig",
       "ГБ": "GB",
       "ГГц": "GHz",
       "Глубокая оптимизация памяти и диска:": "Tiefe Speicher- & Festplattenoptimierung:",
@@ -965,9 +974,9 @@ var I18N = {
       "Звук уведомлений: Выкл": "Benachrichtigungston: Aus",
       "Здоровье АКБ:": "Akku-Zustand:",
       "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ": "Anzeigenamen ändern",
-      "ИИ-Автопилот: Вкл": "KI-Autopilot: Ein",
-      "ИИ-Автопилот: Выкл": "KI-Autopilot: Aus",
-      "ИИ-Диагностика": "KI-Diagnose",
+      "Автопилот ОЗУ: Вкл": "RAM-Autopilot: Ein",
+      "Автопилот ОЗУ: Выкл": "RAM-Autopilot: Aus",
+      "Быстрая проверка": "Schnellprüfung",
       "Игровой и сетевой буст:": "Gaming- & Netzwerk-Boost:",
       "Игровой режим (Макс. FPS)": "Spiel (Max FPS)",
       "Изменить отображаемое имя": "Anzeigenamen ändern",
@@ -1089,7 +1098,7 @@ var I18N = {
       "ID устройства": "ID dispositivo",
       "ID устройства:": "ID de dispositivo:",
       "PRO ЛИЦЕНЗИЯ": "LICENCIA PRO",
-      "Windows 10 / 11 (64-bit), минимальная нагрузка на ЦП и менее 35 МБ ОЗУ в фоне.": "Windows 10 / 11 (64 bits), carga mínima de CPU y menos de 35 MB de RAM en segundo plano.",
+      "Windows 10 / 11 (64-bit), работает, пока открыто окно программы.": "Windows 10 / 11 (64 bits), funciona mientras la ventana del programa está abierta.",
       "АКТИВНА": "ACTIVA",
       "АКТИВНА (HASH)": "Activa (HASH)",
       "Автозагрузка": "Inicio",
@@ -1126,7 +1135,7 @@ var I18N = {
       "Вход через Telegram": "Entrar con Telegram",
       "Выберите аккаунт ": "Elige una cuenta ",
       "Выйти из аккаунта": "Cerrar sesión",
-      "Выполнена ИИ-диагностика ПК": "Diagnóstico IA listo",
+      "Выполнена быстрая проверка ПК": "Comprobación rápida lista",
       "ГБ": "GB",
       "ГГц": "GHz",
       "Глубокая оптимизация памяти и диска:": "Optimización profunda de memoria y disco:",
@@ -1150,9 +1159,9 @@ var I18N = {
       "Звук уведомлений: Выкл": "Sonido notificaciones: Apagado",
       "Здоровье АКБ:": "Salud batería:",
       "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ": "Cambiar nombre",
-      "ИИ-Автопилот: Вкл": "Piloto IA: Activado",
-      "ИИ-Автопилот: Выкл": "Piloto IA: Desactivado",
-      "ИИ-Диагностика": "Diagnóstico IA",
+      "Автопилот ОЗУ: Вкл": "Piloto de RAM: Activado",
+      "Автопилот ОЗУ: Выкл": "Piloto de RAM: Desactivado",
+      "Быстрая проверка": "Comprobación rápida",
       "Игровой и сетевой буст:": "Impulso de juegos y red:",
       "Игровой режим (Макс. FPS)": "Juego (Max FPS)",
       "Изменить отображаемое имя": "Cambiar nombre",
@@ -1274,7 +1283,7 @@ var I18N = {
       "ID устройства": "ID dispositivo",
       "ID устройства:": "ID dispositivo:",
       "PRO ЛИЦЕНЗИЯ": "LICENZA PRO",
-      "Windows 10 / 11 (64-bit), минимальная нагрузка на ЦП и менее 35 МБ ОЗУ в фоне.": "Windows 10 / 11 (64-bit), carico CPU minimo e meno di 35 MB di RAM in background.",
+      "Windows 10 / 11 (64-bit), работает, пока открыто окно программы.": "Windows 10 / 11 (64-bit), funziona finché la finestra del programma è aperta.",
       "АКТИВНА": "ATTIVA",
       "АКТИВНА (HASH)": "Attiva (HASH)",
       "Автозагрузка": "Avvio",
@@ -1311,7 +1320,7 @@ var I18N = {
       "Вход через Telegram": "Accedi con Telegram",
       "Выберите аккаунт ": "Scegli un account ",
       "Выйти из аккаунта": "Disconnetti",
-      "Выполнена ИИ-диагностика ПК": "Diagnostica IA OK",
+      "Выполнена быстрая проверка ПК": "Controllo rapido OK",
       "ГБ": "GB",
       "ГГц": "GHz",
       "Глубокая оптимизация памяти и диска:": "Ottimizzazione profonda memoria e disco:",
@@ -1335,9 +1344,9 @@ var I18N = {
       "Звук уведомлений: Выкл": "Suono notifiche: Spento",
       "Здоровье АКБ:": "Salute batteria:",
       "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ": "Cambia nome",
-      "ИИ-Автопилот: Вкл": "Pilota IA: Attivo",
-      "ИИ-Автопилот: Выкл": "Pilota IA: Spento",
-      "ИИ-Диагностика": "Diagnostica IA",
+      "Автопилот ОЗУ: Вкл": "Pilota RAM: Attivo",
+      "Автопилот ОЗУ: Выкл": "Pilota RAM: Spento",
+      "Быстрая проверка": "Controllo rapido",
       "Игровой и сетевой буст:": "Boost Giochi e Rete:",
       "Игровой режим (Макс. FPS)": "Gioco (Max FPS)",
       "Изменить отображаемое имя": "Cambia nome",
@@ -1522,7 +1531,8 @@ function T(txt) {
   var m = I18N[activeLang];
   if (m.hasOwnProperty(txt)) return m[txt];
   var res = txt, keys = getSortedKeys(activeLang);
-  for (var i = 0; i < keys.length; i++) if (res.indexOf(keys[i]) !== -1) res = res.split(keys[i]).join(m[keys[i]]);
+  // Подстановка фрагментов — только для ключей от 4 символов: короткие («из», «и») портят слова
+  for (var i = 0; i < keys.length; i++) if (keys[i].length >= 4 && res.indexOf(keys[i]) !== -1) res = res.split(keys[i]).join(m[keys[i]]);
   return res;
 }
 function setTxt(el, ru) {
@@ -1608,14 +1618,29 @@ function toggleLangMenu() { var m = byId("langDdMenu"); m.style.display = (m.sty
    5. Журнал событий
    --------------------------------------------------------------------- */
 var logItems = ["<span class='log-ts'>[INIT]</span> " + "Система готова"];
-function addLog(msg) {
+function addLog(msg) { addLogRaw(T(msg)); }
+// Уже переведённый текст (пользовательские данные внутри не прогоняются через T второй раз)
+function addLogRaw(text) {
   var d = new Date(), ts = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
-  logItems.unshift("<span class='log-ts'>[" + ts + "]</span> " + escHtml(T(msg)));
+  logItems.unshift("<span class='log-ts'>[" + ts + "]</span> " + escHtml(text));
   if (logItems.length > 3) logItems.pop();
-  var box = byId("sysLog");
-  if (box) box.innerHTML = "<div>" + logItems.join("</div><div>") + "</div>";
+  renderLog();
+  writeLogFile(text);
 }
-function addLogF(tpl, args) { addLog(TF(tpl, args)); }
+function renderLog() { var box = byId("sysLog"); if (box) box.innerHTML = "<div>" + logItems.join("</div><div>") + "</div>"; }
+function addLogF(tpl, args) { addLogRaw(TF(tpl, args)); }
+/* Журнал в файл CoolPC_Data\coolpc.log (ошибки и все изменения системы) — для поддержки.
+   Больше 256 КБ — старый журнал переименовывается в coolpc.log.1. */
+function writeLogFile(text) {
+  try {
+    var fso = fsoObj(), p = getConfigDir() + "\\coolpc.log", d = new Date();
+    if (fso.FileExists(p) && fso.GetFile(p).Size > 262144) { if (fso.FileExists(p + ".1")) fso.DeleteFile(p + ".1", true); fso.MoveFile(p, p + ".1"); }
+    var f = fso.OpenTextFile(p, 8, true, -1);
+    f.WriteLine(d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) + " " +
+      ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2) + "  " + String(text));
+    f.Close();
+  } catch (e) {}
+}
 
 /* ---------------------------------------------------------------------
    6. Переводы экрана входа (100% надписей, плейсхолдеров и ошибок)
@@ -1898,8 +1923,8 @@ var STAGE3_I18N = {
   en: {
     "Лицензия не активирована": "License not activated", "Скопировать": "Copy", "Ключ привязывается к этому ID и работает только на этом ПК.": "The key is bound to this ID and works only on this PC.",
     "🎁 3 дня PRO бесплатно": "🎁 3 days of PRO free", "Купить PRO в Telegram (250 ⭐)": "Buy PRO on Telegram (250 ⭐)", "Активация ключа": "Key activation",
-    "Вставьте ключ из Telegram (CPK1:... или COOL-...)": "Paste the key from Telegram (CPK1:... or COOL-...)", "Ваш ID устройства:": "Your device ID:", "🎁 3 дня бесплатно": "🎁 3 days free",
-    "Game Boost, ИИ-Автопилот, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, AI Autopilot, Shredder and Ice/Turbo profiles, ad-free",
+    "Вставьте ключ из Telegram (CPK1:...)": "Paste the key from Telegram (CPK1:...)", "Ваш ID устройства:": "Your device ID:", "🎁 3 дня бесплатно": "🎁 3 days free",
+    "Game Boost, Автопилот ОЗУ, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, RAM Autopilot, Shredder and Ice/Turbo profiles, ad-free",
     "Ключ выдан для другого устройства ({0})": "This key was issued for another device ({0})", "Срок действия ключа истёк": "The key has expired", "Подпись ключа недействительна": "Invalid key signature",
     "Ключ не найден в базе лицензий": "Key not found in the license database", "У вас уже есть бессрочная лицензия PRO": "You already have a lifetime PRO license", "Лицензия активирована": "License activated",
     "Пробный PRO до {0} (осталось {1} дн.)": "PRO trial until {0} ({1} days left)", "PRO (ключ прежнего формата)": "PRO (legacy key)", "PRO • бессрочно": "PRO • lifetime",
@@ -1910,8 +1935,8 @@ var STAGE3_I18N = {
   fr: {
     "Лицензия не активирована": "Licence non activée", "Скопировать": "Copier", "Ключ привязывается к этому ID и работает только на этом ПК.": "La clé est liée à cet ID et ne fonctionne que sur ce PC.",
     "🎁 3 дня PRO бесплатно": "🎁 3 jours de PRO offerts", "Купить PRO в Telegram (250 ⭐)": "Acheter PRO sur Telegram (250 ⭐)", "Активация ключа": "Activation de la clé",
-    "Вставьте ключ из Telegram (CPK1:... или COOL-...)": "Collez la clé reçue sur Telegram (CPK1:... ou COOL-...)", "Ваш ID устройства:": "ID de votre appareil :", "🎁 3 дня бесплатно": "🎁 3 jours offerts",
-    "Game Boost, ИИ-Автопилот, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, Autopilote IA, Broyeur et profils Glace/Turbo, sans publicité",
+    "Вставьте ключ из Telegram (CPK1:...)": "Collez la clé reçue sur Telegram (CPK1:...)", "Ваш ID устройства:": "ID de votre appareil :", "🎁 3 дня бесплатно": "🎁 3 jours offerts",
+    "Game Boost, Автопилот ОЗУ, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, Autopilote RAM, Broyeur et profils Glace/Turbo, sans publicité",
     "Ключ выдан для другого устройства ({0})": "Cette clé a été émise pour un autre appareil ({0})", "Срок действия ключа истёк": "La clé a expiré", "Подпись ключа недействительна": "Signature de la clé invalide",
     "Ключ не найден в базе лицензий": "Clé introuvable dans la base de licences", "У вас уже есть бессрочная лицензия PRO": "Vous avez déjà une licence PRO à vie", "Лицензия активирована": "Licence activée",
     "Пробный PRO до {0} (осталось {1} дн.)": "Essai PRO jusqu'au {0} ({1} j restants)", "PRO (ключ прежнего формата)": "PRO (ancienne clé)", "PRO • бессрочно": "PRO • à vie",
@@ -1922,8 +1947,8 @@ var STAGE3_I18N = {
   de: {
     "Лицензия не активирована": "Lizenz nicht aktiviert", "Скопировать": "Kopieren", "Ключ привязывается к этому ID и работает только на этом ПК.": "Der Schlüssel ist an diese ID gebunden und funktioniert nur auf diesem PC.",
     "🎁 3 дня PRO бесплатно": "🎁 3 Tage PRO gratis", "Купить PRO в Telegram (250 ⭐)": "PRO auf Telegram kaufen (250 ⭐)", "Активация ключа": "Schlüssel aktivieren",
-    "Вставьте ключ из Telegram (CPK1:... или COOL-...)": "Schlüssel aus Telegram einfügen (CPK1:... oder COOL-...)", "Ваш ID устройства:": "Ihre Geräte-ID:", "🎁 3 дня бесплатно": "🎁 3 Tage gratis",
-    "Game Boost, ИИ-Автопилот, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, KI-Autopilot, Shredder und Eis/Turbo-Profile ohne Werbung",
+    "Вставьте ключ из Telegram (CPK1:...)": "Schlüssel aus Telegram einfügen (CPK1:...)", "Ваш ID устройства:": "Ihre Geräte-ID:", "🎁 3 дня бесплатно": "🎁 3 Tage gratis",
+    "Game Boost, Автопилот ОЗУ, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, RAM-Autopilot, Shredder und Eis/Turbo-Profile ohne Werbung",
     "Ключ выдан для другого устройства ({0})": "Dieser Schlüssel gilt für ein anderes Gerät ({0})", "Срок действия ключа истёк": "Der Schlüssel ist abgelaufen", "Подпись ключа недействительна": "Ungültige Schlüsselsignatur",
     "Ключ не найден в базе лицензий": "Schlüssel nicht in der Lizenzdatenbank gefunden", "У вас уже есть бессрочная лицензия PRO": "Sie haben bereits eine dauerhafte PRO-Lizenz", "Лицензия активирована": "Lizenz aktiviert",
     "Пробный PRO до {0} (осталось {1} дн.)": "PRO-Test bis {0} (noch {1} Tage)", "PRO (ключ прежнего формата)": "PRO (alter Schlüssel)", "PRO • бессрочно": "PRO • dauerhaft",
@@ -1934,8 +1959,8 @@ var STAGE3_I18N = {
   es: {
     "Лицензия не активирована": "Licencia no activada", "Скопировать": "Copiar", "Ключ привязывается к этому ID и работает только на этом ПК.": "La clave se vincula a este ID y solo funciona en este PC.",
     "🎁 3 дня PRO бесплатно": "🎁 3 días de PRO gratis", "Купить PRO в Telegram (250 ⭐)": "Comprar PRO en Telegram (250 ⭐)", "Активация ключа": "Activación de la clave",
-    "Вставьте ключ из Telegram (CPK1:... или COOL-...)": "Pega la clave de Telegram (CPK1:... o COOL-...)", "Ваш ID устройства:": "ID de tu dispositivo:", "🎁 3 дня бесплатно": "🎁 3 días gratis",
-    "Game Boost, ИИ-Автопилот, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, Autopiloto IA, Limpiador y perfiles Hielo/Turbo sin anuncios",
+    "Вставьте ключ из Telegram (CPK1:...)": "Pega la clave de Telegram (CPK1:...)", "Ваш ID устройства:": "ID de tu dispositivo:", "🎁 3 дня бесплатно": "🎁 3 días gratis",
+    "Game Boost, Автопилот ОЗУ, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, Autopiloto de RAM, Limpiador y perfiles Hielo/Turbo sin anuncios",
     "Ключ выдан для другого устройства ({0})": "Esta clave se emitió para otro dispositivo ({0})", "Срок действия ключа истёк": "La clave ha caducado", "Подпись ключа недействительна": "Firma de la clave no válida",
     "Ключ не найден в базе лицензий": "Clave no encontrada en la base de licencias", "У вас уже есть бессрочная лицензия PRO": "Ya tienes una licencia PRO de por vida", "Лицензия активирована": "Licencia activada",
     "Пробный PRO до {0} (осталось {1} дн.)": "Prueba PRO hasta el {0} (quedan {1} días)", "PRO (ключ прежнего формата)": "PRO (clave antigua)", "PRO • бессрочно": "PRO • de por vida",
@@ -1946,8 +1971,8 @@ var STAGE3_I18N = {
   it: {
     "Лицензия не активирована": "Licenza non attivata", "Скопировать": "Copia", "Ключ привязывается к этому ID и работает только на этом ПК.": "La chiave è legata a questo ID e funziona solo su questo PC.",
     "🎁 3 дня PRO бесплатно": "🎁 3 giorni di PRO gratis", "Купить PRO в Telegram (250 ⭐)": "Acquista PRO su Telegram (250 ⭐)", "Активация ключа": "Attivazione chiave",
-    "Вставьте ключ из Telegram (CPK1:... или COOL-...)": "Incolla la chiave da Telegram (CPK1:... o COOL-...)", "Ваш ID устройства:": "ID del tuo dispositivo:", "🎁 3 дня бесплатно": "🎁 3 giorni gratis",
-    "Game Boost, ИИ-Автопилот, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, Autopilota IA, Pulizia e profili Ghiaccio/Turbo senza pubblicità",
+    "Вставьте ключ из Telegram (CPK1:...)": "Incolla la chiave da Telegram (CPK1:...)", "Ваш ID устройства:": "ID del tuo dispositivo:", "🎁 3 дня бесплатно": "🎁 3 giorni gratis",
+    "Game Boost, Автопилот ОЗУ, Шредер и профили «Ледяной»/«Турбо» без рекламы": "Game Boost, Autopilota RAM, Pulizia e profili Ghiaccio/Turbo senza pubblicità",
     "Ключ выдан для другого устройства ({0})": "Questa chiave è stata emessa per un altro dispositivo ({0})", "Срок действия ключа истёк": "La chiave è scaduta", "Подпись ключа недействительна": "Firma della chiave non valida",
     "Ключ не найден в базе лицензий": "Chiave non trovata nel database licenze", "У вас уже есть бессрочная лицензия PRO": "Hai già una licenza PRO a vita", "Лицензия активирована": "Licenza attivata",
     "Пробный PRO до {0} (осталось {1} дн.)": "Prova PRO fino al {0} (restano {1} giorni)", "PRO (ключ прежнего формата)": "PRO (chiave precedente)", "PRO • бессрочно": "PRO • a vita",
@@ -1967,7 +1992,7 @@ var S4_KEYS = [
   "Подпись обновления недействительна — установка отменена", "Файл обновления повреждён (контрольная сумма не совпала)",
   "Версия в файле не совпадает с манифестом — установка отменена", "Не удалось установить обновление: {0}",
   "Менеджер автозагрузки", "Программы, запускающиеся при старте Windows", "(Папка)", "(Реестр)", "Отключить",
-  "Отключение лишних программ ускоряет включение ноутбука на 20–40%.", "Сканирование автозагрузки...", "Автозагрузка чиста — лишних программ не найдено!",
+  "Чем меньше программ в автозагрузке, тем быстрее включается компьютер.", "Сканирование автозагрузки...", "Автозагрузка чиста — лишних программ не найдено!",
   "Открыт менеджер автозагрузки ({0})", "Удалено из автозагрузки", "Отключено: {0}",
   "Fast DNS активен (Cloudflare 1.1.1.1 • минимальный отклик)", "Fast DNS переведен в стандартный режим провайдера", "Fast DNS: режим DHCP", "Включен Fast DNS (1.1.1.1)",
   "Hardcore Game Boost: службы возвращены", "Hardcore Game Boost: службы заморожены", "Безопасность: угроз в автозагрузке не найдено (Проверено 12 служб)",
@@ -1980,10 +2005,10 @@ var S4_KEYS = [
   "Сессия Фокуса (25 мин) завершена! Время отдохнуть 5 минут.", "Фокус-режим активен: контроль вкладок YouTube, TikTok и Instagram", "Фокус-режим выключен", "Фокус-режим: Вкл",
   "Фокус {0}", "Фокус-режим: окно {0} свернуто!", "Тема интерфейса обновлена", "Фото профиля обновлено", "Имя профиля обновлено: {0}",
   "Закрыт {0} (+{1} МБ)", "Профиль ЦП: {0}%", "Шредер: -{0} МБ", "Порог авто-защиты: {0}%",
-  "ИИ-Диагност: Память заполнена на {0}% — нажмите «Разгрузить ПК»", "ИИ-Диагност: Система в идеальном балансе (ЦП {0}%, ОЗУ {1}%)",
+  "Быстрая проверка: Память заполнена на {0}% — нажмите «Разгрузить ПК»", "Быстрая проверка: Система в идеальном балансе (ЦП {0}%, ОЗУ {1}%)",
   "Здоровье батареи: {0}% от заводской емкости", "Здоровье АКБ: {0}%", "Сеть онлайн • Пинг: {0} мс", "Создан защищенный профиль:",
-  "Экстремальные профили", "Браузер-Шредер и очистка DNS", "ИИ-Автопилот", "Активация лицензии PRO", "Активация PRO", "ИИ-Автопилот (PRO)",
-  "FREE • Бесплатно", "• Ручное охлаждение ЦП", "• Мониторинг графиков", "• Фокус-режим для учебы", "• ИИ-Автопилот нагрева", "• Режимы Ледяной и Турбо", "• Браузер-Шредер (Chrome/Edge)",
+  "Экстремальные профили", "Браузер-Шредер и очистка DNS", "Автопилот ОЗУ", "Активация лицензии PRO", "Активация PRO", "Автопилот ОЗУ (PRO)",
+  "FREE • Бесплатно", "• Ручное охлаждение ЦП", "• Мониторинг графиков", "• Фокус-режим для учебы", "• Автопилот очистки ОЗУ", "• Режимы Ледяной и Турбо", "• Браузер-Шредер (Chrome/Edge)",
   "Питание от сети"
 ];
 // Переводы по порядку S4_KEYS (одна строка массива — один ключ)
@@ -1996,7 +2021,7 @@ var S4_VALUES = {
     "Invalid update signature — installation cancelled", "The update file is corrupted (checksum mismatch)",
     "The file version does not match the manifest — installation cancelled", "Could not install the update: {0}",
     "Startup Manager", "Programs that run when Windows starts", "(Folder)", "(Registry)", "Disable",
-    "Disabling unneeded programs speeds up laptop boot by 20–40%.", "Scanning startup items...", "Startup is clean — no unneeded programs found!",
+    "The fewer programs in startup, the faster the computer boots.", "Scanning startup items...", "Startup is clean — no unneeded programs found!",
     "Startup manager opened ({0})", "Removed from startup", "Disabled: {0}",
     "Fast DNS active (Cloudflare 1.1.1.1 • lowest latency)", "Fast DNS switched back to the provider's default", "Fast DNS: DHCP mode", "Fast DNS enabled (1.1.1.1)",
     "Hardcore Game Boost: services restored", "Hardcore Game Boost: services frozen", "Security: no startup threats found (12 services checked)",
@@ -2009,10 +2034,10 @@ var S4_VALUES = {
     "Focus session (25 min) finished! Take a 5-minute break.", "Focus mode on: watching YouTube, TikTok and Instagram tabs", "Focus mode off", "Focus Mode: On",
     "Focus {0}", "Focus mode: {0} window minimized!", "Interface theme updated", "Profile photo updated", "Profile name updated: {0}",
     "Closed {0} (+{1} MB)", "CPU profile: {0}%", "Shredder: -{0} MB", "Auto-Protect: {0}%",
-    "AI Diagnostics: memory is {0}% full — click “Cool Down PC”", "AI Diagnostics: system is perfectly balanced (CPU {0}%, RAM {1}%)",
+    "Quick check: memory is {0}% full — click “Cool Down PC”", "Quick check: system is perfectly balanced (CPU {0}%, RAM {1}%)",
     "Battery health: {0}% of design capacity", "Battery health: {0}%", "Network online • Ping: {0} ms", "Secure profile created:",
-    "Extreme profiles", "Browser Shredder & DNS flush", "AI Autopilot", "PRO license activation", "PRO activation", "AI Autopilot (PRO)",
-    "FREE • Free", "• Manual CPU Cooling", "• Real-time Charts", "• Focus Mode for Study", "• AI Thermal Autopilot", "• Ice & Turbo Profiles", "• Browser Shredder (Chrome/Edge)", "AC Power"],
+    "Extreme profiles", "Browser Shredder & DNS flush", "RAM Autopilot", "PRO license activation", "PRO activation", "RAM Autopilot (PRO)",
+    "FREE • Free", "• Manual CPU Cooling", "• Real-time Charts", "• Focus Mode for Study", "• RAM Cleanup Autopilot", "• Ice & Turbo Profiles", "• Browser Shredder (Chrome/Edge)", "AC Power"],
   fr: ["⬆ Mise à jour", "Mises à jour", "Version actuelle :", "Rechercher des mises à jour", "Mettre à jour depuis un fichier…", "Installer",
     "Les données utilisateur sont stockées à part (%LOCALAPPDATA%\\CoolPC_Data) et ne sont pas touchées par les mises à jour.",
     "Serveur de mise à jour non configuré — utilisez « Mettre à jour depuis un fichier »", "Recherche de mises à jour...", "Impossible de vérifier les mises à jour", "Le fichier de mise à jour est corrompu",
@@ -2021,7 +2046,7 @@ var S4_VALUES = {
     "Signature de mise à jour invalide — installation annulée", "Fichier de mise à jour corrompu (somme de contrôle différente)",
     "La version du fichier ne correspond pas au manifeste — installation annulée", "Impossible d'installer la mise à jour : {0}",
     "Gestionnaire de démarrage", "Programmes lancés au démarrage de Windows", "(Dossier)", "(Registre)", "Désactiver",
-    "Désactiver les programmes inutiles accélère le démarrage de 20 à 40 %.", "Analyse du démarrage...", "Démarrage propre — aucun programme inutile trouvé !",
+    "Moins il y a de programmes au démarrage, plus l'ordinateur démarre vite.", "Analyse du démarrage...", "Démarrage propre — aucun programme inutile trouvé !",
     "Gestionnaire de démarrage ouvert ({0})", "Retiré du démarrage", "Désactivé : {0}",
     "Fast DNS actif (Cloudflare 1.1.1.1 • latence minimale)", "Fast DNS rétabli sur le DNS du fournisseur", "Fast DNS : mode DHCP", "Fast DNS activé (1.1.1.1)",
     "Game Boost extrême : services rétablis", "Game Boost extrême : services gelés", "Sécurité : aucune menace au démarrage (12 services vérifiés)",
@@ -2034,10 +2059,10 @@ var S4_VALUES = {
     "Session Focus (25 min) terminée ! Faites une pause de 5 minutes.", "Mode Focus actif : surveillance de YouTube, TikTok et Instagram", "Mode Focus désactivé", "Mode Focus : Activé",
     "Focus {0}", "Mode Focus : fenêtre {0} réduite !", "Thème de l'interface mis à jour", "Photo de profil mise à jour", "Nom du profil mis à jour : {0}",
     "Fermé {0} (+{1} Mo)", "Profil CPU : {0} %", "Broyeur : -{0} Mo", "Seuil auto : {0} %",
-    "Diagnostic IA : mémoire pleine à {0} % — cliquez sur « Refroidir le PC »", "Diagnostic IA : système parfaitement équilibré (CPU {0} %, RAM {1} %)",
+    "Vérification rapide : mémoire pleine à {0} % — cliquez sur « Refroidir le PC »", "Vérification rapide : système parfaitement équilibré (CPU {0} %, RAM {1} %)",
     "Santé de la batterie : {0} % de la capacité d'origine", "Santé batterie : {0} %", "Réseau en ligne • Ping : {0} ms", "Profil sécurisé créé :",
-    "Profils extrêmes", "Broyeur de navigateur et DNS", "Autopilote IA", "Activation de la licence PRO", "Activation PRO", "Autopilote IA (PRO)",
-    "FREE • Gratuit", "• Refroidissement CPU manuel", "• Graphiques en temps réel", "• Mode Focus pour les études", "• Autopilote thermique IA", "• Profils Glace et Turbo", "• Broyeur de navigateur (Chrome/Edge)", "Secteur"],
+    "Profils extrêmes", "Broyeur de navigateur et DNS", "Autopilote RAM", "Activation de la licence PRO", "Activation PRO", "Autopilote RAM (PRO)",
+    "FREE • Gratuit", "• Refroidissement CPU manuel", "• Graphiques en temps réel", "• Mode Focus pour les études", "• Autopilote de nettoyage RAM", "• Profils Glace et Turbo", "• Broyeur de navigateur (Chrome/Edge)", "Secteur"],
   de: ["⬆ Update", "Updates", "Aktuelle Version:", "Nach Updates suchen", "Aus Datei aktualisieren…", "Installieren",
     "Benutzerdaten liegen separat (%LOCALAPPDATA%\\CoolPC_Data) und werden von Updates nicht berührt.",
     "Update-Server nicht eingerichtet — „Aus Datei aktualisieren“ verwenden", "Suche nach Updates...", "Update-Prüfung fehlgeschlagen", "Die Update-Datei ist beschädigt",
@@ -2046,7 +2071,7 @@ var S4_VALUES = {
     "Ungültige Update-Signatur — Installation abgebrochen", "Update-Datei beschädigt (Prüfsumme stimmt nicht)",
     "Dateiversion passt nicht zum Manifest — Installation abgebrochen", "Update konnte nicht installiert werden: {0}",
     "Autostart-Manager", "Programme, die mit Windows starten", "(Ordner)", "(Registry)", "Deaktivieren",
-    "Unnötige Programme deaktivieren beschleunigt den Start um 20–40 %.", "Autostart wird gescannt...", "Autostart ist sauber — keine unnötigen Programme!",
+    "Je weniger Programme im Autostart, desto schneller startet der Computer.", "Autostart wird gescannt...", "Autostart ist sauber — keine unnötigen Programme!",
     "Autostart-Manager geöffnet ({0})", "Aus dem Autostart entfernt", "Deaktiviert: {0}",
     "Fast DNS aktiv (Cloudflare 1.1.1.1 • minimale Latenz)", "Fast DNS auf Provider-Standard zurückgesetzt", "Fast DNS: DHCP-Modus", "Fast DNS aktiviert (1.1.1.1)",
     "Hardcore Game Boost: Dienste wiederhergestellt", "Hardcore Game Boost: Dienste eingefroren", "Sicherheit: keine Bedrohungen im Autostart (12 Dienste geprüft)",
@@ -2059,10 +2084,10 @@ var S4_VALUES = {
     "Fokus-Sitzung (25 Min.) beendet! Zeit für 5 Minuten Pause.", "Fokus-Modus aktiv: YouTube-, TikTok- und Instagram-Tabs werden überwacht", "Fokus-Modus aus", "Fokus-Modus: Ein",
     "Fokus {0}", "Fokus-Modus: Fenster {0} minimiert!", "Oberflächendesign aktualisiert", "Profilfoto aktualisiert", "Profilname aktualisiert: {0}",
     "{0} beendet (+{1} MB)", "CPU-Profil: {0}%", "Shredder: -{0} MB", "Auto-Schutz: {0}%",
-    "KI-Diagnose: Speicher zu {0}% belegt — „PC Abkühlen“ klicken", "KI-Diagnose: System perfekt ausgeglichen (CPU {0}%, RAM {1}%)",
+    "Schnellprüfung: Speicher zu {0}% belegt — „PC Abkühlen“ klicken", "Schnellprüfung: System perfekt ausgeglichen (CPU {0}%, RAM {1}%)",
     "Akku-Zustand: {0}% der ursprünglichen Kapazität", "Akku-Zustand: {0}%", "Netzwerk online • Ping: {0} ms", "Geschütztes Profil erstellt:",
-    "Extreme Profile", "Browser-Shredder & DNS-Reset", "KI-Autopilot", "PRO-Lizenz aktivieren", "PRO-Aktivierung", "KI-Autopilot (PRO)",
-    "FREE • Kostenlos", "• Manuelle CPU-Kühlung", "• Echtzeit-Diagramme", "• Fokus-Modus zum Lernen", "• KI-Thermo-Autopilot", "• Profile Eis und Turbo", "• Browser-Shredder (Chrome/Edge)", "Netzbetrieb"],
+    "Extreme Profile", "Browser-Shredder & DNS-Reset", "RAM-Autopilot", "PRO-Lizenz aktivieren", "PRO-Aktivierung", "RAM-Autopilot (PRO)",
+    "FREE • Kostenlos", "• Manuelle CPU-Kühlung", "• Echtzeit-Diagramme", "• Fokus-Modus zum Lernen", "• RAM-Bereinigungs-Autopilot", "• Profile Eis und Turbo", "• Browser-Shredder (Chrome/Edge)", "Netzbetrieb"],
   es: ["⬆ Actualización", "Actualizaciones", "Versión actual:", "Buscar actualizaciones", "Actualizar desde archivo…", "Instalar",
     "Los datos del usuario se guardan aparte (%LOCALAPPDATA%\\CoolPC_Data) y las actualizaciones no los afectan.",
     "Servidor de actualizaciones no configurado: usa «Actualizar desde archivo»", "Buscando actualizaciones...", "No se pudo comprobar si hay actualizaciones", "El archivo de actualización está dañado",
@@ -2071,7 +2096,7 @@ var S4_VALUES = {
     "Firma de la actualización no válida: instalación cancelada", "Archivo de actualización dañado (la suma de control no coincide)",
     "La versión del archivo no coincide con el manifiesto: instalación cancelada", "No se pudo instalar la actualización: {0}",
     "Gestor de inicio", "Programas que se ejecutan al iniciar Windows", "(Carpeta)", "(Registro)", "Desactivar",
-    "Desactivar programas innecesarios acelera el arranque un 20–40 %.", "Analizando el inicio...", "¡Inicio limpio: no hay programas innecesarios!",
+    "Cuantos menos programas en el inicio, más rápido arranca el equipo.", "Analizando el inicio...", "¡Inicio limpio: no hay programas innecesarios!",
     "Gestor de inicio abierto ({0})", "Eliminado del inicio", "Desactivado: {0}",
     "Fast DNS activo (Cloudflare 1.1.1.1 • latencia mínima)", "Fast DNS vuelto al modo del proveedor", "Fast DNS: modo DHCP", "Fast DNS activado (1.1.1.1)",
     "Game Boost extremo: servicios restaurados", "Game Boost extremo: servicios congelados", "Seguridad: sin amenazas en el inicio (12 servicios revisados)",
@@ -2084,10 +2109,10 @@ var S4_VALUES = {
     "¡Sesión de Enfoque (25 min) terminada! Descansa 5 minutos.", "Modo Enfoque activo: vigilando pestañas de YouTube, TikTok e Instagram", "Modo Enfoque desactivado", "Modo Enfoque: Activo",
     "Enfoque {0}", "Modo Enfoque: ¡ventana {0} minimizada!", "Tema de la interfaz actualizado", "Foto de perfil actualizada", "Nombre de perfil actualizado: {0}",
     "Cerrado {0} (+{1} MB)", "Perfil CPU: {0}%", "Limpiador: -{0} MB", "Límite auto: {0}%",
-    "Diagnóstico IA: memoria al {0}%: pulsa «Enfriar PC»", "Diagnóstico IA: sistema perfectamente equilibrado (CPU {0}%, RAM {1}%)",
+    "Comprobación rápida: memoria al {0}%: pulsa «Enfriar PC»", "Comprobación rápida: sistema perfectamente equilibrado (CPU {0}%, RAM {1}%)",
     "Salud de la batería: {0}% de la capacidad original", "Salud batería: {0}%", "Red en línea • Ping: {0} ms", "Perfil seguro creado:",
-    "Perfiles extremos", "Limpiador de navegador y DNS", "Autopiloto IA", "Activación de licencia PRO", "Activación PRO", "Piloto IA (PRO)",
-    "FREE • Gratis", "• Enfriamiento manual de CPU", "• Gráficos en tiempo real", "• Modo Enfoque para estudiar", "• Autopiloto térmico IA", "• Perfiles Hielo y Turbo", "• Limpiador de navegador (Chrome/Edge)", "Alimentación de red"],
+    "Perfiles extremos", "Limpiador de navegador y DNS", "Autopiloto de RAM", "Activación de licencia PRO", "Activación PRO", "Piloto de RAM (PRO)",
+    "FREE • Gratis", "• Enfriamiento manual de CPU", "• Gráficos en tiempo real", "• Modo Enfoque para estudiar", "• Autopiloto de limpieza de RAM", "• Perfiles Hielo y Turbo", "• Limpiador de navegador (Chrome/Edge)", "Alimentación de red"],
   it: ["⬆ Aggiornamento", "Aggiornamenti", "Versione attuale:", "Cerca aggiornamenti", "Aggiorna da file…", "Installa",
     "I dati utente sono salvati a parte (%LOCALAPPDATA%\\CoolPC_Data) e non vengono toccati dagli aggiornamenti.",
     "Server di aggiornamento non configurato: usa «Aggiorna da file»", "Ricerca aggiornamenti...", "Impossibile verificare gli aggiornamenti", "Il file di aggiornamento è danneggiato",
@@ -2096,7 +2121,7 @@ var S4_VALUES = {
     "Firma dell'aggiornamento non valida: installazione annullata", "File di aggiornamento danneggiato (checksum non corrispondente)",
     "La versione del file non corrisponde al manifesto: installazione annullata", "Impossibile installare l'aggiornamento: {0}",
     "Gestione avvio", "Programmi eseguiti all'avvio di Windows", "(Cartella)", "(Registro)", "Disattiva",
-    "Disattivare i programmi superflui velocizza l'avvio del 20–40%.", "Analisi dell'avvio...", "Avvio pulito: nessun programma superfluo!",
+    "Meno programmi all'avvio, più velocemente si accende il computer.", "Analisi dell'avvio...", "Avvio pulito: nessun programma superfluo!",
     "Gestione avvio aperta ({0})", "Rimosso dall'avvio", "Disattivato: {0}",
     "Fast DNS attivo (Cloudflare 1.1.1.1 • latenza minima)", "Fast DNS riportato al DNS del provider", "Fast DNS: modalità DHCP", "Fast DNS attivato (1.1.1.1)",
     "Game Boost estremo: servizi ripristinati", "Game Boost estremo: servizi congelati", "Sicurezza: nessuna minaccia all'avvio (12 servizi controllati)",
@@ -2109,10 +2134,10 @@ var S4_VALUES = {
     "Sessione Focus (25 min) terminata! Fai una pausa di 5 minuti.", "Modalità Focus attiva: controllo delle schede YouTube, TikTok e Instagram", "Modalità Focus disattivata", "Modalità Focus: Attiva",
     "Focus {0}", "Modalità Focus: finestra {0} ridotta!", "Tema dell'interfaccia aggiornato", "Foto profilo aggiornata", "Nome profilo aggiornato: {0}",
     "Chiuso {0} (+{1} MB)", "Profilo CPU: {0}%", "Pulizia: -{0} MB", "Soglia auto: {0}%",
-    "Diagnostica IA: memoria piena al {0}%: premi «Raffredda PC»", "Diagnostica IA: sistema perfettamente bilanciato (CPU {0}%, RAM {1}%)",
+    "Controllo rapido: memoria piena al {0}%: premi «Raffredda PC»", "Controllo rapido: sistema perfettamente bilanciato (CPU {0}%, RAM {1}%)",
     "Salute della batteria: {0}% della capacità originale", "Salute batteria: {0}%", "Rete online • Ping: {0} ms", "Profilo protetto creato:",
-    "Profili estremi", "Pulizia browser e DNS", "Autopilota IA", "Attivazione licenza PRO", "Attivazione PRO", "Pilota IA (PRO)",
-    "FREE • Gratis", "• Raffreddamento CPU manuale", "• Grafici in tempo reale", "• Modalità Focus per lo studio", "• Autopilota termico IA", "• Profili Ghiaccio e Turbo", "• Pulizia browser (Chrome/Edge)", "Alimentazione di rete"]
+    "Profili estremi", "Pulizia browser e DNS", "Autopilota RAM", "Attivazione licenza PRO", "Attivazione PRO", "Pilota RAM (PRO)",
+    "FREE • Gratis", "• Raffreddamento CPU manuale", "• Grafici in tempo reale", "• Modalità Focus per lo studio", "• Autopilota pulizia RAM", "• Profili Ghiaccio e Turbo", "• Pulizia browser (Chrome/Edge)", "Alimentazione di rete"]
 };
 function mergeKeyed(keys, values) {
   var obj = {};
@@ -2175,6 +2200,136 @@ var S5_VALUES = {
     "Avvio automatico aggiornato: il collegamento punta alla versione installata"]
 };
 mergeI18n(mergeKeyed(S5_KEYS, S5_VALUES));
+// Переводы предрелизного аудита (по порядку S6_KEYS)
+var S6_KEYS = [
+  "Процесс {0} уже закрыт или изменился — список обновлён", "Game Boost: восстановлены службы и профиль ЦП после прошлого сеанса",
+  "Батарея не обнаружена — это настольный ПК или питание от сети", "Не удалось получить отчёт о батарее",
+  "Шредер: подсчёт временных файлов и кэша браузеров...", "Шредер: не удалось просканировать папки", "Шредер: очищать нечего — кэш и временные файлы уже пусты",
+  "Будет удалено файлов: {0} ({1} МБ) — временные файлы старше суток и кэш браузеров Chrome, Edge, Яндекс, Firefox. Вкладки, пароли и история не затрагиваются. Продолжить?",
+  "Шредер: очистка...", "Шредер: очистка не завершилась", "Шредер: удалено {0} МБ ({1} файлов). Занятые открытым браузером файлы пропущены: {2}",
+  "(Для всех пользователей)", "Перезапустить с правами администратора", "Отменить все изменения системы",
+  "Cool PC Pro уже работает с правами администратора", "Не удалось перезапустить с правами администратора",
+  "Подтвердите запуск от имени администратора в окне Windows...", "Запуск от имени администратора отменён",
+  "Вернуть исходный профиль ЦП, DNS, службы Windows и все отключённые программы автозагрузки?", "профиль ЦП", "автозагрузка ({0})", "Изменения отменены: {0}",
+  "Без перезагрузки, ч", "ОЗУ, ГБ", "Нагрузка ЦП / ОЗУ", "Профиль ЦП", "Видеокарта", "Диск {0}", "свободно {0} из {1} ГБ", "Программ в автозагрузке", "Устройства с ошибками",
+  "Отчёт сохранён: CoolPC_Report.html на рабочем столе", "Не удалось сохранить отчёт", "Fast DNS: 1.1.1.1", "Диск C: анализ..."
+];
+var S6_VALUES = {
+  en: ["Process {0} has already closed or changed — list refreshed", "Game Boost: services and CPU profile restored after the previous session",
+    "No battery detected — this is a desktop PC or it runs on mains power", "Could not get the battery report",
+    "Shredder: counting temporary files and browser cache...", "Shredder: could not scan the folders", "Shredder: nothing to clean — cache and temp files are already empty",
+    "{0} files ({1} MB) will be deleted — temporary files older than a day and the Chrome, Edge, Yandex and Firefox caches. Tabs, passwords and history are not affected. Continue?",
+    "Shredder: cleaning...", "Shredder: cleaning did not finish", "Shredder: deleted {0} MB ({1} files). Files locked by an open browser were skipped: {2}",
+    "(All users)", "Restart as administrator", "Undo all system changes",
+    "Cool PC Pro is already running as administrator", "Could not restart as administrator",
+    "Confirm running as administrator in the Windows prompt...", "Running as administrator was cancelled",
+    "Restore the original CPU profile, DNS, Windows services and all disabled startup programs?", "CPU profile", "startup ({0})", "Changes undone: {0}",
+    "Uptime, h", "RAM, GB", "CPU / RAM load", "CPU profile", "Graphics card", "Drive {0}", "{0} of {1} GB free", "Startup programs", "Devices with errors",
+    "Report saved: CoolPC_Report.html on the desktop", "Could not save the report", "Fast DNS: 1.1.1.1", "Drive C: analyzing..."],
+  fr: ["Le processus {0} est déjà fermé ou a changé — liste actualisée", "Game Boost : services et profil CPU rétablis après la session précédente",
+    "Aucune batterie détectée — PC de bureau ou alimentation secteur", "Impossible d'obtenir le rapport de batterie",
+    "Destructeur : calcul des fichiers temporaires et du cache des navigateurs...", "Destructeur : impossible d'analyser les dossiers", "Destructeur : rien à nettoyer — cache et fichiers temporaires déjà vides",
+    "{0} fichiers ({1} Mo) seront supprimés — fichiers temporaires de plus d'un jour et cache de Chrome, Edge, Yandex et Firefox. Onglets, mots de passe et historique ne sont pas touchés. Continuer ?",
+    "Destructeur : nettoyage...", "Destructeur : le nettoyage n'a pas abouti", "Destructeur : {0} Mo supprimés ({1} fichiers). Fichiers verrouillés par un navigateur ouvert ignorés : {2}",
+    "(Tous les utilisateurs)", "Redémarrer en administrateur", "Annuler toutes les modifications du système",
+    "Cool PC Pro fonctionne déjà en administrateur", "Impossible de redémarrer en administrateur",
+    "Confirmez l'exécution en administrateur dans la fenêtre Windows...", "Exécution en administrateur annulée",
+    "Rétablir le profil CPU d'origine, le DNS, les services Windows et tous les programmes de démarrage désactivés ?", "profil CPU", "démarrage ({0})", "Modifications annulées : {0}",
+    "Sans redémarrage, h", "RAM, Go", "Charge CPU / RAM", "Profil CPU", "Carte graphique", "Disque {0}", "{0} Go libres sur {1}", "Programmes au démarrage", "Périphériques en erreur",
+    "Rapport enregistré : CoolPC_Report.html sur le bureau", "Impossible d'enregistrer le rapport", "Fast DNS: 1.1.1.1", "Disque C : analyse..."],
+  de: ["Prozess {0} wurde bereits beendet oder hat sich geändert — Liste aktualisiert", "Game Boost: Dienste und CPU-Profil nach der letzten Sitzung wiederhergestellt",
+    "Kein Akku erkannt — Desktop-PC oder Netzbetrieb", "Akkubericht konnte nicht abgerufen werden",
+    "Schredder: temporäre Dateien und Browser-Cache werden gezählt...", "Schredder: Ordner konnten nicht durchsucht werden", "Schredder: nichts zu bereinigen — Cache und temporäre Dateien sind bereits leer",
+    "{0} Dateien ({1} MB) werden gelöscht — temporäre Dateien älter als ein Tag und der Cache von Chrome, Edge, Yandex und Firefox. Tabs, Passwörter und Verlauf bleiben unberührt. Fortfahren?",
+    "Schredder: Bereinigung...", "Schredder: Bereinigung nicht abgeschlossen", "Schredder: {0} MB gelöscht ({1} Dateien). Von einem offenen Browser gesperrte Dateien übersprungen: {2}",
+    "(Alle Benutzer)", "Als Administrator neu starten", "Alle Systemänderungen rückgängig machen",
+    "Cool PC Pro läuft bereits als Administrator", "Neustart als Administrator fehlgeschlagen",
+    "Bestätigen Sie den Start als Administrator im Windows-Fenster...", "Start als Administrator abgebrochen",
+    "Ursprüngliches CPU-Profil, DNS, Windows-Dienste und alle deaktivierten Autostart-Programme wiederherstellen?", "CPU-Profil", "Autostart ({0})", "Änderungen rückgängig gemacht: {0}",
+    "Ohne Neustart, h", "RAM, GB", "CPU- / RAM-Last", "CPU-Profil", "Grafikkarte", "Laufwerk {0}", "{0} von {1} GB frei", "Autostart-Programme", "Geräte mit Fehlern",
+    "Bericht gespeichert: CoolPC_Report.html auf dem Desktop", "Bericht konnte nicht gespeichert werden", "Fast DNS: 1.1.1.1", "Laufwerk C: wird analysiert..."],
+  es: ["El proceso {0} ya se cerró o cambió: lista actualizada", "Game Boost: servicios y perfil de CPU restaurados tras la sesión anterior",
+    "No se detectó batería: es un PC de sobremesa o funciona con corriente", "No se pudo obtener el informe de la batería",
+    "Destructor: contando archivos temporales y caché del navegador...", "Destructor: no se pudieron analizar las carpetas", "Destructor: nada que limpiar, la caché y los temporales ya están vacíos",
+    "Se eliminarán {0} archivos ({1} MB): temporales de más de un día y la caché de Chrome, Edge, Yandex y Firefox. No afecta a pestañas, contraseñas ni historial. ¿Continuar?",
+    "Destructor: limpiando...", "Destructor: la limpieza no terminó", "Destructor: eliminados {0} MB ({1} archivos). Archivos bloqueados por un navegador abierto omitidos: {2}",
+    "(Todos los usuarios)", "Reiniciar como administrador", "Deshacer todos los cambios del sistema",
+    "Cool PC Pro ya se ejecuta como administrador", "No se pudo reiniciar como administrador",
+    "Confirma la ejecución como administrador en la ventana de Windows...", "Ejecución como administrador cancelada",
+    "¿Restaurar el perfil de CPU original, el DNS, los servicios de Windows y todos los programas de inicio desactivados?", "perfil de CPU", "inicio ({0})", "Cambios deshechos: {0}",
+    "Sin reiniciar, h", "RAM, GB", "Carga de CPU / RAM", "Perfil de CPU", "Tarjeta gráfica", "Disco {0}", "{0} de {1} GB libres", "Programas de inicio", "Dispositivos con errores",
+    "Informe guardado: CoolPC_Report.html en el escritorio", "No se pudo guardar el informe", "Fast DNS: 1.1.1.1", "Disco C: analizando..."],
+  it: ["Il processo {0} è già chiuso o è cambiato: elenco aggiornato", "Game Boost: servizi e profilo CPU ripristinati dopo la sessione precedente",
+    "Nessuna batteria rilevata: PC desktop o alimentazione da rete", "Impossibile ottenere il report della batteria",
+    "Distruggidati: conteggio dei file temporanei e della cache del browser...", "Distruggidati: impossibile analizzare le cartelle", "Distruggidati: niente da pulire, cache e file temporanei già vuoti",
+    "Verranno eliminati {0} file ({1} MB): file temporanei più vecchi di un giorno e cache di Chrome, Edge, Yandex e Firefox. Schede, password e cronologia non vengono toccate. Continuare?",
+    "Distruggidati: pulizia...", "Distruggidati: pulizia non completata", "Distruggidati: eliminati {0} MB ({1} file). File bloccati da un browser aperto saltati: {2}",
+    "(Tutti gli utenti)", "Riavvia come amministratore", "Annulla tutte le modifiche al sistema",
+    "Cool PC Pro è già in esecuzione come amministratore", "Impossibile riavviare come amministratore",
+    "Conferma l'avvio come amministratore nella finestra di Windows...", "Avvio come amministratore annullato",
+    "Ripristinare il profilo CPU originale, il DNS, i servizi di Windows e tutti i programmi di avvio disattivati?", "profilo CPU", "avvio ({0})", "Modifiche annullate: {0}",
+    "Senza riavvio, h", "RAM, GB", "Carico CPU / RAM", "Profilo CPU", "Scheda video", "Disco {0}", "{0} GB liberi su {1}", "Programmi all'avvio", "Dispositivi con errori",
+    "Report salvato: CoolPC_Report.html sul desktop", "Impossibile salvare il report", "Fast DNS: 1.1.1.1", "Disco C: analisi..."]
+};
+mergeI18n(mergeKeyed(S6_KEYS, S6_VALUES));
+// Локальный профиль вместо входа через сервисы (по порядку S7_KEYS)
+var S7_KEYS = [
+  "Введите имя профиля или Email", "Профиль не найден — создайте его", "Для профиля задан пароль", "Вход в профиль выполнен",
+  "Введите корректный Email или оставьте поле пустым", "Такой профиль уже есть — войдите", "Создан локальный профиль",
+  "Имя или Email не совпадают с владельцем профиля", "Войдите в локальный профиль Cool PC Pro", "Имя профиля или Email", "Новый локальный профиль",
+  "Профиль хранится только на этом компьютере — регистрация в интернете не нужна", "Например, Алекс", "Email (необязательно)", "Создать профиль",
+  "Профиль хранится на этом компьютере: укажите имя профиля или Email и имя пользователя", "Нет профиля?", "Уже есть профиль?",
+  "Профиль и лицензия хранятся только на этом компьютере. Cool PC Pro не подключается к Google, Telegram и другим сервисам.",
+  "ПАРОЛЬ ПРОФИЛЯ", "НЕ ЗАДАН"
+];
+var S7_VALUES = {
+  en: ["Enter a profile name or email", "Profile not found — create one", "Password set for the profile", "Signed in to the profile",
+    "Enter a valid email or leave the field empty", "This profile already exists — sign in", "Local profile created",
+    "Name or email does not match the profile owner", "Sign in to your local Cool PC Pro profile", "Profile name or email", "New local profile",
+    "The profile is stored only on this computer — no online sign-up needed", "e.g. Alex", "Email (optional)", "Create profile",
+    "The profile is stored on this computer: enter the profile name or email and the user name", "No profile?", "Already have a profile?",
+    "Your profile and license are stored only on this computer. Cool PC Pro does not connect to Google, Telegram or other services.",
+    "PROFILE PASSWORD", "NOT SET"],
+  fr: ["Saisissez un nom de profil ou un e-mail", "Profil introuvable — créez-en un", "Mot de passe défini pour le profil", "Connecté au profil",
+    "Saisissez un e-mail valide ou laissez le champ vide", "Ce profil existe déjà — connectez-vous", "Profil local créé",
+    "Le nom ou l'e-mail ne correspond pas au propriétaire du profil", "Connectez-vous à votre profil local Cool PC Pro", "Nom de profil ou e-mail", "Nouveau profil local",
+    "Le profil est stocké uniquement sur cet ordinateur — aucune inscription en ligne", "Par ex. Alex", "E-mail (facultatif)", "Créer le profil",
+    "Le profil est stocké sur cet ordinateur : indiquez le nom de profil ou l'e-mail et le nom d'utilisateur", "Pas de profil ?", "Déjà un profil ?",
+    "Votre profil et votre licence sont stockés uniquement sur cet ordinateur. Cool PC Pro ne se connecte pas à Google, Telegram ni à d'autres services.",
+    "MOT DE PASSE DU PROFIL", "NON DÉFINI"],
+  de: ["Profilnamen oder E-Mail eingeben", "Profil nicht gefunden — bitte erstellen", "Passwort für das Profil festgelegt", "Im Profil angemeldet",
+    "Gültige E-Mail eingeben oder Feld leer lassen", "Dieses Profil existiert bereits — bitte anmelden", "Lokales Profil erstellt",
+    "Name oder E-Mail passen nicht zum Profilinhaber", "Im lokalen Cool PC Pro-Profil anmelden", "Profilname oder E-Mail", "Neues lokales Profil",
+    "Das Profil wird nur auf diesem Computer gespeichert — keine Online-Registrierung nötig", "z. B. Alex", "E-Mail (optional)", "Profil erstellen",
+    "Das Profil liegt auf diesem Computer: Profilnamen oder E-Mail und Benutzernamen angeben", "Kein Profil?", "Schon ein Profil?",
+    "Profil und Lizenz werden nur auf diesem Computer gespeichert. Cool PC Pro verbindet sich nicht mit Google, Telegram oder anderen Diensten.",
+    "PROFILPASSWORT", "NICHT FESTGELEGT"],
+  es: ["Introduce un nombre de perfil o un email", "Perfil no encontrado: crea uno", "Contraseña establecida para el perfil", "Sesión iniciada en el perfil",
+    "Introduce un email válido o deja el campo vacío", "Este perfil ya existe: inicia sesión", "Perfil local creado",
+    "El nombre o el email no coinciden con el propietario del perfil", "Inicia sesión en tu perfil local de Cool PC Pro", "Nombre de perfil o email", "Nuevo perfil local",
+    "El perfil se guarda solo en este equipo: no hace falta registrarse en línea", "Por ejemplo, Alex", "Email (opcional)", "Crear perfil",
+    "El perfil se guarda en este equipo: indica el nombre de perfil o el email y el nombre de usuario", "¿No tienes perfil?", "¿Ya tienes perfil?",
+    "Tu perfil y tu licencia se guardan solo en este equipo. Cool PC Pro no se conecta a Google, Telegram ni a otros servicios.",
+    "CONTRASEÑA DEL PERFIL", "NO ESTABLECIDA"],
+  it: ["Inserisci un nome profilo o un'email", "Profilo non trovato: creane uno", "Password impostata per il profilo", "Accesso al profilo eseguito",
+    "Inserisci un'email valida o lascia vuoto il campo", "Questo profilo esiste già: accedi", "Profilo locale creato",
+    "Nome o email non corrispondono al proprietario del profilo", "Accedi al tuo profilo locale Cool PC Pro", "Nome profilo o email", "Nuovo profilo locale",
+    "Il profilo è salvato solo su questo computer: nessuna registrazione online", "Ad es. Alex", "Email (facoltativa)", "Crea profilo",
+    "Il profilo è salvato su questo computer: indica il nome profilo o l'email e il nome utente", "Nessun profilo?", "Hai già un profilo?",
+    "Profilo e licenza sono salvati solo su questo computer. Cool PC Pro non si collega a Google, Telegram o altri servizi.",
+    "PASSWORD DEL PROFILO", "NON IMPOSTATA"]
+};
+mergeI18n(mergeKeyed(S7_KEYS, S7_VALUES));
+// Окно соглашения (сам текст — в EULA.md: русский и английский)
+var S8_KEYS = ["Соглашение и конфиденциальность", "Принимаю", "Я принимаю", "условия соглашения и политику конфиденциальности"];
+var S8_VALUES = {
+  en: ["Agreement and privacy", "I accept", "I accept the", "terms of the agreement and the privacy policy"],
+  fr: ["Contrat et confidentialité", "J'accepte", "J'accepte les", "conditions du contrat et la politique de confidentialité"],
+  de: ["Vereinbarung und Datenschutz", "Ich stimme zu", "Ich akzeptiere die", "Vertragsbedingungen und die Datenschutzerklärung"],
+  es: ["Acuerdo y privacidad", "Acepto", "Acepto las", "condiciones del acuerdo y la política de privacidad"],
+  it: ["Contratto e privacy", "Accetto", "Accetto le", "condizioni del contratto e l'informativa sulla privacy"]
+};
+mergeI18n(mergeKeyed(S8_KEYS, S8_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -2219,19 +2374,26 @@ function normalizeConfig(c) {
   return c;
 }
 function loadConfig() {
-  var path = getConfigDir() + "\\config.json", c = null, dirty = false, raw = readUtf8(path);
+  var fso = fsoObj(), path = getConfigDir() + "\\config.json", c = null, dirty = false, raw = readUtf8(path), migrated = false;
   if (raw) { try { c = JSON.parse(raw); } catch (e) { c = null; } }
   if (!c) {
-    raw = readUtf8(path + ".bak");
-    if (raw) { try { c = JSON.parse(raw); dirty = true; } catch (e2) { c = null; } }
+    var rawBak = readUtf8(path + ".bak");
+    if (rawBak) { try { c = JSON.parse(rawBak); dirty = true; } catch (e2) { c = null; } }
   }
-  if (!c) { c = migrateLegacyData(); dirty = true; }
+  if (!c && (fso.FileExists(path) || fso.FileExists(path + ".bak"))) {
+    // Файл есть, но не читается: сохраняем копию, чтобы аккаунты и ключи можно было восстановить вручную
+    try { if (fso.FileExists(path)) fso.CopyFile(path, getConfigDir() + "\\config.corrupt-" + new Date().getTime() + ".json", true); } catch (e3) {}
+    c = defaultConfig(); dirty = true;
+  }
+  if (!c) { c = migrateLegacyData(); dirty = true; migrated = true; }
   CFG = normalizeConfig(c);
-  if (dirty) saveConfig();
+  if (dirty && saveConfig() && migrated) wipeLegacySecrets();
 }
 function saveConfig() {
   if (!CFG) return false;
-  var fso = fsoObj(), path = getConfigDir() + "\\config.json", tmp = path + "." + new Date().getTime() + ".tmp";
+  var fso = fsoObj(), path, tmp;
+  try { path = getConfigDir() + "\\config.json"; } catch (e0) { return false; }   // папка данных недоступна — работаем без сохранения
+  tmp = path + "." + new Date().getTime() + ".tmp";
   if (!writeUtf8(tmp, JSON.stringify(CFG, null, 2))) return false;
   try {
     if (fso.FileExists(path)) { fso.CopyFile(path, path + ".bak", true); fso.DeleteFile(path, true); }
@@ -2279,22 +2441,18 @@ function migrateLegacyData() {
     if (a.length >= 6) sess = { n: a[0], m: a[1], plan: a[2], pass: a[3], key: a[4], sig: a[5] };
     else if (a.length >= 3) sess = { n: a[0], m: a[1], plan: "FREE", pass: a[3] || "", key: "", sig: "" };
   }
-  if (sess && sess.m) {
-    var acc = upsertLegacyAccount(c, sess.n, sess.m, sess.pass);
-    if (isValidKey(sess.key) && sess.sig === makeSign(sess.m, sess.key)) { acc.key = sess.key; acc.plan = (sess.plan === "PRO") ? "PRO" : "FREE"; }
+  if (sess && sess.m) {   // ключи старого формата не переносятся: они больше не действуют
+    upsertLegacyAccount(c, sess.n, sess.m, sess.pass && sess.pass.indexOf("HASH-") === 0 ? sess.pass : "");
     c.session = accKey(sess.m);
   }
-  raw = readLegacy("license.dat", true);
-  if (raw) {
-    a = trim(raw).split("||");
-    if (a.length >= 3 && isValidKey(a[1]) && a[2] === makeSign(a[0], a[1])) {
-      var la = c.accounts[accKey(a[0])];
-      if (la && !la.key) { la.key = a[1]; la.plan = "PRO"; }
-    }
-  }
   raw = readLegacy("avatar_b64.txt", false);
-  if (raw && trim(raw).indexOf("data:image/") === 0 && c.session && c.accounts[c.session]) c.accounts[c.session].avatar = trim(raw);
+  if (raw && AVATAR_RE.test(trim(raw)) && c.session && c.accounts[c.session]) c.accounts[c.session].avatar = trim(raw);
   return c;
+}
+// После переноса старый файл с паролем в открытом виде удаляется
+function wipeLegacySecrets() {
+  var f = getLegacyDir() + "\\saved_creds.dat";
+  try { if (fsoObj().FileExists(f)) { writeFile(f, "", true); fsoObj().DeleteFile(f, true); } } catch (e) {}
 }
 
 /* ---------------------------------------------------------------------
@@ -2353,114 +2511,269 @@ function pickLim(val) {
 /* ---------------------------------------------------------------------
    9. Сессия, лицензия и интерфейс аккаунта
    --------------------------------------------------------------------- */
-function makeSign(mail, key) {
-  var s = (mail + "|" + key + "|COOLPC_SALT_2026").toUpperCase(), h = 0;
-  for (var i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h = h & h; }
-  return "SIG-" + Math.abs(h);
+/* ---------------------------------------------------------------------
+   9a. Криптография без внешних программ (ES5): SHA-256, HMAC, PBKDF2 и
+       проверка RSA-подписи (PKCS#1 v1.5, e = 65537). Лицензия проверяется
+       прямо в приложении — без PowerShell и временных файлов, поэтому сбой
+       или подмена внешнего скрипта не может «включить» PRO.
+   --------------------------------------------------------------------- */
+var SHA_K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+function utf8Bytes(s) {
+  var e = unescape(encodeURIComponent(String(s))), out = [];
+  for (var i = 0; i < e.length; i++) out.push(e.charCodeAt(i) & 255);
+  return out;
 }
+function sha256(bytes) {   // массив байт -> массив из 32 байт
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  var m = bytes.slice(0), bitLen = bytes.length * 8, i, j, W = new Array(64);
+  m.push(0x80);
+  while (m.length % 64 !== 56) m.push(0);
+  m.push(0, 0, 0, 0, (bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+  for (i = 0; i < m.length; i += 64) {
+    for (j = 0; j < 16; j++) W[j] = ((m[i + 4 * j] << 24) | (m[i + 4 * j + 1] << 16) | (m[i + 4 * j + 2] << 8) | m[i + 4 * j + 3]) >>> 0;
+    for (j = 16; j < 64; j++) {
+      var x = W[j - 15], y = W[j - 2];
+      var s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+      var s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+      W[j] = (W[j - 16] + s0 + W[j - 7] + s1) >>> 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (j = 0; j < 64; j++) {
+      var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      var t1 = (h + S1 + ((e & f) ^ (~e & g)) + SHA_K[j] + W[j]) >>> 0;
+      var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      var t2 = (S0 + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  var out = [];
+  for (i = 0; i < 8; i++) out.push((H[i] >>> 24) & 255, (H[i] >>> 16) & 255, (H[i] >>> 8) & 255, H[i] & 255);
+  return out;
+}
+function bytesHex(b) { var s = ""; for (var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2); return s; }
+function hexBytes(h) { var o = []; for (var i = 0; i + 1 < h.length; i += 2) o.push(parseInt(h.substr(i, 2), 16)); return o; }
+function hmacSha256(key, msg) {
+  if (key.length > 64) key = sha256(key);
+  var ip = [], op = [];
+  for (var i = 0; i < 64; i++) { var k = key[i] || 0; ip.push(k ^ 0x36); op.push(k ^ 0x5c); }
+  return sha256(op.concat(sha256(ip.concat(msg))));
+}
+function pbkdf2(pass, salt, iter) {   // один блок (32 байта) — этого достаточно для хэша пароля
+  var u = hmacSha256(pass, salt.concat([0, 0, 0, 1])), t = u.slice(0);
+  for (var n = 1; n < iter; n++) { u = hmacSha256(pass, u); for (var i = 0; i < 32; i++) t[i] ^= u[i]; }
+  return t;
+}
+function randomBytes(n) {   // соль: время + Math.random (для локального хэша пароля этого хватает)
+  var seed = utf8Bytes(new Date().getTime() + "|" + Math.random() + "|" + Math.random()), out = [];
+  while (out.length < n) { seed = sha256(seed.concat([out.length])); out = out.concat(seed); }
+  return out.slice(0, n);
+}
+var PASS_ITER = 2000;
 function hashPass(pw) {
+  var salt = randomBytes(16);
+  return "PBK2$" + PASS_ITER + "$" + bytesHex(salt) + "$" + bytesHex(pbkdf2(utf8Bytes(pw), salt, PASS_ITER));
+}
+function legacyHash(pw) {   // старый 32-битный формат HASH-..., только для входа и перехода на PBKDF2
   var h = 5381;
   for (var i = 0; i < pw.length; i++) h = ((h << 5) + h) + pw.charCodeAt(i);
   return "HASH-" + Math.abs(h);
 }
+function passMatches(stored, pw) {
+  stored = String(stored || "");
+  var p = stored.split("$");
+  if (p.length === 4 && p[0] === "PBK2") {
+    var iter = parseInt(p[1], 10);
+    if (!(iter > 0 && iter <= 100000)) return false;
+    var calc = bytesHex(pbkdf2(utf8Bytes(pw), hexBytes(p[2]), iter)), diff = calc.length ^ p[3].length;
+    for (var i = 0; i < calc.length && i < p[3].length; i++) diff |= calc.charCodeAt(i) ^ p[3].charCodeAt(i);
+    return diff === 0;
+  }
+  return stored.indexOf("HASH-") === 0 && stored === legacyHash(pw);
+}
+// Проверка пароля аккаунта; старый хэш при успешном входе заменяется на PBKDF2
+function checkAccPass(acc, pw) {
+  if (!acc || !acc.pass || !passMatches(acc.pass, pw)) return false;
+  if (acc.pass.indexOf("PBK2$") !== 0) { acc.pass = hashPass(pw); saveConfig(); }
+  return true;
+}
+
+// --- длинная арифметика для RSA: числа — массивы 16-битных «цифр», младшие первыми ---
+function b64Bytes(s) {
+  var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", out = [], buf = 0, bits = 0;
+  s = String(s).replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+  for (var i = 0; i < s.length; i++) {
+    var v = A.indexOf(s.charAt(i));
+    if (v < 0) return null;
+    buf = (buf << 6) | v; bits += 6;
+    if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); }
+  }
+  return out;
+}
+function bnFromBytes(b, k) {   // big-endian байты -> k цифр
+  var r = [], i;
+  for (i = 0; i < k; i++) r.push(0);
+  for (i = 0; i < b.length; i++) {
+    var pos = b.length - 1 - i;   // номер байта от младшего
+    r[pos >> 1] |= b[i] << ((pos & 1) * 8);
+  }
+  return r;
+}
+function bnCmp(a, b) { for (var i = a.length - 1; i >= 0; i--) if (a[i] !== b[i]) return a[i] > b[i] ? 1 : -1; return 0; }
+function bnSub(a, b) { var br = 0; for (var i = 0; i < a.length; i++) { var v = a[i] - b[i] - br; br = v < 0 ? 1 : 0; a[i] = v & 0xffff; } }
+function bnAdd(a, b) { var c = 0; for (var i = 0; i < a.length; i++) { var v = a[i] + b[i] + c; a[i] = v & 0xffff; c = v >>> 16; } }
+function bnShl1(a) { var c = 0; for (var i = 0; i < a.length; i++) { var v = (a[i] << 1) | c; a[i] = v & 0xffff; c = v >>> 16; } }
+function bnShl1Mod(r, n) { bnShl1(r); if (bnCmp(r, n) >= 0) bnSub(r, n); }
+// Умножение Монтгомери (CIOS): a*b*R^-1 mod n, R = 2^(16*kk). Цифры 16 бит — произведения точны в double.
+function monMul(a, b, key) {
+  var N = key.N, kk = N.length, t = [], i, j, v, C, m;
+  for (i = 0; i < kk + 2; i++) t.push(0);
+  for (i = 0; i < kk; i++) {
+    var bi = b[i];
+    C = 0;
+    for (j = 0; j < kk; j++) { v = t[j] + a[j] * bi + C; t[j] = v & 0xffff; C = (v - t[j]) / 65536; }
+    v = t[kk] + C; t[kk] = v & 0xffff; t[kk + 1] += (v - t[kk]) / 65536;
+    m = (t[0] * key.ninv) & 0xffff;
+    v = t[0] + m * N[0]; C = (v - (v & 0xffff)) / 65536;
+    for (j = 1; j < kk; j++) { v = t[j] + m * N[j] + C; t[j - 1] = v & 0xffff; C = (v - t[j - 1]) / 65536; }
+    v = t[kk] + C; t[kk - 1] = v & 0xffff; t[kk] = t[kk + 1] + (v - t[kk - 1]) / 65536; t[kk + 1] = 0;
+  }
+  var r = t.slice(0, kk + 1), Nx = N.concat([0]);
+  if (bnCmp(r, Nx) >= 0) bnSub(r, Nx);
+  return r.slice(0, kk);
+}
+function monSetup(key) {   // -n^-1 mod 2^16 и R^2 mod n (один раз на ключ)
+  var n0 = key.N[0], x = n0, i;
+  for (i = 0; i < 5; i++) x = (x * ((2 - ((n0 * x) & 0xffff)) & 0xffff)) & 0xffff;
+  key.ninv = (0x10000 - x) & 0xffff;
+  var kk = key.N.length, Nx = key.N.concat([0]), r = [];
+  for (i = 0; i <= kk; i++) r.push(0);
+  r[0] = 1;
+  for (i = 0; i < 32 * kk; i++) bnShl1Mod(r, Nx);
+  key.R2 = r.slice(0, kk);
+}var SHA256_DIGESTINFO = [0x30, 0x31, 0x30, 0x0d, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x02, 0x01, 0x05, 0x00, 0x04, 0x20];
+// true — подпись верна; false — нет (или ключ/подпись в неверном формате)
+var rsaKeyCache = {};
+function rsaKeyFromXml(xml) {
+  if (rsaKeyCache[xml]) return rsaKeyCache[xml];
+  var m = /<Modulus>([^<]+)<\/Modulus>/.exec(xml), e = /<Exponent>([^<]+)<\/Exponent>/.exec(xml);
+  if (!m || !e || e[1] !== "AQAB") return null;   // поддерживается только e = 65537
+  var nb = b64Bytes(m[1]);
+  while (nb && nb.length && nb[0] === 0) nb.shift();
+  if (!nb || nb.length < 128) return null;
+  var key = { N: bnFromBytes(nb, Math.ceil(nb.length / 2)), len: nb.length };
+  if (!(key.N[0] & 1)) return null;
+  monSetup(key);
+  return (rsaKeyCache[xml] = key);
+}
+var SHA256_DIGESTINFO = [0x30, 0x31, 0x30, 0x0d, 0x06, 0x09, 0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x02, 0x01, 0x05, 0x00, 0x04, 0x20];
+// true — подпись верна; false — нет (или ключ/подпись в неверном формате)
+function rsaVerify(xml, payload, sigB64) {
+  var key = rsaKeyFromXml(xml), sb = b64Bytes(sigB64), i;
+  if (!key || !sb || sb.length !== key.len) return false;
+  var s = bnFromBytes(sb, key.N.length);
+  if (bnCmp(s, key.N) >= 0) return false;
+  var sM = monMul(s, key.R2, key), x = sM, one = [1];
+  for (i = 0; i < 16; i++) x = monMul(x, x, key);   // s^(2^16) в форме Монтгомери
+  x = monMul(x, sM, key);                           // * s = s^65537
+  while (one.length < key.N.length) one.push(0);
+  x = monMul(x, one, key);                          // обратно из формы Монтгомери
+  var em = [0, 1];
+  var t = SHA256_DIGESTINFO.concat(sha256(utf8Bytes(payload)));
+  while (em.length < key.len - t.length - 1) em.push(255);
+  em.push(0);
+  em = em.concat(t);
+  for (i = 0; i < key.len; i++) {
+    var pos = key.len - 1 - i, digit = (x[pos >> 1] >>> ((pos & 1) * 8)) & 255;
+    if (digit !== em[i]) return false;
+  }
+  return true;
+}
 /* ---------------------------------------------------------------------
    9b. Лицензии. Ключи CPK1 выдаёт бот @CoolPC_Pro_Store_bot (license_tool.py):
        CPK1:<PRO|TRIAL>:<ID устройства>:<срок|0>:<выдан>:<подпись RSA-2048>.
-       Здесь только ОТКРЫТЫЙ ключ: подпись проверяется через .NET (PowerShell),
+       Здесь только ОТКРЫТЫЙ ключ: подпись проверяется прямо в приложении (rsaVerify),
        поэтому выпустить ключ без закрытого ключа бота невозможно.
-       Старые ключи COOL-2026-... из VALID_KEYS принимаются для совместимости.
    --------------------------------------------------------------------- */
 var LICENSE_PUBLIC_KEY = "<RSAKeyValue><Modulus>rmpF9l/IG17ijn0w4oMaH8tB/hcD41cWfwHWOx2oIGGnxWLfvfHCTZGOTzeT+uLOK+zSWcEmxoECYLFyOwXVnXcxsJF+KMFLlNPlXJH4ASb682KmrCmZZBuiSJ1uxHdkVbBapylOBPgO8VnTRE3BnMRh2eJKF5wDGJ7mdQqdK7K4ikcr8GzFqbGh/uBAgyFqaozLTv1/EB/5mZdiQYuBtAV5O0jWu7+YAc7Zn2ZG3f/U5gpwaseiIowPt/VreSrw7CCBYgc4/zs4nfZlYhxUpouZLMoX3zNhEXID3VFaUoXQwxBR6tOdtbaX8rOqgObHiF87APLBPBk1LTvTavqagw==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+// Отдельный ключ для подписи обновлений (update_private_key.json хранится не на сервере бота)
+var UPDATE_PUBLIC_KEY = "<RSAKeyValue><Modulus>41WUxo+QcAM/zKtJhnqDI3LUJu3o0nuMVxBPqrOv9Gu0IQcBoGZweQx8yOg/Zg33/hIAu8DAlNjmrq7cb/3mx7VnUU0du1SEx0Rv9Km3EVtB43wZl6vMUdcR5UfBr5wJmSSDdhi+SOkLHITdQE2+QJv/BXsNAtRLnvT1GD8tn3NU1+LLiaqKZXfUXeXvnGgYy8cZHGM4Ba8+QEzXTK0hpdl4BPc70M/9Day4KEX+bF5keeBPiJfV0r5mNd1o9fDZTyoBa8hu5psImJlVtLPAyptkjKEzSF1MdazAiUfImZJ0+xnYhs2zXiN6jJ+p6bs65MTJuQXbGL+KQZ343X2wYQ==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
 var verifiedKeys = {}, deviceIdCache = "";
 function fnv32(s, seed) {
   var h = seed >>> 0;
   for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0; }
   return h;
 }
-// ID устройства: хэш UUID платы, серийного номера BIOS и имени ПК → WIN-PC-XXXX-XXXX
+/* ID устройства: хэш UUID платы и серийного номера BIOS → WIN-PC-XXXX-XXXX.
+   Имя ПК не участвует (переименование не ломает ключ), переустановка Windows тоже.
+   Если производитель не заполнил UUID и серийник (типичные заглушки дешёвых плат),
+   добавляется MachineGuid Windows, чтобы разные ПК не получили одинаковый ID. */
+function junkHwId(s) {
+  var v = String(s || "").toUpperCase().replace(/[\s\-{}]/g, "");
+  return v.length < 4 || /^(.)\1+$/.test(v) || v === "03000200040005000006000700080009" ||
+    /(OEM|DEFAULT|SYSTEMSERIAL|TOBEFILLED|NONE|NOTAPPLICABLE|NOTSPECIFIED|SERIALNUMBER|123456789)/.test(v);
+}
 function getDeviceId() {
   if (deviceIdCache) return deviceIdCache;
-  var src = "";
-  try { var a = new Enumerator(getWmi().ExecQuery("SELECT UUID FROM Win32_ComputerSystemProduct")); if (!a.atEnd()) src += String(a.item().UUID); } catch (e) {}
-  try { var b = new Enumerator(getWmi().ExecQuery("SELECT SerialNumber FROM Win32_BIOS")); if (!b.atEnd()) src += "|" + String(b.item().SerialNumber); } catch (e2) {}
-  try { src += "|" + shellObj().ExpandEnvironmentStrings("%COMPUTERNAME%"); } catch (e3) {}
+  var uuid = "", serial = "", src;
+  try { var a = new Enumerator(getWmi().ExecQuery("SELECT UUID FROM Win32_ComputerSystemProduct")); if (!a.atEnd()) uuid = String(a.item().UUID || ""); } catch (e) {}
+  try { var b = new Enumerator(getWmi().ExecQuery("SELECT SerialNumber FROM Win32_BIOS")); if (!b.atEnd()) serial = String(b.item().SerialNumber || ""); } catch (e2) {}
+  src = "CPID2|" + (junkHwId(uuid) ? "" : uuid) + "|" + (junkHwId(serial) ? "" : serial);
+  if (junkHwId(uuid) && junkHwId(serial)) {
+    try { src += "|" + String(shellObj().RegRead("HKLM\\SOFTWARE\\Microsoft\\Cryptography\\MachineGuid")); } catch (e3) {}
+  }
   var hex = ("00000000" + fnv32(src.toUpperCase(), 0x811c9dc5).toString(16).toUpperCase()).slice(-8);
   deviceIdCache = "WIN-PC-" + hex.substr(0, 4) + "-" + hex.substr(4, 4);
   return deviceIdCache;
 }
-function isLegacyKey(k) { return !!k && k.length > 8 && VALID_KEYS.indexOf("," + k + ",") !== -1; }
 function parseLicense(k) {
   var p = trim(k).split(":");
   if (p.length !== 6 || p[0] !== "CPK1" || (p[1] !== "PRO" && p[1] !== "TRIAL")) return null;
   if (!/^[A-Z0-9:\-]+$/.test(p.slice(0, 5).join(":")) || !/^[A-Za-z0-9_\-]+$/.test(p[5])) return null;
   return { kind: p[1], device: p[2], expires: parseInt(p[3], 10) || 0, issued: parseInt(p[4], 10) || 0, payload: p.slice(0, 5).join(":"), sig: p[5] };
 }
-function buildVerifyScript(info, out) {
-  var o = psq(out);
-  return "try {\r\n" +
-    "  $rsa = New-Object System.Security.Cryptography.RSACryptoServiceProvider\r\n" +
-    "  $rsa.FromXmlString('" + LICENSE_PUBLIC_KEY + "')\r\n" +
-    "  $s = '" + info.sig + "'.Replace('-', '+').Replace('_', '/'); while ($s.Length % 4) { $s += '=' }\r\n" +
-    "  $ok = $rsa.VerifyData([Text.Encoding]::ASCII.GetBytes('" + info.payload + "'), 'SHA256', [Convert]::FromBase64String($s))\r\n" +
-    "  Set-Content -Path '" + o + "' -Value ([string]$ok) -Encoding ASCII\r\n" +
-    "} catch { Set-Content -Path '" + o + "' -Value 'ERR' -Encoding ASCII }\r\n";
-}
-// Синхронная проверка подписи (при активации ключа, ~1 с)
+// Проверка подписи ключа (результат кэшируется на время работы — 0,2–0,5 с на первый вызов)
 function verifySignatureSync(info) {
   var id = info.payload + ":" + info.sig;
-  if (verifiedKeys[id] !== undefined) return verifiedKeys[id];
-  var stamp = new Date().getTime(), out = getConfigDir() + "\\lic_check_" + stamp + ".txt";   // своё имя: повторный вызов не сотрёт результат
-  var p = writeTempScript("verify_key_" + stamp + ".ps1", buildVerifyScript(info, out));
-  if (!p) return false;
-  try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\"", 0, true); } catch (e) { deleteFile(p); return false; }
-  var r = trim(readFile(out, false) || "");
-  deleteFile(out);
-  deleteFile(p);
-  if (r === "True" || r === "False") verifiedKeys[id] = (r === "True");   // временные сбои (ERR, пусто) не кэшируем
-  return r === "True";
+  if (verifiedKeys[id] === undefined) {
+    try { verifiedKeys[id] = rsaVerify(LICENSE_PUBLIC_KEY, info.payload, info.sig); } catch (e) { verifiedKeys[id] = false; }
+  }
+  return verifiedKeys[id];
 }
-// Состояние ключа: deep=true — с проверкой подписи
-function licenseStatus(key, deep) {
+/* Защита пробного периода от перевода часов назад: запоминаем самое позднее
+   время запуска; если часы ушли назад больше чем на сутки — срочный ключ не принимается. */
+function clockRolledBack(info) {
+  var now = new Date().getTime() / 1000, seen = (CFG && CFG.prefs.lastSeen) || 0;
+  return now < info.issued - 86400 || now < seen - 86400;
+}
+function touchLastSeen() {
+  if (!CFG) return;
+  var now = Math.floor(new Date().getTime() / 1000);
+  if (!CFG.prefs.lastSeen || now > CFG.prefs.lastSeen) { CFG.prefs.lastSeen = now; saveConfig(); }
+}
+// Состояние ключа. Подпись проверяется всегда («fail closed»): PRO только по настоящему ключу.
+function licenseStatus(key) {
   if (!key) return { ok: false, reason: "none" };
-  if (isLegacyKey(key)) return { ok: true, kind: "LEGACY", expires: 0 };
   var info = parseLicense(key);
   if (!info) return { ok: false, reason: "format" };
   if (info.device !== getDeviceId()) return { ok: false, reason: "device", info: info };
-  if (info.expires && new Date().getTime() / 1000 > info.expires) return { ok: false, reason: "expired", info: info };
-  if (deep && !verifySignatureSync(info)) return { ok: false, reason: "signature", info: info };
+  if (!verifySignatureSync(info)) return { ok: false, reason: "signature", info: info };
+  if (info.expires && (new Date().getTime() / 1000 > info.expires || clockRolledBack(info))) return { ok: false, reason: "expired", info: info };
   return { ok: true, kind: info.kind, expires: info.expires, info: info };
 }
-function isValidKey(k) { return licenseStatus(k, false).ok; }
-// Фоновая перепроверка подписи сохранённого ключа при запуске (не тормозит старт)
-function verifyCurrentLicenseAsync() {
-  var acc = curAcc();
-  if (!acc || !acc.key || isLegacyKey(acc.key)) return;
-  var info = parseLicense(acc.key);
-  if (!info) return;
-  var out = getConfigDir() + "\\lic_check_bg.txt", started = new Date().getTime();
-  deleteFile(out);
-  var p = writeTempScript("verify_key_bg.ps1", buildVerifyScript(info, out));
-  if (!p) return;
-  try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\"", 0, false); } catch (e) { return; }
-  var poll = setInterval(function () {
-    var r = trim(readFile(out, false) || "");
-    if (r || new Date().getTime() - started > 30000) {
-      clearInterval(poll);
-      deleteFile(out);
-      // False — подпись неверна; ERR — ключ не разбирается (например, подделанная подпись «A»).
-      // Пустой ответ (PowerShell недоступен) не наказываем: PRO остаётся до следующей проверки.
-      if (r === "False" || r === "ERR") {
-        var a = curAcc();
-        if (a && a.key === acc.key) { a.key = ""; a.plan = "FREE"; saveConfig(); applyUserUI(); setStatus("Подпись лицензионного ключа не прошла проверку — PRO отключён"); }
-      } else if (r === "True") verifiedKeys[info.payload + ":" + info.sig] = true;
-    }
-  }, 500);
-}
-// Окончание пробного периода во время работы программы
+function isValidKey(k) { return licenseStatus(k).ok; }// Окончание пробного периода во время работы программы
 function checkLicenseExpiry() {
   var acc = curAcc();
   if (!acc || acc.plan !== "PRO" || !acc.key || userPlan !== "PRO") return;
-  if (licenseStatus(acc.key, false).reason === "expired") {
+  if (licenseStatus(acc.key).reason === "expired") {
     applyUserUI();
     setStatus("Пробный период PRO закончился — купите PRO в Telegram");
     addLog("Пробный период PRO закончился — купите PRO в Telegram");
@@ -2478,8 +2791,7 @@ function activateLicense(raw, msgId) {
   var acc = curAcc();
   if (!acc) return false;
   var k = trim(raw).replace(/\s+/g, "");
-  if (isLegacyKey(k.toUpperCase())) k = k.toUpperCase();
-  var st = licenseStatus(k, true);
+  var st = licenseStatus(k);
   if (!st.ok) {
     if (st.reason === "device") setMsgF(msgId, "Ключ выдан для другого устройства ({0})", [st.info.device]);
     else if (st.reason === "expired") setMsg(msgId, "Срок действия ключа истёк");
@@ -2487,7 +2799,7 @@ function activateLicense(raw, msgId) {
     else setMsg(msgId, "Ключ не найден в базе лицензий");
     return false;
   }
-  var cur = licenseStatus(acc.key, false);
+  var cur = licenseStatus(acc.key);
   if (st.kind === "TRIAL" && cur.ok && cur.kind !== "TRIAL") { setMsg(msgId, "У вас уже есть бессрочная лицензия PRO"); return false; }
   acc.key = k;
   acc.plan = "PRO";
@@ -2504,7 +2816,6 @@ function finishAuth(key, logMsg) {
   resetAuthForms();
   applyUserUI();
   addLog(logMsg);
-  setTimeout(verifyCurrentLicenseAsync, 800);   // подпись ключа проверяется и после входа, а не только при запуске
 }
 function applyUserUI() {
   var acc = curAcc();
@@ -2522,21 +2833,22 @@ function applyUserUI() {
   byId("planBadge").className = isPro ? "t-gold" : "t-acc";
   byId("popPlanBadge").innerText = userPlan;
   byId("popPlanBadge").className = isPro ? "plan-chip pro" : "plan-chip";
-  var lic = licenseStatus(acc.key, false);
+  var lic = licenseStatus(acc.key);
   byId("popStatPlan").innerText = isPro && lic.kind === "TRIAL" ? "PRO TRIAL" : userPlan;
   byId("popStatPlan").className = isPro ? "t-gold" : "t-acc";
   setTxt("popKeyState", lic.ok ? "СОХРАНЕН" : (lic.reason === "expired" ? "ИСТЁК" : "НЕТ"));
   if (!lic.ok) setTxt("licDetail", lic.reason === "expired" ? "Пробный период PRO закончился — купите PRO в Telegram" : "Лицензия не активирована");
   else if (lic.kind === "TRIAL") setTxtF("licDetail", "Пробный PRO до {0} (осталось {1} дн.)", [fmtDate(lic.expires), Math.max(0, Math.ceil((lic.expires - new Date().getTime() / 1000) / 86400))]);
-  else setTxt("licDetail", lic.kind === "LEGACY" ? "PRO (ключ прежнего формата)" : "PRO • бессрочно");
+  else setTxt("licDetail", "PRO • бессрочно");
   byId("hubDevId1").innerText = getDeviceId();
   byId("hubDevId2").innerText = getDeviceId();
   byId("proDevId").innerText = getDeviceId();
   updateBodyClass();
-  setTxt("btnTogglePlan", isPro ? "Переключиться на FREE (тест)" : (isValidKey(acc.key) ? "Вернуться на PRO (ключ активен)" : "Активировать PRO-ключ"));
+  byId("btnTogglePlan").style.display = isPro ? "none" : "";
+  setTxt("btnTogglePlan", isValidKey(acc.key) ? "Вернуться на PRO (ключ активен)" : "Активировать PRO-ключ");
   var ab = byId("btnAiPilot");
   ab.className = aiPilot ? "clean-btn pill-on" : "clean-btn";
-  setTxt(ab, aiPilot ? "ИИ-Автопилот: Вкл" : "ИИ-Автопилот (PRO)");
+  setTxt(ab, !isPro ? "Автопилот ОЗУ (PRO)" : (aiPilot ? "Автопилот ОЗУ: Вкл" : "Автопилот ОЗУ: Выкл"));
   var desc = byId("accDescLbl");
   if (isPro) setTxt(desc, "Полная PRO лицензия активна.");
   else {
@@ -2546,12 +2858,22 @@ function applyUserUI() {
   byId("freeAdBanner").style.display = isPro ? "none" : "flex";
   syncAutoBoostBtn();
   applySavedAvatar();
+  if (byId("btnRunAdmin")) byId("btnRunAdmin").style.display = isAdmin() ? "none" : "";
+  var ps = byId("hubPassState");   // честно: хэш PBKDF2 или пароль ещё не задан (профиль прошлой версии)
+  ps.className = acc.pass ? "hub-v t-ok" : "hub-v";
+  if (acc.pass) { ps.removeAttribute("data-ru"); ps.innerText = "PBKDF2"; } else setTxt(ps, "НЕ ЗАДАН");
 }
 function logoutUser() {
   if (hardcoreBoostOn) disableGameBoost(false);   // не оставлять службы остановленными
   if (focusActive) stopFocus();
   if (CFG) { CFG.session = ""; saveConfig(); }
   userPlan = "FREE";
+  // Данные прошлого пользователя не должны остаться на экране
+  var clr = ["hubKeyInp", "modalKeyInp", "profEditName"];
+  for (var ci = 0; ci < clr.length; ci++) if (byId(clr[ci])) byId(clr[ci]).value = "";
+  setMsg("hubKeyMsg", ""); setMsg("modalErr", "");
+  freedTotal = 0; addFreed(0);
+  logItems = ["<span class='log-ts'>[INIT]</span> " + escHtml(T("Система готова"))]; renderLog();
   updateBodyClass();
   closeProfileHub(true);
   resetAuthForms();
@@ -2560,32 +2882,13 @@ function logoutUser() {
 }
 
 /* ---------------------------------------------------------------------
-   10. Экран входа: вкладки, поля, вход, регистрация, восстановление,
-       быстрый вход через сервисы и Telegram (код — уведомлением Windows)
+   10. Экран входа: ЛОКАЛЬНЫЙ профиль на этом компьютере. Ничего не
+       отправляется в интернет: имя, почта (необязательно) и хэш пароля
+       (PBKDF2) хранятся только в config.json. Входа через Google,
+       Telegram и другие сервисы нет — лицензия привязана к ПК, а не к аккаунту.
    --------------------------------------------------------------------- */
-var AUTH_VIEWS = { login: "avLogin", register: "avRegister", forgot: "avForgot", provider: "avProvider", tgPhone: "avTgPhone", tgCode: "avTgCode" };
-var PROVIDERS = {
-  google:    { name: "Google",    badge: "G", color: "#ea4335", domain: "gmail.com" },
-  yandex:    { name: "Яндекс",    badge: "Я", color: "#fc3f1d", domain: "yandex.ru" },
-  microsoft: { name: "Microsoft", badge: "⊞", color: "#00a4ef", domain: "outlook.com" }
-};
-var COUNTRIES = [
-  { iso: "ae", code: "+971", name: "ОАЭ", ex: "50 784 92 10" },
-  { iso: "ru", code: "+7", name: "Россия", ex: "916 482 73 19" },
-  { iso: "kz", code: "+7", name: "Казахстан", ex: "701 482 73 19" },
-  { iso: "ua", code: "+380", name: "Украина", ex: "67 519 84 20" },
-  { iso: "by", code: "+375", name: "Беларусь", ex: "29 634 18 92" },
-  { iso: "uz", code: "+998", name: "Узбекистан", ex: "90 341 72 85" },
-  { iso: "us", code: "+1", name: "США", ex: "415 890 3412" },
-  { iso: "gb", code: "+44", name: "Великобритания", ex: "7700 900412" },
-  { iso: "de", code: "+49", name: "Германия", ex: "151 23456789" },
-  { iso: "fr", code: "+33", name: "Франция", ex: "6 12 34 56 78" },
-  { iso: "es", code: "+34", name: "Испания", ex: "612 34 56 78" },
-  { iso: "it", code: "+39", name: "Италия", ex: "320 123 4567" },
-  { iso: "tr", code: "+90", name: "Турция", ex: "532 123 45 67" }
-];
-var authView = "login", authProvider = "google", tgCountry = 0;
-var tgPin = "", tgPhone = "", tgName = "", tgSms = false, tgTimerId = null, tgLeft = 0;
+var AUTH_VIEWS = { login: "avLogin", register: "avRegister", forgot: "avForgot" };
+var authView = "login";
 
 function authShow(view) {
   if (!AUTH_VIEWS[view]) view = "login";
@@ -2598,12 +2901,22 @@ function authShow(view) {
   byId("swReg").style.display = (view === "register") ? "" : "none";
   byId("tabLogin").className = (view === "login") ? "auth-tab active" : "auth-tab";
   byId("tabReg").className = (view === "register") ? "auth-tab active" : "auth-tab";
-  byId("ccMenu").style.display = "none";
-  if (view !== "tgCode") stopTgTimer();
   clearAuthErrors();
-  var first = { login: "liLogin", register: "rgName", forgot: "fgMail", provider: "pvMail", tgPhone: "tgNameInp", tgCode: "tgCode" }[view];
+  var first = { login: "liLogin", register: "rgName", forgot: "fgMail" }[view];
   setTimeout(function () { try { if (isShown("authOverlay")) byId(first).focus(); } catch (e) {} }, 60);
 }
+// Соглашение и конфиденциальность: русский текст для RU, английский — для остальных языков
+function openLegal(e) {
+  e = e || window.event;
+  if (e) { e.returnValue = false; e.cancelBubble = true; if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); }   // клик по ссылке не переключает галочку
+  var ru = (activeLang === "ru");
+  byId("legalRu").style.display = ru ? "" : "none";
+  byId("legalEn").style.display = ru ? "none" : "";
+  byId("btnLegalAccept").style.display = isShown("authOverlay") ? "" : "none";
+  showModal("legalModal");
+  return false;
+}
+function acceptLegal() { byId("rgTos").checked = true; hideModal("legalModal"); }
 function authEnter(e, fn) { e = e || window.event; if (e && e.keyCode === 13) fn(); }
 function fieldErr(inputId, ru) {
   var inp = byId(inputId), box = byId(inputId + "Err");
@@ -2622,14 +2935,13 @@ function clearAuthErrors() {
 function resetAuthForms() {
   var inps = byId("authOverlay").getElementsByTagName("input");
   for (var i = 0; i < inps.length; i++) {
-    if (inps[i].type === "checkbox") inps[i].checked = true;
+    if (inps[i].type === "checkbox") inps[i].checked = false;   // согласие не ставится заранее
     else if (inps[i].type === "password" || inps[i].type === "text") inps[i].value = "";
     if (inps[i].getAttribute("data-pw")) inps[i].type = "password";
   }
   var eyes = byId("authOverlay").getElementsByClassName("eye-btn");
   for (var j = 0; j < eyes.length; j++) eyes[j].className = "eye-btn";
   updateStrength();
-  stopTgTimer();
 }
 function togglePw(id, btn) {
   var inp = byId(id), show = (inp.type === "password");
@@ -2653,42 +2965,54 @@ function updateStrength() {
   setTxt("pwLbl", labels[s]);
 }
 
-// Вход по почте/телефону и паролю
+// Профиль ищется по почте/ключу или по имени профиля
+function findAccount(login) {
+  var k = accKey(login);
+  if (CFG.accounts[k]) return k;
+  var ln = trim(login).toLowerCase();
+  for (var id in CFG.accounts) if (CFG.accounts.hasOwnProperty(id) && String(CFG.accounts[id].name).toLowerCase() === ln) return id;
+  return "";
+}
+function passWeak(pw) { return pw.length < 8 || !/\d/.test(pw); }
 function doLogin() {
   clearAuthErrors();
   var login = trim(byId("liLogin").value), pw = byId("liPass").value;
-  if (!login) return fieldErr("liLogin", "Введите Email или номер телефона");
+  if (!login) return fieldErr("liLogin", "Введите имя профиля или Email");
   if (!pw) return fieldErr("liPass", "Введите пароль");
-  var k = accKey(login), acc = CFG.accounts[k];
-  if (!acc) return fieldErr("liLogin", "Аккаунт не найден — зарегистрируйтесь");
-  if (acc.provider === "telegram" || !acc.pass) return fieldErr("liLogin", "Этот аккаунт создан через Telegram — войдите по номеру телефона");
-  if (acc.pass !== hashPass(pw)) return fieldErr("liPass", "Неверный пароль");
-  finishAuth(k, "Вход выполнен: " + acc.login);
+  var k = findAccount(login), acc = k ? CFG.accounts[k] : null;
+  if (!acc) return fieldErr("liLogin", "Профиль не найден — создайте его");
+  if (!acc.pass) {   // профиль из прошлой версии без пароля: введённый пароль становится паролем профиля
+    if (passWeak(pw)) return fieldErr("liPass", "Пароль: минимум 8 символов и хотя бы 1 цифра");
+    acc.pass = hashPass(pw);
+    finishAuth(k, "Для профиля задан пароль");
+    return;
+  }
+  if (!checkAccPass(acc, pw)) return fieldErr("liPass", "Неверный пароль");
+  finishAuth(k, "Вход в профиль выполнен");
 }
-// Регистрация нового локального аккаунта
 function doRegister() {
   clearAuthErrors();
   var n = trim(byId("rgName").value), m = trim(byId("rgMail").value), pw = byId("rgPass").value, pw2 = byId("rgPass2").value, ok = true;
   if (n.length < 2) ok = fieldErr("rgName", "Введите имя (минимум 2 символа)") && ok;
-  if (!isEmail(m)) ok = fieldErr("rgMail", "Введите корректный Email") && ok;
-  else if (CFG.accounts[accKey(m)]) ok = fieldErr("rgMail", "Аккаунт с таким Email уже существует — войдите") && ok;
-  if (pw.length < 8 || !/\d/.test(pw)) ok = fieldErr("rgPass", "Пароль: минимум 8 символов и хотя бы 1 цифра") && ok;
+  if (m && !isEmail(m)) ok = fieldErr("rgMail", "Введите корректный Email или оставьте поле пустым") && ok;
+  var k = accKey(m || n);
+  if (ok && (CFG.accounts[k] || findAccount(n))) ok = fieldErr(m ? "rgMail" : "rgName", "Такой профиль уже есть — войдите") && ok;
+  if (passWeak(pw)) ok = fieldErr("rgPass", "Пароль: минимум 8 символов и хотя бы 1 цифра") && ok;
   if (pw2 !== pw) ok = fieldErr("rgPass2", "Пароли не совпадают") && ok;
   if (!byId("rgTos").checked) { setMsg("rgMsg", "Примите условия лицензионного соглашения"); ok = false; }
   if (!ok) return;
-  var k = accKey(m);
-  CFG.accounts[k] = newAccount(n, m, hashPass(pw), "email");
-  finishAuth(k, "Создан защищенный профиль: " + m);
+  CFG.accounts[k] = newAccount(n, m || n, hashPass(pw), "local");
+  finishAuth(k, "Создан локальный профиль");
 }
-// Восстановление пароля по совпадению почты и имени (локальный аккаунт)
+// Сброс пароля: профиль локальный, поэтому достаточно имени профиля (или почты) и имени пользователя
 function doForgot() {
   clearAuthErrors();
   var m = trim(byId("fgMail").value), n = trim(byId("fgName").value), npw = byId("fgPass").value;
-  if (!isEmail(m)) return fieldErr("fgMail", "Введите корректный Email");
+  if (!m) return fieldErr("fgMail", "Введите имя профиля или Email");
   if (n.length < 2) return fieldErr("fgName", "Введите имя (минимум 2 символа)");
-  if (npw.length < 8 || !/\d/.test(npw)) return fieldErr("fgPass", "Пароль: минимум 8 символов и хотя бы 1 цифра");
-  var acc = CFG.accounts[accKey(m)];
-  if (!acc || acc.name.toLowerCase() !== n.toLowerCase()) { setMsg("fgMsg", "Имя или Email не совпадают с владельцем аккаунта"); return; }
+  if (passWeak(npw)) return fieldErr("fgPass", "Пароль: минимум 8 символов и хотя бы 1 цифра");
+  var k = findAccount(m), acc = k ? CFG.accounts[k] : null;
+  if (!acc || acc.name.toLowerCase() !== n.toLowerCase()) { setMsg("fgMsg", "Имя или Email не совпадают с владельцем профиля"); return; }
   acc.pass = hashPass(npw);
   saveConfig();
   authShow("login");
@@ -2696,115 +3020,6 @@ function doForgot() {
   byId("liPass").value = "";
   setMsg("liMsg", "Пароль обновлён — войдите с новым паролем", true);
 }
-// Быстрый вход через сервис: локальный профиль с почтой сервиса (без доступа к внешнему аккаунту)
-function openProvider(id) {
-  var p = PROVIDERS[id];
-  if (!p) return;
-  authProvider = id;
-  var b = byId("pvBadge");
-  b.innerText = p.badge;
-  b.style.color = p.color;
-  setTxt("pvName", p.name);
-  byId("pvMail").value = "";
-  byId("pvPass").value = "";
-  byId("pvMail").setAttribute("data-ru-ph", "user@" + p.domain);
-  byId("pvMail").placeholder = "user@" + p.domain;
-  authShow("provider");
-}
-function doProvider() {
-  clearAuthErrors();
-  var p = PROVIDERS[authProvider], m = trim(byId("pvMail").value), pw = byId("pvPass").value;
-  if (!isEmail(m)) return fieldErr("pvMail", "Введите корректный Email");
-  if (pw.length < 8 || !/\d/.test(pw)) return fieldErr("pvPass", "Пароль: минимум 8 символов и хотя бы 1 цифра");
-  var k = accKey(m), acc = CFG.accounts[k];
-  if (acc) {
-    if (acc.pass && acc.pass !== hashPass(pw)) return fieldErr("pvPass", "Неверный пароль");
-    if (!acc.pass) acc.pass = hashPass(pw);
-  } else CFG.accounts[k] = newAccount(m.split("@")[0], m, hashPass(pw), authProvider);
-  finishAuth(k, "Вход через " + p.name + ": " + m);
-}
-
-// Telegram: страна -> номер -> 5-значный код (уведомление Windows)
-function renderCountryList() {
-  var html = "";
-  for (var i = 0; i < COUNTRIES.length; i++) {
-    var c = COUNTRIES[i];
-    html += "<div class=\"dd-opt" + (i === tgCountry ? " active" : "") + "\" onclick=\"pickCountry(" + i + ")\"><span class=\"flag fl-" + c.iso + "\"></span>" +
-      trTag("span", c.name) + "<span class=\"cc-code\" data-notr=\"1\">" + c.code + "</span></div>";
-  }
-  byId("ccMenu").innerHTML = html;
-}
-function toggleCcMenu() { var m = byId("ccMenu"); m.style.display = (m.style.display === "block") ? "none" : "block"; }
-function pickCountry(i) {
-  var c = COUNTRIES[i];
-  if (!c) return;
-  tgCountry = i;
-  byId("ccFlag").className = "flag fl-" + c.iso;
-  byId("ccCode").innerText = c.code;
-  setPh("tgPhoneInp", c.ex);
-  byId("ccMenu").style.display = "none";
-  var opts = byId("ccMenu").getElementsByClassName("dd-opt");
-  for (var j = 0; j < opts.length; j++) opts[j].className = (j === i) ? "dd-opt active" : "dd-opt";
-}
-function openTelegram() { authShow("tgPhone"); }
-function deliverPinCode(pin, phone, channel) {
-  var safePhone = String(phone).replace(/[^0-9+ \-()]/g, ""), safeCh = String(channel).replace(/[^A-Za-z]/g, "");
-  var msg = (T("Код подтверждения для") + " " + safePhone + ": " + pin).replace(/'/g, "''").replace(/"/g, "");
-  var ps = "Add-Type -AssemblyName System.Windows.Forms; $n = New-Object System.Windows.Forms.NotifyIcon; $n.Icon = [System.Drawing.SystemIcons]::Information; $n.Visible = $true; $n.ShowBalloonTip(8000, 'Cool PC Pro (" + safeCh + ")', '" + msg + "', [System.Windows.Forms.ToolTipIcon]::Info); Start-Sleep -Seconds 6; $n.Dispose();";
-  try { shellObj().Run("powershell -NoProfile -WindowStyle Hidden -Command \"" + ps + "\"", 0, false); } catch (e) {}
-}
-function newPin() { return String(Math.floor(10000 + Math.random() * 90000)); }
-function tgSendCode() {
-  clearAuthErrors();
-  var n = trim(byId("tgNameInp").value), raw = trim(byId("tgPhoneInp").value), digits = raw.replace(/\D/g, "");
-  if (n.length < 2) return fieldErr("tgNameInp", "Введите имя (минимум 2 символа)");
-  if (digits.length < 6 || digits.length > 14) return fieldErr("tgPhoneInp", "Введите корректный номер телефона");
-  tgName = n;
-  tgPhone = (raw.charAt(0) === "+") ? ("+" + digits) : (COUNTRIES[tgCountry].code + " " + raw.replace(/[^\d ]/g, "").replace(/\s+/g, " "));
-  tgSms = false;
-  byId("tgNum").innerText = tgPhone;
-  byId("tgCode").value = "";
-  authShow("tgCode");
-  issueTgCode();
-}
-function issueTgCode() {
-  tgPin = newPin();
-  deliverPinCode(tgPin, tgPhone, tgSms ? "SMS" : "Telegram");
-  setTxt("tgHint", tgSms ? "SMS-шлюз пока не подключён — код продублирован уведомлением Windows" : "Проверьте уведомление Windows в правом нижнем углу экрана");
-  setTxt("tgSmsLink", tgSms ? "Получить код уведомлением Windows" : "Получить код по SMS");
-  startTgTimer();
-}
-function startTgTimer() {
-  stopTgTimer();
-  tgLeft = 30;
-  updateTgTimer();
-  tgTimerId = setInterval(function () { tgLeft--; updateTgTimer(); if (tgLeft <= 0) stopTgTimer(); }, 1000);
-}
-function stopTgTimer() { if (tgTimerId) { clearInterval(tgTimerId); tgTimerId = null; } }
-function updateTgTimer() {
-  var wait = tgLeft > 0;
-  byId("tgWait").style.display = wait ? "" : "none";
-  byId("tgResend").style.display = wait ? "none" : "";
-  byId("tgTimer").innerText = String(Math.max(0, tgLeft));
-}
-function tgResend() { if (tgLeft > 0) return; issueTgCode(); setMsg("tgMsg", "Новый код отправлен", true); }
-function tgToggleSms() { if (tgLeft > 0) return; tgSms = !tgSms; issueTgCode(); setMsg("tgMsg", "Новый код отправлен", true); }   // не чаще таймера повторной отправки
-function tgCodeKey(e) {
-  e = e || window.event;
-  var inp = byId("tgCode"), clean = inp.value.replace(/\D/g, "").substring(0, 5);
-  if (inp.value !== clean) inp.value = clean;
-  if ((e && e.keyCode === 13) || clean.length === 5) tgVerify();
-}
-function tgVerify() {
-  var v = byId("tgCode").value.replace(/\D/g, "");
-  if (v.length !== 5) return fieldErr("tgCode", "Введите все 5 цифр кода");
-  if (v !== tgPin) return fieldErr("tgCode", "Неверный 5-значный код");
-  stopTgTimer();
-  var k = accKey(tgPhone);
-  if (!CFG.accounts[k]) CFG.accounts[k] = newAccount(tgName, tgPhone, "", "telegram");
-  finishAuth(k, "Вход через Telegram: " + tgPhone);
-}
-
 // Языковой дропдаун на экране входа
 function toggleAuthLang() { var m = byId("authLangMenu"); m.style.display = (m.style.display === "block") ? "none" : "block"; }
 function pickAuthLang(code) { byId("authLangMenu").style.display = "none"; changeLang(code); }
@@ -2844,8 +3059,8 @@ function activateFromHub() {
 function toggleProFreeSafe() {
   var acc = curAcc();
   if (!acc) return;
-  if (userPlan === "PRO") { acc.plan = "FREE"; saveConfig(); applyUserUI(); addLog("Режим тарифа: FREE (ключ сохранен)"); }
-  else if (isValidKey(acc.key)) { acc.plan = "PRO"; saveConfig(); applyUserUI(); addLog("Лицензия PRO восстановлена"); }
+  if (userPlan === "PRO") return;
+  if (isValidKey(acc.key)) { acc.plan = "PRO"; saveConfig(); applyUserUI(); addLog("Лицензия PRO восстановлена"); }
   else { closeProfileHub(true); openProModal("Активация лицензии PRO"); }
 }
 function updateAccountName() {
@@ -2924,15 +3139,85 @@ function toggleWinStartup() {
   } catch (e) {}
   syncStartupBtn();
 }
+/* Диагностический отчёт (HTML на рабочем столе): железо, Windows, диски, нагрузка,
+   автозагрузка и устройства с ошибками. Имя, почта и телефон в отчёт не попадают. */
+function wmiRows(q, fields) {
+  var rows = [];
+  try {
+    var en = new Enumerator(getWmi().ExecQuery(q));
+    for (; !en.atEnd(); en.moveNext()) { var r = {}; for (var i = 0; i < fields.length; i++) { var v = en.item()[fields[i]]; r[fields[i]] = (v === null || v === undefined) ? "" : String(v); } rows.push(r); }
+  } catch (e) {}
+  return rows;
+}
 function exportReport() {
   try {
-    var acc = curAcc() || { name: "-", login: "-" };
-    var f = fsoObj().CreateTextFile(shellObj().SpecialFolders("Desktop") + "\\CoolPC_Report.txt", true, true);
-    f.WriteLine("Cool PC Pro v" + APP_VERSION + " Report | Device: " + getDeviceId() + " | User: " + acc.name + " (" + acc.login + ") | Plan: " + userPlan);
-    f.WriteLine("CPU: " + byId("cpuVal").innerText + " | Clock: " + byId("ghzVal").innerText + " | RAM: " + byId("ramVal").innerText);
-    f.Close();
+    var h = [], i, d = new Date();
+    function row(k, v) { h.push("<tr><th>" + escHtml(T(k)) + "</th><td>" + escHtml(v) + "</td></tr>"); }
+    var os = wmiRows("SELECT Caption, Version, LastBootUpTime, TotalVisibleMemorySize FROM Win32_OperatingSystem", ["Caption", "Version", "LastBootUpTime", "TotalVisibleMemorySize"])[0] || {};
+    var cpu = wmiRows("SELECT Name, NumberOfCores, NumberOfLogicalProcessors FROM Win32_Processor", ["Name", "NumberOfCores", "NumberOfLogicalProcessors"])[0] || {};
+    var boot = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/.exec(os.LastBootUpTime || ""), upH = "";
+    if (boot) upH = String(Math.round((d.getTime() - new Date(+boot[1], +boot[2] - 1, +boot[3], +boot[4], +boot[5]).getTime()) / 36e5));
+    h.push("<h1>Cool PC Pro " + escHtml(APP_VERSION) + "</h1><p>" + escHtml(d.toLocaleString()) + "</p><table>");
+    row("ID устройства:", getDeviceId());
+    row("Windows", (os.Caption || "") + " " + (os.Version || ""));
+    row("Без перезагрузки, ч", upH || "?");
+    row("Процессор", (cpu.Name || "") + " (" + cpu.NumberOfCores + "/" + cpu.NumberOfLogicalProcessors + ")");
+    row("ОЗУ, ГБ", String(Math.round(Number(os.TotalVisibleMemorySize || 0) / 104857.6) / 10));
+    row("Нагрузка ЦП / ОЗУ", byId("cpuVal").innerText + " / " + byId("ramVal").innerText);
+    row("Частота", byId("ghzVal").innerText);
+    row("Профиль ЦП", curCpuMode());
+    var gpu = wmiRows("SELECT Name, DriverVersion FROM Win32_VideoController", ["Name", "DriverVersion"]);
+    for (i = 0; i < gpu.length; i++) row("Видеокарта", gpu[i].Name + " (" + gpu[i].DriverVersion + ")");
+    var disks = wmiRows("SELECT DeviceID, Size, FreeSpace FROM Win32_LogicalDisk WHERE DriveType=3", ["DeviceID", "Size", "FreeSpace"]);
+    for (i = 0; i < disks.length; i++) row(TF("Диск {0}", [disks[i].DeviceID]), TF("свободно {0} из {1} ГБ", [Math.round(Number(disks[i].FreeSpace) / 1073741824), Math.round(Number(disks[i].Size) / 1073741824)]));
+    var st = collectStartup(), on = 0;
+    for (i = 0; i < st.length; i++) if (st[i].on) on++;
+    row("Программ в автозагрузке", String(on));
+    var bad = wmiRows("SELECT Name, ConfigManagerErrorCode FROM Win32_PnPEntity WHERE ConfigManagerErrorCode <> 0", ["Name", "ConfigManagerErrorCode"]);
+    row("Устройства с ошибками", bad.length ? "" : "0");
+    for (i = 0; i < bad.length && i < 15; i++) row("  •", bad[i].Name + " (код " + bad[i].ConfigManagerErrorCode + ")");
+    h.push("</table>");
+    var html = "<!doctype html><html><head><meta charset=\"utf-8\"><title>Cool PC Pro</title><style>body{font-family:Segoe UI,Arial;margin:24px;color:#0f172a}th{text-align:left;padding:6px 16px 6px 0;color:#475569;font-weight:600}td{padding:6px 0}table{border-collapse:collapse}tr{border-bottom:1px solid #e2e8f0}</style></head><body>" + h.join("") + "</body></html>";
+    var path = shellObj().SpecialFolders("Desktop") + "\\CoolPC_Report.html";
+    if (!writeUtf8(path, html)) throw new Error("write");
     addLog("Отчет сохранен на рабочий стол");
-  } catch (e) {}
+    setStatus("Отчёт сохранён: CoolPC_Report.html на рабочем столе");
+  } catch (e) { setStatus("Не удалось сохранить отчёт"); }
+}
+// Перезапуск с правами администратора (нужны для Fast DNS, остановки служб в Game Boost и бенчмарка диска)
+function relaunchAsAdmin() {
+  if (isAdmin()) { setStatus("Cool PC Pro уже работает с правами администратора"); return; }
+  try {
+    writeFile(relaunchFlagPath(), String(new Date().getTime()), false);
+    new ActiveXObject("Shell.Application").ShellExecute(shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe"), "\"" + getAppPath() + "\"", "", "runas", 1);
+  } catch (e) { setStatus("Не удалось перезапустить с правами администратора"); return; }
+  setStatus("Подтвердите запуск от имени администратора в окне Windows...");
+  // Закрываемся, только когда новое окно действительно запустилось (если UAC отменён — остаёмся)
+  var tries = 0, w = setInterval(function () {
+    tries++;
+    var n = 0;
+    try {
+      var en = new Enumerator(getWmi().ExecQuery("SELECT CommandLine FROM Win32_Process WHERE Name='mshta.exe'"));
+      for (; !en.atEnd(); en.moveNext()) if (String(en.item().CommandLine || "").toLowerCase().indexOf(getAppPath().toLowerCase()) !== -1) n++;
+    } catch (e2) {}
+    if (n > 1) { clearInterval(w); if (hardcoreBoostOn) disableGameBoost(false); saveConfig(); window.close(); }
+    else if (tries > 60) { clearInterval(w); deleteFile(relaunchFlagPath()); setStatus("Запуск от имени администратора отменён"); }
+  }, 1000);
+}
+// Отмена всех изменений: профиль ЦП, Game Boost, Fast DNS, отключённая автозагрузка
+function undoAllChanges() {
+  if (!window.confirm(T("Вернуть исходный профиль ЦП, DNS, службы Windows и все отключённые программы автозагрузки?"))) return;
+  var done = [], i;
+  if (hardcoreBoostOn) { disableGameBoost(false); done.push("Game Boost"); }
+  if (CFG.prefs.fastDns && CFG.prefs.fastDns.on) {
+    if (isAdmin()) { toggleFastDns(); done.push("DNS"); }
+    else setStatus("Fast DNS требует прав администратора — запустите Cool PC Pro от имени администратора");
+  }
+  if (setMode(0, "mBal")) done.push(T("профиль ЦП"));
+  var st = collectStartup(), back = 0;
+  for (i = 0; i < st.length; i++) if (!st[i].on && !st[i].system && restoreStartupCore(st[i])) back++;
+  if (back) done.push(TF("автозагрузка ({0})", [back]));
+  setStatusF("Изменения отменены: {0}", [done.join(", ") || "—"]);
 }
 
 /* ---------------------------------------------------------------------
@@ -2990,9 +3275,7 @@ function updateStats() {
     var ramPct = 0;
     for (; !os.atEnd(); os.moveNext()) ramPct = Math.round(((Number(os.item().TotalVisibleMemorySize) - Number(os.item().FreePhysicalMemory)) / Number(os.item().TotalVisibleMemorySize)) * 100);
     ramData.push(ramPct); if (ramData.length > 26) ramData.shift();
-    var spd = new Enumerator(svc.ExecQuery("SELECT CurrentClockSpeed FROM Win32_Processor"));
-    var ghz = "1.80";
-    for (; !spd.atEnd(); spd.moveNext()) ghz = (Number(spd.item().CurrentClockSpeed) / 1000).toFixed(2);
+    var ghz = realClockGHz(svc);
     byId("cpuVal").innerText = cpuLoad + "%";
     byId("ramVal").innerText = ramPct + "%";
     setTxt("ghzVal", ghz + " ГГц");
@@ -3064,8 +3347,13 @@ function toggleSafe(name) { safeList[name] = !safeList[name]; updateHeavy(); }
 function killProcess(pid, name) {
   if (!/^\d+$/.test(String(pid)) || isSysProc(name)) return;
   if (!window.confirm(TF("Закрыть {0}? Несохранённые данные в этой программе будут потеряны.", [name]))) return;
-  var b = getFreeRamMB();
-  shellObj().Run("taskkill /F /PID " + pid, 0, true);
+  var b = getFreeRamMB(), killed = false;
+  // Список мог устареть: завершаем только если под этим PID всё ещё тот же процесс
+  try {
+    var en = new Enumerator(getWmi().ExecQuery("SELECT Name FROM Win32_Process WHERE ProcessId = " + Number(pid)));
+    if (!en.atEnd() && String(en.item().Name).toLowerCase() === String(name).toLowerCase()) killed = (en.item().Terminate() === 0);
+  } catch (e) {}
+  if (!killed) { setStatusF("Процесс {0} уже закрыт или изменился — список обновлён", [name]); updateHeavy(); return; }
   setTimeout(function () {
     var diff = Math.max(0, Math.round(getFreeRamMB() - b));
     addFreed(diff);
@@ -3095,7 +3383,9 @@ function rememberOrigThrottle() {
   var t = readThrottle();
   if (t && t.ac > 0 && t.dc > 0) { CFG.prefs.origThrottle = t; saveConfig(); }
 }
+function pctOk(v) { var n = parseInt(v, 10); return (n >= 5 && n <= 100) ? n : 100; }   // значения из config.json — только числа 5..100
 function applyThrottle(ac, dc) {
+  ac = pctOk(ac); dc = pctOk(dc);
   shellObj().Run("cmd /c powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX " + ac + " & powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX " + dc + " & powercfg /setactive SCHEME_CURRENT", 0, true);
 }
 function markMode(btnId) {
@@ -3115,32 +3405,34 @@ function setMode(pct, btnId) {
   addLogF("Профиль ЦП: {0}%", [pct]);
   return true;
 }
-function curCpuMode() { return (CFG && CFG.prefs.cpuMode) || "mQuiet"; }
+function curCpuMode() { var m = CFG && CFG.prefs.cpuMode; return CPU_MODE_PCT.hasOwnProperty(m) ? m : "mBal"; }   // по умолчанию — системный профиль
 function setQuickScenario(sc) {
   if (sc === "school") setMode(85, "mQuiet");
   else if (sc === "night") setMode(78, "mHard");
   else if (sc === "game") toggleGameBoost();
 }
-// «Разгрузить ПК»: сжатие памяти процессов и тихий профиль. Программы пользователя не закрываются.
+/* «Разгрузить ПК»: сжатие рабочих наборов процессов (EmptyWorkingSet). Программы не
+   закрываются, профиль ЦП не меняется — его пользователь выбирает сам. */
 function coolNow() {
   var rb = getFreeRamMB(), zone = byId("zone"), btn = byId("btn");
   if (btn.disabled) return;
   btn.disabled = true;
   zone.className = "center-zone cooling";
   setTxt("btnText", "Охлаждение...");
+  function finish() { zone.className = "center-zone"; setTxt("btnText", "Разгрузить ПК"); btn.disabled = false; }
   setTimeout(function () {
-    trimWorkingSets();
-    var cur = curCpuMode();
-    if (cur === "mTurbo" || cur === "mBal") setMode(85, "mQuiet");
+    try { trimWorkingSets(); } catch (e) { finish(); return; }
     setTimeout(function () {
-      var diff = Math.max(0, Math.round(getFreeRamMB() - rb));
-      addFreed(diff);
-      addLogF("Разгрузка ПК (+{0} МБ)", [diff]);
-      updateStats();
-      zone.className = "center-zone done";
-      setTxt("btnText", "Выполнено");
-      playBeep([[880, 120], [1174, 160]]);
-      setTimeout(function () { zone.className = "center-zone"; setTxt("btnText", "Разгрузить ПК"); btn.disabled = false; }, 1500);
+      try {
+        var diff = Math.max(0, Math.round(getFreeRamMB() - rb));
+        addFreed(diff);
+        addLogF("Разгрузка ПК (+{0} МБ)", [diff]);
+        updateStats();
+        zone.className = "center-zone done";
+        setTxt("btnText", "Выполнено");
+        playBeep([[880, 120], [1174, 160]]);
+      } catch (e2) {}
+      setTimeout(finish, 1500);   // кнопка не остаётся заблокированной даже после ошибки
     }, 4000);
   }, 100);
 }
@@ -3163,17 +3455,40 @@ function runningServices(names) {
   }
   return res;
 }
+// Состояние Game Boost хранится в config.json до изменения системы: после сбоя или
+// принудительного закрытия приложения службы и профиль ЦП вернутся при следующем запуске.
+function saveBoostState() {
+  if (!CFG) return;
+  CFG.prefs.boostState = hardcoreBoostOn ? { prev: boostPrevMode, stopped: boostStopped.slice(0) } : null;
+  saveConfig();
+}
+function startServices(list) {
+  var cmd = [];
+  for (var i = 0; i < list.length; i++) if (BOOST_SERVICES.indexOf(list[i]) !== -1) cmd.push("net start " + list[i] + " >nul 2>&1");
+  if (cmd.length) shellObj().Run("cmd /c " + cmd.join(" & "), 0, false);
+}
+function restoreBoostAfterCrash() {
+  var st = CFG && CFG.prefs.boostState;
+  if (!st) return;
+  CFG.prefs.boostState = null;
+  if (st.stopped && st.stopped.length && isAdmin()) startServices(st.stopped);
+  var prev = CPU_MODE_PCT.hasOwnProperty(st.prev) ? st.prev : "mBal";
+  if ((prev === "mHard" || prev === "mTurbo") && userPlan !== "PRO") prev = "mBal";
+  setMode(CPU_MODE_PCT[prev], prev);
+  addLog("Game Boost: восстановлены службы и профиль ЦП после прошлого сеанса");
+}
 function enableGameBoost(gameName) {
   if (boostBusy || hardcoreBoostOn) return false;
+  boostBusy = true;   // сразу: setMode ждёт powercfg и в это время могут сработать таймеры
   var prev = curCpuMode();
-  if (!setMode(100, "mTurbo")) return false;
-  boostBusy = true;
-  boostPrevMode = (prev === "mTurbo") ? "mQuiet" : prev;
+  if (!setMode(100, "mTurbo")) { boostBusy = false; return false; }
+  boostPrevMode = (prev === "mTurbo") ? "mBal" : prev;
   hardcoreBoostOn = true;
   var rb = getFreeRamMB(), admin = isAdmin();
   boostStopped = [];
   if (admin) {
     boostStopped = runningServices(BOOST_SERVICES);   // останавливаем и потом запускаем только то, что работало
+    saveBoostState();
     var cmd = [];
     for (var i = 0; i < boostStopped.length; i++) cmd.push("net stop " + boostStopped[i] + " >nul 2>&1");
     cmd.push("ipconfig /flushdns >nul 2>&1");
@@ -3196,15 +3511,12 @@ function disableGameBoost(byGameExit) {
   boostBusy = true;
   hardcoreBoostOn = false;
   boostByAuto = false;
-  var prev = boostPrevMode || "mQuiet";
-  if ((prev === "mHard" || prev === "mTurbo") && userPlan !== "PRO") prev = "mQuiet";
-  setMode(CPU_MODE_PCT[prev] || 85, prev);
-  if (isAdmin() && boostStopped.length) {
-    var cmd = [];
-    for (var i = 0; i < boostStopped.length; i++) cmd.push("net start " + boostStopped[i] + " >nul 2>&1");
-    shellObj().Run("cmd /c " + cmd.join(" & "), 0, false);
-  }
+  var prev = boostPrevMode || "mBal";
+  if ((prev === "mHard" || prev === "mTurbo") && userPlan !== "PRO") prev = "mBal";
+  setMode(CPU_MODE_PCT[prev], prev);
+  if (isAdmin() && boostStopped.length) startServices(boostStopped);
   boostStopped = [];
+  saveBoostState();
   var btn = byId("btnGameMode");
   btn.className = "clean-btn";
   setTxt(btn, "Игровой режим (Макс. FPS)");
@@ -3216,7 +3528,10 @@ function toggleGameBoost() {
   if (hardcoreBoostOn) {
     if (boostByAuto) boostSuppressedFor = detectRunningGame();   // ручное выключение: не включать снова для этой же игры
     disableGameBoost(false);
-  } else { boostByAuto = false; enableGameBoost(""); }
+  } else {
+    if (!checkPro("Game Boost")) return;
+    boostByAuto = false; enableGameBoost("");
+  }
 }
 
 /* Умный (авто) Game Boost: раз в 5 секунд ищет запущенные игры одним
@@ -3258,6 +3573,8 @@ function toggleAutoBoost() {
   else if (boostByAuto && hardcoreBoostOn) disableGameBoost(false);
 }
 function gameWatch() {
+  // PRO закончился или авто-режим выключен, а авто-Boost ещё активен — вернуть систему
+  if (hardcoreBoostOn && boostByAuto && (userPlan !== "PRO" || !autoBoostOn)) { disableGameBoost(false); return; }
   if (!autoBoostOn || userPlan !== "PRO" || isShown("authOverlay")) return;
   var g = detectRunningGame();
   if (!g) boostSuppressedFor = "";
@@ -3269,7 +3586,8 @@ function gameWatch() {
    наборы процессов текущего пользователя (EmptyWorkingSet) — не чаще раза в 3 минуты. */
 var lastAutoClean = 0, autoCleanRunning = false;
 function writeTempScript(name, body) {
-  var p = getConfigDir() + "\\" + name;
+  var p;
+  try { p = getConfigDir() + "\\" + name; } catch (e) { return ""; }
   return writeUtf8(p, body) ? p : "";   // UTF-8 с BOM: пути с любыми символами не ломают скрипт
 }
 function trimWorkingSets() {
@@ -3332,6 +3650,21 @@ function stopFocus() {
   var btn = byId("btnFocus");
   btn.className = "clean-btn";
   setTxt(btn, "Фокус-режим (Учеба)");
+  try { deleteFile(getConfigDir() + "\\focus_titles.csv"); } catch (e) {}   // в файле заголовки всех окон — не храним
+}
+// Сворачивание окон браузера с сайтом через WinAPI (ShowWindowAsync, SW_MINIMIZE) — без нажатий клавиш
+var FOCUS_MIN_PS = "param([string]$Site)\r\n" +
+  "Add-Type -Name W -Namespace CoolPC -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool ShowWindowAsync(System.IntPtr h, int c);'\r\n" +
+  "$b = @('chrome','msedge','firefox','opera','brave','browser','vivaldi')\r\n" +
+  "Get-Process | Where-Object { $b -contains $_.ProcessName -and $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -like ('*' + $Site + '*') } | ForEach-Object { [void][CoolPC.W]::ShowWindowAsync($_.MainWindowHandle, 6) }\r\n";
+var focusMinAt = 0;
+function minimizeSiteWindows(site) {
+  var now = new Date().getTime();
+  if (now - focusMinAt < 4000) return false;
+  focusMinAt = now;
+  var p = writeTempScript("focus_min.ps1", FOCUS_MIN_PS);
+  if (!p) return false;
+  try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Site \"" + site + "\"", 0, false); return true; } catch (e) { return false; }
 }
 /* Ищем вкладки только в окнах браузеров по заголовку (tasklist /v, асинхронно, раз в 5 с)
    и переключаемся на окно по точному заголовку — чужие окна со словом «YouTube» не трогаются. */
@@ -3348,7 +3681,7 @@ function focusScan() {
     if (FOCUS_BROWSERS.indexOf("," + image + ",") === -1) continue;
     for (var j = 0; j < FOCUS_SITES.length; j++) {
       if (title.toLowerCase().indexOf(FOCUS_SITES[j].toLowerCase()) === -1) continue;
-      try { var sh = shellObj(); if (sh.AppActivate(title)) { sh.SendKeys("%{ESC}"); setStatusF("Фокус-режим: окно {0} свернуто!", [FOCUS_SITES[j]]); } } catch (e2) {}
+      if (minimizeSiteWindows(FOCUS_SITES[j])) setStatusF("Фокус-режим: окно {0} свернуто!", [FOCUS_SITES[j]]);
       return;
     }
   }
@@ -3364,31 +3697,95 @@ function runTool(cmd) {
   else if (cmd === "power") { sh.Run("control powercfg.cpl", 1, false); addLog("Открыто электропитание"); }
   else if (cmd === "dns") {
     if (!checkPro("Браузер-Шредер и очистка DNS")) return;
-    var local = sh.ExpandEnvironmentStrings("%LOCALAPPDATA%"), b = getFolderMB(local + "\\Temp");
-    // Из Temp удаляются только файлы старше суток: недавние могут быть открыты из архива или мессенджера
-    sh.Run("cmd /c ipconfig /flushdns >nul 2>&1 & forfiles /p \"" + local + "\\Temp\" /s /d -1 /c \"cmd /c if @isdir==FALSE del /q /f @path\" >nul 2>&1 & del /q /f /s \"" + local + "\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data\\*\" >nul 2>&1", 0, true);
-    var diff = Math.max(0, Math.round((b - getFolderMB(local + "\\Temp")) * 10) / 10);
-    addFreed(diff);
-    addLogF("Шредер: -{0} МБ", [diff]);
+    shredStart();
   } else if (cmd === "ai") {
-    if (!checkPro("ИИ-Автопилот")) return;
+    if (!checkPro("Автопилот ОЗУ")) return;
     aiPilot = !aiPilot;
     var ab = byId("btnAiPilot");
     ab.className = aiPilot ? "clean-btn pill-on" : "clean-btn";
-    setTxt(ab, aiPilot ? "ИИ-Автопилот: Вкл" : "ИИ-Автопилот: Выкл");
+    setTxt(ab, aiPilot ? "Автопилот ОЗУ: Вкл" : "Автопилот ОЗУ: Выкл");
     savePrefs();
   }
 }
+/* Браузер-Шредер: временные файлы старше суток и кэш браузеров (все профили Chrome, Edge,
+   Яндекс, Firefox). Сначала подсчёт и подтверждение, потом удаление. Ссылки и junction-папки
+   пропускаются — удаление не выйдет за пределы этих папок. Вкладки, пароли и история не трогаются. */
+var SHRED_PS = "param([string]$Mode, [string]$Out)\r\n" +
+  "$L = $env:LOCALAPPDATA; $cnt = 0; $bytes = 0; $fail = 0\r\n" +
+  "$targets = @(@(\"$L\\Temp\", 1))\r\n" +
+  "foreach ($g in @(\"$L\\Google\\Chrome\\User Data\\*\", \"$L\\Microsoft\\Edge\\User Data\\*\", \"$L\\Yandex\\YandexBrowser\\User Data\\*\")) {\r\n" +
+  "  foreach ($pr in @(Get-Item -Path $g -ErrorAction SilentlyContinue)) { foreach ($s in 'Cache\\Cache_Data','Code Cache','GPUCache') { $targets += ,@((Join-Path $pr.FullName $s), 0) } }\r\n" +
+  "}\r\n" +
+  "foreach ($pr in @(Get-Item -Path \"$L\\Mozilla\\Firefox\\Profiles\\*\" -ErrorAction SilentlyContinue)) { $targets += ,@((Join-Path $pr.FullName 'cache2'), 0) }\r\n" +
+  "function Walk([string]$d, [datetime]$older) {\r\n" +
+  "  try { $items = [IO.Directory]::GetFileSystemEntries($d) } catch { return }\r\n" +
+  "  foreach ($i in $items) {\r\n" +
+  "    try { $a = [IO.File]::GetAttributes($i) } catch { continue }\r\n" +
+  "    if ($a -band [IO.FileAttributes]::ReparsePoint) { continue }\r\n" +
+  "    if ($a -band [IO.FileAttributes]::Directory) { Walk $i $older; continue }\r\n" +
+  "    $fi = New-Object IO.FileInfo $i\r\n" +
+  "    if ($fi.LastWriteTime -ge $older) { continue }\r\n" +
+  "    if ($Mode -eq 'clean') { try { $len = $fi.Length; $fi.Delete(); $script:cnt++; $script:bytes += $len } catch { $script:fail++ } }\r\n" +
+  "    else { $script:cnt++; $script:bytes += $fi.Length }\r\n" +
+  "  }\r\n" +
+  "}\r\n" +
+  "foreach ($t in $targets) {\r\n" +
+  "  $d = $t[0]\r\n" +
+  "  if (-not [IO.Directory]::Exists($d)) { continue }\r\n" +
+  "  if ([IO.File]::GetAttributes($d) -band [IO.FileAttributes]::ReparsePoint) { continue }\r\n" +
+  "  Walk $d (Get-Date).AddDays(-$t[1])\r\n" +
+  "}\r\n" +
+  "if ($Mode -eq 'clean') { ipconfig /flushdns | Out-Null }\r\n" +
+  "Set-Content -LiteralPath $Out -Value (\"$cnt|$bytes|$fail\") -Encoding ASCII\r\n";
+var shredBusy = false;
+function shredRun(mode, done) {
+  var out, p;
+  try { out = getConfigDir() + "\\shred_result.txt"; } catch (e) { return; }
+  deleteFile(out);
+  p = writeTempScript("shred.ps1", SHRED_PS);
+  if (!p) return;
+  shredBusy = true;
+  try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Mode " + mode + " -Out \"" + out + "\"", 0, false); }
+  catch (e2) { shredBusy = false; return; }
+  var started = new Date().getTime(), poll = setInterval(function () {
+    var r = trim(readFile(out, false) || "");
+    if (!r && new Date().getTime() - started < 180000) return;
+    clearInterval(poll);
+    deleteFile(out);
+    shredBusy = false;
+    var a = r.split("|");
+    done(a.length === 3 ? { cnt: Number(a[0]) || 0, mb: Math.round((Number(a[1]) || 0) / 104857.6) / 10, fail: Number(a[2]) || 0 } : null);
+  }, 700);
+}
+function shredStart() {
+  if (shredBusy) return;
+  setStatus("Шредер: подсчёт временных файлов и кэша браузеров...");
+  shredRun("scan", function (s) {
+    if (!s) { setStatus("Шредер: не удалось просканировать папки"); return; }
+    if (!s.cnt) { setStatus("Шредер: очищать нечего — кэш и временные файлы уже пусты"); return; }
+    if (!window.confirm(TF("Будет удалено файлов: {0} ({1} МБ) — временные файлы старше суток и кэш браузеров Chrome, Edge, Яндекс, Firefox. Вкладки, пароли и история не затрагиваются. Продолжить?", [s.cnt, s.mb]))) return;
+    setStatus("Шредер: очистка...");
+    shredRun("clean", function (c) {
+      if (!c) { setStatus("Шредер: очистка не завершилась"); return; }
+      addFreed(c.mb);
+      setStatusF("Шредер: удалено {0} МБ ({1} файлов). Занятые открытым браузером файлы пропущены: {2}", [c.mb, c.cnt, c.fail]);
+      addLogF("Шредер: -{0} МБ", [c.mb]);
+    });
+  });
+}
 function runAiDiagnose() {
   var cpu = parseInt(byId("cpuVal").innerText, 10) || 10, ram = parseInt(byId("ramVal").innerText, 10) || 50;
-  if (ram > 78) setStatusF("ИИ-Диагност: Память заполнена на {0}% — нажмите «Разгрузить ПК»", [ram]); else setStatusF("ИИ-Диагност: Система в идеальном балансе (ЦП {0}%, ОЗУ {1}%)", [cpu, ram]);
-  addLog("Выполнена ИИ-диагностика ПК");
+  if (ram > 78) setStatusF("Быстрая проверка: Память заполнена на {0}% — нажмите «Разгрузить ПК»", [ram]); else setStatusF("Быстрая проверка: Система в идеальном балансе (ЦП {0}%, ОЗУ {1}%)", [cpu, ram]);
+  addLog("Выполнена быстрая проверка ПК");
 }
 function checkBatteryHealth() {
   try {
+    var bat = new Enumerator(getWmi().ExecQuery("SELECT Name FROM Win32_Battery"));
+    if (bat.atEnd()) { setStatus("Батарея не обнаружена — это настольный ПК или питание от сети"); return; }
     var sh = shellObj(), rpt = sh.ExpandEnvironmentStrings("%TEMP%\\bat_health.xml");
     sh.Run("cmd /c powercfg /batteryreport /xml /output \"" + rpt + "\" >nul 2>&1", 0, true);
     var xml = readFile(rpt, false) || "";
+    deleteFile(rpt);   // в отчёте серийные номера — не оставляем его во временной папке
     var mD = xml.match(/<DesignCapacity>(\d+)<\/DesignCapacity>/), mF = xml.match(/<FullChargeCapacity>(\d+)<\/FullChargeCapacity>/);
     if (mD && mF) {
       var pct = Math.min(100, Math.round((Number(mF[1]) / Number(mD[1])) * 100));
@@ -3397,11 +3794,31 @@ function checkBatteryHealth() {
       return;
     }
   } catch (e) {}
-  setStatus("Батарея в норме");
+  setStatus("Не удалось получить отчёт о батарее");
+}
+// Пинг через WMI (Win32_PingStatus): время ответа сети без задержки на запуск ping.exe
+function pingMs(host) {
+  try {
+    var en = new Enumerator(getWmi().ExecQuery("SELECT StatusCode, ResponseTime FROM Win32_PingStatus WHERE Address='" + host + "' AND Timeout=1500"));
+    if (!en.atEnd() && en.item().StatusCode === 0) return Number(en.item().ResponseTime);
+  } catch (e) {}
+  return -1;
 }
 function testNetPing() {
-  var t0 = new Date().getTime(), rc = shellObj().Run("cmd /c ping -n 1 -w 1500 8.8.8.8 >nul 2>&1", 0, true), ms = new Date().getTime() - t0;
-  if (rc === 0) setStatusF("Сеть онлайн • Пинг: {0} мс", [ms]); else setStatus("Нет сети (Offline)");
+  var ms = pingMs("8.8.8.8");
+  if (ms >= 0) setStatusF("Сеть онлайн • Пинг: {0} мс", [ms]); else setStatus("Нет сети (Offline)");
+}
+/* Реальная частота: «% производительности процессора» × базовая частота. CurrentClockSpeed
+   у многих ПК статичен, поэтому смена профиля ЦП на нём не видна. */
+var maxClockMHz = 0;
+function realClockGHz(svc) {
+  try {
+    if (!maxClockMHz) { var p = new Enumerator(svc.ExecQuery("SELECT MaxClockSpeed FROM Win32_Processor")); if (!p.atEnd()) maxClockMHz = Number(p.item().MaxClockSpeed) || 0; }
+    var pf = new Enumerator(svc.ExecQuery("SELECT PercentProcessorPerformance FROM Win32_PerfFormattedData_Counters_ProcessorInformation WHERE Name='_Total'"));
+    if (!pf.atEnd() && maxClockMHz) return (maxClockMHz * Number(pf.item().PercentProcessorPerformance) / 100000).toFixed(2);
+  } catch (e) {}
+  try { var c = new Enumerator(svc.ExecQuery("SELECT CurrentClockSpeed FROM Win32_Processor")); if (!c.atEnd()) return (Number(c.item().CurrentClockSpeed) / 1000).toFixed(2); } catch (e2) {}
+  return "--";
 }
 /* Fast DNS: все активные адаптеры (с шлюзом), а не только «Wi-Fi». Исходный DNS каждого
    адаптера запоминается в config.json и возвращается при выключении. Нужны права администратора. */
@@ -3440,16 +3857,20 @@ function toggleFastDns() {
   if (!st || !st.on) {
     var ads = activeAdapters(), ok = [];
     if (!ads.length) { setStatus("Не найден активный сетевой адаптер"); return; }
+    CFG.prefs.fastDns = { on: true, adapters: ads };   // исходные DNS — в config.json ДО изменения
+    saveConfig();
     for (i = 0; i < ads.length; i++) if (netshDns(ads[i].name, ["1.1.1.1", "8.8.8.8"]) === 0) { ok.push(ads[i]); names.push(ads[i].name); }
-    if (!ok.length) { setStatus("Не удалось изменить DNS сетевого адаптера"); return; }
+    if (!ok.length) { CFG.prefs.fastDns = { on: false, adapters: [] }; saveConfig(); setStatus("Не удалось изменить DNS сетевого адаптера"); return; }
     CFG.prefs.fastDns = { on: true, adapters: ok };
     saveConfig();
     setStatusF("Fast DNS включён для: {0}", [names.join(", ")]);
     addLog("Включен Fast DNS (1.1.1.1)");
   } else {
     for (i = 0; i < st.adapters.length; i++) {
-      var a = st.adapters[i];
-      netshDns(a.name, a.dns ? a.dns.split(",") : []);
+      var a = st.adapters[i] || {}, srv = [], parts = String(a.dns || "").split(",");
+      if (!a.name || /["%^&|<>]/.test(a.name)) continue;   // данные из config.json проверяются заново
+      for (var j = 0; j < parts.length; j++) if (/^[0-9a-fA-F.:]{2,45}$/.test(parts[j])) srv.push(parts[j]);
+      netshDns(a.name, srv);
       names.push(a.name);
     }
     CFG.prefs.fastDns = { on: false, adapters: [] };
@@ -3570,6 +3991,23 @@ function collectStartup() {
       for (; !df.atEnd(); df.moveNext()) items.push({ kind: "file", name: String(df.item().Name), path: String(df.item().Path), on: false });
     }
   } catch (e2) {}
+  // Записи для всех пользователей (HKLM, 32/64 бит, общая папка): только показываются —
+  // их изменение требует прав администратора и затрагивает других пользователей
+  var lmKeys = [RUN_KEY, "Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run"];
+  for (var k = 0; k < lmKeys.length; k++) {
+    var lm = regValues(HKLM, lmKeys[k]);
+    for (i = 0; i < lm.length; i++) items.push({ kind: "reg", name: lm[i].name, data: lm[i].data, type: lm[i].type, on: true, system: true });
+  }
+  try {
+    var cDir = shellObj().SpecialFolders("AllUsersStartup");
+    if (cDir && fso.FolderExists(cDir)) {
+      var cf = new Enumerator(fso.GetFolder(cDir).Files);
+      for (; !cf.atEnd(); cf.moveNext()) {
+        var cn = String(cf.item().Name);
+        if (cn.toLowerCase() !== "desktop.ini") items.push({ kind: "file", name: cn, path: String(cf.item().Path), on: true, system: true });
+      }
+    }
+  } catch (e4) {}
   return items;
 }
 function openStartupManager() {
@@ -3583,8 +4021,8 @@ function openStartupManager() {
       var it = startupItems[i];
       if (it.on) active++;
       html += "<div class=\"proc-row\"><span class=\"proc-name\"><span data-notr=\"1\">" + escHtml(it.name) + "</span> " +
-        trTag("span", it.on ? (it.kind === "file" ? "(Папка)" : "(Реестр)") : "(Отключено)", "class=\"" + (it.on ? "t-dim" : "t-gold") + "\" style=\"font-size:10px;\"") + "</span>" +
-        trTag("button", it.on ? "Отключить" : "Вернуть", "class=\"kill-x wide\" onclick=\"" + (it.on ? "disableStartupItem" : "restoreStartupItem") + "(" + i + ")\"") + "</div>";
+        trTag("span", it.system ? "(Для всех пользователей)" : (it.on ? (it.kind === "file" ? "(Папка)" : "(Реестр)") : "(Отключено)"), "class=\"" + (it.on ? "t-dim" : "t-gold") + "\" style=\"font-size:10px;\"") + "</span>" +
+        (it.system ? "" : trTag("button", it.on ? "Отключить" : "Вернуть", "class=\"kill-x wide\" onclick=\"" + (it.on ? "disableStartupItem" : "restoreStartupItem") + "(" + i + ")\"")) + "</div>";
     }
     if (!html) html = trTag("div", "Автозагрузка чиста — лишних программ не найдено!", "class=\"t-ok\" style=\"font-size:13px;padding:12px 0;\"");
     box.innerHTML = html;
@@ -3593,7 +4031,7 @@ function openStartupManager() {
 }
 function disableStartupItem(i) {
   var it = startupItems[i];
-  if (!it || !it.on) return;
+  if (!it || !it.on || it.system) return;
   if (!window.confirm(TF("Отключить запись автозагрузки {0}? Её можно будет вернуть.", [it.name]))) return;
   try {
     if (it.kind === "file") fsoObj().MoveFile(it.path, disabledStartupDir() + "\\" + it.name);
@@ -3602,21 +4040,25 @@ function disableStartupItem(i) {
   } catch (e) {}
   openStartupManager();
 }
-function restoreStartupItem(i) {
-  var it = startupItems[i];
-  if (!it || it.on) return;
+function restoreStartupCore(it) {
   try {
     if (it.kind === "file") fsoObj().MoveFile(it.path, shellObj().SpecialFolders("Startup") + "\\" + it.name);
     else if (regSetStr(HKCU, RUN_KEY, it.name, it.data, it.type)) regDel(HKCU, DISABLED_KEY, it.name);
+    else return false;
     addLogF("Возвращено в автозагрузку: {0}", [it.name]);
-  } catch (e) {}
+    return true;
+  } catch (e) { return false; }
+}
+function restoreStartupItem(i) {
+  var it = startupItems[i];
+  if (!it || it.on || it.system) return;
+  restoreStartupCore(it);
   openStartupManager();
 }
 // Аудит: реальная проверка записей автозагрузки (HKCU, HKLM, папка Startup) по простым признакам риска
 function runSecurityAudit() {
-  var items = collectStartup(), lm = regValues(HKLM, RUN_KEY), all = [], sus = [], i;
+  var items = collectStartup(), all = [], sus = [], i;
   for (i = 0; i < items.length; i++) if (items[i].on) all.push(items[i]);
-  for (i = 0; i < lm.length; i++) all.push({ kind: "reg", name: lm[i].name, data: lm[i].data });
   for (i = 0; i < all.length; i++) {
     var cmd = String(all[i].data || all[i].path || "").toLowerCase();
     if (/\\(temp|tmp)\\/.test(cmd) || /powershell[^|]*\s-(e|en|enc|encodedcommand)\s/.test(cmd) || /\b(wscript|cscript)\b/.test(cmd) ||
@@ -3805,26 +4247,27 @@ function installUpdate() {
   var m = pendingUpdate.m, srcInfo = resolveUpdateSource(m, pendingUpdate.base), app = getAppPath();
   var dir = getConfigDir(), out = dir + "\\update_result.txt", tmp = dir + "\\update_download.hta";
   var payload = "CPU1|" + m.version + "|" + String(m.sha256).toUpperCase();
+  // Подпись манифеста проверяется в приложении до запуска PowerShell (и ещё раз в скрипте)
+  if (!rsaVerify(UPDATE_PUBLIC_KEY, payload, m.signature)) { setMsg("updMsg", "Подпись обновления недействительна — установка отменена"); return; }
   deleteFile(out);
   var ps = "$out = '" + psq(out) + "'\r\n" +
     "try {\r\n" +
     "  $rsa = New-Object System.Security.Cryptography.RSACryptoServiceProvider\r\n" +
-    "  $rsa.FromXmlString('" + LICENSE_PUBLIC_KEY + "')\r\n" +
+    "  $rsa.FromXmlString('" + UPDATE_PUBLIC_KEY + "')\r\n" +
     "  $s = '" + m.signature + "'.Replace('-', '+').Replace('_', '/'); while ($s.Length % 4) { $s += '=' }\r\n" +
     "  if (-not $rsa.VerifyData([Text.Encoding]::ASCII.GetBytes('" + payload + "'), 'SHA256', [Convert]::FromBase64String($s))) { Set-Content -Path $out -Value 'ERR|signature' -Encoding ASCII; exit }\r\n" +
     "  $tmp = '" + psq(tmp) + "'\r\n" +
     (srcInfo.remote
       ? "  [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12\r\n  Invoke-WebRequest -Uri '" + psq(srcInfo.src) + "' -OutFile $tmp -UseBasicParsing\r\n"
       : "  Copy-Item -LiteralPath '" + psq(srcInfo.src) + "' -Destination $tmp -Force\r\n") +
-    "  $h = (Get-FileHash -LiteralPath $tmp -Algorithm SHA256).Hash\r\n" +
-    "  if ($h -ne '" + String(m.sha256).toUpperCase() + "') { Remove-Item -LiteralPath $tmp -Force; Set-Content -Path $out -Value 'ERR|hash' -Encoding ASCII; exit }\r\n" +
-    "  $txt = [IO.File]::ReadAllText($tmp, [Text.Encoding]::UTF8)\r\n" +
-    "  if (-not $txt.Contains('var APP_VERSION = \"" + m.version + "\"')) { Remove-Item -LiteralPath $tmp -Force; Set-Content -Path $out -Value 'ERR|version' -Encoding ASCII; exit }\r\n" +
+    "  $bytes = [IO.File]::ReadAllBytes($tmp); Remove-Item -LiteralPath $tmp -Force\r\n" +   // хэш и запись — из одних и тех же байт в памяти
+    "  $h = -join ([Security.Cryptography.SHA256]::Create().ComputeHash($bytes) | ForEach-Object { $_.ToString('X2') })\r\n" +
+    "  if ($h -ne '" + String(m.sha256).toUpperCase() + "') { Set-Content -Path $out -Value 'ERR|hash' -Encoding ASCII; exit }\r\n" +
+    "  $txt = (New-Object Text.UTF8Encoding($false)).GetString($bytes).TrimStart([char]0xFEFF)\r\n" +
+    "  if (-not $txt.Contains('var APP_VERSION = \"" + m.version + "\"')) { Set-Content -Path $out -Value 'ERR|version' -Encoding ASCII; exit }\r\n" +
     "  $txt = [regex]::Replace($txt, 'ICON=\"[^\"]*\"', 'ICON=\"" + psq(getAppDir() + "\\coolpc.ico") + "\"')\r\n" +
     "  [IO.File]::WriteAllText('" + psq(app + ".new") + "', $txt, (New-Object Text.UTF8Encoding($true)))\r\n" +
-    "  Copy-Item -LiteralPath '" + psq(app) + "' -Destination '" + psq(app + ".bak") + "' -Force\r\n" +
-    "  Move-Item -LiteralPath '" + psq(app + ".new") + "' -Destination '" + psq(app) + "' -Force\r\n" +   // замена одним переименованием
-    "  Remove-Item -LiteralPath $tmp -Force\r\n" +
+    "  [IO.File]::Replace('" + psq(app + ".new") + "', '" + psq(app) + "', '" + psq(app + ".bak") + "')\r\n" +   // атомарная замена с резервной копией
     "  Set-Content -Path $out -Value 'OK' -Encoding ASCII\r\n" +
     "} catch { Set-Content -Path $out -Value ('ERR|' + ($_.Exception.Message -replace '[\\r\\n]+', ' ')) -Encoding ASCII }\r\n";
   var p = writeTempScript("apply_update.ps1", ps);
@@ -3865,18 +4308,17 @@ document.onclick = function (e) {
   if (!t) return;
   if (!isInside(t, "langWrap")) { var lm = byId("langDdMenu"); if (lm) lm.style.display = "none"; }
   if (!isInside(t, "limWrap")) { var mm = byId("limDdMenu"); if (mm) mm.style.display = "none"; }
-  if (!isInside(t, "ccWrap")) { var cm = byId("ccMenu"); if (cm) cm.style.display = "none"; }
   if (!isInside(t, "authLangWrap")) { var am = byId("authLangMenu"); if (am) am.style.display = "none"; }
 };
 document.onkeydown = function (e) {
   var k = e ? e.keyCode : (window.event ? window.event.keyCode : 0);
   if (k !== 27) return;
+  if (isShown("legalModal")) { hideModal("legalModal"); return; }
   if (isShown("authOverlay")) {
-    if (authView === "tgCode") authShow("tgPhone");
-    else if (authView !== "login" && authView !== "register") authShow("login");
+    if (authView !== "login" && authView !== "register") authShow("login");
     return;
   }
-  var order = ["proModal", "netRadarModal", "startupModal", "aboutModal"];
+  var order = ["legalModal", "proModal", "netRadarModal", "startupModal", "aboutModal"];
   for (var i = 0; i < order.length; i++) if (isShown(order[i])) { hideModal(order[i]); return; }
   if (isShown("profilePopover")) closeProfileHub();
 };
@@ -3905,7 +4347,7 @@ function otherInstanceRunning() {
     if (fso.FileExists(flag)) {                            // перезапуск после обновления: старое окно ещё закрывается
       var age = new Date().getTime() - Number(trim(readFile(flag, false) || "0"));
       deleteFile(flag);
-      if (age >= 0 && age < 30000) return false;
+      if (age >= 0 && age < 120000) return false;   // запас на окно UAC при перезапуске от администратора
     }
     var en = new Enumerator(getWmi().ExecQuery("SELECT CommandLine FROM Win32_Process WHERE Name='mshta.exe'")), n = 0;
     for (; !en.atEnd(); en.moveNext()) if (/\\coolpc\.hta/i.test(String(en.item().CommandLine || ""))) n++;
@@ -3936,7 +4378,6 @@ window.onload = function () {
   catch (e) { CFG = normalizeConfig(null); window.alert(T("Не удалось открыть папку данных CoolPC_Data — настройки не будут сохранены")); }
   var pr = CFG.prefs;
   translateAll();                        // запоминаем исходные RU-тексты (data-ru)
-  renderCountryList();
   isLightTheme = (pr.theme === "light");
   curAccentKey = ACCENTS[pr.accent] ? pr.accent : "blue";
   curAccent = ACCENTS[curAccentKey].main;
@@ -3947,14 +4388,16 @@ window.onload = function () {
   syncSoundBtn();
   repairAutostart();
   syncStartupBtn();
-  markMode(pr.cpuMode || "mQuiet");
+  markMode(curCpuMode());
   syncFastDnsBtn();
   initCharts();
   renderCharts();
   changeLang((pr.lang === "ru" || I18N[pr.lang]) ? pr.lang : "ru", true);
-  pickCountry(0);
+  logItems = ["<span class='log-ts'>[INIT]</span> " + escHtml(T("Система готова"))]; renderLog();
   authShow("login");
-  if (curAcc()) { applyUserUI(); setTimeout(verifyCurrentLicenseAsync, 1500); } else showModal("authOverlay");
+  touchLastSeen();
+  if (curAcc()) applyUserUI(); else showModal("authOverlay");
+  setTimeout(restoreBoostAfterCrash, 1500);   // прошлый сеанс закрылся во время Game Boost
   updateStats();
   setTimeout(updateHeavy, 600);
   setInterval(updateStats, 2000);
@@ -4011,7 +4454,7 @@ window.onload = function () {
 <div class="row-grid">
   <div class="b-col"><div class="b-card">
     <div class="card-hdr"><span>Профиль мощности ЦП</span></div>
-    <div class="seg-group"><button id="mHard" class="seg-btn" data-pro="1" onclick="setMode(78,'mHard')">Ледяной (PRO)</button><button id="mQuiet" class="seg-btn seg-active" onclick="setMode(85,'mQuiet')">Тихий</button><button id="mBal" class="seg-btn" onclick="setMode(99,'mBal')">Стандарт</button><button id="mTurbo" class="seg-btn" data-pro="1" onclick="setMode(100,'mTurbo')">Турбо (PRO)</button></div>
+    <div class="seg-group"><button id="mHard" class="seg-btn" data-pro="1" onclick="setMode(78,'mHard')">Ледяной (PRO)</button><button id="mQuiet" class="seg-btn" onclick="setMode(85,'mQuiet')">Тихий</button><button id="mBal" class="seg-btn seg-active" onclick="setMode(99,'mBal')">Стандарт</button><button id="mTurbo" class="seg-btn" data-pro="1" onclick="setMode(100,'mTurbo')">Турбо (PRO)</button></div>
     <div class="lim-dd-wrap" id="limWrap">
       <div id="limMainBtn" class="lim-main-btn" onclick="toggleLimMenu()"><span id="limMainTxt">Порог авто-защиты: 60%</span><span class="t-acc" style="font-size:10px;">▲</span></div>
       <div id="limDdMenu" class="lim-dd-menu">
@@ -4024,7 +4467,7 @@ window.onload = function () {
   </div></div>
   <div class="b-col"><div class="b-card">
     <div class="card-hdr"><span>Системные инструменты</span></div>
-    <button id="btnAiPilot" class="clean-btn" data-pro="1" onclick="runTool('ai')">ИИ-Автопилот (PRO)</button><button class="clean-btn" onclick="runTool('startup')">Автозагрузка</button><button class="clean-btn" data-pro="1" onclick="runTool('dns')">Шредер браузеров и DNS</button><button class="clean-btn" onclick="runSecurityAudit()">Аудит безопасности</button><button id="btnAutoBoost" class="clean-btn" data-pro="1" onclick="toggleAutoBoost()">Авто Game Boost (PRO)</button>
+    <button id="btnAiPilot" class="clean-btn" data-pro="1" onclick="runTool('ai')">Автопилот ОЗУ (PRO)</button><button class="clean-btn" onclick="runTool('startup')">Автозагрузка</button><button class="clean-btn" data-pro="1" onclick="runTool('dns')">Шредер браузеров и DNS</button><button class="clean-btn" onclick="runSecurityAudit()">Аудит безопасности</button><button id="btnAutoBoost" class="clean-btn" data-pro="1" onclick="toggleAutoBoost()">Авто Game Boost (PRO)</button>
   </div></div>
   <div class="b-col"><div class="b-card">
     <div class="card-hdr"><span>Состояние и Журнал</span></div>
@@ -4043,13 +4486,13 @@ window.onload = function () {
   </div></div>
   <div class="b-col"><div class="b-card">
     <div class="card-hdr"><span>Быстрый доступ Windows</span></div>
-    <div class="qa-grid"><button class="clean-btn" onclick="runTool('taskmgr')">Диспетчер задач</button><button class="clean-btn" onclick="runTool('power')">Электропитание</button><button class="clean-btn" onclick="testNetPing()">Пинг сети</button><button class="clean-btn" onclick="runAiDiagnose()">ИИ-Диагностика</button><button class="clean-btn" onclick="checkBatteryHealth()">Износ батареи</button><button class="clean-btn" onclick="runDiskBenchmark()">Бенчмарк диска</button><button id="btnFastDns" class="clean-btn" onclick="toggleFastDns()">Fast DNS</button><button class="clean-btn" onclick="scanLargeFiles()">Крупные файлы</button><button class="clean-btn" onclick="scanNetRadar()">Сетевой радар</button></div>
+    <div class="qa-grid"><button class="clean-btn" onclick="runTool('taskmgr')">Диспетчер задач</button><button class="clean-btn" onclick="runTool('power')">Электропитание</button><button class="clean-btn" onclick="testNetPing()">Пинг сети</button><button class="clean-btn" onclick="runAiDiagnose()">Быстрая проверка</button><button class="clean-btn" onclick="checkBatteryHealth()">Износ батареи</button><button class="clean-btn" onclick="runDiskBenchmark()">Бенчмарк диска</button><button id="btnFastDns" class="clean-btn" onclick="toggleFastDns()">Fast DNS</button><button class="clean-btn" onclick="scanLargeFiles()">Крупные файлы</button><button class="clean-btn" onclick="scanNetRadar()">Сетевой радар</button></div>
   </div></div>
 </div>
 
 <!-- ============================== Реклама FREE и сценарии ============================== -->
 <div id="freeAdBanner" class="ad-banner">
-  <div class="ad-left"><span class="pro-chip">PRO</span><span class="ad-text"><strong>Cool PC PRO</strong> — <span>Game Boost, ИИ-Автопилот, Шредер и профили «Ледяной»/«Турбо» без рекламы</span></span></div>
+  <div class="ad-left"><span class="pro-chip">PRO</span><span class="ad-text"><strong>Cool PC PRO</strong> — <span>Game Boost, Автопилот ОЗУ, Шредер и профили «Ледяной»/«Турбо» без рекламы</span></span></div>
   <div class="ad-right"><button class="btn-trial sm" onclick="getTrial()">🎁 3 дня бесплатно</button><button class="primary-btn" style="width:auto;padding:5px 14px;font-size:11.5px;margin:0;border-radius:8px;" onclick="openProModal('Все функции PRO')">Убрать рекламу (PRO)</button></div>
 </div>
 <div class="footer-bar">
@@ -4093,7 +4536,7 @@ window.onload = function () {
         </div>
         <div class="hub-card" style="display:table;width:100%;table-layout:fixed;text-align:center;">
           <div class="divider-r" style="display:table-cell;"><div class="hub-k">ID УСТРОЙСТВА</div><div id="hubDevId1" class="hub-v" data-notr="1">WIN-PC-0000-0000</div></div>
-          <div style="display:table-cell;"><div class="hub-k">ЗАЩИТА ПРОФИЛЯ</div><div class="hub-v t-ok">АКТИВНА (HASH)</div></div>
+          <div style="display:table-cell;"><div class="hub-k">ПАРОЛЬ ПРОФИЛЯ</div><div id="hubPassState" class="hub-v t-ok">PBKDF2</div></div>
         </div>
       </div>
       <div id="hpage2" style="display:none;">
@@ -4113,7 +4556,7 @@ window.onload = function () {
           <div class="t-dim" style="font-size:11.5px;margin:6px 0 14px 0;">Ключ привязывается к этому ID и работает только на этом ПК.</div>
           <div class="lic-actions"><button class="btn-trial" onclick="getTrial()">🎁 3 дня PRO бесплатно</button><button class="btn-buy" onclick="buyPro()">Купить PRO в Telegram (250 ⭐)</button></div>
           <div class="hub-lbl" style="margin-top:16px;">Активация ключа</div>
-          <div class="dev-row"><input id="hubKeyInp" class="inp-field" style="margin:0 8px 0 0;height:38px;padding:0 12px;" placeholder="Вставьте ключ из Telegram (CPK1:... или COOL-...)" onkeydown="authEnter(event, activateFromHub)" /><button class="btn-activate" style="width:150px;flex-shrink:0;" onclick="activateFromHub()">Активировать</button></div>
+          <div class="dev-row"><input id="hubKeyInp" class="inp-field" style="margin:0 8px 0 0;height:38px;padding:0 12px;" placeholder="Вставьте ключ из Telegram (CPK1:...)" onkeydown="authEnter(event, activateFromHub)" /><button class="btn-activate" style="width:150px;flex-shrink:0;" onclick="activateFromHub()">Активировать</button></div>
           <div id="hubKeyMsg" class="form-msg" style="margin:8px 0 0 0;"></div>
         </div>
       </div>
@@ -4122,6 +4565,8 @@ window.onload = function () {
         <div class="hub-card">
           <button id="btnWinStart" class="clean-btn btn-row" onclick="toggleWinStartup()">Автозапуск Windows: Выкл</button>
           <button id="btnSoundToggle" class="clean-btn btn-row pill-on" onclick="toggleAppSound()">Звук уведомлений: Вкл</button>
+          <button id="btnRunAdmin" class="clean-btn btn-row" onclick="relaunchAsAdmin()">Перезапустить с правами администратора</button>
+          <button class="clean-btn btn-row" onclick="undoAllChanges()">Отменить все изменения системы</button>
           <button class="clean-btn btn-row" style="margin:0;" onclick="exportReport()">Сохранить диагностический отчет на рабочий стол</button>
           <div class="divider-t">
             <div class="hub-lbl">Цветовой акцент интерфейса</div>
@@ -4135,7 +4580,7 @@ window.onload = function () {
         </div>
         <div class="hub-card">
           <div class="hub-lbl">Обновления</div>
-          <div class="dev-row"><span class="t-sub" style="font-size:12.5px;margin-right:8px;">Текущая версия:</span><span id="curVer" class="dev-id sm" data-notr="1">7.1.1</span></div>
+          <div class="dev-row"><span class="t-sub" style="font-size:12.5px;margin-right:8px;">Текущая версия:</span><span id="curVer" class="dev-id sm" data-notr="1">7.2.0</span></div>
           <div class="dev-row" style="margin-top:12px;">
             <button class="clean-btn no-m" onclick="checkForUpdates(true)">Проверить обновления</button>
             <button class="clean-btn" style="margin:0 0 0 6px;" onclick="byId('updFileInp').click()">Обновить из файла…</button>
@@ -4164,8 +4609,8 @@ window.onload = function () {
       <div style="margin-bottom:5px;">• <strong class="t-main">Игровой и сетевой буст:</strong> <span>режим Game Boost для максимизации FPS, переключение на быстрый DNS (1.1.1.1 / 8.8.8.8) и диагностика здоровья батареи.</span></div>
       <div style="margin-bottom:10px;">• <strong class="t-main">Продуктивность и безопасность:</strong> <span>встроенный менеджер автозагрузки, сканер крупных файлов, Помодоро-таймер (25:00) и блокировка отвлекающих сайтов во время учебы или работы.</span></div>
       <div class="divider-t t-sub" style="font-size:11.5px;margin-top:8px;padding-top:10px;">
-        <div style="margin-bottom:4px;"><strong class="t-ok">✓ Конфиденциальность:</strong> <span>все настройки, пароли и ключи хранятся только локально на вашем устройстве — никакой скрытой телеметрии.</span></div>
-        <div style="margin-bottom:4px;"><strong class="t-acc">✓ Системные требования:</strong> <span>Windows 10 / 11 (64-bit), минимальная нагрузка на ЦП и менее 35 МБ ОЗУ в фоне.</span></div>
+        <div style="margin-bottom:4px;"><strong class="t-ok">✓ Конфиденциальность:</strong> <span>все настройки, пароли и ключи хранятся только локально на вашем устройстве — никакой скрытой телеметрии.</span> <span class="link" onclick="hideModal('aboutModal');openLegal()">Соглашение и конфиденциальность</span></div>
+        <div style="margin-bottom:4px;"><strong class="t-acc">✓ Системные требования:</strong> <span>Windows 10 / 11 (64-bit), работает, пока открыто окно программы.</span></div>
         <div><strong class="t-gold">✓ Лицензия Lifetime:</strong> <span>базовая версия бесплатна навсегда; PRO-ключ активируется один раз без ежемесячных списаний.</span></div>
       </div>
     </div>
@@ -4184,12 +4629,12 @@ window.onload = function () {
       <span class="t-sub" style="font-size:12px;"><span>Доступ к</span> «<strong id="proFeatName" class="t-main"></strong>»</span>
     </div>
     <div style="display:table;width:100%;margin:16px 0;table-layout:fixed;">
-      <div class="plan-free"><div class="t-sub" style="font-size:14px;font-weight:700;margin-bottom:8px;">FREE • Бесплатно</div><div class="t-dim" style="font-size:11.5px;line-height:1.6;"><div>• Ручное охлаждение ЦП</div><div>• Мониторинг графиков</div><div>• Фокус-режим для учебы</div></div></div>
+      <div class="pm-free"><div class="t-sub" style="font-size:14px;font-weight:700;margin-bottom:8px;">FREE • Бесплатно</div><div class="t-dim" style="font-size:11.5px;line-height:1.6;"><div>• Ручное охлаждение ЦП</div><div>• Мониторинг графиков</div><div>• Фокус-режим для учебы</div></div></div>
       <div style="display:table-cell;width:12px;"></div>
-      <div class="plan-pro"><div class="t-gold" style="font-size:14px;font-weight:700;margin-bottom:8px;">PRO • 250 ⭐ ($4.99)</div><div style="font-size:11.5px;line-height:1.6;"><div>• ИИ-Автопилот нагрева</div><div>• Режимы Ледяной и Турбо</div><div>• Браузер-Шредер (Chrome/Edge)</div></div></div>
+      <div class="pm-pro"><div class="t-gold" style="font-size:14px;font-weight:700;margin-bottom:8px;">PRO • 250 ⭐ (≈ $4.99)</div><div style="font-size:11.5px;line-height:1.6;"><div>• Автопилот очистки ОЗУ</div><div>• Режимы Ледяной и Турбо</div><div>• Браузер-Шредер (Chrome/Edge)</div></div></div>
     </div>
     <div class="dev-row" style="margin-bottom:10px;font-size:12px;"><span class="t-sub" style="margin-right:6px;">Ваш ID устройства:</span><span id="proDevId" class="dev-id sm" data-notr="1">WIN-PC-0000-0000</span><span class="link" style="margin-left:10px;font-size:12px;" onclick="copyDeviceId()">Скопировать</span><span class="link" style="margin-left:auto;font-size:12px;" onclick="getTrial()">🎁 3 дня PRO бесплатно</span></div>
-    <input id="modalKeyInp" class="inp-field" placeholder="Вставьте ключ из Telegram (CPK1:... или COOL-...)" onkeydown="authEnter(event, activateKeyNow)" />
+    <input id="modalKeyInp" class="inp-field" placeholder="Вставьте ключ из Telegram (CPK1:...)" onkeydown="authEnter(event, activateKeyNow)" />
     <div id="modalErr" class="form-msg"></div>
     <div style="display:table;width:100%;table-layout:fixed;margin-top:4px;">
       <div style="display:table-cell;width:44%;padding-right:6px;"><button class="btn-buy" onclick="buyPro()">Купить в Telegram (250 ⭐)</button></div>
@@ -4207,7 +4652,7 @@ window.onload = function () {
       <button class="clean-btn no-m" onclick="hideModal('startupModal')">Закрыть</button>
     </div>
     <div id="startupListBox" class="m-list" style="max-height:260px;margin-bottom:12px;"></div>
-    <div class="m-foot">Отключение лишних программ ускоряет включение ноутбука на 20–40%.</div>
+    <div class="m-foot">Чем меньше программ в автозагрузке, тем быстрее включается компьютер.</div>
   </div>
 </div>
 
@@ -4262,7 +4707,7 @@ window.onload = function () {
           <div class="feat"><div class="feat-ic">🔒</div><div class="feat-txt"><div class="feat-t">Локальная защита</div><div class="feat-d">Профиль и ключи хранятся только на этом ПК</div></div></div>
         </div>
       </div>
-      <div class="brand-foot" data-notr="1"><span>COOL PC PRO • OFFICIAL RELEASE</span><span>Windows 10 / 11 • 64-bit</span></div>
+      <div class="brand-foot" data-notr="1"><span>COOL PC PRO</span><span>Windows 10 / 11 • 64-bit</span></div>
       </div>
     </div>
 
@@ -4274,8 +4719,8 @@ window.onload = function () {
         <!-- Вход -->
         <div id="avLogin" class="auth-view">
           <div class="av-title">С возвращением</div>
-          <div class="av-sub">Войдите в аккаунт Cool PC Pro</div>
-          <div class="fld"><label class="fld-lbl" for="liLogin">Email или телефон</label><input id="liLogin" class="inp" placeholder="Email или номер телефона" onkeydown="authEnter(event, doLogin)" /><div id="liLoginErr" class="f-err"></div></div>
+          <div class="av-sub">Войдите в локальный профиль Cool PC Pro</div>
+          <div class="fld"><label class="fld-lbl" for="liLogin">Имя профиля или Email</label><input id="liLogin" class="inp" placeholder="Имя профиля или Email" onkeydown="authEnter(event, doLogin)" /><div id="liLoginErr" class="f-err"></div></div>
           <div class="fld"><label class="fld-lbl" for="liPass">Пароль</label><div class="inp-wrap"><input id="liPass" type="password" data-pw="1" class="inp" placeholder="Введите пароль" onkeydown="authEnter(event, doLogin)" /><button type="button" class="eye-btn" tabindex="-1" onclick="togglePw('liPass', this)"><svg class="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div><div id="liPassErr" class="f-err"></div></div>
           <div class="auth-row"><span class="link" style="font-size:12px;" onclick="authShow('forgot')">Забыли пароль?</span></div>
           <div id="liMsg" class="form-msg"></div>
@@ -4284,88 +4729,47 @@ window.onload = function () {
 
         <!-- Регистрация -->
         <div id="avRegister" class="auth-view">
-          <div class="av-title">Создание аккаунта</div>
-          <div class="av-sub">Заполните данные для инициализации защищенного профиля</div>
-          <div class="fld"><label class="fld-lbl" for="rgName">Имя пользователя</label><input id="rgName" class="inp" placeholder="Например, Арсен" onkeydown="authEnter(event, doRegister)" /><div id="rgNameErr" class="f-err"></div></div>
-          <div class="fld"><label class="fld-lbl" for="rgMail">Электронная почта</label><input id="rgMail" class="inp" placeholder="user@example.com" onkeydown="authEnter(event, doRegister)" /><div id="rgMailErr" class="f-err"></div></div>
+          <div class="av-title">Новый локальный профиль</div>
+          <div class="av-sub">Профиль хранится только на этом компьютере — регистрация в интернете не нужна</div>
+          <div class="fld"><label class="fld-lbl" for="rgName">Имя пользователя</label><input id="rgName" class="inp" placeholder="Например, Алекс" onkeydown="authEnter(event, doRegister)" /><div id="rgNameErr" class="f-err"></div></div>
+          <div class="fld"><label class="fld-lbl" for="rgMail">Email (необязательно)</label><input id="rgMail" class="inp" placeholder="user@example.com" onkeydown="authEnter(event, doRegister)" /><div id="rgMailErr" class="f-err"></div></div>
           <div class="fld"><label class="fld-lbl" for="rgPass">Пароль</label><div class="inp-wrap"><input id="rgPass" type="password" data-pw="1" class="inp" placeholder="Минимум 8 символов и цифра" oninput="updateStrength()" onkeyup="updateStrength()" onkeydown="authEnter(event, doRegister)" /><button type="button" class="eye-btn" tabindex="-1" onclick="togglePw('rgPass', this)"><svg class="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div>
             <div class="pw-meter"><div id="pwS1" class="pw-seg"></div><div id="pwS2" class="pw-seg"></div><div id="pwS3" class="pw-seg"></div><div id="pwS4" class="pw-seg"></div></div><div id="pwLbl" class="pw-lbl"></div><div id="rgPassErr" class="f-err"></div></div>
           <div class="fld"><label class="fld-lbl" for="rgPass2">Повторите пароль</label><div class="inp-wrap"><input id="rgPass2" type="password" data-pw="1" class="inp" placeholder="Введите пароль" onkeydown="authEnter(event, doRegister)" /><button type="button" class="eye-btn" tabindex="-1" onclick="togglePw('rgPass2', this)"><svg class="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div><div id="rgPass2Err" class="f-err"></div></div>
-          <label class="chk"><input id="rgTos" type="checkbox" checked /> <span>Я принимаю условия лицензионного соглашения</span></label>
+          <label class="chk"><input id="rgTos" type="checkbox" /> <span>Я принимаю</span> <span class="link" onclick="openLegal(event)">условия соглашения и политику конфиденциальности</span></label>
           <div id="rgMsg" class="form-msg"></div>
-          <button class="btn-main" onclick="doRegister()">Создать аккаунт</button>
+          <button class="btn-main" onclick="doRegister()">Создать профиль</button>
         </div>
 
         <!-- Восстановление пароля -->
         <div id="avForgot" class="auth-view">
           <span class="back-link" onclick="authShow('login')">← Назад</span>
           <div class="av-title">Восстановление пароля</div>
-          <div class="av-sub">Подтвердите, что аккаунт принадлежит вам, указав Email и Имя</div>
-          <div class="fld"><label class="fld-lbl" for="fgMail">Электронная почта</label><input id="fgMail" class="inp" placeholder="user@example.com" onkeydown="authEnter(event, doForgot)" /><div id="fgMailErr" class="f-err"></div></div>
-          <div class="fld"><label class="fld-lbl" for="fgName">Имя пользователя</label><input id="fgName" class="inp" placeholder="Например, Арсен" onkeydown="authEnter(event, doForgot)" /><div id="fgNameErr" class="f-err"></div></div>
+          <div class="av-sub">Профиль хранится на этом компьютере: укажите имя профиля или Email и имя пользователя</div>
+          <div class="fld"><label class="fld-lbl" for="fgMail">Имя профиля или Email</label><input id="fgMail" class="inp" placeholder="Имя профиля или Email" onkeydown="authEnter(event, doForgot)" /><div id="fgMailErr" class="f-err"></div></div>
+          <div class="fld"><label class="fld-lbl" for="fgName">Имя пользователя</label><input id="fgName" class="inp" placeholder="Например, Алекс" onkeydown="authEnter(event, doForgot)" /><div id="fgNameErr" class="f-err"></div></div>
           <div class="fld"><label class="fld-lbl" for="fgPass">Новый пароль</label><div class="inp-wrap"><input id="fgPass" type="password" data-pw="1" class="inp" placeholder="Минимум 8 символов и цифра" onkeydown="authEnter(event, doForgot)" /><button type="button" class="eye-btn" tabindex="-1" onclick="togglePw('fgPass', this)"><svg class="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div><div id="fgPassErr" class="f-err"></div></div>
           <div id="fgMsg" class="form-msg"></div>
           <button class="btn-main" onclick="doForgot()">Сбросить пароль</button>
         </div>
 
-        <!-- Быстрый вход через сервис (локальный профиль) -->
-        <div id="avProvider" class="auth-view">
-          <span class="back-link" onclick="authShow('login')">← Назад</span>
-          <div class="pv-head"><div id="pvBadge" class="pv-badge" data-notr="1">G</div><div><div class="av-title" style="margin:0;"><span>Вход через</span> <span id="pvName">Google</span></div><div class="av-sub" style="margin:0;">для перехода в приложение Cool PC Pro</div></div></div>
-          <div class="info-box">Cool PC Pro не получает доступ к вашему внешнему аккаунту. Укажите почту и пароль локального профиля Cool PC.</div>
-          <div class="fld"><label class="fld-lbl" for="pvMail">Электронная почта</label><input id="pvMail" class="inp" placeholder="user@gmail.com" onkeydown="authEnter(event, doProvider)" /><div id="pvMailErr" class="f-err"></div></div>
-          <div class="fld"><label class="fld-lbl" for="pvPass">Пароль профиля Cool PC</label><div class="inp-wrap"><input id="pvPass" type="password" data-pw="1" class="inp" placeholder="Минимум 8 символов и цифра" onkeydown="authEnter(event, doProvider)" /><button type="button" class="eye-btn" tabindex="-1" onclick="togglePw('pvPass', this)"><svg class="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div><div id="pvPassErr" class="f-err"></div></div>
-          <div id="pvMsg" class="form-msg"></div>
-          <button class="btn-main" onclick="doProvider()">Продолжить</button>
-        </div>
-
-        <!-- Telegram: номер телефона -->
-        <div id="avTgPhone" class="auth-view">
-          <span class="back-link" onclick="authShow('login')">← Назад</span>
-          <div class="tg-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="#ffffff"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
-          <div class="av-title center-txt">Вход через Telegram</div>
-          <div class="av-sub center-txt">Введите номер телефона, привязанный к Telegram</div>
-          <div class="fld"><label class="fld-lbl" for="tgNameInp">Ваше имя</label><input id="tgNameInp" class="inp" placeholder="Например, Арсен" onkeydown="authEnter(event, tgSendCode)" /><div id="tgNameInpErr" class="f-err"></div></div>
-          <div class="fld"><label class="fld-lbl" for="tgPhoneInp">Номер телефона</label>
-            <div class="phone-row">
-              <div class="cc-wrap" id="ccWrap"><div class="cc-btn" data-notr="1" onclick="toggleCcMenu()"><span id="ccFlag" class="flag fl-ae"></span><span id="ccCode">+971</span><span class="dd-caret">▼</span></div><div id="ccMenu" class="dd-menu cc-menu"></div></div>
-              <input id="tgPhoneInp" class="inp" placeholder="50 784 92 10" onkeydown="authEnter(event, tgSendCode)" />
-            </div>
-            <div id="tgPhoneInpErr" class="f-err"></div></div>
-          <div id="tgPhMsg" class="form-msg"></div>
-          <button class="btn-main tg" onclick="tgSendCode()">Получить код</button>
-        </div>
-
-        <!-- Telegram: 5-значный код -->
-        <div id="avTgCode" class="auth-view">
-          <span class="back-link" onclick="authShow('tgPhone')">← Изменить номер</span>
-          <div class="av-title center-txt">Введите код подтверждения</div>
-          <div class="av-sub center-txt" style="margin-bottom:2px;">Код отправлен уведомлением Windows на номер:</div>
-          <div id="tgNum" class="tg-num" data-notr="1">+971</div>
-          <input id="tgCode" class="inp code-inp" maxlength="5" placeholder="•••••" onkeyup="tgCodeKey(event)" />
-          <div id="tgCodeErr" class="f-err center-txt"></div>
-          <div id="tgHint" class="hint-box" style="margin-top:12px;">Проверьте уведомление Windows в правом нижнем углу экрана</div>
-          <div class="tg-links">
-            <span><span id="tgWait"><span>Повторная отправка через</span> <span id="tgTimer" data-notr="1">30</span> <span>сек.</span></span><span id="tgResend" class="link" style="display:none;" onclick="tgResend()">Отправить код повторно</span></span>
-            <span id="tgSmsLink" class="link" onclick="tgToggleSms()">Получить код по SMS</span>
-          </div>
-          <div id="tgMsg" class="form-msg"></div>
-          <button class="btn-main tg" onclick="tgVerify()">Подтвердить вход</button>
-        </div>
-
-        <!-- Быстрый вход (только для вкладок «Вход» и «Регистрация») -->
+        <!-- Пояснение и переключатель (только для вкладок «Вход» и «Регистрация») -->
         <div id="authSocial">
-          <div class="or-line"><span>или войдите через</span></div>
-          <div class="soc-grid">
-            <button class="soc-btn" onclick="openProvider('google')"><span class="soc-ic" data-notr="1" style="color:#ea4335;">G</span><span>Google</span></button>
-            <button class="soc-btn" onclick="openProvider('yandex')"><span class="soc-ic" data-notr="1" style="color:#fc3f1d;">Я</span><span>Яндекс</span></button>
-            <button class="soc-btn" onclick="openProvider('microsoft')"><span class="soc-ic" data-notr="1" style="color:#00a4ef;">⊞</span><span>Microsoft</span></button>
-            <button class="soc-btn" onclick="openTelegram()"><span class="soc-ic" data-notr="1" style="color:#2AABEE;">✈</span><span>Telegram</span></button>
-          </div>
-          <div class="auth-switch"><span id="swLogin"><span>Нет аккаунта?</span> <span class="link" onclick="authShow('register')">Создать аккаунт</span></span><span id="swReg"><span>Уже есть аккаунт?</span> <span class="link" onclick="authShow('login')">Войти</span></span></div>
+          <div class="info-box" style="margin-top:14px;">Профиль и лицензия хранятся только на этом компьютере. Cool PC Pro не подключается к Google, Telegram и другим сервисам.</div>
+          <div class="auth-switch"><span id="swLogin"><span>Нет профиля?</span> <span class="link" onclick="authShow('register')">Создать профиль</span></span><span id="swReg"><span>Уже есть профиль?</span> <span class="link" onclick="authShow('login')">Войти</span></span></div>
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ============================== Соглашение и конфиденциальность (из EULA.md) ============================== -->
+<div id="legalModal" class="modal-bg" style="display:none;">
+  <div class="modal-card" style="width:680px;padding:28px;">
+    <div class="m-head"><div class="m-title">Соглашение и конфиденциальность</div><button class="clean-btn no-m" onclick="hideModal('legalModal')">Закрыть</button></div>
+    <div id="legalRu" class="legal-box" data-notr="1"><h3>Лицензионное соглашение и политика конфиденциальности Cool PC Pro</h3><p>Черновик от 26.11.2026. Перед публикацией замените поля в квадратных скобках и покажите текст юристу.</p><h4>1. Общие положения</h4><p>Это соглашение заключается между правообладателем программы Cool PC Pro ([имя или название правообладателя], далее — «Правообладатель») и вами (далее — «Пользователь»). Устанавливая или используя программу, вы принимаете условия соглашения. Если вы не согласны — не устанавливайте программу и удалите её.</p><p>Если вам меньше 14 лет, используйте программу и совершайте покупки только с согласия родителей или законных представителей.</p><h4>2. Лицензия</h4><ul><li>Программа предоставляется по простой (неисключительной) лицензии без права передачи третьим лицам.</li><li>Версия FREE бесплатна и не ограничена по сроку.</li><li>Лицензия PRO бессрочна и действует на одном компьютере — на том, чей ID устройства указан при покупке.</li><li>Пробный период PRO длится 3 дня и выдаётся один раз на аккаунт Telegram и на компьютер.</li><li>Нельзя передавать, продавать или публиковать лицензионный ключ, обходить проверку лицензии, а также распространять изменённые копии программы.</li></ul><h4>3. Оплата и возврат</h4><ul><li>PRO оплачивается звёздами Telegram (Telegram Stars) в боте @CoolPC_Pro_Store_bot; цена указана в боте.</li><li>В течение 14 дней после покупки можно вернуть звёзды через команду /paysupport, если ключ не подошёл или куплен по ошибке. После возврата право на PRO прекращается.</li><li>При замене материнской платы ID устройства меняется — для переноса лицензии обратитесь через /paysupport.</li></ul><h4>4. Какие изменения программа вносит в Windows</h4><p>Программа меняет настройки системы только по вашему действию или по включённой вами автоматической функции (Автопилот ОЗУ, Авто Game Boost):</p><ul><li>лимит частоты процессора в текущей схеме электропитания (профили «Ледяной», «Тихий», «Стандарт», «Турбо»);</li><li>DNS-серверы сетевых адаптеров (Fast DNS, нужны права администратора);</li><li>временная остановка служб SysMain, WSearch, WerSvc и wuauserv на время Game Boost (нужны права администратора);</li><li>отключение программ автозагрузки (их можно вернуть);</li><li>удаление временных файлов старше суток и кэша браузеров (Шредер, после подтверждения);</li><li>сжатие памяти процессов и, по вашей команде, завершение выбранного процесса — несохранённые данные в нём будут потеряны.</li></ul><p>Исходные значения сохраняются. Вернуть их можно кнопкой «Отменить все изменения системы» в параметрах программы; при удалении программы они возвращаются автоматически. Перед изменениями рекомендуется создать точку восстановления Windows.</p><h4>5. Ограничение ответственности</h4><p>Программа предоставляется «как есть». Правообладатель не гарантирует, что она подойдёт для ваших целей и будет работать без ошибок на любом компьютере. В пределах, допустимых законом, Правообладатель не отвечает за потерю данных, сбои системы, упущенную выгоду и иной косвенный ущерб; ответственность Правообладателя ограничена суммой, уплаченной вами за лицензию PRO.</p><h4>6. Обновления</h4><p>Раз в сутки программа проверяет наличие новой версии. Устанавливаются только обновления, подписанные Правообладателем; перед установкой проверяются подпись и контрольная сумма файла.</p><h4>7. Конфиденциальность: что хранится на компьютере</h4><p>В папке %LOCALAPPDATA%\CoolPC_Data хранятся: локальный профиль (имя, необязательный email и хэш пароля PBKDF2 — сам пароль не сохраняется), лицензионный ключ, настройки, исходные значения изменённых параметров Windows и журнал работы coolpc.log. Эти данные никуда не отправляются.</p><h4>8. Конфиденциальность: что передаётся в сеть</h4><ul><li>Проверка обновлений — запрос к raw.githubusercontent.com (GitHub получает ваш IP-адрес).</li><li>Проверка пинга — запросы к 8.8.8.8 и тестовым серверам облачных провайдеров (Amazon Web Services, Yandex Cloud); им известен только ваш IP-адрес.</li><li>Покупка и пробный период — открывается бот @CoolPC_Pro_Store_bot, ему передаётся ID устройства. Бот хранит ваш Telegram ID, ID устройства, выданные ключи и идентификатор платежа Telegram. Номер телефона и платёжные данные бот не получает.</li><li>Программа не собирает телеметрию и не показывает стороннюю рекламу. Диагностический отчёт создаётся только по вашей кнопке, сохраняется на рабочий стол и не содержит имени и почты.</li></ul><h4>9. Удаление данных</h4><p>Удалите программу через «Параметры → Приложения» и выберите удаление данных — папка CoolPC_Data будет удалена. Чтобы удалить ваши данные в боте, напишите в /paysupport.</p><h4>10. Прочее</h4><p>Соглашение действует до удаления программы или до его прекращения из-за нарушения условий. Применимое право: [страна]. Связь с Правообладателем: @CoolPC_Pro_Store_bot, команда /paysupport.</p></div>
+    <div id="legalEn" class="legal-box" data-notr="1" style="display:none;"><h3>Cool PC Pro License Agreement and Privacy Policy</h3><p>Draft of 26 Nov 2026. Replace the fields in square brackets and have the text reviewed by a lawyer before publishing.</p><h4>1. General</h4><p>This agreement is made between the owner of Cool PC Pro ([owner name], the "Owner") and you (the "User"). By installing or using the program you accept this agreement. If you do not agree, do not install the program and remove it.</p><p>If you are under 14, use the program and make purchases only with the consent of a parent or legal guardian.</p><h4>2. License</h4><ul><li>The program is provided under a simple (non-exclusive), non-transferable license.</li><li>The FREE version is free of charge with no time limit.</li><li>The PRO license is perpetual and valid on one computer — the one whose device ID was given at purchase.</li><li>The PRO trial lasts 3 days and is issued once per Telegram account and per computer.</li><li>You may not transfer, sell or publish the license key, bypass the license check, or distribute modified copies of the program.</li></ul><h4>3. Payment and refunds</h4><ul><li>PRO is paid with Telegram Stars in the @CoolPC_Pro_Store_bot bot; the price is shown in the bot.</li><li>Within 14 days of purchase you can get the Stars back via the /paysupport command if the key did not work or was bought by mistake. After a refund the PRO right ends.</li><li>Replacing the motherboard changes the device ID — contact /paysupport to move the license.</li></ul><h4>4. What the program changes in Windows</h4><p>The program changes system settings only on your action or through an automatic feature you turned on (RAM Autopilot, Auto Game Boost):</p><ul><li>the processor frequency limit in the current power plan (Ice, Quiet, Standard and Turbo profiles);</li><li>the DNS servers of network adapters (Fast DNS, requires administrator rights);</li><li>temporarily stopping the SysMain, WSearch, WerSvc and wuauserv services during Game Boost (requires administrator rights);</li><li>disabling startup programs (they can be restored);</li><li>deleting temporary files older than one day and browser caches (Shredder, after confirmation);</li><li>trimming process memory and, on your command, closing a selected process — its unsaved data will be lost.</li></ul><p>The original values are saved. You can restore them with "Undo all system changes" in the program settings; uninstalling the program restores them automatically. Creating a Windows restore point before making changes is recommended.</p><h4>5. Limitation of liability</h4><p>The program is provided "as is". The Owner does not guarantee that it fits your purpose or works without errors on every computer. To the extent permitted by law, the Owner is not liable for data loss, system failures, lost profits or other indirect damage; the Owner's liability is limited to the amount you paid for the PRO license.</p><h4>6. Updates</h4><p>Once a day the program checks for a new version. Only updates signed by the Owner are installed; the signature and the file checksum are verified before installation.</p><h4>7. Privacy: what is stored on the computer</h4><p>The %LOCALAPPDATA%\CoolPC_Data folder stores: the local profile (name, optional email and a PBKDF2 password hash — the password itself is not stored), the license key, settings, the original values of changed Windows settings and the coolpc.log activity log. This data is not sent anywhere.</p><h4>8. Privacy: what is sent over the network</h4><ul><li>Update check — a request to raw.githubusercontent.com (GitHub receives your IP address).</li><li>Ping test — requests to 8.8.8.8 and test servers of cloud providers (Amazon Web Services, Yandex Cloud); they only see your IP address.</li><li>Purchase and trial — the @CoolPC_Pro_Store_bot bot opens and receives your device ID. The bot stores your Telegram ID, device ID, issued keys and the Telegram payment ID. The bot does not receive your phone number or payment card details.</li><li>The program collects no telemetry and shows no third-party ads. The diagnostic report is created only when you press the button, is saved to the desktop and contains no name or email.</li></ul><h4>9. Deleting data</h4><p>Uninstall the program in "Settings → Apps" and choose to delete data — the CoolPC_Data folder will be removed. To delete your data in the bot, write to /paysupport.</p><h4>10. Other</h4><p>The agreement is valid until the program is removed or terminated for breach of its terms. Governing law: [country]. Contact the Owner: @CoolPC_Pro_Store_bot, /paysupport command.</p></div>
+    <div class="m-actions" style="margin-top:14px;"><div style="display:table-cell;padding-right:8px;"><button id="btnLegalAccept" class="primary-btn btn-h42" onclick="acceptLegal()">Принимаю</button></div><div style="display:table-cell;padding-left:8px;"><button class="clean-btn btn-h42" style="width:100%;" onclick="hideModal('legalModal')">Закрыть</button></div></div>
   </div>
 </div>
 
