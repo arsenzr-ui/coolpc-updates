@@ -136,7 +136,53 @@ button, input { font-family: inherit; }
 .hint-box { font-size: 11.5px; color: #34d399; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 8px; padding: 7px; margin-bottom: 10px; }
 .soft-box { background: #070b14; border: 1px solid #1e293b; border-radius: 16px; color: #cbd5e1; }
 .icon-badge { width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; font-size: 21px; font-weight: 800; line-height: 54px; margin: 0 auto 12px auto; text-align: center; }
-.pro-showcase { background: linear-gradient(155deg, #111827, #090d16); border: 2px solid #facc15; border-radius: 24px; padding: 30px; text-align: left; color: #f8fafc; }
+/* Окно PRO: яркая витрина вместо таблицы FREE/PRO */
+.pro-card { width: 640px; max-width: calc(100% - 32px); max-height: calc(100% - 32px); overflow-y: auto; background: #0b101c; border: 1.5px solid rgba(250, 204, 21, 0.55); border-radius: 26px; text-align: left; color: #f8fafc; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+.pro-hero { position: relative; padding: 28px 30px 22px 30px; text-align: center; background: linear-gradient(135deg, #3b2a05 0%, #1c1404 45%, #0b101c 100%); border-bottom: 1px solid rgba(250, 204, 21, 0.25); }
+.pro-x { position: absolute; top: 14px; right: 18px; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; cursor: pointer; color: #cbd5e1; background: rgba(255, 255, 255, 0.06); }
+.pro-x:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.pro-crown { width: 58px; height: 58px; line-height: 58px; margin: 0 auto 10px auto; border-radius: 18px; font-size: 28px; background: linear-gradient(135deg, #facc15, #f59e0b); box-shadow: 0 10px 30px rgba(250, 204, 21, 0.35); }
+.pro-h1 { font-size: 26px; font-weight: 800; color: #ffffff; }
+.pro-tag { font-size: 13px; font-weight: 800; color: #1c1404; background: linear-gradient(135deg, #facc15, #f59e0b); padding: 3px 10px; border-radius: 8px; vertical-align: middle; }
+.pro-sub { font-size: 13.5px; color: #fde68a; margin-top: 6px; }
+.pro-feat-chip { display: inline-block; margin-top: 12px; font-size: 11.5px; color: #cbd5e1; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); padding: 4px 12px; border-radius: 20px; }
+.pro-feat-chip strong { color: #facc15; }
+.pro-body { padding: 18px 26px 22px 26px; }
+.pro-grid { display: table; width: calc(100% + 16px); table-layout: fixed; border-collapse: separate; border-spacing: 8px; margin: -8px -8px 4px -8px; }
+.pro-row { display: table-row; }
+.pro-f { display: table-cell; vertical-align: top; background: #0f1628; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 11px 12px; }
+.pro-f > div { overflow: hidden; }
+.pro-ic { float: left; width: 32px; height: 32px; line-height: 32px; text-align: center; font-size: 16px; border-radius: 10px; background: rgba(250, 204, 21, 0.12); margin-right: 10px; }
+.pro-ft { font-size: 13px; font-weight: 700; color: #f8fafc; }
+.pro-fd { font-size: 11.5px; color: #94a3b8; line-height: 1.4; margin-top: 2px; }
+.pro-price-box { display: table; width: 100%; margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(250, 204, 21, 0.03)); border: 1px solid rgba(250, 204, 21, 0.4); }
+.pro-price-l, .pro-price-r { display: table-cell; vertical-align: middle; }
+.pro-price-r { width: 270px; text-align: center; }
+.pro-price { font-size: 30px; font-weight: 800; color: #facc15; }
+.pro-once { font-size: 13px; font-weight: 600; color: #fde68a; }
+.pro-price-d { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+.btn-gold { width: 100%; height: 44px; border: 0; border-radius: 12px; cursor: pointer; font-size: 14.5px; font-weight: 800; color: #1c1404; background: linear-gradient(135deg, #facc15, #f59e0b); box-shadow: 0 8px 22px rgba(250, 204, 21, 0.3); }
+.btn-gold:hover { background: linear-gradient(135deg, #fde047, #fbbf24); }
+.pro-alt { font-size: 11.5px; margin-top: 7px; white-space: nowrap; }
+.pro-steps { margin-top: 14px; font-size: 12px; color: #94a3b8; text-align: center; }
+.pro-steps b { display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: rgba(250, 204, 21, 0.18); color: #facc15; font-size: 11px; margin-right: 4px; }
+.pro-arrow { color: #475569; margin: 0 10px; }
+.pro-foot { font-size: 11.5px; margin-top: 6px; }
+.pro-foot .link { margin-left: 8px; }
+.pro-safe { float: right; color: #64748b; }
+body.theme-light .pro-card { background: #ffffff; color: #0f172a; box-shadow: 0 30px 70px rgba(15, 23, 42, 0.2); }
+body.theme-light .pro-hero { background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 60%, #ffffff 100%); border-bottom-color: #fde68a; }
+body.theme-light .pro-h1 { color: #0f172a; }
+body.theme-light .pro-sub { color: #92400e; }
+body.theme-light .pro-feat-chip { color: #334155; background: #ffffff; border-color: #fde68a; }
+body.theme-light .pro-feat-chip strong { color: #b45309; }
+body.theme-light .pro-x { color: #475569; background: rgba(15, 23, 42, 0.06); }
+body.theme-light .pro-f { background: #f8fafc; border-color: #e2e8f0; }
+body.theme-light .pro-ft { color: #0f172a; }
+body.theme-light .pro-fd, body.theme-light .pro-steps { color: #475569; }
+body.theme-light .pro-price { color: #b45309; }
+body.theme-light .pro-once, body.theme-light .pro-price-d { color: #92400e; }
+body.theme-light .pro-price-box { background: #fffbeb; border-color: #fcd34d; }.pro-showcase { background: linear-gradient(155deg, #111827, #090d16); border: 2px solid #facc15; border-radius: 24px; padding: 30px; text-align: left; color: #f8fafc; }
 .pm-free { background: #070a11; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; vertical-align: top; display: table-cell; }
 .pm-pro { background: rgba(250, 204, 21, 0.06); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 14px; padding: 14px; vertical-align: top; display: table-cell; }
 .btn-buy { width: 100%; height: 38px; background: linear-gradient(135deg, #0284c7, #38bdf8); border: none; color: #fff; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
@@ -264,6 +310,9 @@ input::-ms-reveal, input::-ms-clear { display: none; }
 .legal-box { max-height: 52vh; overflow-y: auto; font-size: 12.5px; line-height: 1.6; color: #cbd5e1; text-align: left; padding-right: 8px; }
 .legal-box h3 { font-size: 15px; margin: 0 0 8px 0; color: #f8fafc; }
 .legal-box h4 { font-size: 13px; margin: 14px 0 6px 0; color: #38bdf8; }
+#legalModal { z-index: 1080; }   /* поверх экрана входа (z-index 1000) */
+body.theme-light .legal-box h4 { color: #0284c7; }
+body.theme-light .pro-steps b { color: #b45309; background: #fef3c7; }
 .legal-box p { margin: 0 0 8px 0; }
 .legal-box ul { margin: 0 0 8px 0; padding-left: 20px; }
 body.theme-light .legal-box { color: #334155; }
@@ -535,7 +584,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.3.0";
+var APP_VERSION = "7.4.0";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -2387,7 +2436,7 @@ var S9_KEYS = [
   "Что умеет программа", "Профили процессора", "Ограничение частоты ЦП для тишины и меньшего нагрева или полная мощность для игр", "Очистка памяти и диска",
   "Сжатие памяти процессов, кэш браузеров и временные файлы с предпросмотром", "Профиль «Турбо» и пауза фоновых служб Windows на время игры", "Сеть",
   "Fast DNS, проверка пинга и сетевой радар процессов", "Автозагрузка и аудит", "Управление автозагрузкой с возможностью вернуть всё назад", "Фокус-режим",
-  "Помодоро-таймер 25 минут и сворачивание отвлекающих сайтов", "Что нового в версии 7.3", "Интерфейс больше не подлагивает: показатели собираются в фоне",
+  "Помодоро-таймер 25 минут и сворачивание отвлекающих сайтов", "Что нового в версии 7.4", "Интерфейс больше не подлагивает: показатели собираются в фоне",
   "Новое окно профиля: смена пароля, настройки и обновления в отдельных вкладках", "Честный локальный профиль и проверка лицензии прямо в программе",
   "Кнопка «Отменить все изменения системы» и полноценное удаление программы", "ВЕРСИЯ", "ЛИЦЕНЗИЯ", "ДАННЫЕ", "Поддержка"
 ];
@@ -2459,6 +2508,51 @@ var S9_VALUES = {
     "Pulsante «Annulla tutte le modifiche al sistema» e una disinstallazione completa", "VERSIONE", "LICENZA", "DATI", "Assistenza"]
 };
 mergeI18n(mergeKeyed(S9_KEYS, S9_VALUES));
+// Витрина PRO (по порядку S10_KEYS)
+var S10_KEYS = [
+  "Тихий, быстрый и чистый компьютер — без лишних усилий", "Вы открыли:", "Автопилот ОЗУ", "Сам освобождает память, когда её становится мало", "«Ледяной» и «Турбо»",
+  "Тишина и прохлада или максимальная частота", "Авто Game Boost", "Включается сам, когда вы запускаете игру", "Браузер-Шредер", "Кэш Chrome, Edge, Яндекс и Firefox с предпросмотром",
+  "Ночной сценарий", "Минимум шума и тепла одной кнопкой", "Без рекламы", "Баннер PRO внизу окна исчезнет", "навсегда",
+  "Один платёж, без подписки • 1 компьютер • работает офлайн", "💳 Оплатить картой", "или звёздами Telegram", "Оплатите", "Бот пришлёт ключ", "Вставьте ключ ниже",
+  "🔒 Оплата на защищённой странице ЮKassa"
+];
+var S10_VALUES = {
+  en: ["A quiet, fast and clean computer — with no extra effort", "You opened:", "RAM Autopilot", "Frees memory by itself when it runs low", "Ice and Turbo",
+    "Silence and cool temperatures, or maximum frequency", "Auto Game Boost", "Turns on by itself when you launch a game", "Browser Shredder", "Chrome, Edge, Yandex and Firefox cache with a preview",
+    "Night scenario", "Minimum noise and heat in one click", "No ads", "The PRO banner at the bottom disappears", "forever",
+    "One payment, no subscription • 1 computer • works offline", "💳 Pay by card", "or with Telegram Stars", "Pay", "The bot sends a key", "Paste the key below",
+    "🔒 Payment on a secure YooKassa page"],
+  fr: ["Un ordinateur silencieux, rapide et propre — sans effort", "Vous avez ouvert :", "Autopilote RAM", "Libère la mémoire tout seul quand elle manque", "Glace et Turbo",
+    "Silence et fraîcheur, ou fréquence maximale", "Game Boost auto", "S'active tout seul au lancement d'un jeu", "Broyeur de navigateur", "Cache de Chrome, Edge, Yandex et Firefox avec aperçu",
+    "Scénario nuit", "Un minimum de bruit et de chaleur en un clic", "Sans publicité", "La bannière PRO en bas disparaît", "à vie",
+    "Un seul paiement, sans abonnement • 1 ordinateur • fonctionne hors ligne", "💳 Payer par carte", "ou avec des étoiles Telegram", "Payez", "Le bot envoie une clé", "Collez la clé ci-dessous",
+    "🔒 Paiement sur une page sécurisée YooKassa"],
+  de: ["Ein leiser, schneller und sauberer Computer — ganz ohne Aufwand", "Sie haben geöffnet:", "RAM-Autopilot", "Gibt selbst Speicher frei, wenn er knapp wird", "Eis und Turbo",
+    "Ruhe und Kühle oder maximale Frequenz", "Auto-Game-Boost", "Schaltet sich beim Spielstart von selbst ein", "Browser-Shredder", "Cache von Chrome, Edge, Yandex und Firefox mit Vorschau",
+    "Nachtszenario", "Minimum an Lärm und Wärme mit einem Klick", "Ohne Werbung", "Das PRO-Banner unten verschwindet", "für immer",
+    "Eine Zahlung, kein Abo • 1 Computer • funktioniert offline", "💳 Mit Karte bezahlen", "oder mit Telegram-Sternen", "Bezahlen", "Der Bot sendet einen Schlüssel", "Schlüssel unten einfügen",
+    "🔒 Zahlung auf einer sicheren YooKassa-Seite"],
+  es: ["Un ordenador silencioso, rápido y limpio, sin esfuerzo", "Has abierto:", "Autopiloto de RAM", "Libera memoria por sí solo cuando escasea", "Hielo y Turbo",
+    "Silencio y frescor, o frecuencia máxima", "Game Boost automático", "Se activa solo al iniciar un juego", "Limpiador de navegador", "Caché de Chrome, Edge, Yandex y Firefox con vista previa",
+    "Escenario nocturno", "Mínimo ruido y calor con un clic", "Sin anuncios", "Desaparece el banner PRO de abajo", "para siempre",
+    "Un solo pago, sin suscripción • 1 equipo • funciona sin conexión", "💳 Pagar con tarjeta", "o con estrellas de Telegram", "Paga", "El bot envía una clave", "Pega la clave abajo",
+    "🔒 Pago en una página segura de YooKassa"],
+  it: ["Un computer silenzioso, veloce e pulito, senza fatica", "Hai aperto:", "Pilota RAM", "Libera la memoria da solo quando scarseggia", "Ghiaccio e Turbo",
+    "Silenzio e fresco, o frequenza massima", "Game Boost automatico", "Si attiva da solo quando avvii un gioco", "Pulizia browser", "Cache di Chrome, Edge, Yandex e Firefox con anteprima",
+    "Scenario notte", "Minimo rumore e calore con un clic", "Senza pubblicità", "Il banner PRO in basso scompare", "per sempre",
+    "Un solo pagamento, senza abbonamento • 1 computer • funziona offline", "💳 Paga con carta", "o con le stelle di Telegram", "Paga", "Il bot invia una chiave", "Incolla la chiave qui sotto",
+    "🔒 Pagamento su una pagina sicura di YooKassa"]
+};
+mergeI18n(mergeKeyed(S10_KEYS, S10_VALUES));
+var S11_KEYS = ["{0} ГГц", "{0} МБ", "Открыт бот: оплата картой"];
+var S11_VALUES = {
+  en: ["{0} GHz", "{0} MB", "Bot opened: card payment"],
+  fr: ["{0} GHz", "{0} Mo", "Bot ouvert : paiement par carte"],
+  de: ["{0} GHz", "{0} MB", "Bot geöffnet: Kartenzahlung"],
+  es: ["{0} GHz", "{0} MB", "Bot abierto: pago con tarjeta"],
+  it: ["{0} GHz", "{0} MB", "Bot aperto: pagamento con carta"]
+};
+mergeI18n(mergeKeyed(S11_KEYS, S11_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -2498,7 +2592,7 @@ function normalizeConfig(c) {
   if (!c.prefs || typeof c.prefs !== "object") c.prefs = d.prefs;
   for (var k in d.prefs) if (d.prefs.hasOwnProperty(k) && c.prefs[k] === undefined) c.prefs[k] = d.prefs[k];
   if (!c.accounts || typeof c.accounts !== "object") c.accounts = {};
-  if (typeof c.session !== "string" || !c.accounts[c.session]) c.session = "";
+  if (typeof c.session !== "string" || !Object.prototype.hasOwnProperty.call(c.accounts, c.session)) c.session = "";
   c.version = CONFIG_VERSION;
   return c;
 }
@@ -2540,7 +2634,9 @@ function accKey(login) {
 function newAccount(name, login, passHash, provider) {
   return { name: name, login: login, pass: passHash || "", provider: provider || "email", avatar: "", key: "", plan: "FREE", created: new Date().getTime(), lastLogin: 0 };
 }
-function curAcc() { return (CFG && CFG.session && CFG.accounts[CFG.session]) ? CFG.accounts[CFG.session] : null; }
+// Только собственные ключи: логин «constructor» или «toString» не должен находить свойства Object.prototype
+function hasAcc(k, c) { c = c || CFG; return !!c && !!c.accounts && Object.prototype.hasOwnProperty.call(c.accounts, k); }
+function curAcc() { return (CFG && CFG.session && hasAcc(CFG.session)) ? CFG.accounts[CFG.session] : null; }
 function accIsPro(acc) { return !!acc && acc.plan === "PRO" && isValidKey(acc.key); }
 function isEmail(m) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m); }
 
@@ -2548,7 +2644,7 @@ function isEmail(m) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m); }
 function readLegacy(name, unicode) { return readFile(getLegacyDir() + "\\" + name, unicode); }
 function upsertLegacyAccount(c, name, login, passHash) {
   var k = accKey(login);
-  if (!c.accounts[k]) c.accounts[k] = newAccount(name || login, login, passHash, login.indexOf("@") === -1 ? "telegram" : "email");
+  if (!hasAcc(k, c)) c.accounts[k] = newAccount(name || login, login, passHash, login.indexOf("@") === -1 ? "telegram" : "email");
   else if (passHash && !c.accounts[k].pass) c.accounts[k].pass = passHash;
   return c.accounts[k];
 }
@@ -2851,16 +2947,17 @@ function junkHwId(s) {
 }
 function getDeviceId() {
   if (deviceIdCache) return deviceIdCache;
-  var uuid = "", serial = "", src;
-  try { var a = new Enumerator(getWmi().ExecQuery("SELECT UUID FROM Win32_ComputerSystemProduct")); if (!a.atEnd()) uuid = String(a.item().UUID || ""); } catch (e) {}
-  try { var b = new Enumerator(getWmi().ExecQuery("SELECT SerialNumber FROM Win32_BIOS")); if (!b.atEnd()) serial = String(b.item().SerialNumber || ""); } catch (e2) {}
+  var uuid = "", serial = "", src, wmiOk = false;
+  try { var a = new Enumerator(getWmi().ExecQuery("SELECT UUID FROM Win32_ComputerSystemProduct")); if (!a.atEnd()) uuid = String(a.item().UUID || ""); wmiOk = true; } catch (e) {}
+  try { var b = new Enumerator(getWmi().ExecQuery("SELECT SerialNumber FROM Win32_BIOS")); if (!b.atEnd()) serial = String(b.item().SerialNumber || ""); wmiOk = true; } catch (e2) {}
   src = "CPID2|" + (junkHwId(uuid) ? "" : uuid) + "|" + (junkHwId(serial) ? "" : serial);
   if (junkHwId(uuid) && junkHwId(serial)) {
     try { src += "|" + String(shellObj().RegRead("HKLM\\SOFTWARE\\Microsoft\\Cryptography\\MachineGuid")); } catch (e3) {}
   }
   var hex = ("00000000" + fnv32(src.toUpperCase(), 0x811c9dc5).toString(16).toUpperCase()).slice(-8);
-  deviceIdCache = "WIN-PC-" + hex.substr(0, 4) + "-" + hex.substr(4, 4);
-  return deviceIdCache;
+  var id = "WIN-PC-" + hex.substr(0, 4) + "-" + hex.substr(4, 4);
+  if (wmiOk) deviceIdCache = id;   // WMI ещё не готов (автозапуск) — не запоминаем временный ID
+  return id;
 }
 function parseLicense(k) {
   var p = trim(k).split(":");
@@ -2909,7 +3006,9 @@ function checkLicenseExpiry() {
 }
 function fmtDate(sec) { var d = new Date(sec * 1000); return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear(); }
 function botLink(action) { return STORE_BOT_URL + "?start=" + action + "_" + getDeviceId(); }
+var PRICE_RUB_LABEL = "299 ₽";   // должна совпадать с COOLPC_PRICE_RUB в боте
 function buyPro() { openUrl(botLink("buy")); addLog("Открыт бот: покупка PRO"); }
+function buyProCard() { openUrl(botLink("card")); addLog("Открыт бот: оплата картой"); }
 function getTrial() { openUrl(botLink("trial")); addLog("Открыт бот: пробный период"); }
 function copyDeviceId() {
   try { window.clipboardData.setData("Text", getDeviceId()); setStatus("ID устройства скопирован"); } catch (e) {}
@@ -2944,6 +3043,7 @@ function finishAuth(key, logMsg) {
   resetAuthForms();
   applyUserUI();
   addLog(logMsg);
+  setTimeout(function () { updateStats(); updateHeavy(); }, 50);   // пока был экран входа, показатели не обновлялись
 }
 function applyUserUI() {
   var acc = curAcc();
@@ -3098,7 +3198,7 @@ function updateStrength() {
 // Профиль ищется по почте/ключу или по имени профиля
 function findAccount(login) {
   var k = accKey(login);
-  if (CFG.accounts[k]) return k;
+  if (hasAcc(k)) return k;
   var ln = trim(login).toLowerCase();
   for (var id in CFG.accounts) if (CFG.accounts.hasOwnProperty(id) && String(CFG.accounts[id].name).toLowerCase() === ln) return id;
   return "";
@@ -3126,7 +3226,8 @@ function doRegister() {
   if (n.length < 2) ok = fieldErr("rgName", "Введите имя (минимум 2 символа)") && ok;
   if (m && !isEmail(m)) ok = fieldErr("rgMail", "Введите корректный Email или оставьте поле пустым") && ok;
   var k = accKey(m || n);
-  if (ok && (CFG.accounts[k] || findAccount(n))) ok = fieldErr(m ? "rgMail" : "rgName", "Такой профиль уже есть — войдите") && ok;
+  if (ok && hasAcc(k)) ok = fieldErr(m ? "rgMail" : "rgName", "Такой профиль уже есть — войдите") && ok;
+  else if (ok && findAccount(n)) ok = fieldErr("rgName", "Такой профиль уже есть — войдите") && ok;
   if (passWeak(pw)) ok = fieldErr("rgPass", "Пароль: минимум 8 символов и хотя бы 1 цифра") && ok;
   if (pw2 !== pw) ok = fieldErr("rgPass2", "Пароли не совпадают") && ok;
   if (!byId("rgTos").checked) { setMsg("rgMsg", "Примите условия лицензионного соглашения"); ok = false; }
@@ -3157,9 +3258,11 @@ function pickAuthLang(code) { byId("authLangMenu").style.display = "none"; chang
 /* ---------------------------------------------------------------------
    10b. Account Hub: открытие, вкладки, лицензия, имя, аватар, автозапуск
    --------------------------------------------------------------------- */
+var hubHideT = null;
 function openProfileHub() {
   var p = byId("profilePopover"), hb = byId("hubMainBox");
-  if (isShown("profilePopover")) { closeProfileHub(); return; }
+  if (hubHideT) { clearTimeout(hubHideT); hubHideT = null; }
+  if (isShown("profilePopover") && hb.className.indexOf("hub-open") !== -1) { closeProfileHub(); return; }
   byId("langDdMenu").style.display = "none";
   hb.className = "hub-box";
   p.style.display = "flex";
@@ -3169,7 +3272,8 @@ function closeProfileHub(instant) {
   var p = byId("profilePopover"), hb = byId("hubMainBox");
   hb.className = "hub-box";
   if (instant) { p.style.display = "none"; return; }
-  setTimeout(function () { p.style.display = "none"; }, 200);
+  if (hubHideT) clearTimeout(hubHideT);
+  hubHideT = setTimeout(function () { hubHideT = null; p.style.display = "none"; }, 200);
 }
 function hubBackdropClick(e) { var t = e ? (e.target || e.srcElement) : null; if (t && t.id === "profilePopover") closeProfileHub(); }
 function switchHubTab(n) {
@@ -3314,23 +3418,22 @@ function exportReport() {
   } catch (e) { setStatus("Не удалось сохранить отчёт"); }
 }
 // Перезапуск с правами администратора (нужны для Fast DNS, остановки служб в Game Boost и бенчмарка диска)
+var relaunching = false;
 function relaunchAsAdmin() {
   if (isAdmin()) { setStatus("Cool PC Pro уже работает с правами администратора"); return; }
+  if (relaunching) return;
   try {
     writeFile(relaunchFlagPath(), String(new Date().getTime()), false);
     new ActiveXObject("Shell.Application").ShellExecute(shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe"), "\"" + getAppPath() + "\"", "", "runas", 1);
   } catch (e) { setStatus("Не удалось перезапустить с правами администратора"); return; }
+  relaunching = true;
   setStatus("Подтвердите запуск от имени администратора в окне Windows...");
-  // Закрываемся, только когда новое окно действительно запустилось (если UAC отменён — остаёмся)
+  // Новое окно при запуске удаляет relaunch.flag — это и есть сигнал закрыться (WMI не видит
+  // командную строку процесса администратора). Если UAC отменён, флаг остаётся — окно не закрывается.
   var tries = 0, w = setInterval(function () {
     tries++;
-    var n = 0;
-    try {
-      var en = new Enumerator(getWmi().ExecQuery("SELECT CommandLine FROM Win32_Process WHERE Name='mshta.exe'"));
-      for (; !en.atEnd(); en.moveNext()) if (String(en.item().CommandLine || "").toLowerCase().indexOf(getAppPath().toLowerCase()) !== -1) n++;
-    } catch (e2) {}
-    if (n > 1) { clearInterval(w); if (hardcoreBoostOn) disableGameBoost(false); saveConfig(); window.close(); }
-    else if (tries > 60) { clearInterval(w); deleteFile(relaunchFlagPath()); setStatus("Запуск от имени администратора отменён"); }
+    if (!fsoObj().FileExists(relaunchFlagPath())) { clearInterval(w); if (hardcoreBoostOn) disableGameBoost(false); saveConfig(); releaseInstanceLock(); window.close(); }
+    else if (tries > 90) { clearInterval(w); relaunching = false; deleteFile(relaunchFlagPath()); setStatus("Запуск от имени администратора отменён"); }
   }, 1000);
 }
 // Отмена всех изменений: профиль ЦП, Game Boost, Fast DNS, отключённая автозагрузка
@@ -3398,6 +3501,7 @@ function addFreed(mb) { freedTotal = Math.round((freedTotal + mb) * 10) / 10; se
 var SAMPLER_PS = "param([string]$Out, [string]$Games)\r\n" +
   "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
   "$parent = (Get-CimInstance Win32_Process -Filter \"ProcessId=$PID\").ParentProcessId\r\n" +
+  "try { $pp = [Diagnostics.Process]::GetProcessById([int]$parent) } catch { exit }\r\n" +   // без родителя — сразу выходим
   "$g = @($Games.ToLower().Split(',') | Where-Object { $_ })\r\n" +
   "$skip = @('idle','system','registry','memory compression','secure system')\r\n" +
   "$cpu = New-Object Diagnostics.PerformanceCounter('Processor', '% Processor Time', '_Total'); [void]$cpu.NextValue()\r\n" +
@@ -3407,13 +3511,13 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games)\r\n" +
   "$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\r\n" +
   "$heavy = $null; $tick = 0; Start-Sleep -Milliseconds 900\r\n" +
   "while ($true) {\r\n" +
-  "  if (-not (Get-Process -Id $parent -ErrorAction SilentlyContinue)) { break }\r\n" +
+  "  $pp.Refresh(); if ($pp.HasExited) { break }\r\n" +
   "  $procs = Get-Process; $game = ''\r\n" +
   "  foreach ($p in $procs) { if ($g -contains $p.ProcessName.ToLower()) { $game = $p.ProcessName + '.exe'; break } }\r\n" +
   "  if ($tick % 7 -eq 0) {\r\n" +
   "    $bat = $null; $b = Get-CimInstance Win32_Battery -Property EstimatedChargeRemaining | Select-Object -First 1; if ($b) { $bat = [int]$b.EstimatedChargeRemaining }\r\n" +
   "    $d = New-Object IO.DriveInfo 'C'\r\n" +
-  "    $top = @($procs | Where-Object { $_.WorkingSet64 -gt 30MB -and $skip -notcontains $_.ProcessName.ToLower() } | Sort-Object WorkingSet64 -Descending | Select-Object -First 15 | ForEach-Object { @{ n = $_.ProcessName + '.exe'; p = $_.Id; m = [int]($_.WorkingSet64 / 1MB) } })\r\n" +
+  "    $top = @($procs | Where-Object { $_.WorkingSet64 -gt 30MB -and $skip -notcontains $_.ProcessName.ToLower() } | Sort-Object WorkingSet64 -Descending | Select-Object -First 40 | ForEach-Object { @{ n = $_.ProcessName + '.exe'; p = $_.Id; m = [int]($_.WorkingSet64 / 1MB) } })\r\n" +
   "    $heavy = @{ bat = $bat; dfree = [long]$d.AvailableFreeSpace; dsize = [long]$d.TotalSize; procs = $top }\r\n" +
   "  }\r\n" +
   "  $pv = 0; if ($perf) { $pv = [int][math]::Round($perf.NextValue()) }\r\n" +
@@ -3422,7 +3526,7 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games)\r\n" +
   "  $tick++; Start-Sleep -Milliseconds 2000\r\n" +
   "}\r\n" +
   "Remove-Item -LiteralPath $Out -Force -ErrorAction SilentlyContinue\r\n";
-var statsFile = "", legacyTick = 0;
+var statsFile = "", legacyTick = 0, lastFreshAt = new Date().getTime(), lastSamplerStart = 0;
 function startSampler() {
   try {
     var dir = getConfigDir(), fso = fsoObj(), now = new Date().getTime();
@@ -3436,6 +3540,7 @@ function startSampler() {
     var p = writeTempScript("sampler.ps1", SAMPLER_PS);
     if (!p) return;
     statsFile = dir + "\\stats_" + now + ".json";
+    lastSamplerStart = now;
     shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Out \"" + statsFile + "\" -Games \"" + games.join(",") + "\"", 0, false);
   } catch (e) { statsFile = ""; }
 }
@@ -3446,8 +3551,11 @@ function freshStats() {
   if (!txt) return null;
   try {
     var o = JSON.parse(txt);
-    if (o && o.t && Math.abs(new Date().getTime() - o.t) < 9000) return o;
+    if (o && o.t && o.tot > 0 && typeof o.cpu === "number" && Math.abs(new Date().getTime() - o.t) < 9000) { lastFreshAt = new Date().getTime(); return o; }
   } catch (e) {}
+  // Фоновый процесс не отвечает 30 с — запускаем заново (не чаще раза в минуту)
+  var now = new Date().getTime();
+  if (statsFile && now - lastFreshAt > 30000 && now - lastSamplerStart > 60000) startSampler();
   return null;
 }
 function updateStats() {
@@ -3458,7 +3566,7 @@ function updateStats() {
       rawCpu = Number(s.cpu) || 0;
       if (s.tot) ramPct = Math.round((s.tot - s.free) / s.tot * 100);
       if (s.mhz && s.perf) ghz = (s.mhz * s.perf / 100000).toFixed(2);
-      else ghz = maxClockMHz ? (maxClockMHz / 1000).toFixed(2) : "--";
+      else ghz = s.mhz ? (s.mhz / 1000).toFixed(2) : "--";
     } else {
       // Запасной путь без фонового процесса: опрос раз в 6 с, без медленного счётчика частоты
       if (legacyTick++ % 3 !== 0) return;
@@ -3511,7 +3619,7 @@ function updateHeavy() {
       if (h.dsize) { freeGb = Math.round(h.dfree / 1073741824); tg = Math.round(h.dsize / 1073741824); }
       var hp = h.procs || [];
       if (!(hp instanceof Array)) hp = [hp];   // ConvertTo-Json сворачивает массив из одного элемента
-      for (i = 0; i < hp.length; i++) if (hp[i] && !isSysProc(hp[i].n)) list.push({ name: String(hp[i].n), pid: String(hp[i].p), mb: Number(hp[i].m) });
+      for (i = 0; i < hp.length; i++) if (hp[i] && !isSysProc(hp[i].n) && !killedPids[hp[i].p]) list.push({ name: String(hp[i].n), pid: String(hp[i].p), mb: Number(hp[i].m) });
     } else {
       var svc = getWmi();
       var bats = new Enumerator(svc.ExecQuery("SELECT EstimatedChargeRemaining FROM Win32_Battery"));
@@ -3535,7 +3643,7 @@ function updateHeavy() {
     var html = "";
     for (var k = 0; k < Math.min(5, list.length); k++) {
       var nm = list[k].name, isS = !!safeList[nm];
-      html += "<div class=\"proc-row\"><span class=\"proc-name\" data-notr=\"1\">" + escHtml(nm) + "</span><div>" + trTag("span", list[k].mb + " МБ", "class=\"proc-mem\"") +
+      html += "<div class=\"proc-row\"><span class=\"proc-name\" data-notr=\"1\">" + escHtml(nm) + "</span><div>" + "<span class=\"proc-mem\" data-ru=\"{0} МБ\" data-args=\"" + list[k].mb + "\">" + escHtml(TF("{0} МБ", [list[k].mb])) + "</span>" +
         "<button class=\"safe-btn" + (isS ? " safe-on" : "") + "\" onclick=\"toggleSafe(" + jsArg(nm) + ")\">S</button>" +
         (isS ? "" : "<button class=\"kill-x\" onclick=\"killProcess(" + jsArg(list[k].pid) + ", " + jsArg(nm) + ")\">✕</button>") + "</div></div>";
     }
@@ -3547,6 +3655,7 @@ function updateHeavy() {
     }
   } catch (e) {}
 }
+var killedPids = {};
 function toggleSafe(name) { safeList[name] = !safeList[name]; updateHeavy(); }
 // Закрытие процесса: только по PID и с подтверждением; системные процессы не трогаем
 function killProcess(pid, name) {
@@ -3559,6 +3668,7 @@ function killProcess(pid, name) {
     if (!en.atEnd() && String(en.item().Name).toLowerCase() === String(name).toLowerCase()) killed = (en.item().Terminate() === 0);
   } catch (e) {}
   if (!killed) { setStatusF("Процесс {0} уже закрыт или изменился — список обновлён", [name]); updateHeavy(); return; }
+  killedPids[pid] = true;   // данные фонового процесса обновятся только через ~15 с
   setTimeout(function () {
     var diff = Math.max(0, Math.round(getFreeRamMB() - b));
     addFreed(diff);
@@ -3683,7 +3793,10 @@ function restoreBoostAfterCrash() {
   var st = CFG && CFG.prefs.boostState;
   if (!st) return;
   CFG.prefs.boostState = null;
-  if (st.stopped && st.stopped.length && isAdmin()) startServices(st.stopped);
+  if (st.stopped && st.stopped.length) {
+    if (isAdmin()) startServices(st.stopped);
+    else CFG.prefs.boostState = { prev: "mBal", stopped: st.stopped };   // службы вернём при запуске с правами администратора
+  }
   var prev = CPU_MODE_PCT.hasOwnProperty(st.prev) ? st.prev : "mBal";
   if ((prev === "mHard" || prev === "mTurbo") && userPlan !== "PRO") prev = "mBal";
   setMode(CPU_MODE_PCT[prev], prev);
@@ -3698,6 +3811,7 @@ function enableGameBoost(gameName) {
   hardcoreBoostOn = true;
   var rb = getFreeRamMB(), admin = isAdmin();
   boostStopped = [];
+  saveBoostState();   // прежний профиль ЦП запоминается и без прав администратора
   if (admin) {
     boostStopped = runningServices(BOOST_SERVICES);   // останавливаем и потом запускаем только то, что работало
     saveBoostState();
@@ -3926,7 +4040,7 @@ function runTool(cmd) {
    пропускаются — удаление не выйдет за пределы этих папок. Вкладки, пароли и история не трогаются. */
 var SHRED_PS = "param([string]$Mode, [string]$Out)\r\n" +
   "$L = $env:LOCALAPPDATA; $cnt = 0; $bytes = 0; $fail = 0\r\n" +
-  "$targets = @(@(\"$L\\Temp\", 1))\r\n" +
+  "$targets = @(,@(\"$L\\Temp\", 1))\r\n" +   // запятая: иначе PowerShell «распрямит» массив и Temp не попадёт в список
   "foreach ($g in @(\"$L\\Google\\Chrome\\User Data\\*\", \"$L\\Microsoft\\Edge\\User Data\\*\", \"$L\\Yandex\\YandexBrowser\\User Data\\*\")) {\r\n" +
   "  foreach ($pr in @(Get-Item -Path $g -ErrorAction SilentlyContinue)) { foreach ($s in 'Cache\\Cache_Data','Code Cache','GPUCache') { $targets += ,@((Join-Path $pr.FullName $s), 0) } }\r\n" +
   "}\r\n" +
@@ -4410,7 +4524,7 @@ function validManifest(m) {
     /^[A-Za-z0-9:\/._~%?=&+\-]+$/.test(m.url) && m.url.indexOf("..") === -1;   // url не входит в подпись — только безопасные символы
 }
 function canSelfUpdate() { return UPDATE_ALLOW_ANY_PATH || getAppDir().toLowerCase().indexOf("\\coolpc_app") !== -1; }
-function openUpdateHub() { if (!isShown("profilePopover")) openProfileHub(); switchHubTab(3); }
+function openUpdateHub() { if (!isShown("profilePopover")) openProfileHub(); switchHubTab(4); }
 function showUpdateAvailable(ver) {
   byId("updPill").style.display = ver ? "" : "none";
   byId("updPillVer").innerText = ver ? "v" + ver : "";
@@ -4499,7 +4613,7 @@ function installUpdate() {
     "  if ($h -ne '" + String(m.sha256).toUpperCase() + "') { Set-Content -Path $out -Value 'ERR|hash' -Encoding ASCII; exit }\r\n" +
     "  $txt = (New-Object Text.UTF8Encoding($false)).GetString($bytes).TrimStart([char]0xFEFF)\r\n" +
     "  if (-not $txt.Contains('var APP_VERSION = \"" + m.version + "\"')) { Set-Content -Path $out -Value 'ERR|version' -Encoding ASCII; exit }\r\n" +
-    "  $txt = [regex]::Replace($txt, 'ICON=\"[^\"]*\"', 'ICON=\"" + psq(getAppDir() + "\\coolpc.ico") + "\"')\r\n" +
+    "  $txt = [regex]::Replace($txt, 'ICON=\"[^\"]*\"', 'ICON=\"" + psq((getAppDir() + "\\coolpc.ico").replace(/\$/g, "$$$$")) + "\"')\r\n" +
     "  [IO.File]::WriteAllText('" + psq(app + ".new") + "', $txt, (New-Object Text.UTF8Encoding($true)))\r\n" +
     "  [IO.File]::Replace('" + psq(app + ".new") + "', '" + psq(app) + "', '" + psq(app + ".bak") + "')\r\n" +   // атомарная замена с резервной копией
     "  Set-Content -Path $out -Value 'OK' -Encoding ASCII\r\n" +
@@ -4574,21 +4688,27 @@ function ensureFullWindow() {
 }
 // Один экземпляр: два окна держат разные копии config.json и затирают изменения друг друга
 function relaunchFlagPath() { return shellObj().ExpandEnvironmentStrings("%LOCALAPPDATA%\\CoolPC_Data\\relaunch.flag"); }
+/* «Пульс» экземпляра: каждое окно раз в 2 с пишет instance.lock (свой ID и время). Так второе окно
+   видит первое даже при разных правах (WMI не показывает командную строку процесса администратора). */
+var INSTANCE_ID = String(new Date().getTime()) + "-" + Math.floor(Math.random() * 1e9);
+function instanceLockPath() { return shellObj().ExpandEnvironmentStrings("%LOCALAPPDATA%\\CoolPC_Data\\instance.lock"); }
+function touchInstanceLock() { if (!/\\coolpc\.hta$/i.test(getAppPath())) return; try { writeFile(instanceLockPath(), INSTANCE_ID + "|" + new Date().getTime(), false); } catch (e) {} }
+function releaseInstanceLock() {
+  try { var c = String(readFile(instanceLockPath(), false) || ""); if (c.indexOf(INSTANCE_ID + "|") === 0) deleteFile(instanceLockPath()); } catch (e) {}
+}
 function otherInstanceRunning() {
   if (!/\\coolpc\.hta$/i.test(getAppPath())) return false;   // тестовые копии под другим именем не проверяем
   try {
     var flag = relaunchFlagPath(), fso = fsoObj();
-    if (fso.FileExists(flag)) {                            // перезапуск после обновления: старое окно ещё закрывается
+    if (fso.FileExists(flag)) {                            // перезапуск после обновления или с правами администратора
       var age = new Date().getTime() - Number(trim(readFile(flag, false) || "0"));
-      deleteFile(flag);
-      if (age >= 0 && age < 120000) return false;   // запас на окно UAC при перезапуске от администратора
+      deleteFile(flag);                                    // сигнал старому окну: можно закрываться
+      if (age >= 0 && age < 120000) return false;
     }
-    var en = new Enumerator(getWmi().ExecQuery("SELECT CommandLine FROM Win32_Process WHERE Name='mshta.exe'")), n = 0;
-    for (; !en.atEnd(); en.moveNext()) if (/\\coolpc\.hta/i.test(String(en.item().CommandLine || ""))) n++;
-    return n > 1;
+    var lk = trim(String(readFile(instanceLockPath(), false) || "")).split("|");
+    return lk.length === 2 && lk[0] !== INSTANCE_ID && new Date().getTime() - Number(lk[1]) < 8000;
   } catch (e) { return false; }
-}
-// Ярлык автозапуска от старой версии (другой путь, обычное окно) переводим на эту копию
+}// Ярлык автозапуска от старой версии (другой путь, обычное окно) переводим на эту копию
 function repairAutostart() {
   try {
     var lnk = startupLnkPath();
@@ -4604,7 +4724,7 @@ function repairAutostart() {
   } catch (e) {}
 }
 // При закрытии окна не оставлять службы Windows остановленными
-window.onbeforeunload = function () { try { if (hardcoreBoostOn) disableGameBoost(false); } catch (e) {} };
+window.onbeforeunload = function () { try { if (hardcoreBoostOn) disableGameBoost(false); } catch (e) {} releaseInstanceLock(); };
 window.onload = function () {
   if (otherInstanceRunning()) { window.alert(T("Cool PC Pro уже запущен — используйте открытое окно")); window.close(); return; }
   ensureFullWindow();
@@ -4633,6 +4753,7 @@ window.onload = function () {
   if (curAcc()) applyUserUI(); else showModal("authOverlay");
   setTimeout(restoreBoostAfterCrash, 1500);   // прошлый сеанс закрылся во время Game Boost
   startSampler();
+  touchInstanceLock(); setInterval(touchInstanceLock, 2000);
   updateStats();
   setTimeout(updateHeavy, 600);
   setInterval(updateStats, 2000);
@@ -4680,7 +4801,7 @@ window.onload = function () {
       <button id="btn" onclick="coolNow()"><span id="mOpt">ОПТИМИЗАЦИЯ</span><span id="btnText">Разгрузить ПК</span><span class="health-lbl"><span>Запас ресурсов</span> <span id="healthVal" data-notr="1">--%</span></span></button>
     </div>
     <!-- карточки без пробелов между ними, иначе inline-block переносит третью на новую строку -->
-    <div><div class="stat-card"><div class="stat-val" id="cpuVal" data-notr="1">--%</div><div class="stat-lbl">Процессор</div></div><div class="stat-card"><div class="stat-val" id="ramVal" data-notr="1">--%</div><div class="stat-lbl">Память</div></div><div class="stat-card"><div class="stat-val" id="ghzVal">-- ГГц</div><div class="stat-lbl">Частота</div></div></div>
+    <div><div class="stat-card"><div class="stat-val" id="cpuVal" data-notr="1">--%</div><div class="stat-lbl">Процессор</div></div><div class="stat-card"><div class="stat-val" id="ramVal" data-notr="1">--%</div><div class="stat-lbl">Память</div></div><div class="stat-card"><div class="stat-val" id="ghzVal" data-ru="{0} ГГц" data-args="--">-- ГГц</div><div class="stat-lbl">Частота</div></div></div>
   </div>
   <div class="col-side"><div class="glass-card"><div class="card-hdr"><span>Активные потребители ОЗУ</span><span>TOP 5</span></div><div id="procList"></div></div></div>
 </div>
@@ -4709,7 +4830,7 @@ window.onload = function () {
     <div class="card-hdr"><span>Состояние и Журнал</span></div>
     <div id="diskInfo">Диск C: анализ...</div>
     <div class="prog-bg"><div class="prog-fill" id="diskBar"></div></div>
-    <div class="t-sub" style="font-size:11px;margin-bottom:6px;"><span id="freedLbl">Освобождено за сеанс: 0 МБ</span></div>
+    <div class="t-sub" style="font-size:11px;margin-bottom:6px;"><span id="freedLbl" data-ru="Освобождено за сеанс: {0} МБ" data-args="0">Освобождено за сеанс: 0 МБ</span></div>
     <div id="sysLog" data-notr="1"><div><span class="log-ts">[INIT]</span> Система готова</div></div>
   </div></div>
 </div>
@@ -4881,27 +5002,46 @@ window.onload = function () {
 </div>
 <!-- ============================== PRO-лицензия ============================== -->
 <div id="proModal" class="modal-bg" style="display:none;">
-  <div class="pro-showcase" style="width:540px;max-width:calc(100% - 32px);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <div class="t-gold" style="font-size:22px;font-weight:800;">Cool PC Pro <span style="font-size:12px;background:rgba(250,204,21,0.15);padding:3px 9px;border-radius:8px;">LIFETIME</span></div>
-      <span class="t-sub" style="font-size:12px;"><span>Доступ к</span> «<strong id="proFeatName" class="t-main"></strong>»</span>
+  <div class="pro-card">
+    <div class="pro-hero">
+      <span class="pro-x" onclick="hideModal('proModal')">✕</span>
+      <div class="pro-crown">👑</div>
+      <div class="pro-h1"><span data-notr="1">Cool PC Pro</span> <span class="pro-tag">PRO</span></div>
+      <div class="pro-sub">Тихий, быстрый и чистый компьютер — без лишних усилий</div>
+      <div class="pro-feat-chip"><span>Вы открыли:</span> <strong id="proFeatName"></strong></div>
     </div>
-    <div style="display:table;width:100%;margin:16px 0;table-layout:fixed;">
-      <div class="pm-free"><div class="t-sub" style="font-size:14px;font-weight:700;margin-bottom:8px;">FREE • Бесплатно</div><div class="t-dim" style="font-size:11.5px;line-height:1.6;"><div>• Ручное охлаждение ЦП</div><div>• Мониторинг графиков</div><div>• Фокус-режим для учебы</div></div></div>
-      <div style="display:table-cell;width:12px;"></div>
-      <div class="pm-pro"><div class="t-gold" style="font-size:14px;font-weight:700;margin-bottom:8px;">PRO • 250 ⭐ (≈ $4.99)</div><div style="font-size:11.5px;line-height:1.6;"><div>• Автопилот очистки ОЗУ</div><div>• Режимы Ледяной и Турбо</div><div>• Браузер-Шредер (Chrome/Edge)</div></div></div>
-    </div>
-    <div class="dev-row" style="margin-bottom:10px;font-size:12px;"><span class="t-sub" style="margin-right:6px;">Ваш ID устройства:</span><span id="proDevId" class="dev-id sm" data-notr="1">WIN-PC-0000-0000</span><span class="link" style="margin-left:10px;font-size:12px;" onclick="copyDeviceId()">Скопировать</span><span class="link" style="margin-left:auto;font-size:12px;" onclick="getTrial()">🎁 3 дня PRO бесплатно</span></div>
-    <input id="modalKeyInp" class="inp-field" placeholder="Вставьте ключ из Telegram (CPK1:...)" onkeydown="authEnter(event, activateKeyNow)" />
-    <div id="modalErr" class="form-msg"></div>
-    <div style="display:table;width:100%;table-layout:fixed;margin-top:4px;">
-      <div style="display:table-cell;width:44%;padding-right:6px;"><button class="btn-buy" onclick="buyPro()">Купить в Telegram (250 ⭐)</button></div>
-      <div style="display:table-cell;width:24%;padding:0 4px;"><button class="clean-btn" style="width:100%;height:38px;margin:0;border-radius:10px;" onclick="hideModal('proModal')">Закрыть</button></div>
-      <div style="display:table-cell;width:32%;padding-left:6px;"><button class="btn-activate" onclick="activateKeyNow()">Активировать</button></div>
+    <div class="pro-body">
+      <div class="pro-grid">
+        <div class="pro-row">
+          <div class="pro-f"><span class="pro-ic">🤖</span><div><div class="pro-ft">Автопилот ОЗУ</div><div class="pro-fd">Сам освобождает память, когда её становится мало</div></div></div>
+          <div class="pro-f"><span class="pro-ic">❄</span><div><div class="pro-ft">«Ледяной» и «Турбо»</div><div class="pro-fd">Тишина и прохлада или максимальная частота</div></div></div>
+        </div>
+        <div class="pro-row">
+          <div class="pro-f"><span class="pro-ic">🎮</span><div><div class="pro-ft">Авто Game Boost</div><div class="pro-fd">Включается сам, когда вы запускаете игру</div></div></div>
+          <div class="pro-f"><span class="pro-ic">🧹</span><div><div class="pro-ft">Браузер-Шредер</div><div class="pro-fd">Кэш Chrome, Edge, Яндекс и Firefox с предпросмотром</div></div></div>
+        </div>
+        <div class="pro-row">
+          <div class="pro-f"><span class="pro-ic">🌙</span><div><div class="pro-ft">Ночной сценарий</div><div class="pro-fd">Минимум шума и тепла одной кнопкой</div></div></div>
+          <div class="pro-f"><span class="pro-ic">✨</span><div><div class="pro-ft">Без рекламы</div><div class="pro-fd">Баннер PRO внизу окна исчезнет</div></div></div>
+        </div>
+      </div>
+      <div class="pro-price-box">
+        <div class="pro-price-l">
+          <div class="pro-price"><span id="proPriceMain" data-notr="1">299 ₽</span> <span class="pro-once">навсегда</span></div>
+          <div class="pro-price-d">Один платёж, без подписки • 1 компьютер • работает офлайн</div>
+        </div>
+        <div class="pro-price-r">
+          <button class="btn-gold" onclick="buyProCard()">💳 Оплатить картой</button>
+          <div class="pro-alt"><span class="link" onclick="buyPro()">или звёздами Telegram</span> <span class="ab-dot">•</span> <span class="link" onclick="getTrial()">🎁 3 дня бесплатно</span></div>
+        </div>
+      </div>
+      <div class="pro-steps"><span><b>1</b> <span>Оплатите</span></span><span class="pro-arrow">→</span><span><b>2</b> <span>Бот пришлёт ключ</span></span><span class="pro-arrow">→</span><span><b>3</b> <span>Вставьте ключ ниже</span></span></div>
+      <div class="dev-row" style="margin:12px 0 8px 0;"><input id="modalKeyInp" class="inp-field" style="margin:0 8px 0 0;height:40px;padding:0 12px;" placeholder="Вставьте ключ из Telegram (CPK1:...)" onkeydown="authEnter(event, activateKeyNow)" /><button class="btn-activate" style="width:150px;flex-shrink:0;height:40px;" onclick="activateKeyNow()">Активировать</button></div>
+      <div id="modalErr" class="form-msg"></div>
+      <div class="pro-foot"><span class="t-dim">Ваш ID устройства:</span> <span id="proDevId" class="dev-id sm" data-notr="1">WIN-PC-0000-0000</span> <span class="link" onclick="copyDeviceId()">Скопировать</span><span class="pro-safe">🔒 Оплата на защищённой странице ЮKassa</span></div>
     </div>
   </div>
 </div>
-
 <!-- ============================== Менеджер автозагрузки ============================== -->
 <div id="startupModal" class="modal-bg" style="display:none;">
   <div class="modal-card" style="width:520px;padding:28px;">
@@ -5025,8 +5165,8 @@ window.onload = function () {
 <div id="legalModal" class="modal-bg" style="display:none;">
   <div class="modal-card" style="width:680px;padding:28px;">
     <div class="m-head"><div class="m-title">Соглашение и конфиденциальность</div><button class="clean-btn no-m" onclick="hideModal('legalModal')">Закрыть</button></div>
-    <div id="legalRu" class="legal-box" data-notr="1"><h3>Лицензионное соглашение и политика конфиденциальности Cool PC Pro</h3><p>Черновик от 26.11.2026. Перед публикацией замените поле в квадратных скобках и покажите текст юристу.</p><h4>1. Общие положения</h4><p>Это соглашение заключается между правообладателем программы Cool PC Pro ([имя или название правообладателя], далее — «Правообладатель») и вами (далее — «Пользователь»). Устанавливая или используя программу, вы принимаете условия соглашения. Если вы не согласны — не устанавливайте программу и удалите её.</p><p>Если вам меньше 14 лет, используйте программу и совершайте покупки только с согласия родителей или законных представителей.</p><h4>2. Лицензия</h4><ul><li>Программа предоставляется по простой (неисключительной) лицензии без права передачи третьим лицам.</li><li>Версия FREE бесплатна и не ограничена по сроку.</li><li>Лицензия PRO бессрочна и действует на одном компьютере — на том, чей ID устройства указан при покупке.</li><li>Пробный период PRO длится 3 дня и выдаётся один раз на компьютер.</li><li>Нельзя передавать, продавать или публиковать лицензионный ключ, обходить проверку лицензии, а также распространять изменённые копии программы.</li></ul><h4>3. Оплата и возврат</h4><ul><li>PRO оплачивается звёздами Telegram (Telegram Stars) в боте @CoolPC_Pro_Store_bot; цена указана в боте.</li><li>В течение 14 дней после покупки можно вернуть звёзды через команду /paysupport, если ключ не подошёл или куплен по ошибке. После возврата право на PRO прекращается.</li><li>При замене материнской платы ID устройства меняется — для переноса лицензии обратитесь через /paysupport.</li></ul><h4>4. Какие изменения программа вносит в Windows</h4><p>Программа меняет настройки системы только по вашему действию или по включённой вами автоматической функции (Автопилот ОЗУ, Авто Game Boost):</p><ul><li>лимит частоты процессора в текущей схеме электропитания (профили «Ледяной», «Тихий», «Стандарт», «Турбо»);</li><li>DNS-серверы сетевых адаптеров (Fast DNS, нужны права администратора);</li><li>временная остановка служб SysMain, WSearch, WerSvc и wuauserv на время Game Boost (нужны права администратора);</li><li>отключение программ автозагрузки (их можно вернуть);</li><li>удаление временных файлов старше суток и кэша браузеров (Шредер, после подтверждения);</li><li>сжатие памяти процессов и, по вашей команде, завершение выбранного процесса — несохранённые данные в нём будут потеряны.</li></ul><p>Исходные значения сохраняются. Вернуть их можно кнопкой «Отменить все изменения системы» в параметрах программы; при удалении программы они возвращаются автоматически. Перед изменениями рекомендуется создать точку восстановления Windows.</p><h4>5. Ограничение ответственности</h4><p>Программа предоставляется «как есть». Правообладатель не гарантирует, что она подойдёт для ваших целей и будет работать без ошибок на любом компьютере. В пределах, допустимых законом, Правообладатель не отвечает за потерю данных, сбои системы, упущенную выгоду и иной косвенный ущерб; ответственность Правообладателя ограничена суммой, уплаченной вами за лицензию PRO.</p><h4>6. Обновления</h4><p>Раз в сутки программа проверяет наличие новой версии. Устанавливаются только обновления, подписанные Правообладателем; перед установкой проверяются подпись и контрольная сумма файла.</p><h4>7. Конфиденциальность: что хранится на компьютере</h4><p>В папке %LOCALAPPDATA%\CoolPC_Data хранятся: локальный профиль (имя, необязательный email и хэш пароля PBKDF2 — сам пароль не сохраняется), лицензионный ключ, настройки, исходные значения изменённых параметров Windows и журнал работы coolpc.log. Эти данные никуда не отправляются.</p><h4>8. Конфиденциальность: что передаётся в сеть</h4><ul><li>Проверка обновлений — запрос к raw.githubusercontent.com (GitHub получает ваш IP-адрес).</li><li>Проверка пинга — запросы к 8.8.8.8 и тестовым серверам облачных провайдеров (Amazon Web Services, Yandex Cloud); им известен только ваш IP-адрес.</li><li>Покупка и пробный период — открывается бот @CoolPC_Pro_Store_bot, ему передаётся ID устройства (код, вычисленный из серийных номеров оборудования; он не содержит имени и других сведений о вас).</li><li>Бот не хранит ваше имя, username, номер телефона и платёжные данные. ID устройства сохраняется только в виде необратимого хэша (HMAC-SHA256 с секретным ключом), лицензионные ключи не сохраняются — бот выпускает их заново по ID устройства.</li><li>Ваш Telegram ID нужен только для возврата звёзд: он хранится вместе с записью о покупке не дольше 14 дней (срок возврата) и затем удаляется автоматически. Для пробного периода Telegram ID не сохраняется.</li><li>Идентификатор платежа Telegram, сумма и дата покупки хранятся для учёта продаж и не позволяют установить вашу личность без данных Telegram.</li><li>Программа не собирает телеметрию и не показывает стороннюю рекламу. Диагностический отчёт создаётся только по вашей кнопке, сохраняется на рабочий стол и не содержит имени и почты.</li></ul><h4>9. Удаление данных</h4><p>Удалите программу через «Параметры → Приложения» и выберите удаление данных — папка CoolPC_Data будет удалена. Чтобы удалить записи бота о вашем компьютере (хэш ID устройства), напишите в /paysupport и укажите ID устройства; учтите, что после этого бот не сможет повторно выдать ключ.</p><h4>10. Прочее</h4><p>Соглашение действует до удаления программы или до его прекращения из-за нарушения условий. Применимое право: законодательство Российской Федерации. Связь с Правообладателем: @CoolPC_Pro_Store_bot, команда /paysupport.</p></div>
-    <div id="legalEn" class="legal-box" data-notr="1" style="display:none;"><h3>Cool PC Pro License Agreement and Privacy Policy</h3><p>Draft of 26 Nov 2026. Replace the field in square brackets and have the text reviewed by a lawyer before publishing.</p><h4>1. General</h4><p>This agreement is made between the owner of Cool PC Pro ([owner name], the "Owner") and you (the "User"). By installing or using the program you accept this agreement. If you do not agree, do not install the program and remove it.</p><p>If you are under 14, use the program and make purchases only with the consent of a parent or legal guardian.</p><h4>2. License</h4><ul><li>The program is provided under a simple (non-exclusive), non-transferable license.</li><li>The FREE version is free of charge with no time limit.</li><li>The PRO license is perpetual and valid on one computer — the one whose device ID was given at purchase.</li><li>The PRO trial lasts 3 days and is issued once per computer.</li><li>You may not transfer, sell or publish the license key, bypass the license check, or distribute modified copies of the program.</li></ul><h4>3. Payment and refunds</h4><ul><li>PRO is paid with Telegram Stars in the @CoolPC_Pro_Store_bot bot; the price is shown in the bot.</li><li>Within 14 days of purchase you can get the Stars back via the /paysupport command if the key did not work or was bought by mistake. After a refund the PRO right ends.</li><li>Replacing the motherboard changes the device ID — contact /paysupport to move the license.</li></ul><h4>4. What the program changes in Windows</h4><p>The program changes system settings only on your action or through an automatic feature you turned on (RAM Autopilot, Auto Game Boost):</p><ul><li>the processor frequency limit in the current power plan (Ice, Quiet, Standard and Turbo profiles);</li><li>the DNS servers of network adapters (Fast DNS, requires administrator rights);</li><li>temporarily stopping the SysMain, WSearch, WerSvc and wuauserv services during Game Boost (requires administrator rights);</li><li>disabling startup programs (they can be restored);</li><li>deleting temporary files older than one day and browser caches (Shredder, after confirmation);</li><li>trimming process memory and, on your command, closing a selected process — its unsaved data will be lost.</li></ul><p>The original values are saved. You can restore them with "Undo all system changes" in the program settings; uninstalling the program restores them automatically. Creating a Windows restore point before making changes is recommended.</p><h4>5. Limitation of liability</h4><p>The program is provided "as is". The Owner does not guarantee that it fits your purpose or works without errors on every computer. To the extent permitted by law, the Owner is not liable for data loss, system failures, lost profits or other indirect damage; the Owner's liability is limited to the amount you paid for the PRO license.</p><h4>6. Updates</h4><p>Once a day the program checks for a new version. Only updates signed by the Owner are installed; the signature and the file checksum are verified before installation.</p><h4>7. Privacy: what is stored on the computer</h4><p>The %LOCALAPPDATA%\CoolPC_Data folder stores: the local profile (name, optional email and a PBKDF2 password hash — the password itself is not stored), the license key, settings, the original values of changed Windows settings and the coolpc.log activity log. This data is not sent anywhere.</p><h4>8. Privacy: what is sent over the network</h4><ul><li>Update check — a request to raw.githubusercontent.com (GitHub receives your IP address).</li><li>Ping test — requests to 8.8.8.8 and test servers of cloud providers (Amazon Web Services, Yandex Cloud); they only see your IP address.</li><li>Purchase and trial — the @CoolPC_Pro_Store_bot bot opens and receives your device ID (a code computed from hardware serial numbers; it contains no name or other details about you).</li><li>The bot does not store your name, username, phone number or payment details. The device ID is stored only as an irreversible hash (HMAC-SHA256 with a secret key); license keys are not stored — the bot re-issues them from the device ID.</li><li>Your Telegram ID is needed only to refund Stars: it is kept with the purchase record for no longer than 14 days (the refund period) and is then deleted automatically. No Telegram ID is stored for trials.</li><li>The Telegram payment ID, amount and date are kept for sales accounting and cannot identify you without Telegram's data.</li><li>The program collects no telemetry and shows no third-party ads. The diagnostic report is created only when you press the button, is saved to the desktop and contains no name or email.</li></ul><h4>9. Deleting data</h4><p>Uninstall the program in "Settings → Apps" and choose to delete data — the CoolPC_Data folder will be removed. To delete the bot's records about your computer (the device ID hash), write to /paysupport with your device ID; after that the bot cannot re-issue your key.</p><h4>10. Other</h4><p>The agreement is valid until the program is removed or terminated for breach of its terms. Governing law: the laws of the Russian Federation. Contact the Owner: @CoolPC_Pro_Store_bot, /paysupport command.</p></div>
+    <div id="legalRu" class="legal-box" data-notr="1"><h3>Лицензионное соглашение и политика конфиденциальности Cool PC Pro</h3><p>Черновик от 26.11.2026. Перед публикацией замените поле в квадратных скобках и покажите текст юристу.</p><h4>1. Общие положения</h4><p>Это соглашение заключается между правообладателем программы Cool PC Pro ([имя или название правообладателя], далее — «Правообладатель») и вами (далее — «Пользователь»). Устанавливая или используя программу, вы принимаете условия соглашения. Если вы не согласны — не устанавливайте программу и удалите её.</p><p>Если вам меньше 14 лет, используйте программу и совершайте покупки только с согласия родителей или законных представителей.</p><h4>2. Лицензия</h4><ul><li>Программа предоставляется по простой (неисключительной) лицензии без права передачи третьим лицам.</li><li>Версия FREE бесплатна и не ограничена по сроку.</li><li>Лицензия PRO бессрочна и действует на одном компьютере — на том, чей ID устройства указан при покупке.</li><li>Пробный период PRO длится 3 дня и выдаётся один раз на компьютер.</li><li>Нельзя передавать, продавать или публиковать лицензионный ключ, обходить проверку лицензии, а также распространять изменённые копии программы.</li></ul><h4>3. Оплата и возврат</h4><ul><li>PRO оплачивается в боте @CoolPC_Pro_Store_bot банковской картой, через СБП или электронный кошелёк на защищённой странице ЮKassa либо звёздами Telegram (Telegram Stars); цена указана в боте и в программе.</li><li>В течение 14 дней после покупки можно вернуть деньги через команду /paysupport, если ключ не подошёл или куплен по ошибке. Деньги возвращаются тем же способом, которым была оплата. После возврата право на PRO прекращается.</li><li>При замене материнской платы ID устройства меняется — для переноса лицензии обратитесь через /paysupport.</li></ul><h4>4. Какие изменения программа вносит в Windows</h4><p>Программа меняет настройки системы только по вашему действию или по включённой вами автоматической функции (Автопилот ОЗУ, Авто Game Boost):</p><ul><li>лимит частоты процессора в текущей схеме электропитания (профили «Ледяной», «Тихий», «Стандарт», «Турбо»);</li><li>DNS-серверы сетевых адаптеров (Fast DNS, нужны права администратора);</li><li>временная остановка служб SysMain, WSearch, WerSvc и wuauserv на время Game Boost (нужны права администратора);</li><li>отключение программ автозагрузки (их можно вернуть);</li><li>удаление временных файлов старше суток и кэша браузеров (Шредер, после подтверждения);</li><li>сжатие памяти процессов и, по вашей команде, завершение выбранного процесса — несохранённые данные в нём будут потеряны.</li></ul><p>Исходные значения сохраняются. Вернуть их можно кнопкой «Отменить все изменения системы» в параметрах программы; при удалении программы они возвращаются автоматически. Перед изменениями рекомендуется создать точку восстановления Windows.</p><h4>5. Ограничение ответственности</h4><p>Программа предоставляется «как есть». Правообладатель не гарантирует, что она подойдёт для ваших целей и будет работать без ошибок на любом компьютере. В пределах, допустимых законом, Правообладатель не отвечает за потерю данных, сбои системы, упущенную выгоду и иной косвенный ущерб; ответственность Правообладателя ограничена суммой, уплаченной вами за лицензию PRO.</p><h4>6. Обновления</h4><p>Раз в сутки программа проверяет наличие новой версии. Устанавливаются только обновления, подписанные Правообладателем; перед установкой проверяются подпись и контрольная сумма файла.</p><h4>7. Конфиденциальность: что хранится на компьютере</h4><p>В папке %LOCALAPPDATA%\CoolPC_Data хранятся: локальный профиль (имя, необязательный email и хэш пароля PBKDF2 — сам пароль не сохраняется), лицензионный ключ, настройки, исходные значения изменённых параметров Windows и журнал работы coolpc.log. Эти данные никуда не отправляются.</p><h4>8. Конфиденциальность: что передаётся в сеть</h4><ul><li>Проверка обновлений — запрос к raw.githubusercontent.com (GitHub получает ваш IP-адрес).</li><li>Проверка пинга — запросы к 8.8.8.8 и тестовым серверам облачных провайдеров (Amazon Web Services, Yandex Cloud); им известен только ваш IP-адрес.</li><li>Покупка и пробный период — открывается бот @CoolPC_Pro_Store_bot, ему передаётся ID устройства (код, вычисленный из серийных номеров оборудования; он не содержит имени и других сведений о вас).</li><li>Бот не хранит ваше имя, username, номер телефона и платёжные данные. ID устройства сохраняется только в виде необратимого хэша (HMAC-SHA256 с секретным ключом), лицензионные ключи не сохраняются — бот выпускает их заново по ID устройства.</li><li>При оплате картой данные карты вводятся на странице ЮKassa и не передаются правообладателю. Пока платёж ожидает оплаты (не дольше часа), бот хранит ID устройства и ID чата, чтобы прислать ключ, и затем удаляет их.</li><li>При оплате звёздами ваш Telegram ID нужен только для возврата звёзд: он хранится вместе с записью о покупке не дольше 14 дней (срок возврата) и затем удаляется автоматически. Для пробного периода Telegram ID не сохраняется.</li><li>Идентификатор платежа Telegram, сумма и дата покупки хранятся для учёта продаж и не позволяют установить вашу личность без данных Telegram.</li><li>Программа не собирает телеметрию и не показывает стороннюю рекламу. Диагностический отчёт создаётся только по вашей кнопке, сохраняется на рабочий стол и не содержит имени и почты.</li></ul><h4>9. Удаление данных</h4><p>Удалите программу через «Параметры → Приложения» и выберите удаление данных — папка CoolPC_Data будет удалена. Чтобы удалить записи бота о вашем компьютере (хэш ID устройства), напишите в /paysupport и укажите ID устройства; учтите, что после этого бот не сможет повторно выдать ключ.</p><h4>10. Прочее</h4><p>Соглашение действует до удаления программы или до его прекращения из-за нарушения условий. Применимое право: законодательство Российской Федерации. Связь с Правообладателем: @CoolPC_Pro_Store_bot, команда /paysupport.</p></div>
+    <div id="legalEn" class="legal-box" data-notr="1" style="display:none;"><h3>Cool PC Pro License Agreement and Privacy Policy</h3><p>Draft of 26 Nov 2026. Replace the field in square brackets and have the text reviewed by a lawyer before publishing.</p><h4>1. General</h4><p>This agreement is made between the owner of Cool PC Pro ([owner name], the "Owner") and you (the "User"). By installing or using the program you accept this agreement. If you do not agree, do not install the program and remove it.</p><p>If you are under 14, use the program and make purchases only with the consent of a parent or legal guardian.</p><h4>2. License</h4><ul><li>The program is provided under a simple (non-exclusive), non-transferable license.</li><li>The FREE version is free of charge with no time limit.</li><li>The PRO license is perpetual and valid on one computer — the one whose device ID was given at purchase.</li><li>The PRO trial lasts 3 days and is issued once per computer.</li><li>You may not transfer, sell or publish the license key, bypass the license check, or distribute modified copies of the program.</li></ul><h4>3. Payment and refunds</h4><ul><li>PRO is paid in the @CoolPC_Pro_Store_bot bot by bank card, SBP or e-wallet on a secure YooKassa page, or with Telegram Stars; the price is shown in the bot and in the program.</li><li>Within 14 days of purchase you can get your money back via the /paysupport command if the key did not work or was bought by mistake. The money is returned the same way you paid. After a refund the PRO right ends.</li><li>Replacing the motherboard changes the device ID — contact /paysupport to move the license.</li></ul><h4>4. What the program changes in Windows</h4><p>The program changes system settings only on your action or through an automatic feature you turned on (RAM Autopilot, Auto Game Boost):</p><ul><li>the processor frequency limit in the current power plan (Ice, Quiet, Standard and Turbo profiles);</li><li>the DNS servers of network adapters (Fast DNS, requires administrator rights);</li><li>temporarily stopping the SysMain, WSearch, WerSvc and wuauserv services during Game Boost (requires administrator rights);</li><li>disabling startup programs (they can be restored);</li><li>deleting temporary files older than one day and browser caches (Shredder, after confirmation);</li><li>trimming process memory and, on your command, closing a selected process — its unsaved data will be lost.</li></ul><p>The original values are saved. You can restore them with "Undo all system changes" in the program settings; uninstalling the program restores them automatically. Creating a Windows restore point before making changes is recommended.</p><h4>5. Limitation of liability</h4><p>The program is provided "as is". The Owner does not guarantee that it fits your purpose or works without errors on every computer. To the extent permitted by law, the Owner is not liable for data loss, system failures, lost profits or other indirect damage; the Owner's liability is limited to the amount you paid for the PRO license.</p><h4>6. Updates</h4><p>Once a day the program checks for a new version. Only updates signed by the Owner are installed; the signature and the file checksum are verified before installation.</p><h4>7. Privacy: what is stored on the computer</h4><p>The %LOCALAPPDATA%\CoolPC_Data folder stores: the local profile (name, optional email and a PBKDF2 password hash — the password itself is not stored), the license key, settings, the original values of changed Windows settings and the coolpc.log activity log. This data is not sent anywhere.</p><h4>8. Privacy: what is sent over the network</h4><ul><li>Update check — a request to raw.githubusercontent.com (GitHub receives your IP address).</li><li>Ping test — requests to 8.8.8.8 and test servers of cloud providers (Amazon Web Services, Yandex Cloud); they only see your IP address.</li><li>Purchase and trial — the @CoolPC_Pro_Store_bot bot opens and receives your device ID (a code computed from hardware serial numbers; it contains no name or other details about you).</li><li>The bot does not store your name, username, phone number or payment details. The device ID is stored only as an irreversible hash (HMAC-SHA256 with a secret key); license keys are not stored — the bot re-issues them from the device ID.</li><li>With card payment, card details are entered on the YooKassa page and are not shared with the Owner. While a payment is pending (no longer than one hour), the bot keeps the device ID and chat ID to send the key, then deletes them.</li><li>With Stars payment, your Telegram ID is needed only to refund Stars: it is kept with the purchase record for no longer than 14 days (the refund period) and is then deleted automatically. No Telegram ID is stored for trials.</li><li>The Telegram payment ID, amount and date are kept for sales accounting and cannot identify you without Telegram's data.</li><li>The program collects no telemetry and shows no third-party ads. The diagnostic report is created only when you press the button, is saved to the desktop and contains no name or email.</li></ul><h4>9. Deleting data</h4><p>Uninstall the program in "Settings → Apps" and choose to delete data — the CoolPC_Data folder will be removed. To delete the bot's records about your computer (the device ID hash), write to /paysupport with your device ID; after that the bot cannot re-issue your key.</p><h4>10. Other</h4><p>The agreement is valid until the program is removed or terminated for breach of its terms. Governing law: the laws of the Russian Federation. Contact the Owner: @CoolPC_Pro_Store_bot, /paysupport command.</p></div>
     <div class="m-actions" style="margin-top:14px;"><div style="display:table-cell;padding-right:8px;"><button id="btnLegalAccept" class="primary-btn btn-h42" onclick="acceptLegal()">Принимаю</button></div><div style="display:table-cell;padding-left:8px;"><button class="clean-btn btn-h42" style="width:100%;" onclick="hideModal('legalModal')">Закрыть</button></div></div>
   </div>
 </div>
