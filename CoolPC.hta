@@ -481,7 +481,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.1.0";
+var APP_VERSION = "7.1.1";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -504,7 +504,7 @@ var cpuHist = [], chartData = [14, 16, 12, 18, 15, 14, 13, 15], ramData = [48, 5
 var wmiSvc = null, freedTotal = 0, safeList = {}, diskWarnShown = false;
 // Инструменты
 var aiPilot = false, focusActive = false, focusWatchId = null, pomoSec = 1500, pomoTimerId = null;
-var fastDnsOn = false, hardcoreBoostOn = false, benchRunning = false;
+var hardcoreBoostOn = false, benchRunning = false;
 
 /* ---------------------------------------------------------------------
    2. Словарь переводов (RU-строка -> перевод). Сгенерирован из всех
@@ -2127,6 +2127,54 @@ mergeI18n(AUTH_I18N);
 mergeI18n(STAGE2_I18N);
 mergeI18n(STAGE3_I18N);
 mergeI18n(mergeKeyed(S4_KEYS, S4_VALUES));
+// Переводы исправлений после аудита (по порядку S5_KEYS)
+var S5_KEYS = [
+  "Закрыть {0}? Несохранённые данные в этой программе будут потеряны.", "Игра закрыта — прежний профиль ЦП восстановлен",
+  "Fast DNS требует прав администратора — запустите Cool PC Pro от имени администратора", "Не найден активный сетевой адаптер",
+  "Не удалось изменить DNS сетевого адаптера", "Fast DNS включён для: {0}", "DNS восстановлен: {0}", "(Отключено)", "Вернуть",
+  "Отключить запись автозагрузки {0}? Её можно будет вернуть.", "Возвращено в автозагрузку: {0}",
+  "Аудит: проверено {0} записей автозагрузки, подозрительных: {1}", "Аудит: подозрительная запись — {0}",
+  "Cool PC Pro уже запущен — используйте открытое окно", "Не удалось открыть папку данных CoolPC_Data — настройки не будут сохранены",
+  "Автозапуск обновлён: ярлык указывает на установленную версию"
+];
+var S5_VALUES = {
+  en: ["Close {0}? Unsaved data in this program will be lost.", "Game closed — previous CPU profile restored",
+    "Fast DNS needs administrator rights — run Cool PC Pro as administrator", "No active network adapter found",
+    "Could not change the network adapter's DNS", "Fast DNS enabled for: {0}", "DNS restored: {0}", "(Disabled)", "Restore",
+    "Disable startup entry {0}? You can restore it later.", "Restored to startup: {0}",
+    "Audit: {0} startup entries checked, suspicious: {1}", "Audit: suspicious entry — {0}",
+    "Cool PC Pro is already running — use the open window", "Could not open the CoolPC_Data folder — settings will not be saved",
+    "Autostart updated: the shortcut now points to the installed version"],
+  fr: ["Fermer {0} ? Les données non enregistrées de ce programme seront perdues.", "Jeu fermé — profil CPU précédent rétabli",
+    "Fast DNS nécessite les droits administrateur — lancez Cool PC Pro en administrateur", "Aucune carte réseau active trouvée",
+    "Impossible de modifier le DNS de la carte réseau", "Fast DNS activé pour : {0}", "DNS rétabli : {0}", "(Désactivé)", "Rétablir",
+    "Désactiver l'entrée de démarrage {0} ? Vous pourrez la rétablir.", "Rétabli au démarrage : {0}",
+    "Audit : {0} entrées de démarrage vérifiées, suspectes : {1}", "Audit : entrée suspecte — {0}",
+    "Cool PC Pro est déjà ouvert — utilisez la fenêtre ouverte", "Impossible d'ouvrir le dossier CoolPC_Data — les paramètres ne seront pas enregistrés",
+    "Démarrage auto mis à jour : le raccourci pointe vers la version installée"],
+  de: ["{0} schließen? Nicht gespeicherte Daten in diesem Programm gehen verloren.", "Spiel beendet — vorheriges CPU-Profil wiederhergestellt",
+    "Fast DNS benötigt Administratorrechte — Cool PC Pro als Administrator starten", "Kein aktiver Netzwerkadapter gefunden",
+    "DNS des Netzwerkadapters konnte nicht geändert werden", "Fast DNS aktiviert für: {0}", "DNS wiederhergestellt: {0}", "(Deaktiviert)", "Wiederherstellen",
+    "Autostart-Eintrag {0} deaktivieren? Er kann wiederhergestellt werden.", "Im Autostart wiederhergestellt: {0}",
+    "Audit: {0} Autostart-Einträge geprüft, verdächtig: {1}", "Audit: verdächtiger Eintrag — {0}",
+    "Cool PC Pro läuft bereits — bitte das geöffnete Fenster verwenden", "Ordner CoolPC_Data konnte nicht geöffnet werden — Einstellungen werden nicht gespeichert",
+    "Autostart aktualisiert: Verknüpfung zeigt auf die installierte Version"],
+  es: ["¿Cerrar {0}? Se perderán los datos no guardados de este programa.", "Juego cerrado: se restauró el perfil de CPU anterior",
+    "Fast DNS requiere permisos de administrador: ejecuta Cool PC Pro como administrador", "No se encontró ningún adaptador de red activo",
+    "No se pudo cambiar el DNS del adaptador de red", "Fast DNS activado para: {0}", "DNS restaurado: {0}", "(Desactivado)", "Restaurar",
+    "¿Desactivar la entrada de inicio {0}? Podrás restaurarla.", "Restaurado en el inicio: {0}",
+    "Auditoría: {0} entradas de inicio revisadas, sospechosas: {1}", "Auditoría: entrada sospechosa — {0}",
+    "Cool PC Pro ya está abierto: usa la ventana abierta", "No se pudo abrir la carpeta CoolPC_Data: los ajustes no se guardarán",
+    "Inicio automático actualizado: el acceso directo apunta a la versión instalada"],
+  it: ["Chiudere {0}? I dati non salvati in questo programma andranno persi.", "Gioco chiuso: ripristinato il profilo CPU precedente",
+    "Fast DNS richiede i diritti di amministratore: avvia Cool PC Pro come amministratore", "Nessuna scheda di rete attiva trovata",
+    "Impossibile modificare il DNS della scheda di rete", "Fast DNS attivato per: {0}", "DNS ripristinato: {0}", "(Disattivato)", "Ripristina",
+    "Disattivare la voce di avvio {0}? Potrai ripristinarla.", "Ripristinato all'avvio: {0}",
+    "Audit: {0} voci di avvio controllate, sospette: {1}", "Audit: voce sospetta — {0}",
+    "Cool PC Pro è già aperto: usa la finestra aperta", "Impossibile aprire la cartella CoolPC_Data: le impostazioni non verranno salvate",
+    "Avvio automatico aggiornato: il collegamento punta alla versione installata"]
+};
+mergeI18n(mergeKeyed(S5_KEYS, S5_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -2183,7 +2231,7 @@ function loadConfig() {
 }
 function saveConfig() {
   if (!CFG) return false;
-  var fso = fsoObj(), path = getConfigDir() + "\\config.json", tmp = path + ".tmp";
+  var fso = fsoObj(), path = getConfigDir() + "\\config.json", tmp = path + "." + new Date().getTime() + ".tmp";
   if (!writeUtf8(tmp, JSON.stringify(CFG, null, 2))) return false;
   try {
     if (fso.FileExists(path)) { fso.CopyFile(path, path + ".bak", true); fso.DeleteFile(path, true); }
@@ -2195,7 +2243,7 @@ function saveConfig() {
 // Аккаунты: ключ — почта в нижнем регистре или +цифры телефона
 function accKey(login) {
   login = trim(login);
-  if (login.indexOf("@") === -1 && /\d/.test(login)) return "+" + login.replace(/\D/g, "");
+  if (login.indexOf("@") === -1 && /^\+?[\d\s\-()]{6,}$/.test(login)) return "+" + login.replace(/\D/g, "");   // телефон — только цифры и разделители
   return login.toLowerCase();
 }
 function newAccount(name, login, passHash, provider) {
@@ -2255,7 +2303,9 @@ function migrateLegacyData() {
 function savePrefs() {
   if (!CFG) return;
   var pilot = (userPlan === "PRO") ? aiPilot : (CFG.prefs.autopilot !== false);   // FREE не перезаписывает выбор PRO
-  CFG.prefs = { lang: activeLang, theme: isLightTheme ? "light" : "dark", accent: curAccentKey, sound: soundEnabled, limit: autoLimitVal, autopilot: pilot, autoBoost: autoBoostOn };
+  var p = CFG.prefs;   // обновляем поля, не теряя остальные (cpuMode, origThrottle, fastDns)
+  p.lang = activeLang; p.theme = isLightTheme ? "light" : "dark"; p.accent = curAccentKey; p.sound = soundEnabled;
+  p.limit = autoLimitVal; p.autopilot = pilot; p.autoBoost = autoBoostOn;
   saveConfig();
 }
 function updateBodyClass() {
@@ -2346,7 +2396,7 @@ function parseLicense(k) {
   return { kind: p[1], device: p[2], expires: parseInt(p[3], 10) || 0, issued: parseInt(p[4], 10) || 0, payload: p.slice(0, 5).join(":"), sig: p[5] };
 }
 function buildVerifyScript(info, out) {
-  var o = out.replace(/'/g, "''");
+  var o = psq(out);
   return "try {\r\n" +
     "  $rsa = New-Object System.Security.Cryptography.RSACryptoServiceProvider\r\n" +
     "  $rsa.FromXmlString('" + LICENSE_PUBLIC_KEY + "')\r\n" +
@@ -2359,15 +2409,15 @@ function buildVerifyScript(info, out) {
 function verifySignatureSync(info) {
   var id = info.payload + ":" + info.sig;
   if (verifiedKeys[id] !== undefined) return verifiedKeys[id];
-  var out = getConfigDir() + "\\lic_check.txt";
-  deleteFile(out);
-  var p = writeTempScript("verify_key.ps1", buildVerifyScript(info, out));
+  var stamp = new Date().getTime(), out = getConfigDir() + "\\lic_check_" + stamp + ".txt";   // своё имя: повторный вызов не сотрёт результат
+  var p = writeTempScript("verify_key_" + stamp + ".ps1", buildVerifyScript(info, out));
   if (!p) return false;
-  try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\"", 0, true); } catch (e) { return false; }
+  try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\"", 0, true); } catch (e) { deleteFile(p); return false; }
   var r = trim(readFile(out, false) || "");
   deleteFile(out);
-  verifiedKeys[id] = (r === "True");
-  return verifiedKeys[id];
+  deleteFile(p);
+  if (r === "True" || r === "False") verifiedKeys[id] = (r === "True");   // временные сбои (ERR, пусто) не кэшируем
+  return r === "True";
 }
 // Состояние ключа: deep=true — с проверкой подписи
 function licenseStatus(key, deep) {
@@ -2397,7 +2447,9 @@ function verifyCurrentLicenseAsync() {
     if (r || new Date().getTime() - started > 30000) {
       clearInterval(poll);
       deleteFile(out);
-      if (r === "False") {
+      // False — подпись неверна; ERR — ключ не разбирается (например, подделанная подпись «A»).
+      // Пустой ответ (PowerShell недоступен) не наказываем: PRO остаётся до следующей проверки.
+      if (r === "False" || r === "ERR") {
         var a = curAcc();
         if (a && a.key === acc.key) { a.key = ""; a.plan = "FREE"; saveConfig(); applyUserUI(); setStatus("Подпись лицензионного ключа не прошла проверку — PRO отключён"); }
       } else if (r === "True") verifiedKeys[info.payload + ":" + info.sig] = true;
@@ -2452,6 +2504,7 @@ function finishAuth(key, logMsg) {
   resetAuthForms();
   applyUserUI();
   addLog(logMsg);
+  setTimeout(verifyCurrentLicenseAsync, 800);   // подпись ключа проверяется и после входа, а не только при запуске
 }
 function applyUserUI() {
   var acc = curAcc();
@@ -2495,6 +2548,8 @@ function applyUserUI() {
   applySavedAvatar();
 }
 function logoutUser() {
+  if (hardcoreBoostOn) disableGameBoost(false);   // не оставлять службы остановленными
+  if (focusActive) stopFocus();
   if (CFG) { CFG.session = ""; saveConfig(); }
   userPlan = "FREE";
   updateBodyClass();
@@ -2733,7 +2788,7 @@ function updateTgTimer() {
   byId("tgTimer").innerText = String(Math.max(0, tgLeft));
 }
 function tgResend() { if (tgLeft > 0) return; issueTgCode(); setMsg("tgMsg", "Новый код отправлен", true); }
-function tgToggleSms() { tgSms = !tgSms; issueTgCode(); setMsg("tgMsg", "Новый код отправлен", true); }
+function tgToggleSms() { if (tgLeft > 0) return; tgSms = !tgSms; issueTgCode(); setMsg("tgMsg", "Новый код отправлен", true); }   // не чаще таймера повторной отправки
 function tgCodeKey(e) {
   e = e || window.event;
   var inp = byId("tgCode"), clean = inp.value.replace(/\D/g, "").substring(0, 5);
@@ -2802,21 +2857,43 @@ function updateAccountName() {
   byId("profEditName").value = "";
   addLogF("Имя профиля обновлено: {0}", [newN]);
 }
+var AVATAR_RE = /^data:image\/(png|jpeg|gif);base64,[A-Za-z0-9+\/=]+$/;
 function applySavedAvatar() {
-  var acc = curAcc();
-  if (acc && acc.avatar && acc.avatar.indexOf("data:image/") === 0) byId("popAvatar").innerHTML = "<img src=\"" + acc.avatar + "\" />";
+  var acc = curAcc(), box = byId("popAvatar");
+  if (!acc || !acc.avatar || !AVATAR_RE.test(acc.avatar)) return;   // строгая проверка: без HTML-инъекции через config.json
+  var img = document.createElement("img");
+  img.src = acc.avatar;
+  box.innerHTML = "";
+  box.appendChild(img);
+}
+// Сбросить <input type=file>, чтобы тот же файл можно было выбрать повторно (в IE value не очищается)
+function resetFileInput(inp, handler) {
+  var n = document.createElement("input");
+  n.type = "file"; n.id = inp.id; n.accept = inp.accept; n.style.display = "none";
+  n.onchange = function () { handler(this); };
+  inp.parentNode.replaceChild(n, inp);
 }
 function handleAvatarSelected(inp) {
   var acc = curAcc(), imgPath = inp.value;
+  resetFileInput(inp, handleAvatarSelected);
   if (!acc || !imgPath) return;
   try {
     var tmp = getConfigDir() + "\\avatar_tmp.txt";
     deleteFile(tmp);
-    var psCmd = "Add-Type -AssemblyName System.Drawing; $img = [System.Drawing.Image]::FromFile('" + imgPath.replace(/'/g, "''") + "'); if($img.PropertyIdList -contains 274){ $o=$img.GetPropertyItem(274).Value[0]; if($o -eq 6){$img.RotateFlip('Rotate90FlipNone')} elseif($o -eq 8){$img.RotateFlip('Rotate270FlipNone')} elseif($o -eq 3){$img.RotateFlip('Rotate180FlipNone')} }; $bmp = New-Object System.Drawing.Bitmap(140, 140); $g = [System.Drawing.Graphics]::FromImage($bmp); $g.DrawImage($img, 0, 0, 140, 140); $ms = New-Object System.IO.MemoryStream; $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png); $b64 = 'data:image/png;base64,' + [Convert]::ToBase64String($ms.ToArray()); [System.IO.File]::WriteAllText('" + tmp.replace(/'/g, "''") + "', $b64); $g.Dispose(); $bmp.Dispose(); $img.Dispose();";
-    shellObj().Run("powershell -NoProfile -WindowStyle Hidden -Command \"" + psCmd + "\"", 0, true);
+    var ps = "Add-Type -AssemblyName System.Drawing\r\n" +
+      "$img = [System.Drawing.Image]::FromFile('" + psq(imgPath) + "')\r\n" +
+      "if ($img.PropertyIdList -contains 274) { $o = $img.GetPropertyItem(274).Value[0]; if ($o -eq 6) { $img.RotateFlip('Rotate90FlipNone') } elseif ($o -eq 8) { $img.RotateFlip('Rotate270FlipNone') } elseif ($o -eq 3) { $img.RotateFlip('Rotate180FlipNone') } }\r\n" +
+      "$bmp = New-Object System.Drawing.Bitmap(140, 140); $g = [System.Drawing.Graphics]::FromImage($bmp); $g.DrawImage($img, 0, 0, 140, 140)\r\n" +
+      "$ms = New-Object System.IO.MemoryStream; $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)\r\n" +
+      "[System.IO.File]::WriteAllText('" + psq(tmp) + "', 'data:image/png;base64,' + [Convert]::ToBase64String($ms.ToArray()))\r\n" +
+      "$g.Dispose(); $bmp.Dispose(); $img.Dispose()\r\n";
+    var p = writeTempScript("avatar.ps1", ps);
+    if (!p) return;
+    shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\"", 0, true);
+    deleteFile(p);
     var b64 = trim(readFile(tmp, false) || "");
     deleteFile(tmp);
-    if (b64.indexOf("data:image/") !== 0) return;
+    if (!AVATAR_RE.test(b64)) return;
     acc.avatar = b64;
     saveConfig();
     applySavedAvatar();
@@ -2837,7 +2914,7 @@ function toggleWinStartup() {
     if (fso.FileExists(lnk)) { fso.DeleteFile(lnk); addLog("Автозапуск отключен"); }
     else {
       var sc = shellObj().CreateShortcut(lnk);
-      sc.TargetPath = "mshta.exe";
+      sc.TargetPath = shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe");   // полный путь, не поиск по PATH
       sc.Arguments = "\"" + getAppPath() + "\"";
       sc.IconLocation = getAppDir() + "\\coolpc.ico,0";
       sc.WindowStyle = 3;   // запуск развёрнутым на весь экран
@@ -2960,11 +3037,11 @@ function updateHeavy() {
       lastDiskUsedPct = Math.round(((tg - fg) / tg) * 100);
       byId("diskBar").style.width = lastDiskUsedPct + "%";
     }
-    var procs = new Enumerator(svc.ExecQuery("SELECT Name, WorkingSetSize FROM Win32_Process"));
-    var list = [], skip = { "System": 1, "System Idle Process": 1, "Memory Compression": 1, "svchost.exe": 1, "dwm.exe": 1, "explorer.exe": 1, "mshta.exe": 1 };
+    var procs = new Enumerator(svc.ExecQuery("SELECT ProcessId, Name, WorkingSetSize FROM Win32_Process"));
+    var list = [], skip = { "System Idle Process": 1, "Memory Compression": 1, "Secure System": 1 };
     for (; !procs.atEnd(); procs.moveNext()) {
-      var pn = procs.item().Name, pm = Number(procs.item().WorkingSetSize);
-      if (!skip[pn] && pm > 30000000) list.push({ name: pn, mb: Math.round(pm / 1048576) });
+      var pn = String(procs.item().Name), pm = Number(procs.item().WorkingSetSize);
+      if (!skip[pn] && !isSysProc(pn) && pm > 30000000) list.push({ name: pn, pid: String(procs.item().ProcessId), mb: Math.round(pm / 1048576) });   // системные процессы закрыть нельзя
     }
     list.sort(function (a, b) { return b.mb - a.mb; });
     var html = "";
@@ -2972,7 +3049,7 @@ function updateHeavy() {
       var nm = list[k].name, isS = !!safeList[nm];
       html += "<div class=\"proc-row\"><span class=\"proc-name\" data-notr=\"1\">" + escHtml(nm) + "</span><div>" + trTag("span", list[k].mb + " МБ", "class=\"proc-mem\"") +
         "<button class=\"safe-btn" + (isS ? " safe-on" : "") + "\" onclick=\"toggleSafe(" + jsArg(nm) + ")\">S</button>" +
-        (isS ? "" : "<button class=\"kill-x\" onclick=\"killByName(" + jsArg(nm) + ")\">✕</button>") + "</div></div>";
+        (isS ? "" : "<button class=\"kill-x\" onclick=\"killProcess(" + jsArg(list[k].pid) + ", " + jsArg(nm) + ")\">✕</button>") + "</div></div>";
     }
     byId("procList").innerHTML = html;
     if (freeGb >= 0 && freeGb < 15 && !diskWarnShown) {
@@ -2983,20 +3060,68 @@ function updateHeavy() {
   } catch (e) {}
 }
 function toggleSafe(name) { safeList[name] = !safeList[name]; updateHeavy(); }
-function killByName(name) {
+// Закрытие процесса: только по PID и с подтверждением; системные процессы не трогаем
+function killProcess(pid, name) {
+  if (!/^\d+$/.test(String(pid)) || isSysProc(name)) return;
+  if (!window.confirm(TF("Закрыть {0}? Несохранённые данные в этой программе будут потеряны.", [name]))) return;
   var b = getFreeRamMB();
-  shellObj().Run("cmd /c taskkill /F /IM \"" + name + "\" >nul 2>&1", 0, true);
+  shellObj().Run("taskkill /F /PID " + pid, 0, true);
   setTimeout(function () {
     var diff = Math.max(0, Math.round(getFreeRamMB() - b));
     addFreed(diff);
     addLogF("Закрыт {0} (+{1} МБ)", [name, diff]);
     updateHeavy();
+    if (isShown("netRadarModal")) scanNetRadar();
   }, 400);
 }
 
 /* ---------------------------------------------------------------------
    12. Охлаждение, профили ЦП, сценарии и Game Boost
+       Исходный лимит ЦП (PROCTHROTTLEMAX) запоминается при первом изменении
+       и возвращается кнопкой «Стандарт»; Game Boost восстанавливает прежний
+       профиль и только те службы, которые реально останавливал.
    --------------------------------------------------------------------- */
+var CPU_MODE_PCT = { mHard: 78, mQuiet: 85, mBal: 0, mTurbo: 100 };   // mBal = исходное значение системы
+function readThrottle() {
+  var out = getConfigDir() + "\\throttle_q.txt";
+  try { shellObj().Run("cmd /c powercfg /q SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX > \"" + out + "\" 2>nul", 0, true); } catch (e) { return null; }
+  var m = (readFile(out, false) || "").match(/0x[0-9a-fA-F]{8}/g);
+  deleteFile(out);
+  if (!m || m.length < 2) return null;
+  return { ac: parseInt(m[m.length - 2], 16), dc: parseInt(m[m.length - 1], 16) };   // последние два значения — от сети и от батареи
+}
+function rememberOrigThrottle() {
+  if (!CFG || CFG.prefs.origThrottle) return;
+  var t = readThrottle();
+  if (t && t.ac > 0 && t.dc > 0) { CFG.prefs.origThrottle = t; saveConfig(); }
+}
+function applyThrottle(ac, dc) {
+  shellObj().Run("cmd /c powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX " + ac + " & powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX " + dc + " & powercfg /setactive SCHEME_CURRENT", 0, true);
+}
+function markMode(btnId) {
+  var ids = ["mHard", "mQuiet", "mBal", "mTurbo"];
+  for (var i = 0; i < ids.length; i++) byId(ids[i]).className = (ids[i] === btnId) ? "seg-btn seg-active" : "seg-btn";
+}
+function setMode(pct, btnId) {
+  if ((btnId === "mHard" || btnId === "mTurbo") && !checkPro("Экстремальные профили")) return false;
+  rememberOrigThrottle();
+  if (btnId === "mBal") {
+    var o = (CFG && CFG.prefs.origThrottle) || { ac: 100, dc: 100 };
+    applyThrottle(o.ac, o.dc);
+    pct = o.ac;
+  } else applyThrottle(pct, pct);
+  markMode(btnId);
+  if (CFG) { CFG.prefs.cpuMode = btnId; saveConfig(); }
+  addLogF("Профиль ЦП: {0}%", [pct]);
+  return true;
+}
+function curCpuMode() { return (CFG && CFG.prefs.cpuMode) || "mQuiet"; }
+function setQuickScenario(sc) {
+  if (sc === "school") setMode(85, "mQuiet");
+  else if (sc === "night") setMode(78, "mHard");
+  else if (sc === "game") toggleGameBoost();
+}
+// «Разгрузить ПК»: сжатие памяти процессов и тихий профиль. Программы пользователя не закрываются.
 function coolNow() {
   var rb = getFreeRamMB(), zone = byId("zone"), btn = byId("btn");
   if (btn.disabled) return;
@@ -3004,7 +3129,9 @@ function coolNow() {
   zone.className = "center-zone cooling";
   setTxt("btnText", "Охлаждение...");
   setTimeout(function () {
-    shellObj().Run("cmd /c taskkill /F /IM ollama.exe >nul 2>&1 & taskkill /F /IM python.exe >nul 2>&1 & powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX 85 >nul 2>&1 & powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX 85 >nul 2>&1 & powercfg /setactive SCHEME_CURRENT >nul 2>&1", 0, true);
+    trimWorkingSets();
+    var cur = curCpuMode();
+    if (cur === "mTurbo" || cur === "mBal") setMode(85, "mQuiet");
     setTimeout(function () {
       var diff = Math.max(0, Math.round(getFreeRamMB() - rb));
       addFreed(diff);
@@ -3014,35 +3141,44 @@ function coolNow() {
       setTxt("btnText", "Выполнено");
       playBeep([[880, 120], [1174, 160]]);
       setTimeout(function () { zone.className = "center-zone"; setTxt("btnText", "Разгрузить ПК"); btn.disabled = false; }, 1500);
-    }, 500);
+    }, 4000);
   }, 100);
-}
-function setMode(pct, btnId) {
-  if ((btnId === "mHard" || btnId === "mTurbo") && !checkPro("Экстремальные профили")) return;
-  shellObj().Run("cmd /c powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX " + pct + " & powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX " + pct + " & powercfg /setactive SCHEME_CURRENT", 0, true);
-  var ids = ["mHard", "mQuiet", "mBal", "mTurbo"];
-  for (var i = 0; i < ids.length; i++) byId(ids[i]).className = (ids[i] === btnId) ? "seg-btn seg-active" : "seg-btn";
-  addLogF("Профиль ЦП: {0}%", [pct]);
-}
-function setQuickScenario(sc) {
-  if (sc === "school") setMode(85, "mQuiet");
-  else if (sc === "night") setMode(78, "mHard");
-  else if (sc === "game") toggleGameBoost();
 }
 /* Хардкорный Game Boost: профиль «Турбо» + заморозка SysMain, WSearch, WerSvc и обновлений.
    Остановка служб требует прав администратора — без них включается только «Турбо»,
    и пользователь видит честный статус. */
-var boostByAuto = false, adminCache = null;
+var boostByAuto = false, adminCache = null, boostBusy = false, boostPrevMode = "", boostStopped = [], boostSuppressedFor = "";
+var BOOST_SERVICES = ["SysMain", "WSearch", "WerSvc", "wuauserv"];
 function isAdmin() {
   if (adminCache === null) { try { adminCache = (shellObj().Run("cmd /c net session >nul 2>&1", 0, true) === 0); } catch (e) { adminCache = false; } }
   return adminCache;
 }
+function runningServices(names) {
+  var res = [];
+  for (var i = 0; i < names.length; i++) {
+    try {
+      var en = new Enumerator(getWmi().ExecQuery("SELECT State FROM Win32_Service WHERE Name='" + names[i] + "'"));
+      if (!en.atEnd() && String(en.item().State) === "Running") res.push(names[i]);
+    } catch (e) {}
+  }
+  return res;
+}
 function enableGameBoost(gameName) {
-  setMode(100, "mTurbo");
-  if (userPlan !== "PRO") return false;
+  if (boostBusy || hardcoreBoostOn) return false;
+  var prev = curCpuMode();
+  if (!setMode(100, "mTurbo")) return false;
+  boostBusy = true;
+  boostPrevMode = (prev === "mTurbo") ? "mQuiet" : prev;
   hardcoreBoostOn = true;
   var rb = getFreeRamMB(), admin = isAdmin();
-  if (admin) shellObj().Run("cmd /c net stop SysMain >nul 2>&1 & net stop WSearch >nul 2>&1 & net stop WerSvc >nul 2>&1 & net stop wuauserv >nul 2>&1 & ipconfig /flushdns >nul 2>&1", 0, true);
+  boostStopped = [];
+  if (admin) {
+    boostStopped = runningServices(BOOST_SERVICES);   // останавливаем и потом запускаем только то, что работало
+    var cmd = [];
+    for (var i = 0; i < boostStopped.length; i++) cmd.push("net stop " + boostStopped[i] + " >nul 2>&1");
+    cmd.push("ipconfig /flushdns >nul 2>&1");
+    shellObj().Run("cmd /c " + cmd.join(" & "), 0, true);
+  }
   var diff = Math.max(0, Math.round(getFreeRamMB() - rb));
   addFreed(diff);
   var btn = byId("btnGameMode");
@@ -3052,22 +3188,35 @@ function enableGameBoost(gameName) {
   else if (gameName) setStatusF("Обнаружена игра {0} — Game Boost включён (+{1} МБ ОЗУ)", [gameName, diff]);
   else setStatusF("Хардкор Game Boost: заморожены SysMain, Search, WerSvc и обновления (+{0} МБ ОЗУ)", [diff]);
   addLog(gameName ? ("Game Boost: " + gameName) : "Hardcore Game Boost: службы заморожены");
+  boostBusy = false;
   return true;
 }
 function disableGameBoost(byGameExit) {
+  if (!hardcoreBoostOn || boostBusy) return;
+  boostBusy = true;
   hardcoreBoostOn = false;
   boostByAuto = false;
-  setMode(85, "mQuiet");
-  if (isAdmin()) shellObj().Run("cmd /c net start SysMain >nul 2>&1 & net start WSearch >nul 2>&1 & net start WerSvc >nul 2>&1 & net start wuauserv >nul 2>&1", 0, false);
+  var prev = boostPrevMode || "mQuiet";
+  if ((prev === "mHard" || prev === "mTurbo") && userPlan !== "PRO") prev = "mQuiet";
+  setMode(CPU_MODE_PCT[prev] || 85, prev);
+  if (isAdmin() && boostStopped.length) {
+    var cmd = [];
+    for (var i = 0; i < boostStopped.length; i++) cmd.push("net start " + boostStopped[i] + " >nul 2>&1");
+    shellObj().Run("cmd /c " + cmd.join(" & "), 0, false);
+  }
+  boostStopped = [];
   var btn = byId("btnGameMode");
   btn.className = "clean-btn";
   setTxt(btn, "Игровой режим (Макс. FPS)");
-  setStatus(byGameExit ? "Игра закрыта — профиль «Тихий» восстановлен" : "Game Boost отключен: фоновые службы Windows восстановлены");
+  setStatus(byGameExit ? "Игра закрыта — прежний профиль ЦП восстановлен" : "Game Boost отключен: фоновые службы Windows восстановлены");
   addLog("Hardcore Game Boost: службы возвращены");
+  boostBusy = false;
 }
 function toggleGameBoost() {
-  if (hardcoreBoostOn) disableGameBoost(false);
-  else { boostByAuto = false; enableGameBoost(""); }
+  if (hardcoreBoostOn) {
+    if (boostByAuto) boostSuppressedFor = detectRunningGame();   // ручное выключение: не включать снова для этой же игры
+    disableGameBoost(false);
+  } else { boostByAuto = false; enableGameBoost(""); }
 }
 
 /* Умный (авто) Game Boost: раз в 5 секунд ищет запущенные игры одним
@@ -3111,7 +3260,8 @@ function toggleAutoBoost() {
 function gameWatch() {
   if (!autoBoostOn || userPlan !== "PRO" || isShown("authOverlay")) return;
   var g = detectRunningGame();
-  if (g && !hardcoreBoostOn) { if (enableGameBoost(g)) boostByAuto = true; }
+  if (!g) boostSuppressedFor = "";
+  if (g && !hardcoreBoostOn && g !== boostSuppressedFor) { if (enableGameBoost(g)) boostByAuto = true; }
   else if (!g && hardcoreBoostOn && boostByAuto) disableGameBoost(true);
 }
 
@@ -3120,7 +3270,7 @@ function gameWatch() {
 var lastAutoClean = 0, autoCleanRunning = false;
 function writeTempScript(name, body) {
   var p = getConfigDir() + "\\" + name;
-  return writeFile(p, body, false) ? p : "";
+  return writeUtf8(p, body) ? p : "";   // UTF-8 с BOM: пути с любыми символами не ломают скрипт
 }
 function trimWorkingSets() {
   // Не трогаем само приложение (mshta), системные процессы и игры — иначе возможны фризы
@@ -3157,31 +3307,50 @@ function toggleFocusMode() {
     setTxt(btn, "Фокус-режим: Вкл");
     setStatus("Фокус-режим активен: контроль вкладок YouTube, TikTok и Instagram");
     addLog("Включен Фокус-режим");
-    focusWatchId = setInterval(function () {
-      try {
-        var sh = shellObj(), t = ["YouTube", "TikTok", "Instagram"];
-        for (var i = 0; i < t.length; i++) if (sh.AppActivate(t[i])) { sh.SendKeys("%{ESC}"); setStatusF("Фокус-режим: окно {0} свернуто!", [t[i]]); }
-      } catch (e) {}
-    }, 2500);
+    focusWatchId = setInterval(focusScan, 5000);
     pomoSec = 1500;
     pomoTimerId = setInterval(function () {
       pomoSec--;
       var mm = ("0" + Math.floor(pomoSec / 60)).slice(-2), ss = ("0" + (pomoSec % 60)).slice(-2);
       setTxtF(btn, "Фокус {0}", [mm + ":" + ss]);
       if (pomoSec <= 0) {
-        clearInterval(pomoTimerId); pomoTimerId = null;
+        stopFocus();
         playBeep([[1046, 200], [1318, 250]]);
         setStatus("Сессия Фокуса (25 мин) завершена! Время отдохнуть 5 минут.");
       }
     }, 1000);
   } else {
-    focusActive = false;
-    if (focusWatchId) { clearInterval(focusWatchId); focusWatchId = null; }
-    if (pomoTimerId) { clearInterval(pomoTimerId); pomoTimerId = null; }
-    btn.className = "clean-btn";
-    setTxt(btn, "Фокус-режим (Учеба)");
+    stopFocus();
     setStatus("Фокус-режим выключен");
     addLog("Режим Фокуса отключен");
+  }
+}
+function stopFocus() {
+  focusActive = false;
+  if (focusWatchId) { clearInterval(focusWatchId); focusWatchId = null; }
+  if (pomoTimerId) { clearInterval(pomoTimerId); pomoTimerId = null; }
+  var btn = byId("btnFocus");
+  btn.className = "clean-btn";
+  setTxt(btn, "Фокус-режим (Учеба)");
+}
+/* Ищем вкладки только в окнах браузеров по заголовку (tasklist /v, асинхронно, раз в 5 с)
+   и переключаемся на окно по точному заголовку — чужие окна со словом «YouTube» не трогаются. */
+var FOCUS_SITES = ["YouTube", "TikTok", "Instagram"], FOCUS_BROWSERS = ",chrome.exe,msedge.exe,firefox.exe,opera.exe,brave.exe,browser.exe,vivaldi.exe,";
+function focusScan() {
+  var out = getConfigDir() + "\\focus_titles.csv", txt = readFile(out, false);   // результат прошлого запуска
+  try { shellObj().Run("cmd /c tasklist /v /fo csv /nh > \"" + out + "\" 2>nul", 0, false); } catch (e) {}
+  if (!txt) return;
+  var lines = txt.split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    var f = lines[i].match(/"([^"]*)"/g);
+    if (!f || f.length < 9) continue;
+    var image = f[0].replace(/"/g, "").toLowerCase(), title = f[f.length - 1].replace(/^"|"$/g, "");
+    if (FOCUS_BROWSERS.indexOf("," + image + ",") === -1) continue;
+    for (var j = 0; j < FOCUS_SITES.length; j++) {
+      if (title.toLowerCase().indexOf(FOCUS_SITES[j].toLowerCase()) === -1) continue;
+      try { var sh = shellObj(); if (sh.AppActivate(title)) { sh.SendKeys("%{ESC}"); setStatusF("Фокус-режим: окно {0} свернуто!", [FOCUS_SITES[j]]); } } catch (e2) {}
+      return;
+    }
   }
 }
 
@@ -3196,7 +3365,8 @@ function runTool(cmd) {
   else if (cmd === "dns") {
     if (!checkPro("Браузер-Шредер и очистка DNS")) return;
     var local = sh.ExpandEnvironmentStrings("%LOCALAPPDATA%"), b = getFolderMB(local + "\\Temp");
-    sh.Run("cmd /c ipconfig /flushdns >nul 2>&1 & del /q /f /s \"" + local + "\\Temp\\*\" >nul 2>&1 & del /q /f /s \"" + local + "\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data\\*\" >nul 2>&1", 0, true);
+    // Из Temp удаляются только файлы старше суток: недавние могут быть открыты из архива или мессенджера
+    sh.Run("cmd /c ipconfig /flushdns >nul 2>&1 & forfiles /p \"" + local + "\\Temp\" /s /d -1 /c \"cmd /c if @isdir==FALSE del /q /f @path\" >nul 2>&1 & del /q /f /s \"" + local + "\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data\\*\" >nul 2>&1", 0, true);
     var diff = Math.max(0, Math.round((b - getFolderMB(local + "\\Temp")) * 10) / 10);
     addFreed(diff);
     addLogF("Шредер: -{0} МБ", [diff]);
@@ -3209,7 +3379,6 @@ function runTool(cmd) {
     savePrefs();
   }
 }
-function runSecurityAudit() { setStatus("Безопасность: угроз в автозагрузке не найдено (Проверено 12 служб)"); addLog("Аудит безопасности: чисто"); }
 function runAiDiagnose() {
   var cpu = parseInt(byId("cpuVal").innerText, 10) || 10, ram = parseInt(byId("ramVal").innerText, 10) || 50;
   if (ram > 78) setStatusF("ИИ-Диагност: Память заполнена на {0}% — нажмите «Разгрузить ПК»", [ram]); else setStatusF("ИИ-Диагност: Система в идеальном балансе (ЦП {0}%, ОЗУ {1}%)", [cpu, ram]);
@@ -3234,19 +3403,61 @@ function testNetPing() {
   var t0 = new Date().getTime(), rc = shellObj().Run("cmd /c ping -n 1 -w 1500 8.8.8.8 >nul 2>&1", 0, true), ms = new Date().getTime() - t0;
   if (rc === 0) setStatusF("Сеть онлайн • Пинг: {0} мс", [ms]); else setStatus("Нет сети (Offline)");
 }
+/* Fast DNS: все активные адаптеры (с шлюзом), а не только «Wi-Fi». Исходный DNS каждого
+   адаптера запоминается в config.json и возвращается при выключении. Нужны права администратора. */
+function activeAdapters() {
+  var list = [];
+  try {
+    var en = new Enumerator(getWmi().ExecQuery("SELECT Index, SettingID, DefaultIPGateway FROM Win32_NetworkAdapterConfiguration WHERE IPEnabled = TRUE"));
+    for (; !en.atEnd(); en.moveNext()) {
+      var c = en.item();
+      if (c.DefaultIPGateway === null) continue;
+      var an = new Enumerator(getWmi().ExecQuery("SELECT NetConnectionID FROM Win32_NetworkAdapter WHERE Index = " + Number(c.Index)));
+      var name = an.atEnd() ? "" : String(an.item().NetConnectionID || "");
+      if (!name || /["%^&|<>]/.test(name)) continue;
+      var stat = "";
+      try { stat = String(shellObj().RegRead("HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\" + c.SettingID + "\\NameServer") || ""); } catch (e) {}
+      list.push({ name: name, dns: trim(stat).replace(/[\s;,]+/g, ",").replace(/^,|,$/g, "") });   // пусто = DNS от DHCP
+    }
+  } catch (e) {}
+  return list;
+}
+function netshDns(name, servers) {
+  var sh = shellObj();
+  if (!servers.length) return sh.Run("netsh interface ip set dns name=\"" + name + "\" dhcp", 0, true);
+  var rc = sh.Run("netsh interface ip set dns name=\"" + name + "\" static " + servers[0] + " primary", 0, true);
+  for (var i = 1; i < servers.length && rc === 0; i++) sh.Run("netsh interface ip add dns name=\"" + name + "\" " + servers[i] + " index=" + (i + 1), 0, true);
+  return rc;
+}
+function syncFastDnsBtn() {
+  var on = !!(CFG && CFG.prefs.fastDns && CFG.prefs.fastDns.on), btn = byId("btnFastDns");
+  btn.className = on ? "clean-btn pill-on" : "clean-btn";
+  setTxt(btn, on ? "Fast DNS: 1.1.1.1" : "Fast DNS");
+}
 function toggleFastDns() {
-  var sh = shellObj(), btn = byId("btnFastDns");
-  if (!fastDnsOn) {
-    sh.Run("cmd /c netsh interface ip set dns \"Wi-Fi\" static 1.1.1.1 primary >nul 2>&1 & netsh interface ip add dns \"Wi-Fi\" 8.8.8.8 index=2 >nul 2>&1", 0, true);
-    fastDnsOn = true; btn.className = "clean-btn pill-on"; setTxt(btn, "Fast DNS: 1.1.1.1");
-    setStatus("Fast DNS активен (Cloudflare 1.1.1.1 • минимальный отклик)");
+  var st = CFG.prefs.fastDns, names = [], i;
+  if (!isAdmin()) { setStatus("Fast DNS требует прав администратора — запустите Cool PC Pro от имени администратора"); return; }
+  if (!st || !st.on) {
+    var ads = activeAdapters(), ok = [];
+    if (!ads.length) { setStatus("Не найден активный сетевой адаптер"); return; }
+    for (i = 0; i < ads.length; i++) if (netshDns(ads[i].name, ["1.1.1.1", "8.8.8.8"]) === 0) { ok.push(ads[i]); names.push(ads[i].name); }
+    if (!ok.length) { setStatus("Не удалось изменить DNS сетевого адаптера"); return; }
+    CFG.prefs.fastDns = { on: true, adapters: ok };
+    saveConfig();
+    setStatusF("Fast DNS включён для: {0}", [names.join(", ")]);
     addLog("Включен Fast DNS (1.1.1.1)");
   } else {
-    sh.Run("cmd /c netsh interface ip set dns \"Wi-Fi\" dhcp >nul 2>&1", 0, true);
-    fastDnsOn = false; btn.className = "clean-btn"; setTxt(btn, "Fast DNS");
-    setStatus("Fast DNS переведен в стандартный режим провайдера");
+    for (i = 0; i < st.adapters.length; i++) {
+      var a = st.adapters[i];
+      netshDns(a.name, a.dns ? a.dns.split(",") : []);
+      names.push(a.name);
+    }
+    CFG.prefs.fastDns = { on: false, adapters: [] };
+    saveConfig();
+    setStatusF("DNS восстановлен: {0}", [names.join(", ")]);
     addLog("Fast DNS: режим DHCP");
   }
+  syncFastDnsBtn();
 }
 function scanLargeFiles() {
   setStatus("Поиск крупных файлов в Загрузках и на Рабочем столе...");
@@ -3296,42 +3507,125 @@ function runDiskBenchmark() {
     }, 3000);
   } catch (e) { benchRunning = false; }
 }
+/* Менеджер автозагрузки и аудит. Реестр читается через WMI StdRegProv (Юникод, имена
+   с пробелами, REG_EXPAND_SZ). «Отключить» не удаляет безвозвратно: значение реестра
+   переносится в HKCU\Software\CoolPC\DisabledRun, ярлык — в CoolPC_Data\startup_disabled,
+   и его можно вернуть кнопкой «Вернуть». */
+var HKCU = 0x80000001, HKLM = 0x80000002;
+var RUN_KEY = "Software\\Microsoft\\Windows\\CurrentVersion\\Run", DISABLED_KEY = "Software\\CoolPC\\DisabledRun";
+var startupItems = [];
+var regProvObj = null;
+function regProv() {   // в mshta нет GetObject — подключаемся через SWbemLocator
+  if (!regProvObj) regProvObj = new ActiveXObject("WbemScripting.SWbemLocator").ConnectServer(".", "root\\default").Get("StdRegProv");
+  return regProvObj;
+}
+function regCall(method, params) {
+  var r = regProv(), p = r.Methods_.Item(method).InParameters.SpawnInstance_();
+  for (var k in params) if (params.hasOwnProperty(k)) p.Properties_.Item(k).Value = params[k];
+  return r.ExecMethod_(method, p);
+}
+function regValues(hive, key) {
+  var out = [];
+  try {
+    var o = regCall("EnumValues", { hDefKey: hive, sSubKeyName: key });
+    if (o.ReturnValue !== 0 || o.sNames === null) return out;
+    var names = new VBArray(o.sNames).toArray(), types = new VBArray(o.Types).toArray();
+    for (var i = 0; i < names.length; i++) {
+      if (types[i] !== 1 && types[i] !== 2) continue;
+      var g = regCall(types[i] === 2 ? "GetExpandedStringValue" : "GetStringValue", { hDefKey: hive, sSubKeyName: key, sValueName: names[i] });
+      out.push({ name: String(names[i]), type: types[i], data: String(g.sValue === null ? "" : g.sValue) });
+    }
+  } catch (e) {}
+  return out;
+}
+function regSetStr(hive, key, name, data, type) {
+  regCall("CreateKey", { hDefKey: hive, sSubKeyName: key });
+  return regCall(type === 2 ? "SetExpandedStringValue" : "SetStringValue", { hDefKey: hive, sSubKeyName: key, sValueName: name, sValue: data }).ReturnValue === 0;
+}
+function regDel(hive, key, name) { try { return regCall("DeleteValue", { hDefKey: hive, sSubKeyName: key, sValueName: name }).ReturnValue === 0; } catch (e) { return false; } }
+function disabledStartupDir() {
+  var d = getConfigDir() + "\\startup_disabled", fso = fsoObj();
+  if (!fso.FolderExists(d)) fso.CreateFolder(d);
+  return d;
+}
+function collectStartup() {
+  var items = [], i, fso = fsoObj(), sDir = shellObj().SpecialFolders("Startup");
+  try {
+    if (fso.FolderExists(sDir)) {
+      var files = new Enumerator(fso.GetFolder(sDir).Files);
+      for (; !files.atEnd(); files.moveNext()) {
+        var fn = String(files.item().Name);
+        if (fn.toLowerCase() !== "desktop.ini") items.push({ kind: "file", name: fn, path: String(files.item().Path), on: true });
+      }
+    }
+  } catch (e) {}
+  var run = regValues(HKCU, RUN_KEY);
+  for (i = 0; i < run.length; i++) items.push({ kind: "reg", name: run[i].name, data: run[i].data, type: run[i].type, on: true });
+  var off = regValues(HKCU, DISABLED_KEY);
+  for (i = 0; i < off.length; i++) items.push({ kind: "reg", name: off[i].name, data: off[i].data, type: off[i].type, on: false });
+  try {
+    var dd = getConfigDir() + "\\startup_disabled";
+    if (fso.FolderExists(dd)) {
+      var df = new Enumerator(fso.GetFolder(dd).Files);
+      for (; !df.atEnd(); df.moveNext()) items.push({ kind: "file", name: String(df.item().Name), path: String(df.item().Path), on: false });
+    }
+  } catch (e2) {}
+  return items;
+}
 function openStartupManager() {
   var box = byId("startupListBox");
   box.innerHTML = trTag("div", "Сканирование автозагрузки...", "class=\"t-sub\" style=\"font-size:12px;\"");
   showModal("startupModal");
   setTimeout(function () {
-    var html = "", count = 0;
-    try {
-      var fso = fsoObj(), sh = shellObj(), sDir = sh.SpecialFolders("Startup");
-      if (fso.FolderExists(sDir)) {
-        var files = new Enumerator(fso.GetFolder(sDir).Files);
-        for (; !files.atEnd(); files.moveNext()) {
-          var fn = files.item().Name;
-          if (fn.toLowerCase() === "desktop.ini") continue;
-          count++;
-          html += "<div class=\"proc-row\"><span class=\"proc-name\"><span data-notr=\"1\">" + escHtml(fn) + "</span> " + trTag("span", "(Папка)", "class=\"t-dim\" style=\"font-size:10px;\"") + "</span>" +
-            trTag("button", "Отключить", "class=\"kill-x wide\" onclick=\"delStartupFile(" + jsArg(files.item().Path) + ")\"") + "</div>";
-        }
-      }
-      var regOut = sh.ExpandEnvironmentStrings("%TEMP%\\reg_run.txt");
-      sh.Run("cmd /c reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" > \"" + regOut + "\" 2>nul", 0, true);
-      var lines = (readFile(regOut, false) || "").split(/\r?\n/);
-      for (var i = 0; i < lines.length; i++) {
-        var m = lines[i].match(/^\s+([^\s]+)\s+REG_SZ\s+(.+)$/);
-        if (!m) continue;
-        count++;
-        html += "<div class=\"proc-row\"><span class=\"proc-name\"><span data-notr=\"1\">" + escHtml(m[1]) + "</span> " + trTag("span", "(Реестр)", "class=\"t-acc\" style=\"font-size:10px;\"") + "</span>" +
-          trTag("button", "Отключить", "class=\"kill-x wide\" onclick=\"delStartupReg(" + jsArg(m[1].replace(/"/g, "")) + ")\"") + "</div>";
-      }
-    } catch (e) {}
-    if (count === 0) html = trTag("div", "Автозагрузка чиста — лишних программ не найдено!", "class=\"t-ok\" style=\"font-size:13px;padding:12px 0;\"");
+    startupItems = collectStartup();
+    var html = "", active = 0;
+    for (var i = 0; i < startupItems.length; i++) {
+      var it = startupItems[i];
+      if (it.on) active++;
+      html += "<div class=\"proc-row\"><span class=\"proc-name\"><span data-notr=\"1\">" + escHtml(it.name) + "</span> " +
+        trTag("span", it.on ? (it.kind === "file" ? "(Папка)" : "(Реестр)") : "(Отключено)", "class=\"" + (it.on ? "t-dim" : "t-gold") + "\" style=\"font-size:10px;\"") + "</span>" +
+        trTag("button", it.on ? "Отключить" : "Вернуть", "class=\"kill-x wide\" onclick=\"" + (it.on ? "disableStartupItem" : "restoreStartupItem") + "(" + i + ")\"") + "</div>";
+    }
+    if (!html) html = trTag("div", "Автозагрузка чиста — лишних программ не найдено!", "class=\"t-ok\" style=\"font-size:13px;padding:12px 0;\"");
     box.innerHTML = html;
-    addLogF("Открыт менеджер автозагрузки ({0})", [count]);
+    addLogF("Открыт менеджер автозагрузки ({0})", [active]);
   }, 100);
 }
-function delStartupFile(fp) { try { fsoObj().DeleteFile(fp); addLog("Удалено из автозагрузки"); openStartupManager(); } catch (e) {} }
-function delStartupReg(rn) { try { shellObj().Run("cmd /c reg delete \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" /v \"" + rn + "\" /f >nul 2>&1", 0, true); addLogF("Отключено: {0}", [rn]); openStartupManager(); } catch (e) {} }
+function disableStartupItem(i) {
+  var it = startupItems[i];
+  if (!it || !it.on) return;
+  if (!window.confirm(TF("Отключить запись автозагрузки {0}? Её можно будет вернуть.", [it.name]))) return;
+  try {
+    if (it.kind === "file") fsoObj().MoveFile(it.path, disabledStartupDir() + "\\" + it.name);
+    else if (regSetStr(HKCU, DISABLED_KEY, it.name, it.data, it.type)) regDel(HKCU, RUN_KEY, it.name);
+    addLogF("Отключено: {0}", [it.name]);
+  } catch (e) {}
+  openStartupManager();
+}
+function restoreStartupItem(i) {
+  var it = startupItems[i];
+  if (!it || it.on) return;
+  try {
+    if (it.kind === "file") fsoObj().MoveFile(it.path, shellObj().SpecialFolders("Startup") + "\\" + it.name);
+    else if (regSetStr(HKCU, RUN_KEY, it.name, it.data, it.type)) regDel(HKCU, DISABLED_KEY, it.name);
+    addLogF("Возвращено в автозагрузку: {0}", [it.name]);
+  } catch (e) {}
+  openStartupManager();
+}
+// Аудит: реальная проверка записей автозагрузки (HKCU, HKLM, папка Startup) по простым признакам риска
+function runSecurityAudit() {
+  var items = collectStartup(), lm = regValues(HKLM, RUN_KEY), all = [], sus = [], i;
+  for (i = 0; i < items.length; i++) if (items[i].on) all.push(items[i]);
+  for (i = 0; i < lm.length; i++) all.push({ kind: "reg", name: lm[i].name, data: lm[i].data });
+  for (i = 0; i < all.length; i++) {
+    var cmd = String(all[i].data || all[i].path || "").toLowerCase();
+    if (/\\(temp|tmp)\\/.test(cmd) || /powershell[^|]*\s-(e|en|enc|encodedcommand)\s/.test(cmd) || /\b(wscript|cscript)\b/.test(cmd) ||
+        (/\bmshta\b/.test(cmd) && cmd.indexOf("coolpc") === -1) || /\.(vbs|vbe|js|jse|bat|cmd|scr)("|\s|$)/.test(cmd)) sus.push(all[i].name);
+  }
+  setStatusF("Аудит: проверено {0} записей автозагрузки, подозрительных: {1}", [all.length, sus.length]);
+  if (sus.length) { addLogF("Аудит: подозрительная запись — {0}", [sus.join(", ")]); openStartupManager(); }
+  else addLog("Аудит безопасности: чисто");
+}
 /* Сетевой радар (Anti-Lag): соединения процессов через netstat + фильтр системных служб
    и тест задержки до игровых регионов (время TCP-подключения к порту 443 ≈ 1 RTT). */
 var SYS_PROCS = ",system,idle,svchost.exe,lsass.exe,services.exe,wininit.exe,csrss.exe,smss.exe,spoolsv.exe,mshta.exe,explorer.exe,msmpeng.exe,mpdefendercoreservice.exe,nissrv.exe,securityhealthservice.exe,sgrmbroker.exe,lms.exe,searchhost.exe,searchindexer.exe,runtimebroker.exe,wmiprvse.exe,dllhost.exe,sihost.exe,taskhostw.exe,startmenuexperiencehost.exe,shellexperiencehost.exe,textinputhost.exe,backgroundtaskhost.exe,wudfhost.exe,dashost.exe,jhi_service.exe,igfxcuiservice.exe,";
@@ -3366,7 +3660,7 @@ function scanNetRadar() {
         var it = list[j];
         html += "<div class=\"proc-row\"><span class=\"proc-name\" data-notr=\"1\">" + escHtml(it.name) + " <span class=\"t-dim\" style=\"font-size:10.5px;\">(PID " + it.pid + ")</span></span><div>" +
           "<span class=\"proc-mem\" data-ru=\"{0} соед.\" data-args=\"" + it.conns + "\">" + escHtml(TF("{0} соед.", [it.conns])) + "</span>" +
-          (it.sys ? "" : trTag("button", "Убить", "class=\"kill-x wide\" onclick=\"killByName(" + jsArg(it.name) + ");setTimeout(scanNetRadar,600);\"")) + "</div></div>";
+          (it.sys ? "" : trTag("button", "Убить", "class=\"kill-x wide\" onclick=\"killProcess(" + jsArg(it.pid) + ", " + jsArg(it.name) + ")\"")) + "</div></div>";
       }
       box.innerHTML = html || trTag("div", "Активных пожирателей трафика не обнаружено!", "class=\"t-ok\" style=\"font-size:13px;padding:12px 0;\"");
       setTxtF("radarTotal", "Всего соединений: {0} • процессов: {1}", [total, list.length]);
@@ -3436,7 +3730,8 @@ function cmpVersion(a, b) {
 }
 function validManifest(m) {
   return !!m && typeof m.version === "string" && /^\d+(\.\d+){1,3}$/.test(m.version) && /^[0-9A-Fa-f]{64}$/.test(String(m.sha256)) &&
-    /^[A-Za-z0-9_\-]+$/.test(String(m.signature || "")) && typeof m.url === "string" && m.url.length > 0 && !/['"\r\n]/.test(m.url);
+    /^[A-Za-z0-9_\-]+$/.test(String(m.signature || "")) && typeof m.url === "string" && m.url.length > 0 && m.url.length < 300 &&
+    /^[A-Za-z0-9:\/._~%?=&+\-]+$/.test(m.url) && m.url.indexOf("..") === -1;   // url не входит в подпись — только безопасные символы
 }
 function canSelfUpdate() { return UPDATE_ALLOW_ANY_PATH || getAppDir().toLowerCase().indexOf("\\coolpc_app") !== -1; }
 function openUpdateHub() { if (!isShown("profilePopover")) openProfileHub(); switchHubTab(3); }
@@ -3476,6 +3771,7 @@ function checkForUpdates(manual) {
 }
 function updateFromFile(inp) {
   var path = inp.value;
+  resetFileInput(inp, updateFromFile);
   if (!path) return;
   var m = null;
   try { m = JSON.parse(readUtf8(path) || ""); } catch (e) {}
@@ -3500,7 +3796,9 @@ function resolveUpdateSource(m, base) {
   if (/^https?:\/\//i.test(base)) return { remote: true, src: base.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + m.url };
   return { remote: false, src: base.substring(0, base.lastIndexOf("\\") + 1) + m.url.replace(/\//g, "\\") };
 }
-function psq(s) { return String(s).replace(/'/g, "''"); }
+// Экранирование для одинарных кавычек PowerShell. PowerShell считает кавычками и
+// типографские ‘ ’ ‚ ‛ — без их удвоения строку можно «закрыть» и выполнить код.
+function psq(s) { return String(s).replace(/['‘’‚‛]/g, "''"); }
 function installUpdate() {
   if (!pendingUpdate || updateRunning) return;
   if (!canSelfUpdate()) { setMsg("updMsg", "Автообновление работает только в установленной версии (%LOCALAPPDATA%\\CoolPC_App)"); return; }
@@ -3523,8 +3821,9 @@ function installUpdate() {
     "  $txt = [IO.File]::ReadAllText($tmp, [Text.Encoding]::UTF8)\r\n" +
     "  if (-not $txt.Contains('var APP_VERSION = \"" + m.version + "\"')) { Remove-Item -LiteralPath $tmp -Force; Set-Content -Path $out -Value 'ERR|version' -Encoding ASCII; exit }\r\n" +
     "  $txt = [regex]::Replace($txt, 'ICON=\"[^\"]*\"', 'ICON=\"" + psq(getAppDir() + "\\coolpc.ico") + "\"')\r\n" +
+    "  [IO.File]::WriteAllText('" + psq(app + ".new") + "', $txt, (New-Object Text.UTF8Encoding($true)))\r\n" +
     "  Copy-Item -LiteralPath '" + psq(app) + "' -Destination '" + psq(app + ".bak") + "' -Force\r\n" +
-    "  [IO.File]::WriteAllText('" + psq(app) + "', $txt, (New-Object Text.UTF8Encoding($true)))\r\n" +
+    "  Move-Item -LiteralPath '" + psq(app + ".new") + "' -Destination '" + psq(app) + "' -Force\r\n" +   // замена одним переименованием
     "  Remove-Item -LiteralPath $tmp -Force\r\n" +
     "  Set-Content -Path $out -Value 'OK' -Encoding ASCII\r\n" +
     "} catch { Set-Content -Path $out -Value ('ERR|' + ($_.Exception.Message -replace '[\\r\\n]+', ' ')) -Encoding ASCII }\r\n";
@@ -3536,9 +3835,10 @@ function installUpdate() {
   var started = new Date().getTime();
   var poll = setInterval(function () {
     var r = trim(readFile(out, false) || "");
-    if (!r && new Date().getTime() - started < 120000) return;
+    if (!r && new Date().getTime() - started < 180000) return;
     clearInterval(poll);
     deleteFile(out);
+    if (!r) { setMsgF("updMsg", "Не удалось установить обновление: {0}", ["timeout"]); return; }   // скрипт мог ещё работать — повтор только после перезапуска
     updateRunning = false;
     if (r === "OK") {
       addLogF("Обновлено до версии {0}", [m.version]);
@@ -3551,7 +3851,8 @@ function installUpdate() {
   }, 500);
 }
 function relaunchApp() {
-  try { shellObj().Run("mshta.exe \"" + getAppPath() + "\"", 3, false); } catch (e) { return; }
+  writeFile(relaunchFlagPath(), String(new Date().getTime()), false);   // новое окно не примет старое за второй экземпляр
+  try { shellObj().Run("\"" + shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe") + "\" \"" + getAppPath() + "\"", 3, false); } catch (e) { return; }
   window.close();
 }
 
@@ -3595,9 +3896,44 @@ function ensureFullWindow() {
     }
   } catch (e) {}
 }
+// Один экземпляр: два окна держат разные копии config.json и затирают изменения друг друга
+function relaunchFlagPath() { return shellObj().ExpandEnvironmentStrings("%LOCALAPPDATA%\\CoolPC_Data\\relaunch.flag"); }
+function otherInstanceRunning() {
+  if (!/\\coolpc\.hta$/i.test(getAppPath())) return false;   // тестовые копии под другим именем не проверяем
+  try {
+    var flag = relaunchFlagPath(), fso = fsoObj();
+    if (fso.FileExists(flag)) {                            // перезапуск после обновления: старое окно ещё закрывается
+      var age = new Date().getTime() - Number(trim(readFile(flag, false) || "0"));
+      deleteFile(flag);
+      if (age >= 0 && age < 30000) return false;
+    }
+    var en = new Enumerator(getWmi().ExecQuery("SELECT CommandLine FROM Win32_Process WHERE Name='mshta.exe'")), n = 0;
+    for (; !en.atEnd(); en.moveNext()) if (/\\coolpc\.hta/i.test(String(en.item().CommandLine || ""))) n++;
+    return n > 1;
+  } catch (e) { return false; }
+}
+// Ярлык автозапуска от старой версии (другой путь, обычное окно) переводим на эту копию
+function repairAutostart() {
+  try {
+    var lnk = startupLnkPath();
+    if (!fsoObj().FileExists(lnk) || getAppDir().toLowerCase().indexOf("\\coolpc_app") === -1) return;
+    var sc = shellObj().CreateShortcut(lnk), want = "\"" + getAppPath() + "\"";
+    if (sc.Arguments === want && sc.WindowStyle === 3) return;
+    sc.TargetPath = shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe");
+    sc.Arguments = want;
+    sc.IconLocation = getAppDir() + "\\coolpc.ico,0";
+    sc.WindowStyle = 3;
+    sc.Save();
+    addLog("Автозапуск обновлён: ярлык указывает на установленную версию");
+  } catch (e) {}
+}
+// При закрытии окна не оставлять службы Windows остановленными
+window.onbeforeunload = function () { try { if (hardcoreBoostOn) disableGameBoost(false); } catch (e) {} };
 window.onload = function () {
+  if (otherInstanceRunning()) { window.alert(T("Cool PC Pro уже запущен — используйте открытое окно")); window.close(); return; }
   ensureFullWindow();
-  loadConfig();                          // config.json (+ перенос из старой папки %APPDATA%\CoolPC)
+  try { loadConfig(); }                  // config.json (+ перенос из старой папки %APPDATA%\CoolPC)
+  catch (e) { CFG = normalizeConfig(null); window.alert(T("Не удалось открыть папку данных CoolPC_Data — настройки не будут сохранены")); }
   var pr = CFG.prefs;
   translateAll();                        // запоминаем исходные RU-тексты (data-ru)
   renderCountryList();
@@ -3609,7 +3945,10 @@ window.onload = function () {
   applyTheme(isLightTheme);
   applyLimit(/^(40|60|80)$/.test(String(pr.limit)) ? String(pr.limit) : "60");
   syncSoundBtn();
+  repairAutostart();
   syncStartupBtn();
+  markMode(pr.cpuMode || "mQuiet");
+  syncFastDnsBtn();
   initCharts();
   renderCharts();
   changeLang((pr.lang === "ru" || I18N[pr.lang]) ? pr.lang : "ru", true);
@@ -3796,7 +4135,7 @@ window.onload = function () {
         </div>
         <div class="hub-card">
           <div class="hub-lbl">Обновления</div>
-          <div class="dev-row"><span class="t-sub" style="font-size:12.5px;margin-right:8px;">Текущая версия:</span><span id="curVer" class="dev-id sm" data-notr="1">7.1.0</span></div>
+          <div class="dev-row"><span class="t-sub" style="font-size:12.5px;margin-right:8px;">Текущая версия:</span><span id="curVer" class="dev-id sm" data-notr="1">7.1.1</span></div>
           <div class="dev-row" style="margin-top:12px;">
             <button class="clean-btn no-m" onclick="checkForUpdates(true)">Проверить обновления</button>
             <button class="clean-btn" style="margin:0 0 0 6px;" onclick="byId('updFileInp').click()">Обновить из файла…</button>
