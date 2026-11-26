@@ -421,6 +421,26 @@ body.theme-light .ping-bar { background: #e2e8f0; }
 .switch.on { background: #0ea5e9; }
 .switch-dot { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; transition: left 0.2s ease; }
 .switch.on .switch-dot { left: 23px; }
+.hc-row { display: flex; align-items: center; padding: 10px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.hc-ic { width: 24px; height: 24px; line-height: 24px; border-radius: 50%; text-align: center; font-size: 12px; font-weight: 800; margin-right: 12px; flex-shrink: 0; }
+.hc-ok { background: rgba(34, 197, 94, 0.16); color: #22c55e; }
+.hc-warn { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
+.hc-bad { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+.hc-txt { flex: 1; min-width: 0; padding-right: 12px; }
+.hc-t { font-size: 13px; color: #e2e8f0; }
+.hc-d { font-size: 11px; color: #64748b; margin-top: 2px; word-wrap: break-word; }
+.t-bad { color: #f87171; }
+.cl-row { display: flex; align-items: center; padding: 11px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); cursor: pointer; }
+.cl-row input { margin-right: 12px; }
+.cl-na { opacity: 0.55; cursor: default; }
+.cl-txt { flex: 1; min-width: 0; }
+.cl-t { display: block; font-size: 13px; font-weight: 600; color: #e2e8f0; }
+.cl-d { display: block; font-size: 11px; color: #64748b; margin-top: 1px; }
+.cl-size { font-size: 13px; font-weight: 700; color: #38bdf8; margin-left: 12px; white-space: nowrap; }
+.cl-note { cursor: default; justify-content: space-between; border-bottom: 0; }
+body.theme-light .hc-row, body.theme-light .cl-row { border-color: #e2e8f0; }
+body.theme-light .hc-t, body.theme-light .cl-t { color: #0f172a; }
+body.theme-light .cl-size { color: #0284c7; }
 .cpu-desc { font-size: 11.5px; color: #64748b; margin: 10px 2px 0 2px; min-height: 16px; }
 /* О программе */
 .ab-head { display: flex; align-items: center; text-align: left; }
@@ -584,7 +604,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.4.0";
+var APP_VERSION = "7.5.0";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -2436,7 +2456,7 @@ var S9_KEYS = [
   "Что умеет программа", "Профили процессора", "Ограничение частоты ЦП для тишины и меньшего нагрева или полная мощность для игр", "Очистка памяти и диска",
   "Сжатие памяти процессов, кэш браузеров и временные файлы с предпросмотром", "Профиль «Турбо» и пауза фоновых служб Windows на время игры", "Сеть",
   "Fast DNS, проверка пинга и сетевой радар процессов", "Автозагрузка и аудит", "Управление автозагрузкой с возможностью вернуть всё назад", "Фокус-режим",
-  "Помодоро-таймер 25 минут и сворачивание отвлекающих сайтов", "Что нового в версии 7.4", "Интерфейс больше не подлагивает: показатели собираются в фоне",
+  "Помодоро-таймер 25 минут и сворачивание отвлекающих сайтов", "Что нового в версии 7.5", "Интерфейс больше не подлагивает: показатели собираются в фоне",
   "Новое окно профиля: смена пароля, настройки и обновления в отдельных вкладках", "Честный локальный профиль и проверка лицензии прямо в программе",
   "Кнопка «Отменить все изменения системы» и полноценное удаление программы", "ВЕРСИЯ", "ЛИЦЕНЗИЯ", "ДАННЫЕ", "Поддержка"
 ];
@@ -2553,6 +2573,144 @@ var S11_VALUES = {
   it: ["{0} GHz", "{0} MB", "Bot aperto: pagamento con carta"]
 };
 mergeI18n(mergeKeyed(S11_KEYS, S11_VALUES));
+// Версия 7.5: проверка здоровья, очистка диска, точка восстановления, отзыв ключей, автозагрузка, трей
+var S12_KEYS = [
+  "Точка восстановления не создана: нужны права администратора", "Для точки восстановления нужны права администратора — перезапустите Cool PC Pro от имени администратора",
+  "Создание точки восстановления Windows...", "Создана точка восстановления Windows", "Точка восстановления Windows создана",
+  "Не удалось создать точку восстановления: включите защиту системы в Windows", "Точка восстановления Windows",
+  "Создаётся автоматически перед первым изменением системы (нужны права администратора)", "Создать", "Ключ отозван после возврата оплаты",
+  "Проверка компьютера... это займёт до минуты", "Не удалось выполнить проверку", "Диск исправен: {0}", "Диск сообщает о проблеме: {0} ({1})",
+  "Сделайте резервную копию важных файлов", "Антивирус включён: {0}", "Антивирус выключен", "Открыть", "Базы Защитника Windows устарели ({0} дн.)",
+  "Обновления Windows не устанавливались {0} дн.", "Windows обновлялась {0} дн. назад", "Нужна перезагрузка, чтобы завершить установку обновлений",
+  "Компьютер не перезагружался {0} дн.", "Перезагрузка освобождает память и применяет обновления", "Устройства с ошибками: {0}", "Все устройства работают без ошибок",
+  "Износ батареи {0}%", "Батарея держит заряд заметно меньше, чем новая", "Батарея: износ {0}%", "Мало места на диске C: ({0} ГБ)", "Очистить",
+  "Места на диске C: становится мало ({0} ГБ)", "Свободно на диске C: {0} ГБ", "Программ в автозагрузке: {0}", "Из-за них компьютер дольше включается",
+  "Найдено проблем: {0}, предупреждений: {1}", "Всё в порядке — проблем не найдено", "Проверка здоровья: проблем {0}, предупреждений {1}",
+  "Временные файлы", "Файлы старше суток в папке Temp", "Корзина", "Удалённые файлы, которые ещё лежат в корзине", "Миниатюры изображений",
+  "Кэш эскизов Проводника — Windows создаст его заново", "Отчёты об ошибках и дампы", "Отчёты Windows об ошибках программ и аварийные дампы",
+  "Кэш обновлений Windows", "Скачанные файлы уже установленных обновлений", "Подсчёт занятого места...", "Не удалось подсчитать файлы", "Нужны права администратора",
+  "Кэш браузеров очищает Шредер (PRO)", "Открыть Шредер", "Будет освобождено: {0} МБ", "Удалить выбранные файлы ({0} МБ)? Восстановить их будет нельзя.",
+  "Очистка...", "Очистка диска: освобождено {0} МБ, пропущено занятых файлов: {1}", "Очистка диска: -{0} МБ",
+  "Внимание: на диске C: осталось мало места ({0} ГБ) — откройте «Очистку диска»", "Проверка здоровья", "Очистка диска", "Проверка здоровья ПК", "Повторить",
+  "Отметьте, что удалить — размер посчитан заранее", "Очистить выбранное", "(Отключено в Диспетчере задач)", "(Планировщик задач)", "нужны права администратора",
+  "Проверка Планировщика задач...", "Открыть Cool PC Pro", "Выход", "Запускать свёрнутым", "При автозапуске окно не разворачивается на весь экран",
+  "Значок в области уведомлений", "Показывает нагрузку; двойной щелчок открывает окно", "Что нового в версии 7.5",
+  "Проверка здоровья ПК: диски, антивирус, обновления, устройства и батарея", "Очистка диска по категориям с размерами до удаления",
+  "Полная автозагрузка: для всех пользователей, Диспетчер задач и Планировщик", "Точка восстановления, запуск свёрнутым и значок в области уведомлений"
+];
+var S12_VALUES = {
+  en: ["Restore point not created: administrator rights are needed", "A restore point needs administrator rights — restart Cool PC Pro as administrator",
+    "Creating a Windows restore point...", "Windows restore point created", "Windows restore point created",
+    "Could not create a restore point: turn on System Protection in Windows", "Windows restore point",
+    "Created automatically before the first system change (administrator rights needed)", "Create", "The key was revoked after a refund",
+    "Checking the computer... this takes up to a minute", "The check could not be completed", "Disk is healthy: {0}", "Disk reports a problem: {0} ({1})",
+    "Back up your important files", "Antivirus is on: {0}", "Antivirus is off", "Open", "Windows Defender definitions are outdated ({0} days)",
+    "Windows updates have not been installed for {0} days", "Windows was updated {0} days ago", "A restart is needed to finish installing updates",
+    "The computer has not been restarted for {0} days", "A restart frees memory and applies updates", "Devices with errors: {0}", "All devices work without errors",
+    "Battery wear {0}%", "The battery holds noticeably less charge than a new one", "Battery wear: {0}%", "Low space on drive C: ({0} GB)", "Clean up",
+    "Drive C: is running low on space ({0} GB)", "Free on drive C: {0} GB", "Startup programs: {0}", "They make the computer boot slower",
+    "Problems found: {0}, warnings: {1}", "All good — no problems found", "Health check: {0} problems, {1} warnings",
+    "Temporary files", "Files older than a day in the Temp folder", "Recycle Bin", "Deleted files still in the Recycle Bin", "Image thumbnails",
+    "Explorer thumbnail cache — Windows will rebuild it", "Error reports and dumps", "Windows error reports and crash dumps",
+    "Windows Update cache", "Downloaded files of already installed updates", "Calculating used space...", "Could not count the files", "Administrator rights needed",
+    "Browser cache is cleaned by the Shredder (PRO)", "Open Shredder", "Will be freed: {0} MB", "Delete the selected files ({0} MB)? They cannot be restored.",
+    "Cleaning...", "Disk cleanup: freed {0} MB, files in use skipped: {1}", "Disk cleanup: -{0} MB",
+    "Warning: drive C: is low on space ({0} GB) — open Disk Cleanup", "Health check", "Disk Cleanup", "PC health check", "Retry",
+    "Select what to delete — sizes are calculated in advance", "Clean selected", "(Disabled in Task Manager)", "(Task Scheduler)", "administrator rights needed",
+    "Checking Task Scheduler...", "Open Cool PC Pro", "Exit", "Start minimized", "On autostart the window does not open full screen",
+    "Notification area icon", "Shows the load; double-click opens the window", "What's new in 7.5",
+    "PC health check: disks, antivirus, updates, devices and battery", "Disk cleanup by category with sizes before deleting",
+    "Full startup list: all users, Task Manager and Task Scheduler", "Restore point, minimized start and a notification area icon"],
+  fr: ["Point de restauration non créé : droits administrateur nécessaires", "Un point de restauration nécessite les droits administrateur — relancez Cool PC Pro en administrateur",
+    "Création d'un point de restauration Windows...", "Point de restauration Windows créé", "Point de restauration Windows créé",
+    "Impossible de créer un point de restauration : activez la protection du système dans Windows", "Point de restauration Windows",
+    "Créé automatiquement avant la première modification du système (droits administrateur nécessaires)", "Créer", "La clé a été révoquée après un remboursement",
+    "Vérification de l'ordinateur... jusqu'à une minute", "La vérification n'a pas pu être effectuée", "Disque en bon état : {0}", "Le disque signale un problème : {0} ({1})",
+    "Sauvegardez vos fichiers importants", "Antivirus activé : {0}", "Antivirus désactivé", "Ouvrir", "Les définitions de Windows Defender sont obsolètes ({0} j)",
+    "Aucune mise à jour Windows installée depuis {0} j", "Windows a été mis à jour il y a {0} j", "Un redémarrage est nécessaire pour terminer les mises à jour",
+    "L'ordinateur n'a pas redémarré depuis {0} j", "Un redémarrage libère la mémoire et applique les mises à jour", "Périphériques en erreur : {0}", "Tous les périphériques fonctionnent sans erreur",
+    "Usure de la batterie {0} %", "La batterie tient nettement moins la charge qu'une neuve", "Usure de la batterie : {0} %", "Peu d'espace sur le disque C: ({0} Go)", "Nettoyer",
+    "L'espace sur le disque C: diminue ({0} Go)", "Libre sur le disque C: {0} Go", "Programmes au démarrage : {0}", "Ils ralentissent le démarrage de l'ordinateur",
+    "Problèmes trouvés : {0}, avertissements : {1}", "Tout va bien — aucun problème trouvé", "Vérification : {0} problèmes, {1} avertissements",
+    "Fichiers temporaires", "Fichiers de plus d'un jour dans le dossier Temp", "Corbeille", "Fichiers supprimés encore dans la corbeille", "Miniatures d'images",
+    "Cache des miniatures de l'Explorateur — Windows le recréera", "Rapports d'erreurs et vidages", "Rapports d'erreurs Windows et vidages après plantage",
+    "Cache de Windows Update", "Fichiers téléchargés des mises à jour déjà installées", "Calcul de l'espace utilisé...", "Impossible de compter les fichiers", "Droits administrateur nécessaires",
+    "Le cache des navigateurs est nettoyé par le Broyeur (PRO)", "Ouvrir le Broyeur", "Sera libéré : {0} Mo", "Supprimer les fichiers sélectionnés ({0} Mo) ? Ils ne pourront pas être restaurés.",
+    "Nettoyage...", "Nettoyage du disque : {0} Mo libérés, fichiers en cours d'utilisation ignorés : {1}", "Nettoyage du disque : -{0} Mo",
+    "Attention : peu d'espace sur le disque C: ({0} Go) — ouvrez le Nettoyage du disque", "Vérification de santé", "Nettoyage du disque", "Vérification de santé du PC", "Réessayer",
+    "Cochez ce qu'il faut supprimer — les tailles sont calculées à l'avance", "Nettoyer la sélection", "(Désactivé dans le Gestionnaire des tâches)", "(Planificateur de tâches)", "droits administrateur nécessaires",
+    "Vérification du Planificateur de tâches...", "Ouvrir Cool PC Pro", "Quitter", "Démarrer réduit", "Au démarrage automatique, la fenêtre ne s'ouvre pas en plein écran",
+    "Icône dans la zone de notification", "Affiche la charge ; double-clic pour ouvrir la fenêtre", "Nouveautés de la version 7.5",
+    "Vérification de santé : disques, antivirus, mises à jour, périphériques et batterie", "Nettoyage du disque par catégories avec tailles avant suppression",
+    "Démarrage complet : tous les utilisateurs, Gestionnaire et Planificateur de tâches", "Point de restauration, démarrage réduit et icône de notification"],
+  de: ["Wiederherstellungspunkt nicht erstellt: Administratorrechte nötig", "Ein Wiederherstellungspunkt braucht Administratorrechte — Cool PC Pro als Administrator neu starten",
+    "Windows-Wiederherstellungspunkt wird erstellt...", "Windows-Wiederherstellungspunkt erstellt", "Windows-Wiederherstellungspunkt erstellt",
+    "Wiederherstellungspunkt konnte nicht erstellt werden: Computerschutz in Windows aktivieren", "Windows-Wiederherstellungspunkt",
+    "Wird vor der ersten Systemänderung automatisch erstellt (Administratorrechte nötig)", "Erstellen", "Der Schlüssel wurde nach einer Rückerstattung gesperrt",
+    "Computer wird geprüft... dauert bis zu einer Minute", "Die Prüfung konnte nicht ausgeführt werden", "Laufwerk in Ordnung: {0}", "Laufwerk meldet ein Problem: {0} ({1})",
+    "Sichern Sie wichtige Dateien", "Virenschutz aktiv: {0}", "Virenschutz ist aus", "Öffnen", "Windows-Defender-Signaturen sind veraltet ({0} Tage)",
+    "Seit {0} Tagen keine Windows-Updates installiert", "Windows wurde vor {0} Tagen aktualisiert", "Neustart nötig, um Updates abzuschließen",
+    "Der Computer wurde seit {0} Tagen nicht neu gestartet", "Ein Neustart gibt Speicher frei und wendet Updates an", "Geräte mit Fehlern: {0}", "Alle Geräte funktionieren fehlerfrei",
+    "Akkuverschleiß {0} %", "Der Akku hält deutlich weniger Ladung als ein neuer", "Akkuverschleiß: {0} %", "Wenig Platz auf Laufwerk C: ({0} GB)", "Bereinigen",
+    "Platz auf Laufwerk C: wird knapp ({0} GB)", "Frei auf Laufwerk C: {0} GB", "Autostart-Programme: {0}", "Sie verlangsamen den Start des Computers",
+    "Gefundene Probleme: {0}, Warnungen: {1}", "Alles in Ordnung — keine Probleme gefunden", "Gesundheitsprüfung: {0} Probleme, {1} Warnungen",
+    "Temporäre Dateien", "Dateien älter als ein Tag im Temp-Ordner", "Papierkorb", "Gelöschte Dateien, die noch im Papierkorb liegen", "Bildminiaturen",
+    "Miniaturansichten-Cache des Explorers — Windows erstellt ihn neu", "Fehlerberichte und Speicherabbilder", "Windows-Fehlerberichte und Absturzabbilder",
+    "Windows-Update-Cache", "Heruntergeladene Dateien bereits installierter Updates", "Belegter Platz wird berechnet...", "Dateien konnten nicht gezählt werden", "Administratorrechte nötig",
+    "Den Browser-Cache bereinigt der Shredder (PRO)", "Shredder öffnen", "Wird freigegeben: {0} MB", "Ausgewählte Dateien ({0} MB) löschen? Sie können nicht wiederhergestellt werden.",
+    "Bereinigung...", "Datenträgerbereinigung: {0} MB freigegeben, verwendete Dateien übersprungen: {1}", "Datenträgerbereinigung: -{0} MB",
+    "Achtung: wenig Platz auf Laufwerk C: ({0} GB) — Datenträgerbereinigung öffnen", "Gesundheitsprüfung", "Datenträgerbereinigung", "PC-Gesundheitsprüfung", "Wiederholen",
+    "Wählen Sie, was gelöscht werden soll — Größen sind vorab berechnet", "Auswahl bereinigen", "(Im Task-Manager deaktiviert)", "(Aufgabenplanung)", "Administratorrechte nötig",
+    "Aufgabenplanung wird geprüft...", "Cool PC Pro öffnen", "Beenden", "Minimiert starten", "Beim Autostart öffnet sich das Fenster nicht im Vollbild",
+    "Symbol im Infobereich", "Zeigt die Last; Doppelklick öffnet das Fenster", "Neu in Version 7.5",
+    "PC-Gesundheitsprüfung: Laufwerke, Virenschutz, Updates, Geräte und Akku", "Datenträgerbereinigung nach Kategorien mit Größen vor dem Löschen",
+    "Vollständiger Autostart: alle Benutzer, Task-Manager und Aufgabenplanung", "Wiederherstellungspunkt, minimierter Start und Symbol im Infobereich"],
+  es: ["Punto de restauración no creado: se necesitan permisos de administrador", "Un punto de restauración necesita permisos de administrador: reinicia Cool PC Pro como administrador",
+    "Creando un punto de restauración de Windows...", "Punto de restauración de Windows creado", "Punto de restauración de Windows creado",
+    "No se pudo crear un punto de restauración: activa la protección del sistema en Windows", "Punto de restauración de Windows",
+    "Se crea automáticamente antes del primer cambio del sistema (se necesitan permisos de administrador)", "Crear", "La clave se revocó tras un reembolso",
+    "Comprobando el equipo... tarda hasta un minuto", "No se pudo completar la comprobación", "Disco en buen estado: {0}", "El disco informa de un problema: {0} ({1})",
+    "Haz una copia de seguridad de tus archivos importantes", "Antivirus activado: {0}", "Antivirus desactivado", "Abrir", "Las definiciones de Windows Defender están desactualizadas ({0} días)",
+    "No se instalan actualizaciones de Windows desde hace {0} días", "Windows se actualizó hace {0} días", "Hay que reiniciar para terminar de instalar actualizaciones",
+    "El equipo no se reinicia desde hace {0} días", "Reiniciar libera memoria y aplica actualizaciones", "Dispositivos con errores: {0}", "Todos los dispositivos funcionan sin errores",
+    "Desgaste de la batería {0} %", "La batería aguanta bastante menos carga que una nueva", "Desgaste de la batería: {0} %", "Poco espacio en el disco C: ({0} GB)", "Limpiar",
+    "Se acaba el espacio en el disco C: ({0} GB)", "Libre en el disco C: {0} GB", "Programas de inicio: {0}", "Hacen que el equipo tarde más en arrancar",
+    "Problemas encontrados: {0}, avisos: {1}", "Todo bien: no se encontraron problemas", "Comprobación de salud: {0} problemas, {1} avisos",
+    "Archivos temporales", "Archivos de más de un día en la carpeta Temp", "Papelera de reciclaje", "Archivos eliminados que siguen en la papelera", "Miniaturas de imágenes",
+    "Caché de miniaturas del Explorador: Windows la volverá a crear", "Informes de errores y volcados", "Informes de errores de Windows y volcados de bloqueos",
+    "Caché de Windows Update", "Archivos descargados de actualizaciones ya instaladas", "Calculando el espacio usado...", "No se pudieron contar los archivos", "Se necesitan permisos de administrador",
+    "La caché de los navegadores la limpia el Destructor (PRO)", "Abrir el Destructor", "Se liberará: {0} MB", "¿Eliminar los archivos seleccionados ({0} MB)? No se podrán recuperar.",
+    "Limpiando...", "Limpieza de disco: liberados {0} MB, archivos en uso omitidos: {1}", "Limpieza de disco: -{0} MB",
+    "Atención: poco espacio en el disco C: ({0} GB): abre la Limpieza de disco", "Comprobación de salud", "Limpieza de disco", "Comprobación de salud del PC", "Repetir",
+    "Marca qué eliminar: los tamaños se calculan antes", "Limpiar lo seleccionado", "(Desactivado en el Administrador de tareas)", "(Programador de tareas)", "se necesitan permisos de administrador",
+    "Comprobando el Programador de tareas...", "Abrir Cool PC Pro", "Salir", "Iniciar minimizado", "Al iniciarse automáticamente, la ventana no se abre a pantalla completa",
+    "Icono en el área de notificación", "Muestra la carga; doble clic abre la ventana", "Novedades de la versión 7.5",
+    "Comprobación de salud del PC: discos, antivirus, actualizaciones, dispositivos y batería", "Limpieza de disco por categorías con tamaños antes de borrar",
+    "Inicio completo: todos los usuarios, Administrador y Programador de tareas", "Punto de restauración, inicio minimizado e icono de notificación"],
+  it: ["Punto di ripristino non creato: servono i diritti di amministratore", "Un punto di ripristino richiede i diritti di amministratore: riavvia Cool PC Pro come amministratore",
+    "Creazione di un punto di ripristino di Windows...", "Punto di ripristino di Windows creato", "Punto di ripristino di Windows creato",
+    "Impossibile creare un punto di ripristino: attiva la protezione del sistema in Windows", "Punto di ripristino di Windows",
+    "Creato automaticamente prima della prima modifica al sistema (servono i diritti di amministratore)", "Crea", "La chiave è stata revocata dopo un rimborso",
+    "Controllo del computer... richiede fino a un minuto", "Impossibile eseguire il controllo", "Disco integro: {0}", "Il disco segnala un problema: {0} ({1})",
+    "Fai un backup dei file importanti", "Antivirus attivo: {0}", "Antivirus disattivato", "Apri", "Le definizioni di Windows Defender sono obsolete ({0} giorni)",
+    "Nessun aggiornamento di Windows installato da {0} giorni", "Windows è stato aggiornato {0} giorni fa", "Serve un riavvio per completare l'installazione degli aggiornamenti",
+    "Il computer non viene riavviato da {0} giorni", "Il riavvio libera memoria e applica gli aggiornamenti", "Dispositivi con errori: {0}", "Tutti i dispositivi funzionano senza errori",
+    "Usura della batteria {0}%", "La batteria tiene molta meno carica di una nuova", "Usura della batteria: {0}%", "Poco spazio sul disco C: ({0} GB)", "Pulisci",
+    "Lo spazio sul disco C: sta finendo ({0} GB)", "Libero sul disco C: {0} GB", "Programmi all'avvio: {0}", "Rallentano l'avvio del computer",
+    "Problemi trovati: {0}, avvisi: {1}", "Tutto a posto: nessun problema trovato", "Controllo salute: {0} problemi, {1} avvisi",
+    "File temporanei", "File più vecchi di un giorno nella cartella Temp", "Cestino", "File eliminati ancora nel cestino", "Miniature delle immagini",
+    "Cache delle miniature di Esplora file: Windows la ricreerà", "Segnalazioni di errore e dump", "Segnalazioni di errore di Windows e dump di arresto anomalo",
+    "Cache di Windows Update", "File scaricati di aggiornamenti già installati", "Calcolo dello spazio occupato...", "Impossibile contare i file", "Servono i diritti di amministratore",
+    "La cache dei browser la pulisce il Distruggidati (PRO)", "Apri Distruggidati", "Verranno liberati: {0} MB", "Eliminare i file selezionati ({0} MB)? Non potranno essere recuperati.",
+    "Pulizia...", "Pulizia disco: liberati {0} MB, file in uso saltati: {1}", "Pulizia disco: -{0} MB",
+    "Attenzione: poco spazio sul disco C: ({0} GB): apri Pulizia disco", "Controllo salute", "Pulizia disco", "Controllo salute del PC", "Riprova",
+    "Seleziona cosa eliminare: le dimensioni sono calcolate prima", "Pulisci selezionati", "(Disattivato in Gestione attività)", "(Utilità di pianificazione)", "servono i diritti di amministratore",
+    "Controllo dell'Utilità di pianificazione...", "Apri Cool PC Pro", "Esci", "Avvia ridotto a icona", "All'avvio automatico la finestra non si apre a schermo intero",
+    "Icona nell'area di notifica", "Mostra il carico; doppio clic apre la finestra", "Novità della versione 7.5",
+    "Controllo salute del PC: dischi, antivirus, aggiornamenti, dispositivi e batteria", "Pulizia disco per categorie con dimensioni prima di eliminare",
+    "Avvio completo: tutti gli utenti, Gestione attività e Utilità di pianificazione", "Punto di ripristino, avvio ridotto e icona nell'area di notifica"]
+};
+mergeI18n(mergeKeyed(S12_KEYS, S12_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -2991,10 +3149,35 @@ function licenseStatus(key) {
   if (!info) return { ok: false, reason: "format" };
   if (info.device !== getDeviceId()) return { ok: false, reason: "device", info: info };
   if (!verifySignatureSync(info)) return { ok: false, reason: "signature", info: info };
+  if (isRevoked(info)) return { ok: false, reason: "revoked", info: info };
   if (info.expires && (new Date().getTime() / 1000 > info.expires || clockRolledBack(info))) return { ok: false, reason: "expired", info: info };
   return { ok: true, kind: info.kind, expires: info.expires, info: info };
 }
-function isValidKey(k) { return licenseStatus(k).ok; }// Окончание пробного периода во время работы программы
+function isValidKey(k) { return licenseStatus(k).ok; }
+/* Отзыв ключей (например, после возврата денег): ID = первые 16 hex SHA-256 от ключа без подписи.
+   Список приходит в подписанном update.json и только пополняется — старый манифест его не сократит. */
+function keyRevId(info) { return bytesHex(sha256(utf8Bytes(info.payload))).substr(0, 16); }
+function isRevoked(info) {
+  var list = (CFG && CFG.prefs.revoked) || [];
+  if (!list.length) return false;
+  var id = keyRevId(info);
+  for (var i = 0; i < list.length; i++) if (list[i] === id) return true;
+  return false;
+}
+function applyRevocations(m) {
+  if (!CFG || !m || !(m.revoked instanceof Array) || typeof m.rsig !== "string") return;
+  var list = [], i;
+  for (i = 0; i < m.revoked.length; i++) if (/^[0-9a-f]{16}$/.test(String(m.revoked[i]))) list.push(String(m.revoked[i]));
+  if (list.length !== m.revoked.length || !/^[A-Za-z0-9_\-]+$/.test(m.rsig)) return;
+  if (!rsaVerify(UPDATE_PUBLIC_KEY, "CPR1|" + m.version + "|" + list.join(","), m.rsig)) return;   // только подписанный список
+  var cur = CFG.prefs.revoked || [], seen = {}, added = 0;
+  for (i = 0; i < cur.length; i++) seen[cur[i]] = true;
+  for (i = 0; i < list.length; i++) if (!seen[list[i]]) { cur.push(list[i]); seen[list[i]] = true; added++; }
+  if (!added) return;
+  CFG.prefs.revoked = cur;
+  saveConfig();
+  if (curAcc()) applyUserUI();
+}// Окончание пробного периода во время работы программы
 function checkLicenseExpiry() {
   var acc = curAcc();
   if (!acc || acc.plan !== "PRO" || !acc.key || userPlan !== "PRO") return;
@@ -3023,6 +3206,7 @@ function activateLicense(raw, msgId) {
     if (st.reason === "device") setMsgF(msgId, "Ключ выдан для другого устройства ({0})", [st.info.device]);
     else if (st.reason === "expired") setMsg(msgId, "Срок действия ключа истёк");
     else if (st.reason === "signature") setMsg(msgId, "Подпись ключа недействительна");
+    else if (st.reason === "revoked") setMsg(msgId, "Ключ отозван после возврата оплаты");
     else setMsg(msgId, "Ключ не найден в базе лицензий");
     return false;
   }
@@ -3065,7 +3249,7 @@ function applyUserUI() {
   byId("popStatPlan").innerText = isPro && lic.kind === "TRIAL" ? "PRO TRIAL" : userPlan;
   byId("popStatPlan").className = isPro ? "t-gold" : "t-acc";
   setTxt("popKeyState", lic.ok ? "СОХРАНЕН" : (lic.reason === "expired" ? "ИСТЁК" : "НЕТ"));
-  if (!lic.ok) setTxt("licDetail", lic.reason === "expired" ? "Пробный период PRO закончился — купите PRO в Telegram" : "Лицензия не активирована");
+  if (!lic.ok) setTxt("licDetail", lic.reason === "expired" ? "Пробный период PRO закончился — купите PRO в Telegram" : (lic.reason === "revoked" ? "Ключ отозван после возврата оплаты" : "Лицензия не активирована"));
   else if (lic.kind === "TRIAL") setTxtF("licDetail", "Пробный PRO до {0} (осталось {1} дн.)", [fmtDate(lic.expires), Math.max(0, Math.ceil((lic.expires - new Date().getTime() / 1000) / 86400))]);
   else setTxt("licDetail", "PRO • бессрочно");
   byId("hubDevId1").innerText = getDeviceId();
@@ -3356,6 +3540,17 @@ function syncStartupBtn() {
   var btn = byId("btnWinStart");
   btn.className = on ? "switch on" : "switch";
 }
+function autostartStyle() { return (CFG && CFG.prefs.startMin) ? 7 : 3; }
+function syncPrefSwitches() {
+  if (!CFG) return;
+  byId("btnStartMin").className = CFG.prefs.startMin ? "switch on" : "switch";
+  byId("btnTray").className = CFG.prefs.trayIcon === false ? "switch" : "switch on";
+}
+function toggleStartMin() {
+  CFG.prefs.startMin = !CFG.prefs.startMin; saveConfig(); syncPrefSwitches();
+  try { var lnk = startupLnkPath(); if (fsoObj().FileExists(lnk)) { var sc = shellObj().CreateShortcut(lnk); sc.WindowStyle = autostartStyle(); sc.Save(); } } catch (e) {}
+}
+function toggleTrayIcon() { CFG.prefs.trayIcon = (CFG.prefs.trayIcon === false); saveConfig(); syncPrefSwitches(); restartSampler(); }
 function toggleWinStartup() {
   try {
     var fso = fsoObj(), lnk = startupLnkPath();
@@ -3365,7 +3560,7 @@ function toggleWinStartup() {
       sc.TargetPath = shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe");   // полный путь, не поиск по PATH
       sc.Arguments = "\"" + getAppPath() + "\"";
       sc.IconLocation = getAppDir() + "\\coolpc.ico,0";
-      sc.WindowStyle = 3;   // запуск развёрнутым на весь экран
+      sc.WindowStyle = autostartStyle();   // 3 — на весь экран, 7 — свёрнутым
       sc.Save();
       addLog("Добавлено в автозагрузку");
     }
@@ -3447,7 +3642,7 @@ function undoAllChanges() {
   }
   if (setMode(0, "mBal")) done.push(T("профиль ЦП"));
   var st = collectStartup(), back = 0;
-  for (i = 0; i < st.length; i++) if (!st[i].on && !st[i].system && restoreStartupCore(st[i])) back++;
+  for (i = 0; i < st.length; i++) if (!st[i].on && !st[i].ro && (!st[i].system || isAdmin()) && restoreStartupCore(st[i])) back++;
   if (back) done.push(TF("автозагрузка ({0})", [back]));
   setStatusF("Изменения отменены: {0}", [done.join(", ") || "—"]);
 }
@@ -3498,7 +3693,7 @@ function addFreed(mb) { freedTotal = Math.round((freedTotal + mb) * 10) / 10; se
    stats_<время>.json, а окно только читает файл (~1 мс). Процесс сам
    завершается, когда закрывается окно-родитель (mshta).
    --------------------------------------------------------------------- */
-var SAMPLER_PS = "param([string]$Out, [string]$Games)\r\n" +
+var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [string]$Ico = '', [string]$TOpen = 'Open', [string]$TExit = 'Exit')\r\n" +
   "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
   "$parent = (Get-CimInstance Win32_Process -Filter \"ProcessId=$PID\").ParentProcessId\r\n" +
   "try { $pp = [Diagnostics.Process]::GetProcessById([int]$parent) } catch { exit }\r\n" +   // без родителя — сразу выходим
@@ -3509,9 +3704,22 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games)\r\n" +
   "$mhz = [int]((Get-CimInstance Win32_Processor -Property MaxClockSpeed | Select-Object -First 1).MaxClockSpeed)\r\n" +
   "Add-Type -AssemblyName Microsoft.VisualBasic; $ci = New-Object Microsoft.VisualBasic.Devices.ComputerInfo\r\n" +
   "$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\r\n" +
+  "$ni = $null\r\n" +
+  "if ($Tray -eq '1') {\r\n" +   // значок в области уведомлений: двойной щелчок — открыть окно, меню — открыть/выход
+  "  Add-Type -AssemblyName System.Windows.Forms, System.Drawing\r\n" +
+  "  Add-Type -Name WinApi -Namespace CoolPC -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool ShowWindow(System.IntPtr h, int c); [DllImport(\"user32.dll\")] public static extern bool SetForegroundWindow(System.IntPtr h);'\r\n" +
+  "  $ni = New-Object Windows.Forms.NotifyIcon\r\n" +
+  "  try { $ni.Icon = New-Object Drawing.Icon $Ico } catch { $ni.Icon = [Drawing.SystemIcons]::Application }\r\n" +
+  "  $ni.Text = 'Cool PC Pro'\r\n" +
+  "  $show = { $pp.Refresh(); $h = $pp.MainWindowHandle; if ($h -ne [IntPtr]::Zero) { [void][CoolPC.WinApi]::ShowWindow($h, 9); [void][CoolPC.WinApi]::SetForegroundWindow($h) } }\r\n" +
+  "  $menu = New-Object Windows.Forms.ContextMenuStrip\r\n" +
+  "  [void]$menu.Items.Add($TOpen, $null, $show); [void]$menu.Items.Add($TExit, $null, { [void]$pp.CloseMainWindow() })\r\n" +
+  "  $ni.ContextMenuStrip = $menu; $ni.add_MouseDoubleClick($show); $ni.Visible = $true\r\n" +
+  "}\r\n" +
   "$heavy = $null; $tick = 0; Start-Sleep -Milliseconds 900\r\n" +
   "while ($true) {\r\n" +
   "  $pp.Refresh(); if ($pp.HasExited) { break }\r\n" +
+  "  if (Test-Path -LiteralPath ($Out + '.stop')) { Remove-Item -LiteralPath ($Out + '.stop') -Force; break }\r\n" +
   "  $procs = Get-Process; $game = ''\r\n" +
   "  foreach ($p in $procs) { if ($g -contains $p.ProcessName.ToLower()) { $game = $p.ProcessName + '.exe'; break } }\r\n" +
   "  if ($tick % 7 -eq 0) {\r\n" +
@@ -3523,8 +3731,10 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games)\r\n" +
   "  $pv = 0; if ($perf) { $pv = [int][math]::Round($perf.NextValue()) }\r\n" +
   "  $o = @{ t = [long][DateTimeOffset]::Now.ToUnixTimeMilliseconds(); cpu = [int][math]::Round($cpu.NextValue()); perf = $pv; mhz = $mhz; tot = [long]$ci.TotalPhysicalMemory; free = [long]$ci.AvailablePhysicalMemory; game = $game; admin = $admin; heavy = $heavy }\r\n" +
   "  try { [IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $o -Depth 5 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force } catch {}\r\n" +
-  "  $tick++; Start-Sleep -Milliseconds 2000\r\n" +
+  "  if ($ni) { $tip = 'Cool PC Pro — CPU ' + $o.cpu + '% / RAM ' + [int](100 * ($o.tot - $o.free) / [math]::Max(1, $o.tot)) + '%'; $ni.Text = $tip.Substring(0, [math]::Min(63, $tip.Length)) }\r\n" +
+  "  $tick++; for ($w = 0; $w -lt 10; $w++) { if ($ni) { [Windows.Forms.Application]::DoEvents() }; Start-Sleep -Milliseconds 200 }\r\n" +
   "}\r\n" +
+  "if ($ni) { $ni.Visible = $false; $ni.Dispose() }\r\n" +
   "Remove-Item -LiteralPath $Out -Force -ErrorAction SilentlyContinue\r\n";
 var statsFile = "", legacyTick = 0, lastFreshAt = new Date().getTime(), lastSamplerStart = 0;
 function startSampler() {
@@ -3541,10 +3751,12 @@ function startSampler() {
     if (!p) return;
     statsFile = dir + "\\stats_" + now + ".json";
     lastSamplerStart = now;
-    shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Out \"" + statsFile + "\" -Games \"" + games.join(",") + "\"", 0, false);
+    var tray = (CFG && CFG.prefs.trayIcon === false) ? "" : " -Tray 1 -Ico \"" + getAppDir() + "\\coolpc.ico\" -TOpen \"" + T("Открыть Cool PC Pro").replace(/"/g, "") + "\" -TExit \"" + T("Выход").replace(/"/g, "") + "\"";
+    shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Out \"" + statsFile + "\" -Games \"" + games.join(",") + "\"" + tray, 0, false);
   } catch (e) { statsFile = ""; }
 }
 // Свежие данные фонового процесса (не старше 9 с) или null — тогда используется прямой опрос WMI
+function restartSampler() { if (statsFile) writeFile(statsFile + ".stop", "1", false); startSampler(); }
 function freshStats() {
   if (!statsFile) return null;
   var txt = readUtf8(statsFile);
@@ -3650,7 +3862,7 @@ function updateHeavy() {
     byId("procList").innerHTML = html;
     if (freeGb >= 0 && freeGb < 15 && !diskWarnShown) {
       diskWarnShown = true;
-      setStatusF("Внимание: на диске C: осталось мало места ({0} ГБ) — запустите Шредер!", [freeGb]);
+      setStatusF("Внимание: на диске C: осталось мало места ({0} ГБ) — откройте «Очистку диска»", [freeGb]);
       addLog("Предупреждение: мало места на C:");
     }
   } catch (e) {}
@@ -3685,13 +3897,16 @@ function killProcess(pid, name) {
        профиль и только те службы, которые реально останавливал.
    --------------------------------------------------------------------- */
 var CPU_MODE_PCT = { mHard: 78, mQuiet: 85, mBal: 0, mTurbo: 100 };   // mBal = исходное значение системы
+var GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+// Исходный лимит ЦП вместе с GUID активной схемы: отмена вернёт значение именно в эту схему
 function readThrottle() {
   var out = getConfigDir() + "\\throttle_q.txt";
-  try { shellObj().Run("cmd /c powercfg /q SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX > \"" + out + "\" 2>nul", 0, true); } catch (e) { return null; }
-  var m = (readFile(out, false) || "").match(/0x[0-9a-fA-F]{8}/g);
+  try { shellObj().Run("cmd /c (powercfg /getactivescheme & powercfg /q SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX) > \"" + out + "\" 2>nul", 0, true); } catch (e) { return null; }
+  var txt = readFile(out, false) || "", m = txt.match(/0x[0-9a-fA-F]{8}/g);
+  var g = /([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/.exec(txt);   // первый GUID — активная схема
   deleteFile(out);
   if (!m || m.length < 2) return null;
-  return { ac: parseInt(m[m.length - 2], 16), dc: parseInt(m[m.length - 1], 16) };   // последние два значения — от сети и от батареи
+  return { ac: parseInt(m[m.length - 2], 16), dc: parseInt(m[m.length - 1], 16), scheme: g ? g[1].toLowerCase() : "" };   // последние два значения — от сети и от батареи
 }
 function rememberOrigThrottle() {
   if (!CFG || CFG.prefs.origThrottle) return;
@@ -3699,9 +3914,10 @@ function rememberOrigThrottle() {
   if (t && t.ac > 0 && t.dc > 0) { CFG.prefs.origThrottle = t; saveConfig(); }
 }
 function pctOk(v) { var n = parseInt(v, 10); return (n >= 5 && n <= 100) ? n : 100; }   // значения из config.json — только числа 5..100
-function applyThrottle(ac, dc) {
+function applyThrottle(ac, dc, scheme) {
   ac = pctOk(ac); dc = pctOk(dc);
-  shellObj().Run("cmd /c powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX " + ac + " & powercfg /setdcvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX " + dc + " & powercfg /setactive SCHEME_CURRENT", 0, true);
+  var s = GUID_RE.test(String(scheme || "")) ? scheme : "SCHEME_CURRENT";   // только GUID или SCHEME_CURRENT
+  shellObj().Run("cmd /c powercfg /setacvalueindex " + s + " SUB_PROCESSOR PROCTHROTTLEMAX " + ac + " & powercfg /setdcvalueindex " + s + " SUB_PROCESSOR PROCTHROTTLEMAX " + dc + " & powercfg /setactive SCHEME_CURRENT", 0, true);
 }
 function markMode(btnId) {
   var ids = ["mHard", "mQuiet", "mBal", "mTurbo"];
@@ -3715,13 +3931,50 @@ function setMode(pct, btnId) {
   rememberOrigThrottle();
   if (btnId === "mBal") {
     var o = (CFG && CFG.prefs.origThrottle) || { ac: 100, dc: 100 };
-    applyThrottle(o.ac, o.dc);
+    applyThrottle(o.ac, o.dc, o.scheme);
     pct = o.ac;
-  } else applyThrottle(pct, pct);
+  } else { ensureRestorePoint(); applyThrottle(pct, pct); }
   markMode(btnId);
   if (CFG) { CFG.prefs.cpuMode = btnId; saveConfig(); }
   addLogF("Профиль ЦП: {0}%", [pct]);
   return true;
+}
+/* Точка восстановления Windows перед первым изменением системы за сеанс (в фоне, нужны права
+   администратора и включённая защита системы). Windows создаёт не больше одной точки в сутки. */
+var rpTried = false, rpBusy = false;
+function ensureRestorePoint() {
+  if (rpTried || !CFG || CFG.prefs.restorePoint === false) return;
+  rpTried = true;
+  if (new Date().getTime() - (CFG.prefs.rpLast || 0) < 86400000) return;
+  if (!isAdmin()) { addLog("Точка восстановления не создана: нужны права администратора"); return; }
+  createRestorePoint(false);
+}
+function createRestorePoint(manual) {
+  if (rpBusy) return;
+  if (!isAdmin()) { if (manual) setStatus("Для точки восстановления нужны права администратора — перезапустите Cool PC Pro от имени администратора"); return; }
+  var out, p;
+  try { out = getConfigDir() + "\\rp_result.txt"; } catch (e) { return; }
+  deleteFile(out);
+  p = writeTempScript("restore_point.ps1", "$out = '" + psq(out) + "'\r\n" +
+    "try { Checkpoint-Computer -Description 'Cool PC Pro' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop; Set-Content -LiteralPath $out -Value 'OK' -Encoding ASCII }\r\n" +
+    "catch { Set-Content -LiteralPath $out -Value 'ERR' -Encoding ASCII }\r\n");
+  if (!p) return;
+  rpBusy = true;
+  if (manual) setStatus("Создание точки восстановления Windows...");
+  try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\"", 0, false); } catch (e2) { rpBusy = false; return; }
+  var started = new Date().getTime(), poll = setInterval(function () {
+    var r = trim(readFile(out, false) || "");
+    if (!r && new Date().getTime() - started < 180000) return;
+    clearInterval(poll); deleteFile(out); rpBusy = false;
+    if (r === "OK") {
+      CFG.prefs.rpLast = new Date().getTime(); saveConfig();
+      addLog("Создана точка восстановления Windows");
+      if (manual) setStatus("Точка восстановления Windows создана");
+    } else {
+      addLog("Не удалось создать точку восстановления: включите защиту системы в Windows");
+      if (manual) setStatus("Не удалось создать точку восстановления: включите защиту системы в Windows");
+    }
+  }, 2000);
 }
 function curCpuMode() { var m = CFG && CFG.prefs.cpuMode; return CPU_MODE_PCT.hasOwnProperty(m) ? m : "mBal"; }   // по умолчанию — системный профиль
 function setQuickScenario(sc) {
@@ -3812,6 +4065,7 @@ function enableGameBoost(gameName) {
   var rb = getFreeRamMB(), admin = isAdmin();
   boostStopped = [];
   saveBoostState();   // прежний профиль ЦП запоминается и без прав администратора
+  ensureRestorePoint();
   if (admin) {
     boostStopped = runningServices(BOOST_SERVICES);   // останавливаем и потом запускаем только то, что работало
     saveBoostState();
@@ -4185,6 +4439,7 @@ function toggleFastDns() {
   if (!st || !st.on) {
     var ads = activeAdapters(), ok = [];
     if (!ads.length) { setStatus("Не найден активный сетевой адаптер"); return; }
+    ensureRestorePoint();
     CFG.prefs.fastDns = { on: true, adapters: ads };   // исходные DNS — в config.json ДО изменения
     saveConfig();
     for (i = 0; i < ads.length; i++) if (netshDns(ads[i].name, ["1.1.1.1", "8.8.8.8"]) === 0) { ok.push(ads[i]); names.push(ads[i].name); }
@@ -4297,81 +4552,131 @@ function disabledStartupDir() {
   if (!fso.FolderExists(d)) fso.CreateFolder(d);
   return d;
 }
-function collectStartup() {
-  var items = [], i, fso = fsoObj(), sDir = shellObj().SpecialFolders("Startup");
+/* Полная автозагрузка: HKCU и HKLM (64/32 бит), папки «Автозагрузка» пользователя и общая,
+   флаги «Отключено в Диспетчере задач» (StartupApproved) и задачи Планировщика при входе.
+   Записи для всех пользователей меняются только с правами администратора. */
+var LM_RUN32 = "Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run";
+var APPROVED = "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\";
+var startupTasks = null, startupTasksBusy = false;
+// Первый байт значений StartupApproved: чётный — включено, нечётный — отключено в Диспетчере задач
+function approvedOff(hive, sub) {
+  var res = {};
   try {
-    if (fso.FolderExists(sDir)) {
-      var files = new Enumerator(fso.GetFolder(sDir).Files);
-      for (; !files.atEnd(); files.moveNext()) {
-        var fn = String(files.item().Name);
-        if (fn.toLowerCase() !== "desktop.ini") items.push({ kind: "file", name: fn, path: String(files.item().Path), on: true });
-      }
+    var o = regCall("EnumValues", { hDefKey: hive, sSubKeyName: APPROVED + sub });
+    if (o.ReturnValue !== 0 || o.sNames === null) return res;
+    var names = new VBArray(o.sNames).toArray();
+    for (var i = 0; i < names.length; i++) {
+      var g = regCall("GetBinaryValue", { hDefKey: hive, sSubKeyName: APPROVED + sub, sValueName: names[i] });
+      if (g.uValue !== null) { var b = new VBArray(g.uValue).toArray(); if (b.length && (b[0] & 1)) res[String(names[i]).toLowerCase()] = true; }
     }
   } catch (e) {}
-  var run = regValues(HKCU, RUN_KEY);
-  for (i = 0; i < run.length; i++) items.push({ kind: "reg", name: run[i].name, data: run[i].data, type: run[i].type, on: true });
-  var off = regValues(HKCU, DISABLED_KEY);
-  for (i = 0; i < off.length; i++) items.push({ kind: "reg", name: off[i].name, data: off[i].data, type: off[i].type, on: false });
+  return res;
+}
+function folderFiles(dir) {
+  var out = [], fso = fsoObj();
   try {
-    var dd = getConfigDir() + "\\startup_disabled";
-    if (fso.FolderExists(dd)) {
-      var df = new Enumerator(fso.GetFolder(dd).Files);
-      for (; !df.atEnd(); df.moveNext()) items.push({ kind: "file", name: String(df.item().Name), path: String(df.item().Path), on: false });
+    if (dir && fso.FolderExists(dir)) {
+      var en = new Enumerator(fso.GetFolder(dir).Files);
+      for (; !en.atEnd(); en.moveNext()) { var n = String(en.item().Name); if (n.toLowerCase() !== "desktop.ini") out.push({ name: n, path: String(en.item().Path) }); }
     }
-  } catch (e2) {}
-  // Записи для всех пользователей (HKLM, 32/64 бит, общая папка): только показываются —
-  // их изменение требует прав администратора и затрагивает других пользователей
-  var lmKeys = [RUN_KEY, "Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Run"];
-  for (var k = 0; k < lmKeys.length; k++) {
-    var lm = regValues(HKLM, lmKeys[k]);
-    for (i = 0; i < lm.length; i++) items.push({ kind: "reg", name: lm[i].name, data: lm[i].data, type: lm[i].type, on: true, system: true });
+  } catch (e) {}
+  return out;
+}
+function collectStartup() {
+  var items = [], i, j, sh = shellObj();
+  var userDir = sh.SpecialFolders("Startup"), commonDir = sh.SpecialFolders("AllUsersStartup");
+  var offDir = "", offCommon = "";
+  try { offDir = getConfigDir() + "\\startup_disabled"; offCommon = offDir + "\\common"; } catch (e0) {}
+  var tmU = approvedOff(HKCU, "Run"), tmUF = approvedOff(HKCU, "StartupFolder"), tmL = approvedOff(HKLM, "Run"), tmL32 = approvedOff(HKLM, "Run32"), tmLF = approvedOff(HKLM, "StartupFolder");
+  var regs = [
+    { hive: HKCU, key: RUN_KEY, off: DISABLED_KEY, system: false, tm: tmU },
+    { hive: HKLM, key: RUN_KEY, off: DISABLED_KEY, system: true, tm: tmL },
+    { hive: HKLM, key: LM_RUN32, off: DISABLED_KEY + "32", system: true, tm: tmL32 }
+  ];
+  for (j = 0; j < regs.length; j++) {
+    var R = regs[j], act = regValues(R.hive, R.key), dis = regValues(R.hive, R.off);
+    for (i = 0; i < act.length; i++) items.push({ kind: "reg", hive: R.hive, key: R.key, off: R.off, name: act[i].name, data: act[i].data, type: act[i].type, on: true, system: R.system, tmOff: !!R.tm[act[i].name.toLowerCase()] });
+    for (i = 0; i < dis.length; i++) items.push({ kind: "reg", hive: R.hive, key: R.key, off: R.off, name: dis[i].name, data: dis[i].data, type: dis[i].type, on: false, system: R.system });
   }
-  try {
-    var cDir = shellObj().SpecialFolders("AllUsersStartup");
-    if (cDir && fso.FolderExists(cDir)) {
-      var cf = new Enumerator(fso.GetFolder(cDir).Files);
-      for (; !cf.atEnd(); cf.moveNext()) {
-        var cn = String(cf.item().Name);
-        if (cn.toLowerCase() !== "desktop.ini") items.push({ kind: "file", name: cn, path: String(cf.item().Path), on: true, system: true });
-      }
-    }
-  } catch (e4) {}
+  var dirs = [
+    { dir: userDir, off: offDir, system: false, tm: tmUF },
+    { dir: commonDir, off: offCommon, system: true, tm: tmLF }
+  ];
+  for (j = 0; j < dirs.length; j++) {
+    var D = dirs[j], fa = folderFiles(D.dir), fd = folderFiles(D.off);
+    for (i = 0; i < fa.length; i++) items.push({ kind: "file", name: fa[i].name, path: fa[i].path, home: D.dir, offDir: D.off, on: true, system: D.system, tmOff: !!D.tm[fa[i].name.toLowerCase()] });
+    for (i = 0; i < fd.length; i++) items.push({ kind: "file", name: fd[i].name, path: fd[i].path, home: D.dir, offDir: D.off, on: false, system: D.system });
+  }
+  var tasks = startupTasks || [];
+  for (i = 0; i < tasks.length; i++) items.push({ kind: "task", name: String(tasks[i].n), data: String(tasks[i].x || ""), on: true, system: true, ro: true });
   return items;
+}
+// Задачи Планировщика, запускающиеся при входе или старте (кроме встроенных \Microsoft\...) — в фоне
+var TASKS_PS = "param([string]$Out)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
+  "$list = @(Get-ScheduledTask | Where-Object { $_.State -ne 'Disabled' -and $_.TaskPath -notlike '\\Microsoft\\*' -and @($_.Triggers | Where-Object { $_.CimClass.CimClassName -match 'Logon|Boot' }).Count -gt 0 } | ForEach-Object { @{ n = ($_.TaskPath.TrimEnd('\\') + '\\' + $_.TaskName).TrimStart('\\'); x = [string](@($_.Actions)[0].Execute) } })\r\n" +
+  "[IO.File]::WriteAllText($Out, (ConvertTo-Json @{ tasks = $list } -Depth 4 -Compress))\r\n";
+function loadStartupTasks(done) {
+  if (startupTasksBusy) return;
+  startupTasksBusy = true;
+  runPsJob("tasks", TASKS_PS, "", function (r) {
+    startupTasksBusy = false;
+    startupTasks = r ? asArr(r.tasks) : [];
+    if (done) done();
+  }, 60000);
+}
+function startupLabel(it) {
+  if (it.kind === "task") return "(Планировщик задач)";
+  if (!it.on) return "(Отключено)";
+  if (it.tmOff) return "(Отключено в Диспетчере задач)";
+  if (it.system) return "(Для всех пользователей)";
+  return it.kind === "file" ? "(Папка)" : "(Реестр)";
+}
+function renderStartupList() {
+  var box = byId("startupListBox"), html = "", active = 0, admin = isAdmin();
+  startupItems = collectStartup();
+  for (var i = 0; i < startupItems.length; i++) {
+    var it = startupItems[i];
+    if (it.on && !it.tmOff) active++;
+    var canEdit = !it.ro && (!it.system || admin);
+    html += "<div class=\"proc-row\"><span class=\"proc-name\"><span data-notr=\"1\">" + escHtml(it.name) + "</span> " +
+      trTag("span", startupLabel(it), "class=\"" + (it.on && !it.tmOff ? "t-dim" : "t-gold") + "\" style=\"font-size:10px;\"") + "</span>" +
+      (canEdit ? trTag("button", it.on ? "Отключить" : "Вернуть", "class=\"kill-x wide\" onclick=\"" + (it.on ? "disableStartupItem" : "restoreStartupItem") + "(" + i + ")\"")
+               : (it.system && !it.ro ? trTag("span", "нужны права администратора", "class=\"t-dim\" style=\"font-size:10px;\"") : "")) + "</div>";
+  }
+  if (!startupTasks) html += trTag("div", "Проверка Планировщика задач...", "class=\"t-dim\" style=\"font-size:11px;padding:6px 0;\"");
+  if (!html) html = trTag("div", "Автозагрузка чиста — лишних программ не найдено!", "class=\"t-ok\" style=\"font-size:13px;padding:12px 0;\"");
+  box.innerHTML = html;
+  return active;
 }
 function openStartupManager() {
   var box = byId("startupListBox");
   box.innerHTML = trTag("div", "Сканирование автозагрузки...", "class=\"t-sub\" style=\"font-size:12px;\"");
   showModal("startupModal");
   setTimeout(function () {
-    startupItems = collectStartup();
-    var html = "", active = 0;
-    for (var i = 0; i < startupItems.length; i++) {
-      var it = startupItems[i];
-      if (it.on) active++;
-      html += "<div class=\"proc-row\"><span class=\"proc-name\"><span data-notr=\"1\">" + escHtml(it.name) + "</span> " +
-        trTag("span", it.system ? "(Для всех пользователей)" : (it.on ? (it.kind === "file" ? "(Папка)" : "(Реестр)") : "(Отключено)"), "class=\"" + (it.on ? "t-dim" : "t-gold") + "\" style=\"font-size:10px;\"") + "</span>" +
-        (it.system ? "" : trTag("button", it.on ? "Отключить" : "Вернуть", "class=\"kill-x wide\" onclick=\"" + (it.on ? "disableStartupItem" : "restoreStartupItem") + "(" + i + ")\"")) + "</div>";
-    }
-    if (!html) html = trTag("div", "Автозагрузка чиста — лишних программ не найдено!", "class=\"t-ok\" style=\"font-size:13px;padding:12px 0;\"");
-    box.innerHTML = html;
+    var active = renderStartupList();
     addLogF("Открыт менеджер автозагрузки ({0})", [active]);
+    if (!startupTasks) loadStartupTasks(function () { if (isShown("startupModal")) renderStartupList(); });
   }, 100);
 }
 function disableStartupItem(i) {
   var it = startupItems[i];
-  if (!it || !it.on || it.system) return;
+  if (!it || !it.on || it.ro || (it.system && !isAdmin())) return;
   if (!window.confirm(TF("Отключить запись автозагрузки {0}? Её можно будет вернуть.", [it.name]))) return;
+  ensureRestorePoint();
   try {
-    if (it.kind === "file") fsoObj().MoveFile(it.path, disabledStartupDir() + "\\" + it.name);
-    else if (regSetStr(HKCU, DISABLED_KEY, it.name, it.data, it.type)) regDel(HKCU, RUN_KEY, it.name);
+    if (it.kind === "file") {
+      if (!fsoObj().FolderExists(it.offDir)) { disabledStartupDir(); if (!fsoObj().FolderExists(it.offDir)) fsoObj().CreateFolder(it.offDir); }
+      fsoObj().MoveFile(it.path, it.offDir + "\\" + it.name);
+    } else if (regSetStr(it.hive, it.off, it.name, it.data, it.type)) regDel(it.hive, it.key, it.name);
     addLogF("Отключено: {0}", [it.name]);
   } catch (e) {}
-  openStartupManager();
+  renderStartupList();
 }
 function restoreStartupCore(it) {
   try {
-    if (it.kind === "file") fsoObj().MoveFile(it.path, shellObj().SpecialFolders("Startup") + "\\" + it.name);
-    else if (regSetStr(HKCU, RUN_KEY, it.name, it.data, it.type)) regDel(HKCU, DISABLED_KEY, it.name);
+    if (it.kind === "file") fsoObj().MoveFile(it.path, it.home + "\\" + it.name);
+    else if (regSetStr(it.hive, it.key, it.name, it.data, it.type)) regDel(it.hive, it.off, it.name);
     else return false;
     addLogF("Возвращено в автозагрузку: {0}", [it.name]);
     return true;
@@ -4379,9 +4684,217 @@ function restoreStartupCore(it) {
 }
 function restoreStartupItem(i) {
   var it = startupItems[i];
-  if (!it || it.on || it.system) return;
+  if (!it || it.on || it.ro || (it.system && !isAdmin())) return;
   restoreStartupCore(it);
-  openStartupManager();
+  renderStartupList();
+}
+/* ---------------------------------------------------------------------
+   Проверка здоровья ПК (в фоне, PowerShell): диски (SMART), антивирус,
+   обновления Windows, перезагрузка, устройства с ошибками, батарея,
+   место на C:, время без перезагрузки и автозагрузка. У проблем — кнопка,
+   которая открывает место, где её можно исправить.
+   --------------------------------------------------------------------- */
+var HEALTH_PS = "param([string]$Out)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'; $r = @{}\r\n" +
+  "$r.disks = @(Get-PhysicalDisk | ForEach-Object { @{ n = [string]$_.FriendlyName; h = [string]$_.HealthStatus } })\r\n" +
+  "$r.av = @(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | ForEach-Object { $s = [int]$_.productState; @{ n = [string]$_.displayName; on = ((($s -shr 12) -band 15) -eq 1) } })\r\n" +
+  "$mp = Get-MpComputerStatus; if ($mp) { $r.defAge = [int]$mp.AntivirusSignatureAge }\r\n" +
+  "$r.reboot = [bool]((Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\RebootPending') -or (Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Auto Update\\RebootRequired'))\r\n" +
+  "try { $d = (New-Object -ComObject Microsoft.Update.AutoUpdate).Results.LastInstallationSuccessDate; if ($d) { $r.updDays = [int]((Get-Date) - [datetime]$d).TotalDays } } catch {}\r\n" +
+  "$r.badDev = @(Get-CimInstance Win32_PnPEntity -Filter 'ConfigManagerErrorCode <> 0' | Select-Object -First 8 | ForEach-Object { [string]$_.Name })\r\n" +
+  "$tmp = Join-Path $env:TEMP ('cpbat_' + $PID + '.xml'); powercfg /batteryreport /xml /output $tmp | Out-Null\r\n" +
+  "if (Test-Path -LiteralPath $tmp) { [xml]$x = Get-Content -LiteralPath $tmp; Remove-Item -LiteralPath $tmp -Force; $b = @($x.BatteryReport.Batteries.Battery)[0]; if ($b -and [double]$b.DesignCapacity -gt 0) { $r.batWear = [int][math]::Max(0, 100 - 100 * [double]$b.FullChargeCapacity / [double]$b.DesignCapacity) } }\r\n" +
+  "$c = New-Object IO.DriveInfo 'C'; $r.cFreePct = [int](100 * $c.AvailableFreeSpace / $c.TotalSize); $r.cFreeGb = [int]($c.AvailableFreeSpace / 1GB)\r\n" +
+  "$r.upDays = [math]::Round(((Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalDays, 1)\r\n" +
+  "[IO.File]::WriteAllText($Out, (ConvertTo-Json $r -Depth 4 -Compress))\r\n";
+var healthBusy = false;
+function runPsJob(name, body, args, done, timeoutMs) {   // общий запуск фонового PowerShell с результатом в файле
+  var out, p;
+  try { out = getConfigDir() + "\\" + name + "_result.json"; } catch (e) { done(null); return; }
+  deleteFile(out);
+  p = writeTempScript(name + ".ps1", body);
+  if (!p) { done(null); return; }
+  try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Out \"" + out + "\"" + (args || ""), 0, false); }
+  catch (e2) { done(null); return; }
+  var started = new Date().getTime(), poll = setInterval(function () {
+    var txt = readUtf8(out);
+    if (!txt && new Date().getTime() - started < (timeoutMs || 120000)) return;
+    clearInterval(poll);
+    deleteFile(out);
+    var o = null;
+    try { o = JSON.parse(txt || ""); } catch (e3) {}
+    done(o);
+  }, 700);
+}
+function asArr(v) { return (v === null || v === undefined) ? [] : (v instanceof Array ? v : [v]); }
+function openUri(u) { try { shellObj().Run(u, 1, false); } catch (e) {} }
+function openHealthCheck() {
+  if (healthBusy) { showModal("healthModal"); return; }
+  healthBusy = true;
+  byId("healthSummary").innerHTML = trTag("span", "Проверка компьютера... это займёт до минуты");
+  byId("healthList").innerHTML = "";
+  showModal("healthModal");
+  runPsJob("health", HEALTH_PS, "", function (r) {
+    healthBusy = false;
+    if (!r) { byId("healthSummary").innerHTML = trTag("span", "Не удалось выполнить проверку"); return; }
+    renderHealth(r);
+  });
+}
+var healthActions = [];
+function hRow(lvl, tpl, args, detail, actLabel, act) {
+  var i = healthActions.length;
+  if (act) healthActions.push(act);
+  var ic = lvl === "ok" ? "✓" : (lvl === "warn" ? "!" : "✕");
+  return "<div class=\"hc-row\"><span class=\"hc-ic hc-" + lvl + "\">" + ic + "</span><div class=\"hc-txt\">" +
+    "<div class=\"hc-t\" data-ru=\"" + escHtml(tpl) + "\" data-args=\"" + escHtml((args || []).join("\u0001")) + "\">" + escHtml(TF(tpl, args || [])) + "</div>" +
+    (detail ? "<div class=\"hc-d\" data-notr=\"1\">" + escHtml(detail) + "</div>" : "") + "</div>" +
+    (act ? trTag("button", actLabel, "class=\"clean-btn no-m\" onclick=\"healthActions[" + i + "]()\"") : "") + "</div>";
+}
+function renderHealth(r) {
+  healthActions = [];
+  var html = "", bad = 0, warn = 0, i;
+  function add(lvl, tpl, args, detail, actLabel, act) { if (lvl === "bad") bad++; else if (lvl === "warn") warn++; html += hRow(lvl, tpl, args, detail, actLabel, act); }
+  var disks = asArr(r.disks);
+  for (i = 0; i < disks.length; i++) {
+    var h = String(disks[i].h || "");
+    if (h === "Healthy") add("ok", "Диск исправен: {0}", [disks[i].n]);
+    else if (h) add("bad", "Диск сообщает о проблеме: {0} ({1})", [disks[i].n, h], T("Сделайте резервную копию важных файлов"));
+  }
+  var av = asArr(r.av), on = [];
+  for (i = 0; i < av.length; i++) if (av[i].on) on.push(av[i].n);
+  if (on.length) add("ok", "Антивирус включён: {0}", [on.join(", ")]);
+  else add("bad", "Антивирус выключен", [], "", "Открыть", function () { openUri("windowsdefender:"); });
+  if (r.defAge > 3) add("warn", "Базы Защитника Windows устарели ({0} дн.)", [r.defAge], "", "Открыть", function () { openUri("windowsdefender:"); });
+  if (typeof r.updDays === "number") {
+    if (r.updDays > 30) add("warn", "Обновления Windows не устанавливались {0} дн.", [r.updDays], "", "Открыть", function () { openUri("ms-settings:windowsupdate"); });
+    else add("ok", "Windows обновлялась {0} дн. назад", [r.updDays]);
+  }
+  if (r.reboot) add("warn", "Нужна перезагрузка, чтобы завершить установку обновлений", []);
+  if (r.upDays > 7) add("warn", "Компьютер не перезагружался {0} дн.", [Math.floor(r.upDays)], T("Перезагрузка освобождает память и применяет обновления"));
+  var dev = asArr(r.badDev);
+  if (dev.length) add("bad", "Устройства с ошибками: {0}", [dev.length], dev.join("; "), "Открыть", function () { openUri("devmgmt.msc"); });
+  else add("ok", "Все устройства работают без ошибок", []);
+  if (typeof r.batWear === "number") {
+    if (r.batWear >= 30) add("warn", "Износ батареи {0}%", [r.batWear], T("Батарея держит заряд заметно меньше, чем новая"));
+    else add("ok", "Батарея: износ {0}%", [r.batWear]);
+  }
+  if (typeof r.cFreePct === "number") {
+    if (r.cFreePct < 10) add("bad", "Мало места на диске C: ({0} ГБ)", [r.cFreeGb], "", "Очистить", function () { hideModal("healthModal"); openCleanup(); });
+    else if (r.cFreePct < 20) add("warn", "Места на диске C: становится мало ({0} ГБ)", [r.cFreeGb], "", "Очистить", function () { hideModal("healthModal"); openCleanup(); });
+    else add("ok", "Свободно на диске C: {0} ГБ", [r.cFreeGb]);
+  }
+  var st = collectStartup(), act = 0;
+  for (i = 0; i < st.length; i++) if (st[i].on && !st[i].tmOff) act++;
+  if (act > 10) add("warn", "Программ в автозагрузке: {0}", [act], T("Из-за них компьютер дольше включается"), "Открыть", function () { hideModal("healthModal"); openStartupManager(); });
+  else add("ok", "Программ в автозагрузке: {0}", [act]);
+  byId("healthList").innerHTML = html;
+  var sum = (bad || warn) ? TF("Найдено проблем: {0}, предупреждений: {1}", [bad, warn]) : T("Всё в порядке — проблем не найдено");
+  byId("healthSummary").innerHTML = "<span class=\"" + (bad ? "t-bad" : (warn ? "t-gold" : "t-ok")) + "\" data-notr=\"1\">" + escHtml(sum) + "</span>";
+  addLogF("Проверка здоровья: проблем {0}, предупреждений {1}", [bad, warn]);
+}
+
+/* ---------------------------------------------------------------------
+   Очистка диска по категориям: размер каждой категории, затем удаление
+   только отмеченного. Ссылки и junction-папки не обходятся.
+   --------------------------------------------------------------------- */
+var CLEAN_PS = "param([string]$Out, [string]$Mode, [string]$Cats)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
+  "$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\r\n" +
+  "$L = $env:LOCALAPPDATA; $W = $env:SystemRoot; $P = $env:ProgramData\r\n" +
+  "$sets = @{ temp = @(,@($env:TEMP, 1)); thumbs = @(,@(\"$L\\Microsoft\\Windows\\Explorer\", 0, 'thumbcache_*.db'));\r\n" +
+  "  crash = @(@(\"$L\\CrashDumps\", 0), @(\"$L\\Microsoft\\Windows\\WER\\ReportArchive\", 0), @(\"$L\\Microsoft\\Windows\\WER\\ReportQueue\", 0)) }\r\n" +
+  "if ($admin) { $sets.crash += ,@(\"$P\\Microsoft\\Windows\\WER\\ReportArchive\", 0); $sets.crash += ,@(\"$P\\Microsoft\\Windows\\WER\\ReportQueue\", 0); $sets.crash += ,@(\"$W\\Minidump\", 0); $sets.wu = @(,@(\"$W\\SoftwareDistribution\\Download\", 0)) }\r\n" +
+  "function Walk([string]$d, [datetime]$older, [string]$mask, $acc) {\r\n" +
+  "  try { $items = [IO.Directory]::GetFileSystemEntries($d) } catch { return }\r\n" +
+  "  foreach ($i in $items) {\r\n" +
+  "    try { $a = [IO.File]::GetAttributes($i) } catch { continue }\r\n" +
+  "    if ($a -band [IO.FileAttributes]::ReparsePoint) { continue }\r\n" +
+  "    if ($a -band [IO.FileAttributes]::Directory) { if (-not $mask) { Walk $i $older $mask $acc }; continue }\r\n" +
+  "    if ($mask -and -not ([IO.Path]::GetFileName($i) -like $mask)) { continue }\r\n" +
+  "    $fi = New-Object IO.FileInfo $i; if ($fi.LastWriteTime -ge $older) { continue }\r\n" +
+  "    if ($Mode -eq 'clean') { try { $len = $fi.Length; $fi.Delete(); $acc.n++; $acc.b += $len } catch { $acc.f++ } } else { $acc.n++; $acc.b += $fi.Length }\r\n" +
+  "  }\r\n" +
+  "}\r\n" +
+  "$want = @($Cats.Split(',') | Where-Object { $_ }); $res = @{ admin = $admin }\r\n" +
+  "foreach ($k in @('temp', 'thumbs', 'crash', 'wu')) {\r\n" +
+  "  if ($Mode -eq 'clean' -and $want -notcontains $k) { continue }\r\n" +
+  "  $acc = @{ n = 0; b = [long]0; f = 0 }\r\n" +
+  "  foreach ($t in @($sets[$k])) { if (-not $t) { continue }; $d = $t[0]; if (-not [IO.Directory]::Exists($d)) { continue }; if ([IO.File]::GetAttributes($d) -band [IO.FileAttributes]::ReparsePoint) { continue }; Walk $d (Get-Date).AddDays(-$t[1]) ([string]$t[2]) $acc }\r\n" +
+  "  $res[$k] = $acc\r\n" +
+  "}\r\n" +
+  "if ($Mode -ne 'clean' -or $want -contains 'bin') {\r\n" +
+  "  $acc = @{ n = 0; b = [long]0; f = 0 }\r\n" +
+  "  try { $sh = New-Object -ComObject Shell.Application; foreach ($it in @($sh.Namespace(10).Items())) { $acc.n++; $acc.b += [long]$it.ExtendedProperty('Size') } } catch {}\r\n" +
+  "  if ($Mode -eq 'clean') { Clear-RecycleBin -Force -ErrorAction SilentlyContinue }\r\n" +
+  "  $res.bin = $acc\r\n" +
+  "}\r\n" +
+  "[IO.File]::WriteAllText($Out, (ConvertTo-Json $res -Depth 4 -Compress))\r\n";
+var CLEAN_CATS = [
+  { k: "temp", t: "Временные файлы", d: "Файлы старше суток в папке Temp" },
+  { k: "bin", t: "Корзина", d: "Удалённые файлы, которые ещё лежат в корзине" },
+  { k: "thumbs", t: "Миниатюры изображений", d: "Кэш эскизов Проводника — Windows создаст его заново" },
+  { k: "crash", t: "Отчёты об ошибках и дампы", d: "Отчёты Windows об ошибках программ и аварийные дампы" },
+  { k: "wu", t: "Кэш обновлений Windows", d: "Скачанные файлы уже установленных обновлений" }
+];
+var cleanBusy = false, cleanScan = null;
+function fmtMB(b) { return Math.round((Number(b) || 0) / 104857.6) / 10; }
+function openCleanup() {
+  showModal("cleanModal");
+  if (cleanBusy) return;
+  cleanBusy = true;
+  byId("cleanList").innerHTML = trTag("div", "Подсчёт занятого места...", "class=\"t-sub\" style=\"font-size:12px;padding:10px 0;\"");
+  byId("btnCleanGo").disabled = true;
+  runPsJob("cleanup", CLEAN_PS, " -Mode scan -Cats \"\"", function (r) {
+    cleanBusy = false;
+    cleanScan = r;
+    renderCleanup();
+  }, 180000);
+}
+function renderCleanup() {
+  var r = cleanScan, html = "", total = 0;
+  if (!r) { byId("cleanList").innerHTML = trTag("div", "Не удалось подсчитать файлы", "class=\"t-bad\" style=\"font-size:12px;\""); return; }
+  for (var i = 0; i < CLEAN_CATS.length; i++) {
+    var c = CLEAN_CATS[i], d = r[c.k], mb = d ? fmtMB(d.b) : 0, na = (c.k === "wu" && !r.admin);
+    if (!na) total += mb;
+    html += "<label class=\"cl-row" + (na ? " cl-na" : "") + "\"><input type=\"checkbox\" id=\"cl_" + c.k + "\"" + (na || !mb ? "" : " checked") + (na ? " disabled" : "") + " onclick=\"updateCleanTotal()\" />" +
+      "<span class=\"cl-txt\">" + trTag("span", c.t, "class=\"cl-t\"") + trTag("span", na ? "Нужны права администратора" : c.d, "class=\"cl-d\"") + "</span>" +
+      "<span class=\"cl-size\" data-ru=\"{0} МБ\" data-args=\"" + (na ? "—" : mb) + "\">" + escHtml(TF("{0} МБ", [na ? "—" : mb])) + "</span></label>";
+  }
+  html += "<div class=\"cl-row cl-note\">" + trTag("span", "Кэш браузеров очищает Шредер (PRO)", "class=\"cl-d\"") + trTag("button", "Открыть Шредер", "class=\"clean-btn no-m\" onclick=\"hideModal('cleanModal');runTool('dns')\"") + "</div>";
+  byId("cleanList").innerHTML = html;
+  updateCleanTotal();
+}
+function cleanSelected() {
+  var cats = [], mb = 0;
+  for (var i = 0; i < CLEAN_CATS.length; i++) {
+    var cb = byId("cl_" + CLEAN_CATS[i].k);
+    if (cb && cb.checked && !cb.disabled) { cats.push(CLEAN_CATS[i].k); mb += cleanScan && cleanScan[CLEAN_CATS[i].k] ? fmtMB(cleanScan[CLEAN_CATS[i].k].b) : 0; }
+  }
+  return { cats: cats, mb: Math.round(mb * 10) / 10 };
+}
+function updateCleanTotal() {
+  var s = cleanSelected();
+  setTxtF("cleanTotal", "Будет освобождено: {0} МБ", [s.mb]);
+  byId("btnCleanGo").disabled = !s.cats.length;
+}
+function runCleanup() {
+  var s = cleanSelected();
+  if (!s.cats.length || cleanBusy) return;
+  if (!window.confirm(TF("Удалить выбранные файлы ({0} МБ)? Восстановить их будет нельзя.", [s.mb]))) return;
+  cleanBusy = true;
+  byId("btnCleanGo").disabled = true;
+  setTxt("cleanTotal", "Очистка...");
+  runPsJob("cleanup", CLEAN_PS, " -Mode clean -Cats \"" + s.cats.join(",") + "\"", function (r) {
+    cleanBusy = false;
+    var freed = 0, fails = 0;
+    if (r) for (var i = 0; i < s.cats.length; i++) { var d = r[s.cats[i]]; if (d) { freed += Number(d.b) || 0; fails += Number(d.f) || 0; } }
+    var mb = fmtMB(freed);
+    addFreed(mb);
+    setStatusF("Очистка диска: освобождено {0} МБ, пропущено занятых файлов: {1}", [mb, fails]);
+    addLogF("Очистка диска: -{0} МБ", [mb]);
+    hideModal("cleanModal");
+    updateHeavy();
+  }, 300000);
 }
 // Аудит: реальная проверка записей автозагрузки (HKCU, HKLM, папка Startup) по простым признакам риска
 function runSecurityAudit() {
@@ -4569,6 +5082,7 @@ function updateFromFile(inp) {
 }
 function handleManifest(m, base, manual) {
   if (!validManifest(m)) { if (manual) setMsg("updMsg", "Файл обновления повреждён"); return; }
+  applyRevocations(m);
   if (cmpVersion(m.version, APP_VERSION) <= 0) {
     pendingUpdate = null;
     showUpdateAvailable("");
@@ -4666,7 +5180,7 @@ document.onkeydown = function (e) {
     if (authView !== "login" && authView !== "register") authShow("login");
     return;
   }
-  var order = ["legalModal", "proModal", "netRadarModal", "startupModal", "aboutModal"];
+  var order = ["legalModal", "proModal", "healthModal", "cleanModal", "netRadarModal", "startupModal", "aboutModal"];
   for (var i = 0; i < order.length; i++) if (isShown(order[i])) { hideModal(order[i]); return; }
   if (isShown("profilePopover")) closeProfileHub();
 };
@@ -4680,6 +5194,7 @@ document.onkeydown = function (e) {
    --------------------------------------------------------------------- */
 function ensureFullWindow() {
   try {
+    if (window.screenLeft < -10000 || window.screenTop < -10000) return;   // запущено свёрнутым (автозапуск) — не разворачиваем
     if (document.documentElement.clientWidth < screen.availWidth * 0.9) {
       window.moveTo(screen.availLeft || 0, screen.availTop || 0);
       window.resizeTo(screen.availWidth, screen.availHeight);
@@ -4714,11 +5229,11 @@ function repairAutostart() {
     var lnk = startupLnkPath();
     if (!fsoObj().FileExists(lnk) || getAppDir().toLowerCase().indexOf("\\coolpc_app") === -1) return;
     var sc = shellObj().CreateShortcut(lnk), want = "\"" + getAppPath() + "\"";
-    if (sc.Arguments === want && sc.WindowStyle === 3) return;
+    if (sc.Arguments === want && sc.WindowStyle === autostartStyle()) return;
     sc.TargetPath = shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe");
     sc.Arguments = want;
     sc.IconLocation = getAppDir() + "\\coolpc.ico,0";
-    sc.WindowStyle = 3;
+    sc.WindowStyle = autostartStyle();
     sc.Save();
     addLog("Автозапуск обновлён: ярлык указывает на установленную версию");
   } catch (e) {}
@@ -4742,6 +5257,7 @@ window.onload = function () {
   syncSoundBtn();
   repairAutostart();
   syncStartupBtn();
+  syncPrefSwitches();
   markMode(curCpuMode());
   syncFastDnsBtn();
   initCharts();
@@ -4843,7 +5359,7 @@ window.onload = function () {
   </div></div>
   <div class="b-col"><div class="b-card">
     <div class="card-hdr"><span>Быстрый доступ Windows</span></div>
-    <div class="qa-grid"><button class="clean-btn" onclick="runTool('taskmgr')">Диспетчер задач</button><button class="clean-btn" onclick="runTool('power')">Электропитание</button><button class="clean-btn" onclick="testNetPing()">Пинг сети</button><button class="clean-btn" onclick="runAiDiagnose()">Быстрая проверка</button><button class="clean-btn" onclick="checkBatteryHealth()">Износ батареи</button><button class="clean-btn" onclick="runDiskBenchmark()">Бенчмарк диска</button><button id="btnFastDns" class="clean-btn" onclick="toggleFastDns()">Fast DNS</button><button class="clean-btn" onclick="scanLargeFiles()">Крупные файлы</button><button class="clean-btn" onclick="scanNetRadar()">Сетевой радар</button></div>
+    <div class="qa-grid"><button class="clean-btn" onclick="runTool('taskmgr')">Диспетчер задач</button><button class="clean-btn" onclick="runTool('power')">Электропитание</button><button class="clean-btn" onclick="testNetPing()">Пинг сети</button><button class="clean-btn" onclick="openHealthCheck()">Проверка здоровья</button><button class="clean-btn" onclick="openCleanup()">Очистка диска</button><button class="clean-btn" onclick="checkBatteryHealth()">Износ батареи</button><button class="clean-btn" onclick="runDiskBenchmark()">Бенчмарк диска</button><button id="btnFastDns" class="clean-btn" onclick="toggleFastDns()">Fast DNS</button><button class="clean-btn" onclick="scanLargeFiles()">Крупные файлы</button><button class="clean-btn" onclick="scanNetRadar()">Сетевой радар</button></div>
   </div></div>
 </div>
 
@@ -4924,8 +5440,11 @@ window.onload = function () {
         <div class="hub-title">Настройки</div>
         <div class="hub-card hub-card-list">
           <div class="set-row" onclick="toggleWinStartup()"><div class="set-txt"><div class="set-t">Автозапуск с Windows</div><div class="set-d">Cool PC Pro откроется при входе в систему</div></div><div id="btnWinStart" class="switch"><div class="switch-dot"></div></div></div>
+          <div class="set-row" onclick="toggleStartMin()"><div class="set-txt"><div class="set-t">Запускать свёрнутым</div><div class="set-d">При автозапуске окно не разворачивается на весь экран</div></div><div id="btnStartMin" class="switch"><div class="switch-dot"></div></div></div>
+          <div class="set-row" onclick="toggleTrayIcon()"><div class="set-txt"><div class="set-t">Значок в области уведомлений</div><div class="set-d">Показывает нагрузку; двойной щелчок открывает окно</div></div><div id="btnTray" class="switch on"><div class="switch-dot"></div></div></div>
           <div class="set-row" onclick="toggleAppSound()"><div class="set-txt"><div class="set-t">Звук уведомлений</div><div class="set-d">Короткий сигнал по завершении операций</div></div><div id="btnSoundToggle" class="switch on"><div class="switch-dot"></div></div></div>
           <div id="rowRunAdmin" class="set-row"><div class="set-txt"><div class="set-t">Права администратора</div><div class="set-d">Нужны для Fast DNS, остановки служб в Game Boost и бенчмарка диска</div></div><button id="btnRunAdmin" class="clean-btn no-m" onclick="relaunchAsAdmin()">Перезапустить</button></div>
+          <div class="set-row"><div class="set-txt"><div class="set-t">Точка восстановления Windows</div><div class="set-d">Создаётся автоматически перед первым изменением системы (нужны права администратора)</div></div><button class="clean-btn no-m" onclick="createRestorePoint(true)">Создать</button></div>
           <div class="set-row"><div class="set-txt"><div class="set-t">Отменить все изменения системы</div><div class="set-d">Вернуть исходный профиль ЦП, DNS, службы и автозагрузку</div></div><button class="clean-btn no-m" onclick="undoAllChanges()">Отменить</button></div>
           <div class="set-row last"><div class="set-txt"><div class="set-t">Диагностический отчёт</div><div class="set-d">HTML-файл на рабочем столе без личных данных</div></div><button class="clean-btn no-m" onclick="exportReport()">Сохранить</button></div>
         </div>
@@ -4985,10 +5504,10 @@ window.onload = function () {
     </div>
     <div class="soft-box ab-new">
       <div class="t-acc" style="font-weight:700;font-size:12px;margin-bottom:6px;">Что нового в версии 7.3</div>
-      <div>• <span>Интерфейс больше не подлагивает: показатели собираются в фоне</span></div>
-      <div>• <span>Новое окно профиля: смена пароля, настройки и обновления в отдельных вкладках</span></div>
-      <div>• <span>Честный локальный профиль и проверка лицензии прямо в программе</span></div>
-      <div>• <span>Кнопка «Отменить все изменения системы» и полноценное удаление программы</span></div>
+      <div>• <span>Проверка здоровья ПК: диски, антивирус, обновления, устройства и батарея</span></div>
+      <div>• <span>Очистка диска по категориям с размерами до удаления</span></div>
+      <div>• <span>Полная автозагрузка: для всех пользователей, Диспетчер задач и Планировщик</span></div>
+      <div>• <span>Точка восстановления, запуск свёрнутым и значок в области уведомлений</span></div>
     </div>
     <div class="ab-info">
       <div class="ab-cell"><div class="hub-k">ВЕРСИЯ</div><div id="aboutVer2" class="hub-v" data-notr="1">7.3.0</div></div>
@@ -5040,6 +5559,28 @@ window.onload = function () {
       <div id="modalErr" class="form-msg"></div>
       <div class="pro-foot"><span class="t-dim">Ваш ID устройства:</span> <span id="proDevId" class="dev-id sm" data-notr="1">WIN-PC-0000-0000</span> <span class="link" onclick="copyDeviceId()">Скопировать</span><span class="pro-safe">🔒 Оплата на защищённой странице ЮKassa</span></div>
     </div>
+  </div>
+</div>
+<!-- ============================== Проверка здоровья ПК ============================== -->
+<div id="healthModal" class="modal-bg" style="display:none;">
+  <div class="modal-card" style="width:620px;padding:28px;">
+    <div class="m-head">
+      <div><div class="m-title">Проверка здоровья ПК</div><div id="healthSummary" class="t-sub" style="font-size:12px;margin-top:2px;"></div></div>
+      <div><button class="clean-btn" style="margin:0 6px 0 0;" onclick="healthBusy=false;openHealthCheck()">Повторить</button><button class="clean-btn no-m" onclick="hideModal('healthModal')">Закрыть</button></div>
+    </div>
+    <div id="healthList" class="m-list" style="max-height:420px;"></div>
+  </div>
+</div>
+
+<!-- ============================== Очистка диска ============================== -->
+<div id="cleanModal" class="modal-bg" style="display:none;">
+  <div class="modal-card" style="width:560px;padding:28px;">
+    <div class="m-head">
+      <div><div class="m-title">Очистка диска</div><div class="t-sub" style="font-size:11.5px;">Отметьте, что удалить — размер посчитан заранее</div></div>
+      <button class="clean-btn no-m" onclick="hideModal('cleanModal')">Закрыть</button>
+    </div>
+    <div id="cleanList" class="m-list" style="max-height:360px;margin-bottom:12px;"></div>
+    <div class="dev-row"><span id="cleanTotal" class="t-acc" style="font-size:13px;font-weight:700;"></span><button id="btnCleanGo" class="primary-btn" style="width:auto;margin:0 0 0 auto;padding:10px 22px;" onclick="runCleanup()">Очистить выбранное</button></div>
   </div>
 </div>
 <!-- ============================== Менеджер автозагрузки ============================== -->
