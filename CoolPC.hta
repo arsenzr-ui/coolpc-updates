@@ -351,6 +351,43 @@ body.theme-light .ping-bar { background: #e2e8f0; }
 .divider-r { border-right: 1px solid rgba(255, 255, 255, 0.06); }
 .divider-t { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
 .av-ring { width: 86px; height: 86px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #38bdf8, #6366f1); margin-right: 18px; flex-shrink: 0; }
+/* Мой профиль: карточка пользователя в боковой панели, переключатели, смена пароля */
+.hub-user { text-align: center; padding: 0 0 18px 0; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.av-ring.av-click { position: relative; cursor: pointer; margin: 0 auto 12px auto; }
+.av-cam { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; background: #0284c7; color: #fff; font-size: 13px; line-height: 28px; text-align: center; border: 2px solid #060911; }
+.hub-uname { font-size: 17px; font-weight: 700; color: #ffffff; }
+.hub-umail { font-size: 12px; color: #64748b; margin: 3px 0 9px 0; word-wrap: break-word; }
+.hub-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.pw-grid { display: table; width: 100%; table-layout: fixed; }
+.pw-cell { display: table-cell; padding-right: 8px; vertical-align: middle; }
+.pw-cell:last-child { padding-right: 0; }
+.hub-card-list { padding: 4px 24px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.set-row.last { border-bottom: 0; }
+.set-row[onclick] { cursor: pointer; }
+.set-txt { flex: 1; min-width: 0; padding-right: 16px; }
+.set-t { font-size: 13.5px; font-weight: 600; color: #e2e8f0; }
+.set-d { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+.switch { position: relative; width: 44px; height: 24px; border-radius: 12px; background: #1e293b; flex-shrink: 0; transition: background 0.2s ease; }
+.switch.on { background: #0ea5e9; }
+.switch-dot { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; transition: left 0.2s ease; }
+.switch.on .switch-dot { left: 23px; }
+.cpu-desc { font-size: 11.5px; color: #64748b; margin: 10px 2px 0 2px; min-height: 16px; }
+/* О программе */
+.ab-head { display: flex; align-items: center; text-align: left; }
+.ab-grid { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 10px; margin: -6px -10px 0 -10px; width: calc(100% + 20px); }
+.ab-row { display: table-row; }
+.ab-card { display: table-cell; vertical-align: top; background: #0d1322; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 12px 14px; text-align: left; }
+.ab-ic { float: left; width: 34px; height: 34px; border-radius: 10px; background: rgba(56, 189, 248, 0.12); text-align: center; line-height: 34px; font-size: 17px; margin-right: 12px; }
+.ab-card > div { overflow: hidden; }
+.ab-t { font-size: 13px; font-weight: 700; color: #f1f5f9; }
+.ab-d { font-size: 11.5px; color: #94a3b8; line-height: 1.45; margin-top: 2px; }
+.ab-new { font-size: 12px; line-height: 1.65; padding: 12px 16px; text-align: left; }
+.ab-info { display: table; width: 100%; table-layout: fixed; margin-top: 14px; text-align: left; }
+.ab-cell { display: table-cell; padding: 6px 12px; border-right: 1px solid rgba(255, 255, 255, 0.06); }
+.ab-cell:last-child { border-right: 0; }
+.ab-links { margin-top: 14px; font-size: 12.5px; text-align: center; }
+.ab-dot { color: #475569; margin: 0 10px; }
 #popAvatar { width: 82px; height: 82px; border-radius: 50%; background: #0f172a; color: #fff; font-size: 30px; font-weight: 700; line-height: 82px; text-align: center; overflow: hidden; }
 #popAvatar img { width: 82px; height: 82px; border-radius: 50%; display: block; }
 .plan-chip { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 6px; background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
@@ -451,6 +488,14 @@ body.theme-light .hub-v.t-ok { color: #047857; }
 body.theme-light .divider-r { border-right-color: #e2e8f0; }
 body.theme-light .divider-t { border-top-color: #e2e8f0; }
 body.theme-light #popAvatar { background: #e2e8f0; color: #0f172a; }
+body.theme-light .hub-user, body.theme-light .set-row { border-color: #e2e8f0; }
+body.theme-light .hub-uname, body.theme-light .set-t, body.theme-light .ab-t { color: #0f172a; }
+body.theme-light .av-cam { border-color: #f1f5f9; }
+body.theme-light .switch { background: #cbd5e1; }
+body.theme-light .switch.on { background: #0284c7; }
+body.theme-light .ab-card { background: #f8fafc; border-color: #e2e8f0; }
+body.theme-light .ab-d { color: #475569; }
+body.theme-light .ab-cell { border-color: #e2e8f0; }
 body.theme-light .plan-chip { background: #e0f2fe; color: #0284c7; }
 body.theme-light .plan-chip.pro { background: #fef3c7; color: #b45309; }
 body.theme-light .ad-text { color: #1e293b; }
@@ -490,7 +535,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.2.2";
+var APP_VERSION = "7.3.0";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -1816,7 +1861,7 @@ var AUTH_I18N = {
 // Строки с {0}, {1} — шаблоны для TF()/setTxtF(): числа подставляются после перевода.
 var STAGE2_I18N = {
   en: {
-    "Здоровье ПК": "PC Health", "Авто Game Boost (PRO)": "Auto Game Boost (PRO)", "Авто Game Boost: Вкл": "Auto Game Boost: On", "Авто Game Boost: Выкл": "Auto Game Boost: Off",
+    "Запас ресурсов": "Resource headroom", "Авто Game Boost (PRO)": "Auto Game Boost (PRO)", "Авто Game Boost: Вкл": "Auto Game Boost: On", "Авто Game Boost: Выкл": "Auto Game Boost: Off",
     "Авто Game Boost включён: игры проверяются каждые 5 секунд": "Auto Game Boost on: games are checked every 5 seconds", "Авто Game Boost выключен": "Auto Game Boost off",
     "Обнаружена игра {0} — Game Boost включён (+{1} МБ ОЗУ)": "Game detected: {0} — Game Boost on (+{1} MB RAM)",
     "Хардкор Game Boost: заморожены SysMain, Search, WerSvc и обновления (+{0} МБ ОЗУ)": "Hardcore Game Boost: SysMain, Search, WerSvc and updates frozen (+{0} MB RAM)",
@@ -1835,7 +1880,7 @@ var STAGE2_I18N = {
     "Сетевой радар: найдено {0} активных процессов": "Network radar: {0} active processes", "Пинг: ОАЭ {0} • Европа {1} • СНГ {2}": "Ping: UAE {0} • Europe {1} • CIS {2}"
   },
   fr: {
-    "Здоровье ПК": "Santé du PC", "Авто Game Boost (PRO)": "Game Boost auto (PRO)", "Авто Game Boost: Вкл": "Game Boost auto : Activé", "Авто Game Boost: Выкл": "Game Boost auto : Désactivé",
+    "Запас ресурсов": "Marge de ressources", "Авто Game Boost (PRO)": "Game Boost auto (PRO)", "Авто Game Boost: Вкл": "Game Boost auto : Activé", "Авто Game Boost: Выкл": "Game Boost auto : Désactivé",
     "Авто Game Boost включён: игры проверяются каждые 5 секунд": "Game Boost auto activé : jeux vérifiés toutes les 5 secondes", "Авто Game Boost выключен": "Game Boost auto désactivé",
     "Обнаружена игра {0} — Game Boost включён (+{1} МБ ОЗУ)": "Jeu détecté : {0} — Game Boost activé (+{1} Mo de RAM)",
     "Хардкор Game Boost: заморожены SysMain, Search, WerSvc и обновления (+{0} МБ ОЗУ)": "Game Boost extrême : SysMain, Search, WerSvc et mises à jour gelés (+{0} Mo de RAM)",
@@ -1854,7 +1899,7 @@ var STAGE2_I18N = {
     "Сетевой радар: найдено {0} активных процессов": "Radar réseau : {0} processus actifs", "Пинг: ОАЭ {0} • Европа {1} • СНГ {2}": "Ping : EAU {0} • Europe {1} • CEI {2}"
   },
   de: {
-    "Здоровье ПК": "PC-Zustand", "Авто Game Boost (PRO)": "Auto-Game-Boost (PRO)", "Авто Game Boost: Вкл": "Auto-Game-Boost: Ein", "Авто Game Boost: Выкл": "Auto-Game-Boost: Aus",
+    "Запас ресурсов": "Ressourcenreserve", "Авто Game Boost (PRO)": "Auto-Game-Boost (PRO)", "Авто Game Boost: Вкл": "Auto-Game-Boost: Ein", "Авто Game Boost: Выкл": "Auto-Game-Boost: Aus",
     "Авто Game Boost включён: игры проверяются каждые 5 секунд": "Auto-Game-Boost aktiv: Spiele werden alle 5 Sekunden geprüft", "Авто Game Boost выключен": "Auto-Game-Boost aus",
     "Обнаружена игра {0} — Game Boost включён (+{1} МБ ОЗУ)": "Spiel erkannt: {0} — Game Boost aktiv (+{1} MB RAM)",
     "Хардкор Game Boost: заморожены SysMain, Search, WerSvc и обновления (+{0} МБ ОЗУ)": "Hardcore Game Boost: SysMain, Search, WerSvc und Updates eingefroren (+{0} MB RAM)",
@@ -1873,7 +1918,7 @@ var STAGE2_I18N = {
     "Сетевой радар: найдено {0} активных процессов": "Netzwerk-Radar: {0} aktive Prozesse", "Пинг: ОАЭ {0} • Европа {1} • СНГ {2}": "Ping: VAE {0} • Europa {1} • GUS {2}"
   },
   es: {
-    "Здоровье ПК": "Salud del PC", "Авто Game Boost (PRO)": "Game Boost automático (PRO)", "Авто Game Boost: Вкл": "Game Boost automático: Activo", "Авто Game Boost: Выкл": "Game Boost automático: Apagado",
+    "Запас ресурсов": "Margen de recursos", "Авто Game Boost (PRO)": "Game Boost automático (PRO)", "Авто Game Boost: Вкл": "Game Boost automático: Activo", "Авто Game Boost: Выкл": "Game Boost automático: Apagado",
     "Авто Game Boost включён: игры проверяются каждые 5 секунд": "Game Boost automático activo: juegos comprobados cada 5 segundos", "Авто Game Boost выключен": "Game Boost automático desactivado",
     "Обнаружена игра {0} — Game Boost включён (+{1} МБ ОЗУ)": "Juego detectado: {0} — Game Boost activo (+{1} MB de RAM)",
     "Хардкор Game Boost: заморожены SysMain, Search, WerSvc и обновления (+{0} МБ ОЗУ)": "Game Boost extremo: SysMain, Search, WerSvc y actualizaciones congelados (+{0} MB de RAM)",
@@ -1892,7 +1937,7 @@ var STAGE2_I18N = {
     "Сетевой радар: найдено {0} активных процессов": "Radar de red: {0} procesos activos", "Пинг: ОАЭ {0} • Европа {1} • СНГ {2}": "Ping: EAU {0} • Europa {1} • CEI {2}"
   },
   it: {
-    "Здоровье ПК": "Salute PC", "Авто Game Boost (PRO)": "Game Boost automatico (PRO)", "Авто Game Boost: Вкл": "Game Boost automatico: Attivo", "Авто Game Boost: Выкл": "Game Boost automatico: Spento",
+    "Запас ресурсов": "Margine di risorse", "Авто Game Boost (PRO)": "Game Boost automatico (PRO)", "Авто Game Boost: Вкл": "Game Boost automatico: Attivo", "Авто Game Boost: Выкл": "Game Boost automatico: Spento",
     "Авто Game Boost включён: игры проверяются каждые 5 секунд": "Game Boost automatico attivo: giochi controllati ogni 5 secondi", "Авто Game Boost выключен": "Game Boost automatico disattivato",
     "Обнаружена игра {0} — Game Boost включён (+{1} МБ ОЗУ)": "Gioco rilevato: {0} — Game Boost attivo (+{1} MB di RAM)",
     "Хардкор Game Boost: заморожены SysMain, Search, WerSvc и обновления (+{0} МБ ОЗУ)": "Game Boost estremo: SysMain, Search, WerSvc e aggiornamenti congelati (+{0} MB di RAM)",
@@ -2330,6 +2375,90 @@ var S8_VALUES = {
   it: ["Contratto e privacy", "Accetto", "Accetto le", "condizioni del contratto e l'informativa sulla privacy"]
 };
 mergeI18n(mergeKeyed(S8_KEYS, S8_VALUES));
+// Новое окно профиля, «О программе» и подписи главного экрана 7.3 (по порядку S9_KEYS)
+var S9_KEYS = [
+  "Профиль", "Лицензия", "Настройки", "Обновления", "Выйти из аккаунта", "Мой профиль", "Имя профиля", "Безопасность", "Текущий пароль", "Сменить пароль",
+  "Это устройство", "Данные профиля хранятся только на этом компьютере (%LOCALAPPDATA%\\CoolPC_Data).", "Ключ привязан к этому компьютеру и работает без интернета.",
+  "Купить PRO в Telegram — 250 звёзд", "Автозапуск с Windows", "Cool PC Pro откроется при входе в систему", "Звук уведомлений", "Короткий сигнал по завершении операций",
+  "Права администратора", "Нужны для Fast DNS, остановки служб в Game Boost и бенчмарка диска", "Перезапустить", "Вернуть исходный профиль ЦП, DNS, службы и автозагрузку",
+  "Отменить", "Диагностический отчёт", "HTML-файл на рабочем столе без личных данных", "Цвет интерфейса", "Локальный профиль", "Неверный текущий пароль", "Пароль изменён",
+  "Пароль профиля изменён", "Ограничение 78% — тише и холоднее, производительность ниже", "Ограничение 85% — тихая работа для учёбы и офиса",
+  "Исходная настройка Windows — без ограничений программы", "100% — максимальная частота для игр и тяжёлых задач", "Освобождено за сеанс: {0} МБ",
+  "Что умеет программа", "Профили процессора", "Ограничение частоты ЦП для тишины и меньшего нагрева или полная мощность для игр", "Очистка памяти и диска",
+  "Сжатие памяти процессов, кэш браузеров и временные файлы с предпросмотром", "Профиль «Турбо» и пауза фоновых служб Windows на время игры", "Сеть",
+  "Fast DNS, проверка пинга и сетевой радар процессов", "Автозагрузка и аудит", "Управление автозагрузкой с возможностью вернуть всё назад", "Фокус-режим",
+  "Помодоро-таймер 25 минут и сворачивание отвлекающих сайтов", "Что нового в версии 7.3", "Интерфейс больше не подлагивает: показатели собираются в фоне",
+  "Новое окно профиля: смена пароля, настройки и обновления в отдельных вкладках", "Честный локальный профиль и проверка лицензии прямо в программе",
+  "Кнопка «Отменить все изменения системы» и полноценное удаление программы", "ВЕРСИЯ", "ЛИЦЕНЗИЯ", "ДАННЫЕ", "Поддержка"
+];
+var S9_VALUES = {
+  en: ["Profile", "License", "Settings", "Updates", "Sign out", "My profile", "Profile name", "Security", "Current password", "Change password",
+    "This device", "Profile data is stored only on this computer (%LOCALAPPDATA%\\CoolPC_Data).", "The key is bound to this computer and works offline.",
+    "Buy PRO in Telegram — 250 Stars", "Start with Windows", "Cool PC Pro opens when you sign in to Windows", "Notification sound", "A short beep when operations finish",
+    "Administrator rights", "Needed for Fast DNS, stopping services in Game Boost and the disk benchmark", "Restart", "Restore the original CPU profile, DNS, services and startup",
+    "Undo", "Diagnostic report", "HTML file on the desktop without personal data", "Interface color", "Local profile", "Wrong current password", "Password changed",
+    "Profile password changed", "78% limit — quieter and cooler, lower performance", "85% limit — quiet work for study and office",
+    "Windows default — no limits from the program", "100% — maximum frequency for games and heavy tasks", "Freed this session: {0} MB",
+    "What the program does", "CPU profiles", "Limit CPU frequency for silence and less heat, or full power for games", "Memory and disk cleanup",
+    "Process memory trimming, browser cache and temp files with a preview", "Turbo profile and a pause of background Windows services while you play", "Network",
+    "Fast DNS, ping test and network radar of processes", "Startup and audit", "Manage startup programs and restore everything back", "Focus mode",
+    "25-minute Pomodoro timer and minimizing distracting sites", "What's new in 7.3", "The interface no longer stutters: metrics are collected in the background",
+    "New profile window: password change, settings and updates in separate tabs", "An honest local profile and license check inside the program",
+    "\"Undo all system changes\" button and a proper uninstaller", "VERSION", "LICENSE", "DATA", "Support"],
+  fr: ["Profil", "Licence", "Paramètres", "Mises à jour", "Se déconnecter", "Mon profil", "Nom du profil", "Sécurité", "Mot de passe actuel", "Changer le mot de passe",
+    "Cet appareil", "Les données du profil sont stockées uniquement sur cet ordinateur (%LOCALAPPDATA%\\CoolPC_Data).", "La clé est liée à cet ordinateur et fonctionne hors ligne.",
+    "Acheter PRO sur Telegram — 250 étoiles", "Démarrer avec Windows", "Cool PC Pro s'ouvre à la connexion à Windows", "Son des notifications", "Un bip court à la fin des opérations",
+    "Droits administrateur", "Nécessaires pour Fast DNS, l'arrêt des services dans Game Boost et le test du disque", "Redémarrer", "Rétablir le profil CPU, le DNS, les services et le démarrage d'origine",
+    "Annuler", "Rapport de diagnostic", "Fichier HTML sur le bureau sans données personnelles", "Couleur de l'interface", "Profil local", "Mot de passe actuel incorrect", "Mot de passe modifié",
+    "Mot de passe du profil modifié", "Limite 78 % — plus silencieux et plus frais, moins de performances", "Limite 85 % — travail silencieux pour les études et le bureau",
+    "Réglage Windows d'origine — aucune limite du programme", "100 % — fréquence maximale pour les jeux et les tâches lourdes", "Libéré pendant la session : {0} Mo",
+    "Ce que fait le programme", "Profils du processeur", "Limiter la fréquence CPU pour le silence et moins de chaleur, ou pleine puissance pour les jeux", "Nettoyage mémoire et disque",
+    "Réduction de la mémoire des processus, cache des navigateurs et fichiers temporaires avec aperçu", "Profil Turbo et pause des services Windows en arrière-plan pendant le jeu", "Réseau",
+    "Fast DNS, test de ping et radar réseau des processus", "Démarrage et audit", "Gérer les programmes au démarrage et tout rétablir", "Mode Focus",
+    "Minuteur Pomodoro de 25 minutes et réduction des sites distrayants", "Nouveautés de la version 7.3", "L'interface ne saccade plus : les mesures sont collectées en arrière-plan",
+    "Nouvelle fenêtre de profil : changement de mot de passe, paramètres et mises à jour dans des onglets séparés", "Un profil local honnête et la vérification de licence dans le programme",
+    "Bouton « Annuler toutes les modifications du système » et une vraie désinstallation", "VERSION", "LICENCE", "DONNÉES", "Assistance"],
+  de: ["Profil", "Lizenz", "Einstellungen", "Updates", "Abmelden", "Mein Profil", "Profilname", "Sicherheit", "Aktuelles Passwort", "Passwort ändern",
+    "Dieses Gerät", "Profildaten werden nur auf diesem Computer gespeichert (%LOCALAPPDATA%\\CoolPC_Data).", "Der Schlüssel ist an diesen Computer gebunden und funktioniert offline.",
+    "PRO in Telegram kaufen — 250 Sterne", "Mit Windows starten", "Cool PC Pro öffnet sich bei der Windows-Anmeldung", "Benachrichtigungston", "Kurzer Signalton nach Abschluss von Vorgängen",
+    "Administratorrechte", "Nötig für Fast DNS, das Stoppen von Diensten im Game Boost und den Datenträgertest", "Neu starten", "Ursprüngliches CPU-Profil, DNS, Dienste und Autostart wiederherstellen",
+    "Rückgängig", "Diagnosebericht", "HTML-Datei auf dem Desktop ohne persönliche Daten", "Oberflächenfarbe", "Lokales Profil", "Aktuelles Passwort falsch", "Passwort geändert",
+    "Profilpasswort geändert", "Limit 78 % — leiser und kühler, weniger Leistung", "Limit 85 % — leises Arbeiten für Schule und Büro",
+    "Windows-Standard — keine Begrenzung durch das Programm", "100 % — maximale Frequenz für Spiele und schwere Aufgaben", "In dieser Sitzung freigegeben: {0} MB",
+    "Was das Programm kann", "CPU-Profile", "CPU-Frequenz für Ruhe und weniger Wärme begrenzen oder volle Leistung für Spiele", "Speicher- und Datenträgerbereinigung",
+    "Prozessspeicher verkleinern, Browser-Cache und temporäre Dateien mit Vorschau", "Turbo-Profil und Pause der Windows-Hintergrunddienste während des Spielens", "Netzwerk",
+    "Fast DNS, Ping-Test und Netzwerkradar der Prozesse", "Autostart und Audit", "Autostart verwalten und alles wiederherstellen", "Fokus-Modus",
+    "25-Minuten-Pomodoro-Timer und Minimieren ablenkender Seiten", "Neu in Version 7.3", "Die Oberfläche ruckelt nicht mehr: Messwerte werden im Hintergrund erfasst",
+    "Neues Profilfenster: Passwortänderung, Einstellungen und Updates in eigenen Tabs", "Ein ehrliches lokales Profil und Lizenzprüfung direkt im Programm",
+    "Schaltfläche „Alle Systemänderungen rückgängig machen“ und eine richtige Deinstallation", "VERSION", "LIZENZ", "DATEN", "Support"],
+  es: ["Perfil", "Licencia", "Ajustes", "Actualizaciones", "Cerrar sesión", "Mi perfil", "Nombre del perfil", "Seguridad", "Contraseña actual", "Cambiar contraseña",
+    "Este dispositivo", "Los datos del perfil se guardan solo en este equipo (%LOCALAPPDATA%\\CoolPC_Data).", "La clave está vinculada a este equipo y funciona sin conexión.",
+    "Comprar PRO en Telegram — 250 estrellas", "Iniciar con Windows", "Cool PC Pro se abre al iniciar sesión en Windows", "Sonido de notificaciones", "Un pitido corto al terminar las operaciones",
+    "Permisos de administrador", "Necesarios para Fast DNS, detener servicios en Game Boost y la prueba de disco", "Reiniciar", "Restaurar el perfil de CPU, el DNS, los servicios y el inicio originales",
+    "Deshacer", "Informe de diagnóstico", "Archivo HTML en el escritorio sin datos personales", "Color de la interfaz", "Perfil local", "Contraseña actual incorrecta", "Contraseña cambiada",
+    "Contraseña del perfil cambiada", "Límite del 78 %: más silencioso y fresco, menos rendimiento", "Límite del 85 %: trabajo silencioso para estudiar y la oficina",
+    "Ajuste original de Windows: sin límites del programa", "100 %: frecuencia máxima para juegos y tareas pesadas", "Liberado en esta sesión: {0} MB",
+    "Qué hace el programa", "Perfiles de CPU", "Limitar la frecuencia de la CPU para menos ruido y calor, o potencia total para jugar", "Limpieza de memoria y disco",
+    "Reducción de memoria de procesos, caché de navegadores y archivos temporales con vista previa", "Perfil Turbo y pausa de los servicios de Windows en segundo plano mientras juegas", "Red",
+    "Fast DNS, prueba de ping y radar de red de procesos", "Inicio y auditoría", "Gestionar el inicio y restaurarlo todo", "Modo Enfoque",
+    "Temporizador Pomodoro de 25 minutos y minimizado de sitios que distraen", "Novedades de la versión 7.3", "La interfaz ya no se traba: las métricas se recogen en segundo plano",
+    "Nueva ventana de perfil: cambio de contraseña, ajustes y actualizaciones en pestañas separadas", "Un perfil local honesto y la comprobación de licencia dentro del programa",
+    "Botón «Deshacer todos los cambios del sistema» y una desinstalación completa", "VERSIÓN", "LICENCIA", "DATOS", "Soporte"],
+  it: ["Profilo", "Licenza", "Impostazioni", "Aggiornamenti", "Esci", "Il mio profilo", "Nome del profilo", "Sicurezza", "Password attuale", "Cambia password",
+    "Questo dispositivo", "I dati del profilo sono salvati solo su questo computer (%LOCALAPPDATA%\\CoolPC_Data).", "La chiave è legata a questo computer e funziona offline.",
+    "Acquista PRO su Telegram — 250 stelle", "Avvia con Windows", "Cool PC Pro si apre all'accesso a Windows", "Suono delle notifiche", "Un breve segnale al termine delle operazioni",
+    "Diritti di amministratore", "Servono per Fast DNS, l'arresto dei servizi in Game Boost e il test del disco", "Riavvia", "Ripristina il profilo CPU, il DNS, i servizi e l'avvio originali",
+    "Annulla", "Report diagnostico", "File HTML sul desktop senza dati personali", "Colore dell'interfaccia", "Profilo locale", "Password attuale errata", "Password cambiata",
+    "Password del profilo cambiata", "Limite 78%: più silenzioso e fresco, prestazioni inferiori", "Limite 85%: lavoro silenzioso per studio e ufficio",
+    "Impostazione originale di Windows: nessun limite del programma", "100%: frequenza massima per giochi e compiti pesanti", "Liberati in questa sessione: {0} MB",
+    "Cosa fa il programma", "Profili CPU", "Limita la frequenza della CPU per silenzio e meno calore, o piena potenza per i giochi", "Pulizia di memoria e disco",
+    "Riduzione della memoria dei processi, cache dei browser e file temporanei con anteprima", "Profilo Turbo e pausa dei servizi Windows in background durante il gioco", "Rete",
+    "Fast DNS, test del ping e radar di rete dei processi", "Avvio e audit", "Gestisci l'avvio e ripristina tutto", "Modalità Focus",
+    "Timer Pomodoro da 25 minuti e riduzione dei siti che distraggono", "Novità della versione 7.3", "L'interfaccia non va più a scatti: le metriche vengono raccolte in background",
+    "Nuova finestra del profilo: cambio password, impostazioni e aggiornamenti in schede separate", "Un profilo locale onesto e la verifica della licenza nel programma",
+    "Pulsante «Annulla tutte le modifiche al sistema» e una disinstallazione completa", "VERSIONE", "LICENZA", "DATI", "Assistenza"]
+};
+mergeI18n(mergeKeyed(S9_KEYS, S9_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -2489,8 +2618,7 @@ function setAccent(key, silent) {
 function syncSoundBtn() {
   var b = byId("btnSoundToggle");
   if (!b) return;
-  b.className = soundEnabled ? "clean-btn btn-row pill-on" : "clean-btn btn-row";
-  setTxt(b, soundEnabled ? "Звук уведомлений: Вкл" : "Звук уведомлений: Выкл");
+  b.className = soundEnabled ? "switch on" : "switch";
 }
 function toggleAppSound() { soundEnabled = !soundEnabled; syncSoundBtn(); savePrefs(); }
 function toggleLimMenu() { var m = byId("limDdMenu"); m.style.display = (m.style.display === "block") ? "none" : "block"; }
@@ -2858,7 +2986,9 @@ function applyUserUI() {
   byId("freeAdBanner").style.display = isPro ? "none" : "flex";
   syncAutoBoostBtn();
   applySavedAvatar();
-  if (byId("btnRunAdmin")) byId("btnRunAdmin").style.display = isAdmin() ? "none" : "";
+  byId("rowRunAdmin").style.display = isAdmin() ? "none" : "";
+  var pm = byId("popMail");   // у профиля без почты логин совпадает с именем — показываем тип профиля
+  if (acc.login && acc.login !== acc.name) { pm.removeAttribute("data-ru"); pm.innerText = acc.login; } else setTxt(pm, "Локальный профиль");
   var ps = byId("hubPassState");   // честно: хэш PBKDF2 или пароль ещё не задан (профиль прошлой версии)
   ps.className = acc.pass ? "hub-v t-ok" : "hub-v";
   if (acc.pass) { ps.removeAttribute("data-ru"); ps.innerText = "PBKDF2"; } else setTxt(ps, "НЕ ЗАДАН");
@@ -2869,7 +2999,7 @@ function logoutUser() {
   if (CFG) { CFG.session = ""; saveConfig(); }
   userPlan = "FREE";
   // Данные прошлого пользователя не должны остаться на экране
-  var clr = ["hubKeyInp", "modalKeyInp", "profEditName"];
+  var clr = ["hubKeyInp", "modalKeyInp", "profEditName", "pwCur", "pwNew"];
   for (var ci = 0; ci < clr.length; ci++) if (byId(clr[ci])) byId(clr[ci]).value = "";
   setMsg("hubKeyMsg", ""); setMsg("modalErr", "");
   freedTotal = 0; addFreed(0);
@@ -3043,7 +3173,7 @@ function closeProfileHub(instant) {
 }
 function hubBackdropClick(e) { var t = e ? (e.target || e.srcElement) : null; if (t && t.id === "profilePopover") closeProfileHub(); }
 function switchHubTab(n) {
-  for (var i = 1; i <= 3; i++) {
+  for (var i = 1; i <= 4; i++) {
     byId("hpage" + i).style.display = (i === n) ? "block" : "none";
     byId("htab" + i).className = (i === n) ? "hub-tab hub-tab-active" : "hub-tab";
   }
@@ -3120,8 +3250,7 @@ function syncStartupBtn() {
   var on = false;
   try { on = fsoObj().FileExists(startupLnkPath()); } catch (e) {}
   var btn = byId("btnWinStart");
-  btn.className = on ? "clean-btn btn-row pill-on" : "clean-btn btn-row";
-  setTxt(btn, on ? "Автозапуск Windows: Вкл" : "Автозапуск Windows: Выкл");
+  btn.className = on ? "switch on" : "switch";
 }
 function toggleWinStartup() {
   try {
@@ -3257,28 +3386,98 @@ function getFreeRamMB() {
   try { var os = new Enumerator(getWmi().ExecQuery("SELECT FreePhysicalMemory FROM Win32_OperatingSystem")); for (; !os.atEnd(); os.moveNext()) return Number(os.item().FreePhysicalMemory) / 1024; } catch (e) {}
   return 0;
 }
-function addFreed(mb) { freedTotal = Math.round((freedTotal + mb) * 10) / 10; setTxtF("freedLbl", "Реально очищено: {0} МБ", [freedTotal]); }
+function addFreed(mb) { freedTotal = Math.round((freedTotal + mb) * 10) / 10; setTxtF("freedLbl", "Освобождено за сеанс: {0} МБ", [freedTotal]); }
 
+/* ---------------------------------------------------------------------
+   Фоновый сбор показателей. Запросы WMI к счётчикам производительности
+   занимают 0,3 с каждый и блокировали окно (заметные подлагивания).
+   Теперь их делает отдельный процесс PowerShell: раз в 2 с он пишет
+   stats_<время>.json, а окно только читает файл (~1 мс). Процесс сам
+   завершается, когда закрывается окно-родитель (mshta).
+   --------------------------------------------------------------------- */
+var SAMPLER_PS = "param([string]$Out, [string]$Games)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
+  "$parent = (Get-CimInstance Win32_Process -Filter \"ProcessId=$PID\").ParentProcessId\r\n" +
+  "$g = @($Games.ToLower().Split(',') | Where-Object { $_ })\r\n" +
+  "$skip = @('idle','system','registry','memory compression','secure system')\r\n" +
+  "$cpu = New-Object Diagnostics.PerformanceCounter('Processor', '% Processor Time', '_Total'); [void]$cpu.NextValue()\r\n" +
+  "$perf = $null; try { $perf = New-Object Diagnostics.PerformanceCounter('Processor Information', '% Processor Performance', '_Total'); [void]$perf.NextValue() } catch { $perf = $null }\r\n" +
+  "$mhz = [int]((Get-CimInstance Win32_Processor -Property MaxClockSpeed | Select-Object -First 1).MaxClockSpeed)\r\n" +
+  "Add-Type -AssemblyName Microsoft.VisualBasic; $ci = New-Object Microsoft.VisualBasic.Devices.ComputerInfo\r\n" +
+  "$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\r\n" +
+  "$heavy = $null; $tick = 0; Start-Sleep -Milliseconds 900\r\n" +
+  "while ($true) {\r\n" +
+  "  if (-not (Get-Process -Id $parent -ErrorAction SilentlyContinue)) { break }\r\n" +
+  "  $procs = Get-Process; $game = ''\r\n" +
+  "  foreach ($p in $procs) { if ($g -contains $p.ProcessName.ToLower()) { $game = $p.ProcessName + '.exe'; break } }\r\n" +
+  "  if ($tick % 7 -eq 0) {\r\n" +
+  "    $bat = $null; $b = Get-CimInstance Win32_Battery -Property EstimatedChargeRemaining | Select-Object -First 1; if ($b) { $bat = [int]$b.EstimatedChargeRemaining }\r\n" +
+  "    $d = New-Object IO.DriveInfo 'C'\r\n" +
+  "    $top = @($procs | Where-Object { $_.WorkingSet64 -gt 30MB -and $skip -notcontains $_.ProcessName.ToLower() } | Sort-Object WorkingSet64 -Descending | Select-Object -First 15 | ForEach-Object { @{ n = $_.ProcessName + '.exe'; p = $_.Id; m = [int]($_.WorkingSet64 / 1MB) } })\r\n" +
+  "    $heavy = @{ bat = $bat; dfree = [long]$d.AvailableFreeSpace; dsize = [long]$d.TotalSize; procs = $top }\r\n" +
+  "  }\r\n" +
+  "  $pv = 0; if ($perf) { $pv = [int][math]::Round($perf.NextValue()) }\r\n" +
+  "  $o = @{ t = [long][DateTimeOffset]::Now.ToUnixTimeMilliseconds(); cpu = [int][math]::Round($cpu.NextValue()); perf = $pv; mhz = $mhz; tot = [long]$ci.TotalPhysicalMemory; free = [long]$ci.AvailablePhysicalMemory; game = $game; admin = $admin; heavy = $heavy }\r\n" +
+  "  try { [IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $o -Depth 5 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force } catch {}\r\n" +
+  "  $tick++; Start-Sleep -Milliseconds 2000\r\n" +
+  "}\r\n" +
+  "Remove-Item -LiteralPath $Out -Force -ErrorAction SilentlyContinue\r\n";
+var statsFile = "", legacyTick = 0;
+function startSampler() {
+  try {
+    var dir = getConfigDir(), fso = fsoObj(), now = new Date().getTime();
+    var old = new Enumerator(fso.GetFolder(dir).Files);   // файлы от прошлых сеансов
+    for (; !old.atEnd(); old.moveNext()) {
+      var f = old.item();
+      if (/^stats_\d+\.json(\.tmp)?$/.test(String(f.Name)) && now - new Date(f.DateLastModified).getTime() > 60000) { try { f.Delete(true); } catch (e1) {} }
+    }
+    var games = [];
+    for (var i = 0; i < GAME_EXES.length; i++) games.push(GAME_EXES[i].replace(/\.exe$/i, "").toLowerCase());
+    var p = writeTempScript("sampler.ps1", SAMPLER_PS);
+    if (!p) return;
+    statsFile = dir + "\\stats_" + now + ".json";
+    shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Out \"" + statsFile + "\" -Games \"" + games.join(",") + "\"", 0, false);
+  } catch (e) { statsFile = ""; }
+}
+// Свежие данные фонового процесса (не старше 9 с) или null — тогда используется прямой опрос WMI
+function freshStats() {
+  if (!statsFile) return null;
+  var txt = readUtf8(statsFile);
+  if (!txt) return null;
+  try {
+    var o = JSON.parse(txt);
+    if (o && o.t && Math.abs(new Date().getTime() - o.t) < 9000) return o;
+  } catch (e) {}
+  return null;
+}
 function updateStats() {
   if (isShown("authOverlay")) return;
   try {
-    var svc = getWmi();
-    var cpus = new Enumerator(svc.ExecQuery("SELECT PercentProcessorTime FROM Win32_PerfFormattedData_PerfOS_Processor WHERE Name='_Total'"));
-    var rawCpu = 0;
-    for (; !cpus.atEnd(); cpus.moveNext()) rawCpu = Number(cpus.item().PercentProcessorTime) || 0;
+    var s = freshStats(), rawCpu = 0, ramPct = 0, ghz = "--";
+    if (s) {
+      rawCpu = Number(s.cpu) || 0;
+      if (s.tot) ramPct = Math.round((s.tot - s.free) / s.tot * 100);
+      if (s.mhz && s.perf) ghz = (s.mhz * s.perf / 100000).toFixed(2);
+      else ghz = maxClockMHz ? (maxClockMHz / 1000).toFixed(2) : "--";
+    } else {
+      // Запасной путь без фонового процесса: опрос раз в 6 с, без медленного счётчика частоты
+      if (legacyTick++ % 3 !== 0) return;
+      var svc = getWmi();
+      var cpus = new Enumerator(svc.ExecQuery("SELECT PercentProcessorTime FROM Win32_PerfFormattedData_PerfOS_Processor WHERE Name='_Total'"));
+      for (; !cpus.atEnd(); cpus.moveNext()) rawCpu = Number(cpus.item().PercentProcessorTime) || 0;
+      var os = new Enumerator(svc.ExecQuery("SELECT TotalVisibleMemorySize, FreePhysicalMemory FROM Win32_OperatingSystem"));
+      for (; !os.atEnd(); os.moveNext()) ramPct = Math.round(((Number(os.item().TotalVisibleMemorySize) - Number(os.item().FreePhysicalMemory)) / Number(os.item().TotalVisibleMemorySize)) * 100);
+      ghz = byId("ghzVal").getAttribute("data-args") || "--";
+    }
     cpuHist.push(rawCpu); if (cpuHist.length > 3) cpuHist.shift();
     var sum = 0;
     for (var i = 0; i < cpuHist.length; i++) sum += cpuHist[i];
     var cpuLoad = Math.round(sum / cpuHist.length);
     chartData.push(cpuLoad); if (chartData.length > 24) chartData.shift();
-    var os = new Enumerator(svc.ExecQuery("SELECT TotalVisibleMemorySize, FreePhysicalMemory FROM Win32_OperatingSystem"));
-    var ramPct = 0;
-    for (; !os.atEnd(); os.moveNext()) ramPct = Math.round(((Number(os.item().TotalVisibleMemorySize) - Number(os.item().FreePhysicalMemory)) / Number(os.item().TotalVisibleMemorySize)) * 100);
     ramData.push(ramPct); if (ramData.length > 26) ramData.shift();
-    var ghz = realClockGHz(svc);
     byId("cpuVal").innerText = cpuLoad + "%";
     byId("ramVal").innerText = ramPct + "%";
-    setTxt("ghzVal", ghz + " ГГц");
+    setTxtF("ghzVal", "{0} ГГц", [ghz]);
     renderCharts();
     updateHealth(cpuLoad, ramPct, lastDiskUsedPct);
     autoPilotCheck(ramPct);
@@ -3306,25 +3505,31 @@ function updateHealth(cpu, ram, disk) {
 function updateHeavy() {
   if (isShown("authOverlay")) return;
   try {
-    var svc = getWmi();
-    var bats = new Enumerator(svc.ExecQuery("SELECT EstimatedChargeRemaining FROM Win32_Battery"));
-    var batPct = null;
-    for (; !bats.atEnd(); bats.moveNext()) batPct = bats.item().EstimatedChargeRemaining;
-    if (batPct === null) setTxt("batBadge", "Питание от сети"); else setTxtF("batBadge", "Батарея: {0}%", [batPct]);
-    var disks = new Enumerator(svc.ExecQuery("SELECT FreeSpace, Size FROM Win32_LogicalDisk WHERE DeviceID='C:'"));
-    var freeGb = -1;
-    for (; !disks.atEnd(); disks.moveNext()) {
-      var fg = Math.round(Number(disks.item().FreeSpace) / 1073741824), tg = Math.round(Number(disks.item().Size) / 1073741824);
-      freeGb = fg;
-      setTxtF("diskInfo", "Диск C: свободно {0} ГБ из {1} ГБ", [fg, tg]);
-      lastDiskUsedPct = Math.round(((tg - fg) / tg) * 100);
-      byId("diskBar").style.width = lastDiskUsedPct + "%";
+    var st = freshStats(), h = st && st.heavy, batPct = null, freeGb = -1, tg, list = [], i;
+    if (h) {   // данные фонового процесса — без запросов WMI в окне
+      batPct = (h.bat === null || h.bat === undefined) ? null : h.bat;
+      if (h.dsize) { freeGb = Math.round(h.dfree / 1073741824); tg = Math.round(h.dsize / 1073741824); }
+      var hp = h.procs || [];
+      if (!(hp instanceof Array)) hp = [hp];   // ConvertTo-Json сворачивает массив из одного элемента
+      for (i = 0; i < hp.length; i++) if (hp[i] && !isSysProc(hp[i].n)) list.push({ name: String(hp[i].n), pid: String(hp[i].p), mb: Number(hp[i].m) });
+    } else {
+      var svc = getWmi();
+      var bats = new Enumerator(svc.ExecQuery("SELECT EstimatedChargeRemaining FROM Win32_Battery"));
+      for (; !bats.atEnd(); bats.moveNext()) batPct = bats.item().EstimatedChargeRemaining;
+      var disks = new Enumerator(svc.ExecQuery("SELECT FreeSpace, Size FROM Win32_LogicalDisk WHERE DeviceID='C:'"));
+      for (; !disks.atEnd(); disks.moveNext()) { freeGb = Math.round(Number(disks.item().FreeSpace) / 1073741824); tg = Math.round(Number(disks.item().Size) / 1073741824); }
+      var procs = new Enumerator(svc.ExecQuery("SELECT ProcessId, Name, WorkingSetSize FROM Win32_Process"));
+      var skip = { "System Idle Process": 1, "Memory Compression": 1, "Secure System": 1 };
+      for (; !procs.atEnd(); procs.moveNext()) {
+        var pn = String(procs.item().Name), pm = Number(procs.item().WorkingSetSize);
+        if (!skip[pn] && !isSysProc(pn) && pm > 30000000) list.push({ name: pn, pid: String(procs.item().ProcessId), mb: Math.round(pm / 1048576) });   // системные процессы закрыть нельзя
+      }
     }
-    var procs = new Enumerator(svc.ExecQuery("SELECT ProcessId, Name, WorkingSetSize FROM Win32_Process"));
-    var list = [], skip = { "System Idle Process": 1, "Memory Compression": 1, "Secure System": 1 };
-    for (; !procs.atEnd(); procs.moveNext()) {
-      var pn = String(procs.item().Name), pm = Number(procs.item().WorkingSetSize);
-      if (!skip[pn] && !isSysProc(pn) && pm > 30000000) list.push({ name: pn, pid: String(procs.item().ProcessId), mb: Math.round(pm / 1048576) });   // системные процессы закрыть нельзя
+    if (batPct === null) setTxt("batBadge", "Питание от сети"); else setTxtF("batBadge", "Батарея: {0}%", [batPct]);
+    if (freeGb >= 0 && tg) {
+      setTxtF("diskInfo", "Диск C: свободно {0} ГБ из {1} ГБ", [freeGb, tg]);
+      lastDiskUsedPct = Math.round(((tg - freeGb) / tg) * 100);
+      byId("diskBar").style.width = lastDiskUsedPct + "%";
     }
     list.sort(function (a, b) { return b.mb - a.mb; });
     var html = "";
@@ -3391,6 +3596,9 @@ function applyThrottle(ac, dc) {
 function markMode(btnId) {
   var ids = ["mHard", "mQuiet", "mBal", "mTurbo"];
   for (var i = 0; i < ids.length; i++) byId(ids[i]).className = (ids[i] === btnId) ? "seg-btn seg-active" : "seg-btn";
+  var desc = { mHard: "Ограничение 78% — тише и холоднее, производительность ниже", mQuiet: "Ограничение 85% — тихая работа для учёбы и офиса",
+    mBal: "Исходная настройка Windows — без ограничений программы", mTurbo: "100% — максимальная частота для игр и тяжёлых задач" };
+  if (byId("cpuModeDesc")) setTxt("cpuModeDesc", desc[btnId] || "");
 }
 function setMode(pct, btnId) {
   if ((btnId === "mHard" || btnId === "mTurbo") && !checkPro("Экстремальные профили")) return false;
@@ -3442,7 +3650,11 @@ function coolNow() {
 var boostByAuto = false, adminCache = null, boostBusy = false, boostPrevMode = "", boostStopped = [], boostSuppressedFor = "";
 var BOOST_SERVICES = ["SysMain", "WSearch", "WerSvc", "wuauserv"];
 function isAdmin() {
-  if (adminCache === null) { try { adminCache = (shellObj().Run("cmd /c net session >nul 2>&1", 0, true) === 0); } catch (e) { adminCache = false; } }
+  if (adminCache === null) {
+    var st = freshStats();
+    if (st && typeof st.admin === "boolean") adminCache = st.admin;   // без запуска net session (0,4 с)
+    else { try { adminCache = (shellObj().Run("cmd /c net session >nul 2>&1", 0, true) === 0); } catch (e) { adminCache = false; } }
+  }
   return adminCache;
 }
 function runningServices(names) {
@@ -3549,6 +3761,8 @@ function buildGameQuery() {
   return "SELECT Name FROM Win32_Process WHERE " + parts.join(" OR ");
 }
 function detectRunningGame() {
+  var st = freshStats();
+  if (st && typeof st.game === "string") return st.game;   // из фонового процесса, без WMI в окне
   try {
     if (!gameQuery) gameQuery = buildGameQuery();
     var en = new Enumerator(getWmi().ExecQuery(gameQuery));
@@ -4161,6 +4375,26 @@ function applyVersionLabels() {
   byId("aboutVer").innerText = "v" + short;
   byId("brandVer").innerText = "v" + short + " • CRYO ENGINE";
   byId("curVer").innerText = APP_VERSION;
+  byId("aboutVer2").innerText = APP_VERSION;
+}
+function openAbout() {
+  byId("aboutDev").innerText = getDeviceId();
+  var acc = curAcc(), lic = acc ? licenseStatus(acc.key) : { ok: false };
+  byId("aboutLic").innerText = (userPlan === "PRO" && lic.ok) ? (lic.kind === "TRIAL" ? "PRO TRIAL" : "PRO") : "FREE";
+  showModal("aboutModal");
+}
+// Смена пароля локального профиля
+function changePassword() {
+  var acc = curAcc(), cur = byId("pwCur").value, nw = byId("pwNew").value;
+  if (!acc) return;
+  if (acc.pass && !checkAccPass(acc, cur)) { setMsg("pwMsg", "Неверный текущий пароль"); return; }
+  if (passWeak(nw)) { setMsg("pwMsg", "Пароль: минимум 8 символов и хотя бы 1 цифра"); return; }
+  acc.pass = hashPass(nw);
+  saveConfig();
+  byId("pwCur").value = ""; byId("pwNew").value = "";
+  setMsg("pwMsg", "Пароль изменён", true);
+  applyUserUI();
+  addLog("Пароль профиля изменён");
 }
 function cmpVersion(a, b) {
   var x = String(a).split("."), y = String(b).split(".");
@@ -4398,6 +4632,7 @@ window.onload = function () {
   touchLastSeen();
   if (curAcc()) applyUserUI(); else showModal("authOverlay");
   setTimeout(restoreBoostAfterCrash, 1500);   // прошлый сеанс закрылся во время Game Boost
+  startSampler();
   updateStats();
   setTimeout(updateHeavy, 600);
   setInterval(updateStats, 2000);
@@ -4429,7 +4664,7 @@ window.onload = function () {
     </div>
     <span id="updPill" class="nav-pill nav-pill-upd" style="display:none;" onclick="openUpdateHub()"><span>⬆ Обновление</span> <span id="updPillVer" data-notr="1"></span></span>
     <span class="nav-pill" id="themeBtn" onclick="toggleTheme()">Светлая тема</span>
-    <span class="nav-pill" onclick="showModal('aboutModal')">О программе</span>
+    <span class="nav-pill" onclick="openAbout()">О программе</span>
     <span class="nav-pill nav-pill-pro" id="userBadge" data-notr="1" onclick="openProfileHub()">Профиль</span>
   </div>
 </div>
@@ -4442,7 +4677,7 @@ window.onload = function () {
       <!-- PC Health Score: кольцо вокруг кнопки -->
       <svg class="health-svg" width="270" height="270" viewBox="0 0 270 270"><circle class="hs-track" cx="135" cy="135" r="131" fill="none" stroke-width="5" /><circle id="hsArc" cx="135" cy="135" r="131" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-dasharray="823.1" stroke-dashoffset="823.1" transform="rotate(-90 135 135)" /></svg>
       <div class="ring"></div>
-      <button id="btn" onclick="coolNow()"><span id="mOpt">ОПТИМИЗАЦИЯ</span><span id="btnText">Разгрузить ПК</span><span class="health-lbl"><span>Здоровье ПК</span> <span id="healthVal" data-notr="1">--%</span></span></button>
+      <button id="btn" onclick="coolNow()"><span id="mOpt">ОПТИМИЗАЦИЯ</span><span id="btnText">Разгрузить ПК</span><span class="health-lbl"><span>Запас ресурсов</span> <span id="healthVal" data-notr="1">--%</span></span></button>
     </div>
     <!-- карточки без пробелов между ними, иначе inline-block переносит третью на новую строку -->
     <div><div class="stat-card"><div class="stat-val" id="cpuVal" data-notr="1">--%</div><div class="stat-lbl">Процессор</div></div><div class="stat-card"><div class="stat-val" id="ramVal" data-notr="1">--%</div><div class="stat-lbl">Память</div></div><div class="stat-card"><div class="stat-val" id="ghzVal">-- ГГц</div><div class="stat-lbl">Частота</div></div></div>
@@ -4455,6 +4690,7 @@ window.onload = function () {
   <div class="b-col"><div class="b-card">
     <div class="card-hdr"><span>Профиль мощности ЦП</span></div>
     <div class="seg-group"><button id="mHard" class="seg-btn" data-pro="1" onclick="setMode(78,'mHard')">Ледяной (PRO)</button><button id="mQuiet" class="seg-btn" onclick="setMode(85,'mQuiet')">Тихий</button><button id="mBal" class="seg-btn seg-active" onclick="setMode(99,'mBal')">Стандарт</button><button id="mTurbo" class="seg-btn" data-pro="1" onclick="setMode(100,'mTurbo')">Турбо (PRO)</button></div>
+    <div id="cpuModeDesc" class="cpu-desc"></div>
     <div class="lim-dd-wrap" id="limWrap">
       <div id="limMainBtn" class="lim-main-btn" onclick="toggleLimMenu()"><span id="limMainTxt">Порог авто-защиты: 60%</span><span class="t-acc" style="font-size:10px;">▲</span></div>
       <div id="limDdMenu" class="lim-dd-menu">
@@ -4473,7 +4709,7 @@ window.onload = function () {
     <div class="card-hdr"><span>Состояние и Журнал</span></div>
     <div id="diskInfo">Диск C: анализ...</div>
     <div class="prog-bg"><div class="prog-fill" id="diskBar"></div></div>
-    <div class="t-sub" style="font-size:11px;margin-bottom:6px;"><span id="freedLbl">Реально очищено: 0 МБ</span></div>
+    <div class="t-sub" style="font-size:11px;margin-bottom:6px;"><span id="freedLbl">Освобождено за сеанс: 0 МБ</span></div>
     <div id="sysLog" data-notr="1"><div><span class="log-ts">[INIT]</span> Система готова</div></div>
   </div></div>
 </div>
@@ -4500,87 +4736,92 @@ window.onload = function () {
   <div id="status">Все системы в норме</div>
 </div>
 
-<!-- ============================== Account Hub ============================== -->
+<!-- ============================== Мой профиль (Account Hub) ============================== -->
 <div id="profilePopover" class="modal-bg" style="display:none;" onclick="hubBackdropClick(event)">
   <div id="hubMainBox" class="hub-box">
     <div class="hub-side">
-      <div class="hub-brand">COOL PC ACCOUNT</div>
-      <button id="htab1" class="hub-tab hub-tab-active" onclick="switchHubTab(1)">👤 Профиль и данные</button>
-      <button id="htab2" class="hub-tab" onclick="switchHubTab(2)">💎 Лицензия и PRO</button>
-      <button id="htab3" class="hub-tab" onclick="switchHubTab(3)">⚙ Настройки системы</button>
+      <div class="hub-user">
+        <div class="av-ring av-click" onclick="byId('avatarFileInp').click()"><div id="popAvatar" data-notr="1">U</div><span class="av-cam">📷</span></div>
+        <input type="file" id="avatarFileInp" accept="image/*" style="display:none;" onchange="handleAvatarSelected(this)" />
+        <div id="popName" class="hub-uname" data-notr="1">User</div>
+        <div id="popMail" class="hub-umail" data-notr="1">user</div>
+        <span id="popPlanBadge" class="plan-chip" data-notr="1">FREE</span>
+      </div>
+      <button id="htab1" class="hub-tab hub-tab-active" onclick="switchHubTab(1)">👤 <span>Профиль</span></button>
+      <button id="htab2" class="hub-tab" onclick="switchHubTab(2)">💎 <span>Лицензия</span></button>
+      <button id="htab3" class="hub-tab" onclick="switchHubTab(3)">⚙ <span>Настройки</span></button>
+      <button id="htab4" class="hub-tab" onclick="switchHubTab(4)">⟳ <span>Обновления</span></button>
       <div class="hub-side-foot">
-        <button class="hub-tab danger" onclick="logoutUser()">🚪 Выйти из аккаунта</button>
+        <button class="hub-tab danger" onclick="logoutUser()">🚪 <span>Выйти из аккаунта</span></button>
         <button class="clean-btn" style="width:100%;margin:6px 0 0 0;padding:9px;" onclick="closeProfileHub()">Закрыть окно</button>
       </div>
     </div>
     <div class="hub-main">
       <div id="hpage1">
-        <div class="hub-title">Профиль пользователя</div>
-        <div class="hub-card" style="display:flex;align-items:center;">
-          <div class="av-ring"><div id="popAvatar" data-notr="1">U</div></div>
-          <div>
-            <div style="display:flex;align-items:center;margin-bottom:4px;">
-              <span id="popName" class="t-main" data-notr="1" style="font-size:20px;font-weight:700;margin-right:10px;">User</span>
-              <span id="popPlanBadge" class="plan-chip" data-notr="1">FREE</span>
-            </div>
-            <div id="popMail" class="t-sub" data-notr="1" style="font-size:12.5px;margin-bottom:10px;">user@coolpc.pro</div>
-            <button class="clean-btn" style="padding:6px 14px;font-size:11.5px;margin:0;" onclick="byId('avatarFileInp').click()">📷 Загрузить новое фото</button><input type="file" id="avatarFileInp" accept="image/*" style="display:none;" onchange="handleAvatarSelected(this)" />
-          </div>
+        <div class="hub-title">Мой профиль</div>
+        <div class="hub-card">
+          <div class="hub-lbl">Имя профиля</div>
+          <div class="dev-row"><input id="profEditName" class="inp-field" style="margin:0 10px 0 0;height:38px;padding:0 12px;" placeholder="Новое имя профиля" onkeydown="authEnter(event, updateAccountName)" /><button class="primary-btn" style="height:38px;margin:0;padding:0 22px;width:auto;font-size:13px;" onclick="updateAccountName()">Сохранить</button></div>
         </div>
         <div class="hub-card">
-          <div class="hub-lbl">Изменить отображаемое имя</div>
-          <div style="display:table;width:100%;">
-            <div style="display:table-cell;padding-right:10px;"><input id="profEditName" class="inp-field" style="margin:0;height:38px;padding:0 12px;" placeholder="Новое имя профиля" /></div>
-            <div style="display:table-cell;width:120px;"><button class="primary-btn" style="height:38px;margin:0;padding:0;font-size:13px;" onclick="updateAccountName()">Сохранить</button></div>
+          <div class="hub-row-head"><div class="hub-lbl" style="margin:0;">Безопасность</div><div><span class="hub-k">ПАРОЛЬ ПРОФИЛЯ</span> <span id="hubPassState" class="hub-v t-ok" style="display:inline;">PBKDF2</span></div></div>
+          <div class="pw-grid">
+            <div class="pw-cell"><input id="pwCur" type="password" class="inp-field" style="margin:0;height:38px;padding:0 12px;" placeholder="Текущий пароль" /></div>
+            <div class="pw-cell"><input id="pwNew" type="password" class="inp-field" style="margin:0;height:38px;padding:0 12px;" placeholder="Новый пароль" onkeydown="authEnter(event, changePassword)" /></div>
+            <div class="pw-cell" style="width:150px;"><button class="clean-btn no-m" style="width:100%;height:38px;" onclick="changePassword()">Сменить пароль</button></div>
           </div>
+          <div id="pwMsg" class="form-msg" style="margin:8px 0 0 0;"></div>
         </div>
-        <div class="hub-card" style="display:table;width:100%;table-layout:fixed;text-align:center;">
-          <div class="divider-r" style="display:table-cell;"><div class="hub-k">ID УСТРОЙСТВА</div><div id="hubDevId1" class="hub-v" data-notr="1">WIN-PC-0000-0000</div></div>
-          <div style="display:table-cell;"><div class="hub-k">ПАРОЛЬ ПРОФИЛЯ</div><div id="hubPassState" class="hub-v t-ok">PBKDF2</div></div>
+        <div class="hub-card">
+          <div class="hub-lbl">Это устройство</div>
+          <div class="dev-row"><span id="hubDevId1" class="dev-id" data-notr="1">WIN-PC-0000-0000</span><button class="clean-btn no-m" onclick="copyDeviceId()">Скопировать</button></div>
+          <div class="t-dim" style="font-size:11.5px;margin-top:8px;">Данные профиля хранятся только на этом компьютере (%LOCALAPPDATA%\CoolPC_Data).</div>
         </div>
       </div>
       <div id="hpage2" style="display:none;">
-        <div class="hub-title">Подписка и управление ключом</div>
+        <div class="hub-title">Лицензия</div>
         <div class="hub-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <div><div class="hub-k" style="font-size:11px;">ТЕКУЩИЙ ТАРИФ</div><div id="popStatPlan" class="t-acc" data-notr="1" style="font-size:22px;font-weight:800;">FREE</div></div>
             <div style="text-align:right;"><div class="hub-k" style="font-size:11px;">СТАТУС КЛЮЧА</div><div id="popKeyState" class="t-gold" style="font-size:14px;font-weight:700;">НЕТ</div></div>
           </div>
           <div id="licDetail" class="lic-detail">Лицензия не активирована</div>
-          <div class="t-sub" style="font-size:12px;line-height:1.5;margin-bottom:14px;">Владельцы лицензионного ключа могут в любой момент переключаться между режимами PRO и FREE — ваш ключ остается привязанным к этому аккаунту.</div>
+          <div class="t-sub" style="font-size:12px;line-height:1.5;margin-bottom:14px;">Ключ привязан к этому компьютеру и работает без интернета.</div>
           <button id="btnTogglePlan" class="primary-btn" style="padding:12px;font-size:13.5px;" onclick="toggleProFreeSafe()">Активировать PRO-ключ</button>
         </div>
         <div class="hub-card">
           <div class="hub-lbl">ID устройства</div>
           <div class="dev-row"><span id="hubDevId2" class="dev-id" data-notr="1">WIN-PC-0000-0000</span><button class="clean-btn no-m" onclick="copyDeviceId()">Скопировать</button></div>
           <div class="t-dim" style="font-size:11.5px;margin:6px 0 14px 0;">Ключ привязывается к этому ID и работает только на этом ПК.</div>
-          <div class="lic-actions"><button class="btn-trial" onclick="getTrial()">🎁 3 дня PRO бесплатно</button><button class="btn-buy" onclick="buyPro()">Купить PRO в Telegram (250 ⭐)</button></div>
+          <div class="lic-actions"><button class="btn-trial" onclick="getTrial()">🎁 3 дня PRO бесплатно</button><button class="btn-buy" onclick="buyPro()">Купить PRO в Telegram — 250 звёзд</button></div>
           <div class="hub-lbl" style="margin-top:16px;">Активация ключа</div>
           <div class="dev-row"><input id="hubKeyInp" class="inp-field" style="margin:0 8px 0 0;height:38px;padding:0 12px;" placeholder="Вставьте ключ из Telegram (CPK1:...)" onkeydown="authEnter(event, activateFromHub)" /><button class="btn-activate" style="width:150px;flex-shrink:0;" onclick="activateFromHub()">Активировать</button></div>
           <div id="hubKeyMsg" class="form-msg" style="margin:8px 0 0 0;"></div>
         </div>
       </div>
       <div id="hpage3" style="display:none;">
-        <div class="hub-title">Параметры приложения</div>
-        <div class="hub-card">
-          <button id="btnWinStart" class="clean-btn btn-row" onclick="toggleWinStartup()">Автозапуск Windows: Выкл</button>
-          <button id="btnSoundToggle" class="clean-btn btn-row pill-on" onclick="toggleAppSound()">Звук уведомлений: Вкл</button>
-          <button id="btnRunAdmin" class="clean-btn btn-row" onclick="relaunchAsAdmin()">Перезапустить с правами администратора</button>
-          <button class="clean-btn btn-row" onclick="undoAllChanges()">Отменить все изменения системы</button>
-          <button class="clean-btn btn-row" style="margin:0;" onclick="exportReport()">Сохранить диагностический отчет на рабочий стол</button>
-          <div class="divider-t">
-            <div class="hub-lbl">Цветовой акцент интерфейса</div>
-            <div style="display:table;width:100%;table-layout:fixed;">
-              <div style="display:table-cell;padding-right:6px;"><button class="clean-btn swatch" style="border-color:#38bdf8;color:#38bdf8;" onclick="setAccent('blue')">❄ Ice Blue</button></div>
-              <div style="display:table-cell;padding:0 3px;"><button class="clean-btn swatch" style="border-color:#22c55e;color:#22c55e;" onclick="setAccent('green')">☣ Razer Green</button></div>
-              <div style="display:table-cell;padding:0 3px;"><button class="clean-btn swatch" style="border-color:#a855f7;color:#a855f7;" onclick="setAccent('purple')">🔮 Cyber Purple</button></div>
-              <div style="display:table-cell;padding-left:6px;"><button class="clean-btn swatch" style="border-color:#f59e0b;color:#f59e0b;" onclick="setAccent('gold')">⚡ Solar Gold</button></div>
-            </div>
-          </div>
+        <div class="hub-title">Настройки</div>
+        <div class="hub-card hub-card-list">
+          <div class="set-row" onclick="toggleWinStartup()"><div class="set-txt"><div class="set-t">Автозапуск с Windows</div><div class="set-d">Cool PC Pro откроется при входе в систему</div></div><div id="btnWinStart" class="switch"><div class="switch-dot"></div></div></div>
+          <div class="set-row" onclick="toggleAppSound()"><div class="set-txt"><div class="set-t">Звук уведомлений</div><div class="set-d">Короткий сигнал по завершении операций</div></div><div id="btnSoundToggle" class="switch on"><div class="switch-dot"></div></div></div>
+          <div id="rowRunAdmin" class="set-row"><div class="set-txt"><div class="set-t">Права администратора</div><div class="set-d">Нужны для Fast DNS, остановки служб в Game Boost и бенчмарка диска</div></div><button id="btnRunAdmin" class="clean-btn no-m" onclick="relaunchAsAdmin()">Перезапустить</button></div>
+          <div class="set-row"><div class="set-txt"><div class="set-t">Отменить все изменения системы</div><div class="set-d">Вернуть исходный профиль ЦП, DNS, службы и автозагрузку</div></div><button class="clean-btn no-m" onclick="undoAllChanges()">Отменить</button></div>
+          <div class="set-row last"><div class="set-txt"><div class="set-t">Диагностический отчёт</div><div class="set-d">HTML-файл на рабочем столе без личных данных</div></div><button class="clean-btn no-m" onclick="exportReport()">Сохранить</button></div>
         </div>
         <div class="hub-card">
-          <div class="hub-lbl">Обновления</div>
-          <div class="dev-row"><span class="t-sub" style="font-size:12.5px;margin-right:8px;">Текущая версия:</span><span id="curVer" class="dev-id sm" data-notr="1">7.2.2</span></div>
+          <div class="hub-lbl">Цвет интерфейса</div>
+          <div style="display:table;width:100%;table-layout:fixed;">
+            <div style="display:table-cell;padding-right:6px;"><button class="clean-btn swatch" style="border-color:#38bdf8;color:#38bdf8;" onclick="setAccent('blue')">❄ Ice Blue</button></div>
+            <div style="display:table-cell;padding:0 3px;"><button class="clean-btn swatch" style="border-color:#22c55e;color:#22c55e;" onclick="setAccent('green')">☣ Razer Green</button></div>
+            <div style="display:table-cell;padding:0 3px;"><button class="clean-btn swatch" style="border-color:#a855f7;color:#a855f7;" onclick="setAccent('purple')">🔮 Cyber Purple</button></div>
+            <div style="display:table-cell;padding-left:6px;"><button class="clean-btn swatch" style="border-color:#f59e0b;color:#f59e0b;" onclick="setAccent('gold')">⚡ Solar Gold</button></div>
+          </div>
+        </div>
+      </div>
+      <div id="hpage4" style="display:none;">
+        <div class="hub-title">Обновления</div>
+        <div class="hub-card">
+          <div class="dev-row"><span class="t-sub" style="font-size:12.5px;margin-right:8px;">Текущая версия:</span><span id="curVer" class="dev-id sm" data-notr="1">7.3.0</span></div>
           <div class="dev-row" style="margin-top:12px;">
             <button class="clean-btn no-m" onclick="checkForUpdates(true)">Проверить обновления</button>
             <button class="clean-btn" style="margin:0 0 0 6px;" onclick="byId('updFileInp').click()">Обновить из файла…</button>
@@ -4597,30 +4838,47 @@ window.onload = function () {
 
 <!-- ============================== О программе ============================== -->
 <div id="aboutModal" class="modal-bg" style="display:none;">
-  <div class="modal-card center" style="width:620px;padding:34px;border-radius:24px;">
-    <div class="icon-badge">CP</div>
-    <div class="t-main" style="font-size:24px;font-weight:800;margin-bottom:4px;">Cool PC Pro <span id="aboutVer" class="t-acc" data-notr="1">v7.0</span></div>
-    <div class="t-acc" style="font-size:12.5px;font-weight:600;margin-bottom:16px;">Профессиональный центр контроля, охлаждения и ускорения Windows 10/11</div>
-    <div class="soft-box" style="font-size:12.5px;line-height:1.65;text-align:left;padding:18px 20px;margin-bottom:18px;">
-      <div class="t-sub" style="margin-bottom:10px;">Cool PC Pro создан для пользователей, которым важны тихая работа ноутбука, стабильный FPS в играх и мгновенный отклик системы без перегрева и лишних фоновых служб.</div>
-      <div class="t-acc" style="margin-bottom:6px;font-weight:700;font-size:11.5px;text-transform:uppercase;">Что входит в функционал программы:</div>
-      <div style="margin-bottom:5px;">• <strong class="t-main">Термоконтроль и профили ЦП:</strong> <span>точное ограничение пиковых частот процессора («Ледяной», «Тихий», «Стандарт», «Турбо») для снижения температуры и шума вентиляторов.</span></div>
-      <div style="margin-bottom:5px;">• <strong class="t-main">Глубокая оптимизация памяти и диска:</strong> <span>мгновенная выгрузка зависших фоновых процессов, очистка кэша браузеров (Chrome, Edge), временных файлов и сброс DNS.</span></div>
-      <div style="margin-bottom:5px;">• <strong class="t-main">Игровой и сетевой буст:</strong> <span>режим Game Boost для максимизации FPS, переключение на быстрый DNS (1.1.1.1 / 8.8.8.8) и диагностика здоровья батареи.</span></div>
-      <div style="margin-bottom:10px;">• <strong class="t-main">Продуктивность и безопасность:</strong> <span>встроенный менеджер автозагрузки, сканер крупных файлов, Помодоро-таймер (25:00) и блокировка отвлекающих сайтов во время учебы или работы.</span></div>
-      <div class="divider-t t-sub" style="font-size:11.5px;margin-top:8px;padding-top:10px;">
-        <div style="margin-bottom:4px;"><strong class="t-ok">✓ Конфиденциальность:</strong> <span>все настройки, пароли и ключи хранятся только локально на вашем устройстве — никакой скрытой телеметрии.</span> <span class="link" onclick="hideModal('aboutModal');openLegal()">Соглашение и конфиденциальность</span></div>
-        <div style="margin-bottom:4px;"><strong class="t-acc">✓ Системные требования:</strong> <span>Windows 10 / 11 (64-bit), работает, пока открыто окно программы.</span></div>
-        <div><strong class="t-gold">✓ Лицензия Lifetime:</strong> <span>базовая версия бесплатна навсегда; PRO-ключ активируется один раз без ежемесячных списаний.</span></div>
+  <div class="modal-card" style="width:760px;padding:30px 34px;border-radius:24px;">
+    <div class="ab-head">
+      <div class="icon-badge" style="margin:0 16px 0 0;">CP</div>
+      <div style="flex:1;">
+        <div class="t-main" style="font-size:22px;font-weight:800;">Cool PC Pro <span id="aboutVer" class="t-acc" data-notr="1">v7.3.0</span></div>
+        <div class="t-acc" style="font-size:12.5px;font-weight:600;margin-top:2px;">Профессиональный центр контроля, охлаждения и ускорения Windows 10/11</div>
+      </div>
+      <button class="clean-btn no-m" onclick="hideModal('aboutModal')">Закрыть</button>
+    </div>
+    <div class="hub-lbl" style="margin-top:18px;">Что умеет программа</div>
+    <div class="ab-grid">
+      <div class="ab-row">
+        <div class="ab-card"><div class="ab-ic">❄</div><div><div class="ab-t">Профили процессора</div><div class="ab-d">Ограничение частоты ЦП для тишины и меньшего нагрева или полная мощность для игр</div></div></div>
+        <div class="ab-card"><div class="ab-ic">♻</div><div><div class="ab-t">Очистка памяти и диска</div><div class="ab-d">Сжатие памяти процессов, кэш браузеров и временные файлы с предпросмотром</div></div></div>
+      </div>
+      <div class="ab-row">
+        <div class="ab-card"><div class="ab-ic">⚡</div><div><div class="ab-t" data-notr="1">Game Boost</div><div class="ab-d">Профиль «Турбо» и пауза фоновых служб Windows на время игры</div></div></div>
+        <div class="ab-card"><div class="ab-ic">🌐</div><div><div class="ab-t">Сеть</div><div class="ab-d">Fast DNS, проверка пинга и сетевой радар процессов</div></div></div>
+      </div>
+      <div class="ab-row">
+        <div class="ab-card"><div class="ab-ic">🛡</div><div><div class="ab-t">Автозагрузка и аудит</div><div class="ab-d">Управление автозагрузкой с возможностью вернуть всё назад</div></div></div>
+        <div class="ab-card"><div class="ab-ic">🎯</div><div><div class="ab-t">Фокус-режим</div><div class="ab-d">Помодоро-таймер 25 минут и сворачивание отвлекающих сайтов</div></div></div>
       </div>
     </div>
-    <div style="display:table;width:100%;table-layout:fixed;">
-      <div style="display:table-cell;width:62%;padding-right:8px;"><button class="primary-btn btn-h42" onclick="hideModal('aboutModal');openProModal('Активация PRO');">Купить или ввести PRO-ключ</button></div>
-      <div style="display:table-cell;width:38%;padding-left:8px;"><button class="clean-btn btn-h42" style="width:100%;" onclick="hideModal('aboutModal')">Закрыть</button></div>
+    <div class="soft-box ab-new">
+      <div class="t-acc" style="font-weight:700;font-size:12px;margin-bottom:6px;">Что нового в версии 7.3</div>
+      <div>• <span>Интерфейс больше не подлагивает: показатели собираются в фоне</span></div>
+      <div>• <span>Новое окно профиля: смена пароля, настройки и обновления в отдельных вкладках</span></div>
+      <div>• <span>Честный локальный профиль и проверка лицензии прямо в программе</span></div>
+      <div>• <span>Кнопка «Отменить все изменения системы» и полноценное удаление программы</span></div>
     </div>
+    <div class="ab-info">
+      <div class="ab-cell"><div class="hub-k">ВЕРСИЯ</div><div id="aboutVer2" class="hub-v" data-notr="1">7.3.0</div></div>
+      <div class="ab-cell"><div class="hub-k">ID УСТРОЙСТВА</div><div id="aboutDev" class="hub-v" data-notr="1">WIN-PC-0000-0000</div></div>
+      <div class="ab-cell"><div class="hub-k">ЛИЦЕНЗИЯ</div><div id="aboutLic" class="hub-v" data-notr="1">FREE</div></div>
+      <div class="ab-cell"><div class="hub-k">ДАННЫЕ</div><div class="hub-v" data-notr="1">%LOCALAPPDATA%\CoolPC_Data</div></div>
+    </div>
+    <div class="ab-links"><span class="link" onclick="hideModal('aboutModal');openLegal()">Соглашение и конфиденциальность</span><span class="ab-dot">•</span><span class="link" onclick="openUrl(STORE_BOT_URL)">Поддержка</span><span class="ab-dot">•</span><span class="link" onclick="hideModal('aboutModal');openProfileHub();switchHubTab(4);checkForUpdates(true)">Проверить обновления</span></div>
+    <button class="primary-btn btn-h42" style="margin-top:16px;" onclick="hideModal('aboutModal');openProModal('Активация PRO');">Купить или ввести PRO-ключ</button>
   </div>
 </div>
-
 <!-- ============================== PRO-лицензия ============================== -->
 <div id="proModal" class="modal-bg" style="display:none;">
   <div class="pro-showcase" style="width:540px;max-width:calc(100% - 32px);">
