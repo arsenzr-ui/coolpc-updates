@@ -604,7 +604,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.6.0";
+var APP_VERSION = "7.6.1";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -1711,7 +1711,10 @@ function changeLang(code, silent) {
   activeLang = code;
   translateAll();
   syncLangControls();
-  if (!silent) { savePrefs(); addLog("Language: " + code.toUpperCase()); }
+  if (!silent) {
+    savePrefs(); addLog("Language: " + code.toUpperCase());
+    if (statsFile && CFG && CFG.prefs.trayIcon !== false) restartSampler();   // подписи меню значка в трее — на новом языке
+  }
 }
 function syncLangControls() {
   var lb = byId("langMainBtn");
@@ -2771,6 +2774,36 @@ var S13_VALUES = {
     "«Correggi tutto» e cronologia nel controllo salute", "Pulizia disco pianificata settimanale", "Report con gli errori del registro di Windows"]
 };
 mergeI18n(mergeKeyed(S13_KEYS, S13_VALUES));
+// Версия 7.6.1: исправления по итогам проверки
+var S14_KEYS = [
+  "Точка восстановления уже есть: Windows создаёт не больше одной в сутки", "Не удалось определить состояние антивируса",
+  "Очистка диска уже выполняется — дождитесь её окончания", "Исправление заняло слишком много времени — проверьте результат позже",
+  "Не удалось выполнить исправление", "Не удалось снять задачу очистки: запустите Cool PC Pro от имени администратора",
+  "{0} (код {1})", "Ледяной", "Турбо"
+];
+var S14_VALUES = {
+  en: ["A restore point already exists: Windows creates at most one per day", "Could not determine the antivirus status",
+    "Disk cleanup is already running — wait for it to finish", "The fix took too long — check the result later",
+    "Could not run the fix", "Could not remove the cleanup task: run Cool PC Pro as administrator",
+    "{0} (code {1})", "Ice", "Turbo"],
+  fr: ["Un point de restauration existe déjà : Windows en crée au plus un par jour", "Impossible de déterminer l'état de l'antivirus",
+    "Le nettoyage du disque est déjà en cours — attendez la fin", "La correction a pris trop de temps — vérifiez le résultat plus tard",
+    "Impossible d'effectuer la correction", "Impossible de supprimer la tâche de nettoyage : lancez Cool PC Pro en tant qu'administrateur",
+    "{0} (code {1})", "Glace", "Turbo"],
+  de: ["Ein Wiederherstellungspunkt existiert bereits: Windows erstellt höchstens einen pro Tag", "Der Status des Virenschutzes konnte nicht ermittelt werden",
+    "Die Datenträgerbereinigung läuft bereits — warten Sie, bis sie fertig ist", "Die Behebung hat zu lange gedauert — prüfen Sie das Ergebnis später",
+    "Die Behebung konnte nicht ausgeführt werden", "Die Bereinigungsaufgabe konnte nicht entfernt werden: Cool PC Pro als Administrator starten",
+    "{0} (Code {1})", "Eis", "Turbo"],
+  es: ["Ya existe un punto de restauración: Windows crea como máximo uno al día", "No se pudo determinar el estado del antivirus",
+    "La limpieza del disco ya está en curso: espera a que termine", "El arreglo tardó demasiado: comprueba el resultado más tarde",
+    "No se pudo ejecutar el arreglo", "No se pudo quitar la tarea de limpieza: ejecuta Cool PC Pro como administrador",
+    "{0} (código {1})", "Hielo", "Turbo"],
+  it: ["Esiste già un punto di ripristino: Windows ne crea al massimo uno al giorno", "Impossibile determinare lo stato dell'antivirus",
+    "La pulizia del disco è già in corso: attendi che finisca", "La correzione ha richiesto troppo tempo: controlla il risultato più tardi",
+    "Impossibile eseguire la correzione", "Impossibile rimuovere l'attività di pulizia: avvia Cool PC Pro come amministratore",
+    "{0} (codice {1})", "Ghiaccio", "Turbo"]
+};
+mergeI18n(mergeKeyed(S14_KEYS, S14_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -3644,14 +3677,24 @@ function wmiRows(q, fields) {
   } catch (e) {}
   return rows;
 }
-/* Отчёт: журнал ошибок Windows за 7 дней собирается в фоне (имя пользователя в сообщениях
-   заменяется на <user>), затем добавляется к сведениям о ПК и последней проверке здоровья. */
+/* Отчёт: журнал ошибок Windows за 7 дней собирается в фоне, затем добавляется к сведениям о ПК и
+   последней проверке здоровья. Из сообщений убираются личные данные (без учёта регистра): имя
+   пользователя и папки профиля, имя компьютера и домена, почта, SID, IP- и MAC-адреса. */
 var EVENTS_PS = "param([string]$Out)\r\n" +
-  "$ErrorActionPreference = 'SilentlyContinue'; $u = $env:USERNAME\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
+  "$names = @(@($env:USERNAME, '<user>'), @((Split-Path -Leaf $env:USERPROFILE), '<user>'), @($env:COMPUTERNAME, '<pc>'), @($env:USERDOMAIN, '<domain>'))\r\n" +
+  "$pats = @(@('[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)+', '<email>'), @('S-1-5-21-[0-9]+-[0-9]+-[0-9]+(-[0-9]+)?', '<sid>'),\r\n" +
+  "  @('(?<![0-9A-Fa-f])([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f])', '<mac>'), @('(?<![0-9.])([0-9]{1,3}[.]){3}[0-9]{1,3}(?![0-9.])', '<ip>'),\r\n" +
+  "  @('(?i)(?<![0-9a-f:])[0-9a-f]{1,4}(::?[0-9a-f]{1,4}){3,7}(?![0-9a-f:])', '<ip>'))\r\n" +
+  "function Scrub([string]$m) {\r\n" +
+  "  foreach ($p in $pats) { $m = [regex]::Replace($m, $p[0], $p[1]) }\r\n" +
+  "  foreach ($n in $names) { if ($n[0] -and $n[0].Length -ge 3) { $m = [regex]::Replace($m, [regex]::Escape($n[0]), $n[1], 'IgnoreCase') } }\r\n" +
+  "  return $m\r\n" +
+  "}\r\n" +
   "$ev = @(Get-WinEvent -FilterHashtable @{ LogName = @('System', 'Application'); Level = @(1, 2); StartTime = (Get-Date).AddDays(-7) } -MaxEvents 20 | ForEach-Object {\r\n" +
-  "  $m = ([string]$_.Message).Split([char]10)[0].Trim(); if ($u) { $m = $m.Replace($u, '<user>') }; if ($m.Length -gt 180) { $m = $m.Substring(0, 180) + '...' }\r\n" +
+  "  $m = Scrub (([string]$_.Message).Split([char]10)[0].Trim()); if ($m.Length -gt 180) { $m = $m.Substring(0, 180) + '...' }\r\n" +
   "  @{ t = $_.TimeCreated.ToString('yyyy-MM-dd HH:mm'); s = [string]$_.ProviderName; id = $_.Id; m = $m } })\r\n" +
-  "[IO.File]::WriteAllText($Out, (ConvertTo-Json @{ ev = $ev } -Depth 4 -Compress))\r\n";
+  "[IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json @{ ev = $ev } -Depth 4 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
 var reportBusy = false;
 function exportReport() {
   if (reportBusy) return;
@@ -3662,7 +3705,8 @@ function exportReport() {
 function buildReport(events) {
   try {
     var h = [], i, d = new Date();
-    function row(k, v) { h.push("<tr><th>" + escHtml(T(k)) + "</th><td>" + escHtml(v) + "</td></tr>"); }
+    var row = function (k, v) { h.push("<tr><th>" + escHtml(T(k)) + "</th><td>" + escHtml(v) + "</td></tr>"); };
+    var modeNames = { mHard: "Ледяной", mQuiet: "Тихий", mBal: "Стандарт", mTurbo: "Турбо" };
     var os = wmiRows("SELECT Caption, Version, LastBootUpTime, TotalVisibleMemorySize FROM Win32_OperatingSystem", ["Caption", "Version", "LastBootUpTime", "TotalVisibleMemorySize"])[0] || {};
     var cpu = wmiRows("SELECT Name, NumberOfCores, NumberOfLogicalProcessors FROM Win32_Processor", ["Name", "NumberOfCores", "NumberOfLogicalProcessors"])[0] || {};
     var boot = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})/.exec(os.LastBootUpTime || ""), upH = "";
@@ -3675,7 +3719,7 @@ function buildReport(events) {
     row("ОЗУ, ГБ", String(Math.round(Number(os.TotalVisibleMemorySize || 0) / 104857.6) / 10));
     row("Нагрузка ЦП / ОЗУ", byId("cpuVal").innerText + " / " + byId("ramVal").innerText);
     row("Частота", byId("ghzVal").innerText);
-    row("Профиль ЦП", curCpuMode());
+    row("Профиль ЦП", T(modeNames[curCpuMode()] || "Стандарт"));
     var gpu = wmiRows("SELECT Name, DriverVersion FROM Win32_VideoController", ["Name", "DriverVersion"]);
     for (i = 0; i < gpu.length; i++) row("Видеокарта", gpu[i].Name + " (" + gpu[i].DriverVersion + ")");
     var disks = wmiRows("SELECT DeviceID, Size, FreeSpace FROM Win32_LogicalDisk WHERE DriveType=3", ["DeviceID", "Size", "FreeSpace"]);
@@ -3685,7 +3729,7 @@ function buildReport(events) {
     row("Программ в автозагрузке", String(on));
     var bad = wmiRows("SELECT Name, ConfigManagerErrorCode FROM Win32_PnPEntity WHERE ConfigManagerErrorCode <> 0", ["Name", "ConfigManagerErrorCode"]);
     row("Устройства с ошибками", bad.length ? "" : "0");
-    for (i = 0; i < bad.length && i < 15; i++) row("  •", bad[i].Name + " (код " + bad[i].ConfigManagerErrorCode + ")");
+    for (i = 0; i < bad.length && i < 15; i++) row("  •", TF("{0} (код {1})", [bad[i].Name, bad[i].ConfigManagerErrorCode]));
     h.push("</table>");
     if (lastHealthRows.length) {
       h.push("<h2>" + escHtml(T("Последняя проверка здоровья")) + "</h2><ul>");
@@ -3794,25 +3838,44 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "try { $pp = [Diagnostics.Process]::GetProcessById([int]$parent) } catch { exit }\r\n" +   // без родителя — сразу выходим
   "$g = @($Games.ToLower().Split(',') | Where-Object { $_ })\r\n" +
   "$skip = @('idle','system','registry','memory compression','secure system')\r\n" +
+  "$sysDrv = $env:SystemDrive; if (-not $sysDrv) { $sysDrv = 'C:' }\r\n" +
   "$cpu = New-Object Diagnostics.PerformanceCounter('Processor', '% Processor Time', '_Total'); [void]$cpu.NextValue()\r\n" +
   "$perf = $null; try { $perf = New-Object Diagnostics.PerformanceCounter('Processor Information', '% Processor Performance', '_Total'); [void]$perf.NextValue() } catch { $perf = $null }\r\n" +
   "$mhz = [int]((Get-CimInstance Win32_Processor -Property MaxClockSpeed | Select-Object -First 1).MaxClockSpeed)\r\n" +
   "Add-Type -AssemblyName Microsoft.VisualBasic; $ci = New-Object Microsoft.VisualBasic.Devices.ComputerInfo\r\n" +
   "$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\r\n" +
   "$ni = $null\r\n" +
+  "Add-Type -Name WinApi -Namespace CoolPC -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool ShowWindow(System.IntPtr h, int c); [DllImport(\"user32.dll\")] public static extern bool SetForegroundWindow(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern bool IsIconic(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern bool IsWindowVisible(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern bool PostMessage(System.IntPtr h, uint m, System.IntPtr w, System.IntPtr l); [DllImport(\"user32.dll\")] public static extern uint GetWindowThreadProcessId(System.IntPtr h, out uint p); [DllImport(\"user32.dll\", CharSet = CharSet.Unicode)] public static extern System.IntPtr FindWindowEx(System.IntPtr p, System.IntPtr a, string c, string w); [DllImport(\"user32.dll\")] public static extern System.IntPtr GetWindow(System.IntPtr h, uint c);'\r\n" +
+  /* Окно программы — «HTML Application Host Window Class» с окном-владельцем. MainWindowHandle у mshta
+     указывает на служебное «Internet Explorer_Hidden»: его нельзя ни прятать, ни показывать (замирают таймеры) */
+  "function Find-HtaWindow {\r\n" +
+  "  $h = [IntPtr]::Zero; $vis = [IntPtr]::Zero\r\n" +
+  "  while ($true) {\r\n" +
+  "    $h = [CoolPC.WinApi]::FindWindowEx([IntPtr]::Zero, $h, 'HTML Application Host Window Class', [NullString]::Value)\r\n" +
+  "    if ($h -eq [IntPtr]::Zero) { break }\r\n" +
+  "    [uint32]$op = 0; [void][CoolPC.WinApi]::GetWindowThreadProcessId($h, [ref]$op)\r\n" +
+  "    if ($op -ne $pp.Id) { continue }\r\n" +
+  "    if ([CoolPC.WinApi]::GetWindow($h, 4) -ne [IntPtr]::Zero) { return $h }\r\n" +
+  "    if ([CoolPC.WinApi]::IsWindowVisible($h)) { $vis = $h }\r\n" +
+  "  }\r\n" +
+  "  return $vis\r\n" +
+  "}\r\n" +
+  // окно, спрятанное прошлым процессом (например, он завершился), показываем снова
+  "$hf = Join-Path (Split-Path -Parent $Out) 'window.hwnd'; $hwSaved = $false\r\n" +
+  "$script:hwnd = Find-HtaWindow; if ($script:hwnd -ne [IntPtr]::Zero -and -not [CoolPC.WinApi]::IsWindowVisible($script:hwnd)) { [void][CoolPC.WinApi]::ShowWindow($script:hwnd, 9) }\r\n" +
+  "$show = { $h = $script:hwnd; if ($h -eq [IntPtr]::Zero) { $h = Find-HtaWindow }; if ($h -ne [IntPtr]::Zero) { [void][CoolPC.WinApi]::ShowWindow($h, 9); [void][CoolPC.WinApi]::SetForegroundWindow($h) } }\r\n" +
+  // повторный запуск программы оставляет show.flag — показываем это окно (в том числе спрятанное в трей)
+  "$sf = Join-Path (Split-Path -Parent $Out) 'show.flag'; Remove-Item -LiteralPath $sf -Force -ErrorAction SilentlyContinue\r\n" +
   "if ($Tray -eq '1') {\r\n" +   // значок в области уведомлений: двойной щелчок — открыть окно, меню — открыть/выход
   "  Add-Type -AssemblyName System.Windows.Forms, System.Drawing\r\n" +
-  "  Add-Type -Name WinApi -Namespace CoolPC -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool ShowWindow(System.IntPtr h, int c); [DllImport(\"user32.dll\")] public static extern bool SetForegroundWindow(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern bool IsIconic(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern bool IsWindowVisible(System.IntPtr h); [DllImport(\"user32.dll\")] public static extern uint GetWindowThreadProcessId(System.IntPtr h, out uint p);'\r\n" +
-  // окно, спрятанное прошлым процессом (например, он завершился), показываем снова
-  "  $script:hwnd = [IntPtr]::Zero; $hf = Join-Path (Split-Path -Parent $Out) 'window.hwnd'\r\n" +
-  "  try { $old = [IntPtr][long](Get-Content -LiteralPath $hf -ErrorAction Stop); [uint32]$op = 0; [void][CoolPC.WinApi]::GetWindowThreadProcessId($old, [ref]$op); if ($op -eq $pp.Id) { $script:hwnd = $old; if (-not [CoolPC.WinApi]::IsWindowVisible($old)) { [void][CoolPC.WinApi]::ShowWindow($old, 9) } } } catch {}\r\n" +
   "  $ni = New-Object Windows.Forms.NotifyIcon\r\n" +
   "  try { $ni.Icon = New-Object Drawing.Icon $Ico } catch { $ni.Icon = [Drawing.SystemIcons]::Application }\r\n" +
   "  $ni.Text = 'Cool PC Pro'\r\n" +
-  "  $show = { $h = $script:hwnd; if ($h -eq [IntPtr]::Zero) { $pp.Refresh(); $h = $pp.MainWindowHandle }; if ($h -ne [IntPtr]::Zero) { [void][CoolPC.WinApi]::ShowWindow($h, 5); [void][CoolPC.WinApi]::ShowWindow($h, 9); [void][CoolPC.WinApi]::SetForegroundWindow($h) } }\r\n" +
+  // «Выход» — WM_CLOSE окну программы (CloseMainWindow попадал в служебное окно IE и ничего не закрывал)
+  "  $exit = { $h = $script:hwnd; if ($h -eq [IntPtr]::Zero) { $h = Find-HtaWindow }; if ($h -ne [IntPtr]::Zero) { & $show; [void][CoolPC.WinApi]::PostMessage($h, 16, [IntPtr]::Zero, [IntPtr]::Zero) } }\r\n" +
   "  $tipShown = $false\r\n" +
   "  $menu = New-Object Windows.Forms.ContextMenuStrip\r\n" +
-  "  [void]$menu.Items.Add($TOpen, $null, $show); [void]$menu.Items.Add($TExit, $null, { [void]$pp.CloseMainWindow() })\r\n" +
+  "  [void]$menu.Items.Add($TOpen, $null, $show); [void]$menu.Items.Add($TExit, $null, $exit)\r\n" +
   "  $ni.ContextMenuStrip = $menu; $ni.add_MouseDoubleClick($show); $ni.Visible = $true\r\n" +
   "}\r\n" +
   "$heavy = $null; $tick = 0; Start-Sleep -Milliseconds 900\r\n" +
@@ -3823,7 +3886,7 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "  foreach ($p in $procs) { if ($g -contains $p.ProcessName.ToLower()) { $game = $p.ProcessName + '.exe'; break } }\r\n" +
   "  if ($tick % 7 -eq 0) {\r\n" +
   "    $bat = $null; $b = Get-CimInstance Win32_Battery -Property EstimatedChargeRemaining | Select-Object -First 1; if ($b) { $bat = [int]$b.EstimatedChargeRemaining }\r\n" +
-  "    $d = New-Object IO.DriveInfo 'C'\r\n" +
+  "    $d = New-Object IO.DriveInfo $sysDrv\r\n" +
   "    $top = @($procs | Where-Object { $_.WorkingSet64 -gt 30MB -and $skip -notcontains $_.ProcessName.ToLower() } | Sort-Object WorkingSet64 -Descending | Select-Object -First 40 | ForEach-Object { @{ n = $_.ProcessName + '.exe'; p = $_.Id; m = [int]($_.WorkingSet64 / 1MB) } })\r\n" +
   "    $heavy = @{ bat = $bat; dfree = [long]$d.AvailableFreeSpace; dsize = [long]$d.TotalSize; procs = $top }\r\n" +
   "  }\r\n" +
@@ -3831,7 +3894,8 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "  $o = @{ t = [long][DateTimeOffset]::Now.ToUnixTimeMilliseconds(); cpu = [int][math]::Round($cpu.NextValue()); perf = $pv; mhz = $mhz; tot = [long]$ci.TotalPhysicalMemory; free = [long]$ci.AvailablePhysicalMemory; game = $game; admin = $admin; heavy = $heavy }\r\n" +
   "  try { [IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $o -Depth 5 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force } catch {}\r\n" +
   "  if ($ni) { $tip = 'Cool PC Pro — CPU ' + $o.cpu + '% / RAM ' + [int](100 * ($o.tot - $o.free) / [math]::Max(1, $o.tot)) + '%'; $ni.Text = $tip.Substring(0, [math]::Min(63, $tip.Length)) }\r\n" +
-  "  if ($ni -and $script:hwnd -eq [IntPtr]::Zero -and $pp.MainWindowHandle -ne [IntPtr]::Zero) { $script:hwnd = $pp.MainWindowHandle; Set-Content -LiteralPath $hf -Value ([long]$script:hwnd) -Encoding ASCII }\r\n" +
+  "  if ($script:hwnd -eq [IntPtr]::Zero) { $script:hwnd = Find-HtaWindow }\r\n" +
+  "  if ($script:hwnd -ne [IntPtr]::Zero -and -not $hwSaved) { Set-Content -LiteralPath $hf -Value ([long]$script:hwnd) -Encoding ASCII; $hwSaved = $true }\r\n" +
   "  $tick++; for ($w = 0; $w -lt 10; $w++) {\r\n" +
   "    if ($ni) {\r\n" +
   "      [Windows.Forms.Application]::DoEvents()\r\n" +
@@ -3841,6 +3905,7 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "        if (-not $tipShown -and $TTip) { $ni.ShowBalloonTip(4000, 'Cool PC Pro', $TTip, [Windows.Forms.ToolTipIcon]::Info); $tipShown = $true }\r\n" +
   "      }\r\n" +
   "    }\r\n" +
+  "    if (Test-Path -LiteralPath $sf) { Remove-Item -LiteralPath $sf -Force; & $show }\r\n" +
   "    Start-Sleep -Milliseconds 200\r\n" +
   "  }\r\n" +
   "}\r\n" +
@@ -3849,20 +3914,22 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "  $ni.Visible = $false; $ni.Dispose()\r\n" +
   "}\r\n" +
   "Remove-Item -LiteralPath $Out -Force -ErrorAction SilentlyContinue\r\n";
-var statsFile = "", legacyTick = 0, lastFreshAt = new Date().getTime(), lastSamplerStart = 0;
+var statsFile = "", legacyTick = 0, lastFreshAt = new Date().getTime(), lastSamplerStart = 0, samplerSeq = 0;
 function startSampler() {
   try {
     var dir = getConfigDir(), fso = fsoObj(), now = new Date().getTime();
     var old = new Enumerator(fso.GetFolder(dir).Files);   // файлы от прошлых сеансов
     for (; !old.atEnd(); old.moveNext()) {
       var f = old.item();
-      if (/^stats_\d+\.json(\.tmp)?$/.test(String(f.Name)) && now - new Date(f.DateLastModified).getTime() > 60000) { try { f.Delete(true); } catch (e1) {} }
+      var fnm = String(f.Name), age = now - new Date(f.DateLastModified).getTime();
+      if ((/^stats_\d+\.json(\.tmp|\.stop)?$/.test(fnm) && age > 60000) ||
+          (/^(job_\w+_\d+_\d+|health|cleanup|sched|tasks|events|defupd)_result\.json(\.tmp)?$/.test(fnm) && age > 3600000)) { try { f.Delete(true); } catch (e1) {} }   // результаты задач, до которых не дождались
     }
     var games = [];
     for (var i = 0; i < GAME_EXES.length; i++) games.push(GAME_EXES[i].replace(/\.exe$/i, "").toLowerCase());
     var p = writeTempScript("sampler.ps1", SAMPLER_PS);
     if (!p) return;
-    statsFile = dir + "\\stats_" + now + ".json";
+    statsFile = dir + "\\stats_" + now + (++samplerSeq) + ".json";   // уникально даже при двух перезапусках за 1 мс
     lastSamplerStart = now;
     var tray = (CFG && CFG.prefs.trayIcon === false) ? "" : " -Tray 1 -Ico \"" + getAppDir() + "\\coolpc.ico\" -TOpen \"" + T("Открыть Cool PC Pro").replace(/"/g, "") + "\" -TExit \"" + T("Выход").replace(/"/g, "") + "\"" +
       ((CFG && CFG.prefs.minToTray) ? " -MinTray 1 -TTip \"" + T("Cool PC Pro работает в области уведомлений — дважды щёлкните значок, чтобы открыть окно").replace(/"/g, "") + "\"" : "");
@@ -3874,18 +3941,21 @@ function restartSampler() { if (statsFile) writeFile(statsFile + ".stop", "1", f
 function freshStats() {
   if (!statsFile) return null;
   var txt = readUtf8(statsFile);
-  if (!txt) return null;
-  try {
-    var o = JSON.parse(txt);
-    if (o && o.t && o.tot > 0 && typeof o.cpu === "number" && Math.abs(new Date().getTime() - o.t) < 9000) { lastFreshAt = new Date().getTime(); return o; }
-  } catch (e) {}
-  // Фоновый процесс не отвечает 30 с — запускаем заново (не чаще раза в минуту)
+  if (txt) {
+    try {
+      var o = JSON.parse(txt);
+      if (o && o.t && o.tot > 0 && typeof o.cpu === "number" && Math.abs(new Date().getTime() - o.t) < 9000) { lastFreshAt = new Date().getTime(); return o; }
+    } catch (e) {}
+  }
+  // (файла нет — процесс завершился или убит: тоже перезапускаем)
+  // Фоновый процесс не отвечает 30 с — просим старый завершиться (.stop) и запускаем новый, не чаще раза в минуту
   var now = new Date().getTime();
-  if (statsFile && now - lastFreshAt > 30000 && now - lastSamplerStart > 60000) startSampler();
+  if (statsFile && now - lastFreshAt > 30000 && now - lastSamplerStart > 60000) restartSampler();
   return null;
 }
 function updateStats() {
-  if (isShown("authOverlay")) return;
+  checkPendingFull();
+  if (isShown("authOverlay")) { freshStats(); return; }   // окно входа: графики не нужны, но фоновый процесс (трей, show.flag) сторожим
   try {
     var s = freshStats(), rawCpu = 0, ramPct = 0, ghz = "--";
     if (s) {
@@ -4022,16 +4092,47 @@ function readThrottle() {
   if (!m || m.length < 2) return null;
   return { ac: parseInt(m[m.length - 2], 16), dc: parseInt(m[m.length - 1], 16), scheme: g ? g[1].toLowerCase() : "" };   // последние два значения — от сети и от батареи
 }
+/* Исходные лимиты запоминаются отдельно для каждой схемы электропитания (origThrottles: GUID → {ac, dc}):
+   если пользователь переключал схемы, «Стандарт» и удаление программы вернут значение в каждую из них.
+   Старый формат origThrottle (одна схема) переносится в новый. */
+function origThrottles() {
+  var p = CFG.prefs, k;
+  if (!p.origThrottles || typeof p.origThrottles !== "object") p.origThrottles = {};
+  if (p.origThrottle) {
+    k = GUID_RE.test(String(p.origThrottle.scheme || "")) ? String(p.origThrottle.scheme) : "current";
+    if (!p.origThrottles.hasOwnProperty(k)) p.origThrottles[k] = { ac: p.origThrottle.ac, dc: p.origThrottle.dc };
+    delete p.origThrottle;
+  }
+  return p.origThrottles;
+}
 function rememberOrigThrottle() {
-  if (!CFG || CFG.prefs.origThrottle) return;
-  var t = readThrottle();
-  if (t && t.ac > 0 && t.dc > 0) { CFG.prefs.origThrottle = t; saveConfig(); }
+  if (!CFG) return null;
+  var map = origThrottles(), t = readThrottle();
+  if (!t || !(t.ac > 0) || !(t.dc > 0)) return t;
+  var k = GUID_RE.test(t.scheme) ? t.scheme : "current";
+  if (!map.hasOwnProperty(k)) { map[k] = { ac: t.ac, dc: t.dc }; saveConfig(); }
+  return t;
 }
 function pctOk(v) { var n = parseInt(v, 10); return (n >= 5 && n <= 100) ? n : 100; }   // значения из config.json — только числа 5..100
-function applyThrottle(ac, dc, scheme) {
-  ac = pctOk(ac); dc = pctOk(dc);
+function throttleCmd(ac, dc, scheme) {
   var s = GUID_RE.test(String(scheme || "")) ? scheme : "SCHEME_CURRENT";   // только GUID или SCHEME_CURRENT
-  shellObj().Run("cmd /c powercfg /setacvalueindex " + s + " SUB_PROCESSOR PROCTHROTTLEMAX " + ac + " & powercfg /setdcvalueindex " + s + " SUB_PROCESSOR PROCTHROTTLEMAX " + dc + " & powercfg /setactive SCHEME_CURRENT", 0, true);
+  return "powercfg /setacvalueindex " + s + " SUB_PROCESSOR PROCTHROTTLEMAX " + pctOk(ac) + " & powercfg /setdcvalueindex " + s + " SUB_PROCESSOR PROCTHROTTLEMAX " + pctOk(dc) + " & ";
+}
+function applyThrottle(ac, dc, scheme) {
+  shellObj().Run("cmd /c " + throttleCmd(ac, dc, scheme) + "powercfg /setactive SCHEME_CURRENT", 0, true);
+}
+// «Стандарт»: исходные значения во все схемы, которые программа меняла, одной командой. Возвращает % активной схемы
+function restoreAllThrottles(activeScheme) {
+  var map = origThrottles(), cmd = "", k, pct = 100;
+  for (k in map) if (map.hasOwnProperty(k) && map[k]) {
+    if (k !== "current" && !GUID_RE.test(k)) continue;
+    cmd += throttleCmd(map[k].ac, map[k].dc, k);
+    if (k === activeScheme || (k === "current" && !map.hasOwnProperty(activeScheme))) pct = pctOk(map[k].ac);
+  }
+  if (!cmd) cmd = throttleCmd(100, 100, "");   // нечего возвращать — снимаем ограничение программы
+  shellObj().Run("cmd /c " + cmd + "powercfg /setactive SCHEME_CURRENT", 0, true);
+  CFG.prefs.origThrottles = {};   // исходные значения на месте; следующее изменение запомнит их заново
+  return pct;
 }
 function markMode(btnId) {
   var ids = ["mHard", "mQuiet", "mBal", "mTurbo"];
@@ -4042,12 +4143,9 @@ function markMode(btnId) {
 }
 function setMode(pct, btnId) {
   if ((btnId === "mHard" || btnId === "mTurbo") && !checkPro("Экстремальные профили")) return false;
-  rememberOrigThrottle();
-  if (btnId === "mBal") {
-    var o = (CFG && CFG.prefs.origThrottle) || { ac: 100, dc: 100 };
-    applyThrottle(o.ac, o.dc, o.scheme);
-    pct = o.ac;
-  } else { ensureRestorePoint(); applyThrottle(pct, pct); }
+  var cur = rememberOrigThrottle();
+  if (btnId === "mBal") pct = restoreAllThrottles(cur && cur.scheme);
+  else { ensureRestorePoint(); applyThrottle(pct, pct); }
   markMode(btnId);
   if (CFG) { CFG.prefs.cpuMode = btnId; saveConfig(); }
   addLogF("Профиль ЦП: {0}%", [pct]);
@@ -4056,8 +4154,9 @@ function setMode(pct, btnId) {
 /* Точка восстановления Windows перед первым изменением системы за сеанс (в фоне, нужны права
    администратора и включённая защита системы). Windows создаёт не больше одной точки в сутки. */
 var rpTried = false, rpBusy = false;
-function ensureRestorePoint() {
+function ensureRestorePoint(atStart) {
   if (rpTried || !CFG || CFG.prefs.restorePoint === false) return;
+  if (atStart && !isAdmin()) return;   // при запуске без прав — тихо; попробуем перед первым изменением
   rpTried = true;
   if (new Date().getTime() - (CFG.prefs.rpLast || 0) < 86400000) return;
   if (!isAdmin()) { addLog("Точка восстановления не создана: нужны права администратора"); return; }
@@ -4069,9 +4168,12 @@ function createRestorePoint(manual) {
   var out, p;
   try { out = getConfigDir() + "\\rp_result.txt"; } catch (e) { return; }
   deleteFile(out);
+  // Windows молча пропускает точку, если за сутки уже была: сверяем номер последней точки до и после (SKIP)
   p = writeTempScript("restore_point.ps1", "$out = '" + psq(out) + "'\r\n" +
-    "try { Checkpoint-Computer -Description 'Cool PC Pro' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop; Set-Content -LiteralPath $out -Value 'OK' -Encoding ASCII }\r\n" +
-    "catch { Set-Content -LiteralPath $out -Value 'ERR' -Encoding ASCII }\r\n");
+    "function Last { $r = @(Get-ComputerRestorePoint -ErrorAction SilentlyContinue | Sort-Object SequenceNumber); if ($r.Count) { [long]$r[-1].SequenceNumber } else { -1 } }\r\n" +
+    "$res = 'ERR'\r\n" +
+    "try { $b = Last; Checkpoint-Computer -Description 'Cool PC Pro' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop -WarningAction SilentlyContinue; if ((Last) -ne $b) { $res = 'OK' } else { $res = 'SKIP' } } catch { $res = 'ERR' }\r\n" +
+    "[IO.File]::WriteAllText($out + '.tmp', $res); Move-Item -LiteralPath ($out + '.tmp') -Destination $out -Force\r\n");
   if (!p) return;
   rpBusy = true;
   if (manual) setStatus("Создание точки восстановления Windows...");
@@ -4084,6 +4186,10 @@ function createRestorePoint(manual) {
       CFG.prefs.rpLast = new Date().getTime(); saveConfig();
       addLog("Создана точка восстановления Windows");
       if (manual) setStatus("Точка восстановления Windows создана");
+    } else if (r === "SKIP") {
+      CFG.prefs.rpLast = new Date().getTime(); saveConfig();
+      addLog("Точка восстановления уже есть: Windows создаёт не больше одной в сутки");
+      if (manual) setStatus("Точка восстановления уже есть: Windows создаёт не больше одной в сутки");
     } else {
       addLog("Не удалось создать точку восстановления: включите защиту системы в Windows");
       if (manual) setStatus("Не удалось создать точку восстановления: включите защиту системы в Windows");
@@ -4530,7 +4636,10 @@ function activeAdapters() {
       if (!name || /["%^&|<>]/.test(name)) continue;
       var stat = "";
       try { stat = String(shellObj().RegRead("HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\" + c.SettingID + "\\NameServer") || ""); } catch (e) {}
-      list.push({ name: name, dns: trim(stat).replace(/[\s;,]+/g, ",").replace(/^,|,$/g, "") });   // пусто = DNS от DHCP
+      // Пустое значение NameServer WScript.Shell иногда возвращает как путь к разделу — берём только IP-адреса
+      var parts = trim(stat).split(/[\s;,]+/), ips = [];
+      for (var pi = 0; pi < parts.length; pi++) if (/^(\d{1,3}\.){3}\d{1,3}$/.test(parts[pi]) || /^[0-9a-fA-F]{0,4}(:[0-9a-fA-F]{0,4}){2,7}$/.test(parts[pi])) ips.push(parts[pi]);
+      list.push({ name: name, dns: ips.join(",") });   // пусто = DNS от DHCP
     }
   } catch (e) {}
   return list;
@@ -4729,7 +4838,7 @@ function collectStartup() {
 var TASKS_PS = "param([string]$Out)\r\n" +
   "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
   "$list = @(Get-ScheduledTask | Where-Object { $_.State -ne 'Disabled' -and $_.TaskPath -notlike '\\Microsoft\\*' -and @($_.Triggers | Where-Object { $_.CimClass.CimClassName -match 'Logon|Boot' }).Count -gt 0 } | ForEach-Object { @{ n = ($_.TaskPath.TrimEnd('\\') + '\\' + $_.TaskName).TrimStart('\\'); x = [string](@($_.Actions)[0].Execute) } })\r\n" +
-  "[IO.File]::WriteAllText($Out, (ConvertTo-Json @{ tasks = $list } -Depth 4 -Compress))\r\n";
+  "[IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json @{ tasks = $list } -Depth 4 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
 function loadStartupTasks(done) {
   if (startupTasksBusy) return;
   startupTasksBusy = true;
@@ -4812,23 +4921,30 @@ var HEALTH_PS = "param([string]$Out)\r\n" +
   "$ErrorActionPreference = 'SilentlyContinue'; $r = @{}\r\n" +
   "$r.disks = @(Get-PhysicalDisk | ForEach-Object { @{ n = [string]$_.FriendlyName; h = [string]$_.HealthStatus } })\r\n" +
   "$r.av = @(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | ForEach-Object { $s = [int]$_.productState; @{ n = [string]$_.displayName; on = ((($s -shr 12) -band 15) -eq 1) } })\r\n" +
-  "$mp = Get-MpComputerStatus; if ($mp) { $r.defAge = [int]$mp.AntivirusSignatureAge }\r\n" +
+  // Без Центра безопасности (Windows Server, урезанные сборки) — состояние Защитника напрямую;
+  // давность баз — только если Защитник действительно работает (не пассивный режим при стороннем антивирусе)
+  "$mp = Get-MpComputerStatus\r\n" +
+  "if ($r.av.Count -eq 0 -and $mp) { $r.av = @(@{ n = 'Microsoft Defender'; on = [bool]$mp.RealTimeProtectionEnabled }) }\r\n" +
+  "if ($mp -and $mp.AntivirusEnabled -and $mp.RealTimeProtectionEnabled -and @('', 'Normal') -contains [string]$mp.AMRunningMode) { $r.defAge = [int]$mp.AntivirusSignatureAge }\r\n" +
   "$r.reboot = [bool]((Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\RebootPending') -or (Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Auto Update\\RebootRequired'))\r\n" +
-  "try { $d = (New-Object -ComObject Microsoft.Update.AutoUpdate).Results.LastInstallationSuccessDate; if ($d) { $r.updDays = [int]((Get-Date) - [datetime]$d).TotalDays } } catch {}\r\n" +
-  "$r.badDev = @(Get-CimInstance Win32_PnPEntity -Filter 'ConfigManagerErrorCode <> 0' | Select-Object -First 8 | ForEach-Object { [string]$_.Name })\r\n" +
+  "try { $d = [datetime](New-Object -ComObject Microsoft.Update.AutoUpdate).Results.LastInstallationSuccessDate; $n = [int]((Get-Date) - $d).TotalDays; if ($d.Year -ge 2015 -and $n -ge 0 -and $n -lt 3650) { $r.updDays = $n } } catch {}\r\n" +
+  // 22 — устройство отключено пользователем, 45 — сейчас не подключено: это не ошибки
+  "$bd = @(Get-CimInstance Win32_PnPEntity -Filter 'ConfigManagerErrorCode <> 0' | Where-Object { @(22, 45) -notcontains [int]$_.ConfigManagerErrorCode })\r\n" +
+  "$r.badDevN = $bd.Count; $r.badDev = @($bd | Select-Object -First 8 | ForEach-Object { [string]$_.Name })\r\n" +
   "$tmp = Join-Path $env:TEMP ('cpbat_' + $PID + '.xml'); powercfg /batteryreport /xml /output $tmp | Out-Null\r\n" +
   "if (Test-Path -LiteralPath $tmp) { [xml]$x = Get-Content -LiteralPath $tmp; Remove-Item -LiteralPath $tmp -Force; $b = @($x.BatteryReport.Batteries.Battery)[0]; if ($b -and [double]$b.DesignCapacity -gt 0) { $r.batWear = [int][math]::Max(0, 100 - 100 * [double]$b.FullChargeCapacity / [double]$b.DesignCapacity) } }\r\n" +
-  "$c = New-Object IO.DriveInfo 'C'; $r.cFreePct = [int](100 * $c.AvailableFreeSpace / $c.TotalSize); $r.cFreeGb = [int]($c.AvailableFreeSpace / 1GB)\r\n" +
+  "$sd = $env:SystemDrive; if (-not $sd) { $sd = 'C:' }; $c = New-Object IO.DriveInfo $sd; if ($c.TotalSize -gt 0) { $r.cFreePct = [int](100 * $c.AvailableFreeSpace / $c.TotalSize); $r.cFreeGb = [int]($c.AvailableFreeSpace / 1GB) }\r\n" +
   "$r.upDays = [math]::Round(((Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalDays, 1)\r\n" +
-  "[IO.File]::WriteAllText($Out, (ConvertTo-Json $r -Depth 4 -Compress))\r\n";
+  "[IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $r -Depth 4 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
 var healthBusy = false, lastHealth = null, lastHealthRows = [], fixBusy = false;
 /* «Исправить всё» (PRO): очистка безопасных категорий, обновление баз Защитника (с правами
    администратора) и открытие Центра обновлений, если Windows давно не обновлялась */
-var DEFENDER_UPD_PS = "param([string]$Out)\r\ntry { Update-MpSignature -ErrorAction Stop; [IO.File]::WriteAllText($Out, '{\"ok\":true}') } catch { [IO.File]::WriteAllText($Out, '{\"ok\":false}') }\r\n";
+var DEFENDER_UPD_PS = "param([string]$Out)\r\n$res = '{\"ok\":false}'; try { Update-MpSignature -ErrorAction Stop; $res = '{\"ok\":true}' } catch {}\r\n[IO.File]::WriteAllText($Out + '.tmp', $res); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
 function fixAllHealth() {
   if (!checkPro("Исправить всё")) return;
-  if (fixBusy || !lastHealth) return;
-  fixBusy = true;
+  if (fixBusy || healthBusy || !lastHealth) return;
+  if (cleanBusy) { setStatus("Очистка диска уже выполняется — дождитесь её окончания"); return; }
+  fixBusy = true; cleanBusy = true;   // очистка из окна «Очистка диска» не запустится одновременно
   byId("healthSummary").innerHTML = trTag("span", "Исправление... очистка временных файлов и обновление баз");
   var notes = [];
   if (lastHealth.defAge > 3) {
@@ -4836,34 +4952,38 @@ function fixAllHealth() {
     else notes.push(T("для обновления баз Защитника нужны права администратора"));
   }
   if (lastHealth.updDays > 30) { openUri("ms-settings:windowsupdate"); notes.push(T("открыт Центр обновлений Windows")); }
-  runPsJob("cleanup", CLEAN_PS, " -Mode clean -Cats \"temp,thumbs,crash\"", function (res) {
-    fixBusy = false;
+  runPsJob("cleanup", CLEAN_PS, " -Mode clean -Cats \"temp,thumbs,crash\"", function (res, timedOut) {
+    fixBusy = false; cleanBusy = false;
+    if (!res) { setStatus(timedOut ? "Исправление заняло слишком много времени — проверьте результат позже" : "Не удалось выполнить исправление"); if (isShown("healthModal")) openHealthCheck(); return; }
     var freed = 0, k = ["temp", "thumbs", "crash"];
-    for (var i = 0; i < k.length; i++) if (res && res[k[i]]) freed += Number(res[k[i]].b) || 0;
+    for (var i = 0; i < k.length; i++) if (res[k[i]]) freed += Number(res[k[i]].b) || 0;
     var mb = fmtMB(freed);
     addFreed(mb);
     setStatusF("Исправлено: освобождено {0} МБ{1}", [mb, notes.length ? "; " + notes.join("; ") : ""]);
     addLogF("Исправить всё: -{0} МБ", [mb]);
-    healthBusy = false;
-    setTimeout(openHealthCheck, 1500);   // повторная проверка показывает результат
+    setTimeout(function () { if (isShown("healthModal")) openHealthCheck(); }, 1500);   // повторная проверка, если окно ещё открыто
   }, 300000);
 }
-function runPsJob(name, body, args, done, timeoutMs) {   // общий запуск фонового PowerShell с результатом в файле
+function retryHealthCheck() { if (healthBusy || fixBusy) return; openHealthCheck(); }
+/* Общий запуск фонового PowerShell с результатом в файле. У каждого запуска свой файл результата,
+   поэтому одновременные задачи с одним именем не перепутают ответы. done(результат, истекло_время). */
+var psJobSeq = 0;
+function runPsJob(name, body, args, done, timeoutMs) {
   var out, p;
-  try { out = getConfigDir() + "\\" + name + "_result.json"; } catch (e) { done(null); return; }
-  deleteFile(out);
+  try { out = getConfigDir() + "\\job_" + name + "_" + new Date().getTime() + "_" + (++psJobSeq) + "_result.json"; } catch (e) { done(null, false); return; }
   p = writeTempScript(name + ".ps1", body);
-  if (!p) { done(null); return; }
+  if (!p) { done(null, false); return; }
   try { shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Out \"" + out + "\"" + (args || ""), 0, false); }
-  catch (e2) { done(null); return; }
+  catch (e2) { done(null, false); return; }
   var started = new Date().getTime(), poll = setInterval(function () {
-    var txt = readUtf8(out);
-    if (!txt && new Date().getTime() - started < (timeoutMs || 120000)) return;
+    var txt = fsoObj().FileExists(out) ? readUtf8(out) : "";
+    var late = new Date().getTime() - started >= (timeoutMs || 120000);
+    if (!txt && !late) return;
     clearInterval(poll);
     deleteFile(out);
     var o = null;
     try { o = JSON.parse(txt || ""); } catch (e3) {}
-    done(o);
+    done(o, !txt && late);
   }, 700);
 }
 function asArr(v) { return (v === null || v === undefined) ? [] : (v instanceof Array ? v : [v]); }
@@ -4903,7 +5023,8 @@ function renderHealth(r) {
   var av = asArr(r.av), on = [];
   for (i = 0; i < av.length; i++) if (av[i].on) on.push(av[i].n);
   if (on.length) add("ok", "Антивирус включён: {0}", [on.join(", ")]);
-  else add("bad", "Антивирус выключен", [], "", "Открыть", function () { openUri("windowsdefender:"); });
+  else if (av.length) add("bad", "Антивирус выключен", [], "", "Открыть", function () { openUri("windowsdefender:"); });
+  else add("warn", "Не удалось определить состояние антивируса", [], "", "Открыть", function () { openUri("windowsdefender:"); });
   if (r.defAge > 3) add("warn", "Базы Защитника Windows устарели ({0} дн.)", [r.defAge], "", "Открыть", function () { openUri("windowsdefender:"); });
   if (typeof r.updDays === "number") {
     if (r.updDays > 30) add("warn", "Обновления Windows не устанавливались {0} дн.", [r.updDays], "", "Открыть", function () { openUri("ms-settings:windowsupdate"); });
@@ -4912,7 +5033,7 @@ function renderHealth(r) {
   if (r.reboot) add("warn", "Нужна перезагрузка, чтобы завершить установку обновлений", []);
   if (r.upDays > 7) add("warn", "Компьютер не перезагружался {0} дн.", [Math.floor(r.upDays)], T("Перезагрузка освобождает память и применяет обновления"));
   var dev = asArr(r.badDev);
-  if (dev.length) add("bad", "Устройства с ошибками: {0}", [dev.length], dev.join("; "), "Открыть", function () { openUri("devmgmt.msc"); });
+  if (dev.length) add("bad", "Устройства с ошибками: {0}", [Math.max(dev.length, Number(r.badDevN) || 0)], dev.join("; "), "Открыть", function () { openUri("devmgmt.msc"); });
   else add("ok", "Все устройства работают без ошибок", []);
   if (typeof r.batWear === "number") {
     if (r.batWear >= 30) add("warn", "Износ батареи {0}%", [r.batWear], T("Батарея держит заряд заметно меньше, чем новая"));
@@ -4975,7 +5096,7 @@ var CLEAN_PS = "param([string]$Out, [string]$Mode, [string]$Cats)\r\n" +
   "  if ($Mode -eq 'clean') { Clear-RecycleBin -Force -ErrorAction SilentlyContinue }\r\n" +
   "  $res.bin = $acc\r\n" +
   "}\r\n" +
-  "[IO.File]::WriteAllText($Out, (ConvertTo-Json $res -Depth 4 -Compress))\r\n";
+  "[IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $res -Depth 4 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
 /* Очистка по расписанию (PRO): задача Планировщика \CoolPC\Cleanup раз в неделю (воскресенье, 12:00,
    или при ближайшем включении) запускает тот же скрипт очистки для безопасных категорий. */
 var SCHED_PS = "param([string]$Out, [string]$Mode, [string]$Script, [string]$Res)\r\n" +
@@ -4985,9 +5106,13 @@ var SCHED_PS = "param([string]$Out, [string]$Mode, [string]$Script, [string]$Res
   "    $tr = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At 12:00\r\n" +
   "    $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30)\r\n" +
   "    Register-ScheduledTask -TaskName 'Cleanup' -TaskPath '\\CoolPC\\' -Action $a -Trigger $tr -Settings $s -Description 'Cool PC Pro: weekly cleanup' -Force -ErrorAction Stop | Out-Null\r\n" +
-  "  } else { Unregister-ScheduledTask -TaskName 'Cleanup' -TaskPath '\\CoolPC\\' -Confirm:$false -ErrorAction SilentlyContinue }\r\n" +
-  "  [IO.File]::WriteAllText($Out, '{\"ok\":true}')\r\n" +
-  "} catch { [IO.File]::WriteAllText($Out, '{\"ok\":false}') }\r\n";
+  "  } else {\r\n" +   // задача, созданная с правами администратора, без них не снимается — проверяем, что её больше нет
+  "    if (Get-ScheduledTask -TaskName 'Cleanup' -TaskPath '\\CoolPC\\' -ErrorAction SilentlyContinue) { Unregister-ScheduledTask -TaskName 'Cleanup' -TaskPath '\\CoolPC\\' -Confirm:$false -ErrorAction Stop }\r\n" +
+  "    if (Get-ScheduledTask -TaskName 'Cleanup' -TaskPath '\\CoolPC\\' -ErrorAction SilentlyContinue) { throw 'still registered' }\r\n" +
+  "  }\r\n" +
+  "  $res = '{\"ok\":true}'\r\n" +
+  "} catch { $res = '{\"ok\":false}' }\r\n" +
+  "[IO.File]::WriteAllText($Out + '.tmp', $res); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
 var schedBusy = false;
 function schedResultPath() { return getConfigDir() + "\\scheduled_clean_last.json"; }
 function syncSchedClean() {
@@ -5022,7 +5147,7 @@ function toggleSchedClean() {
   if (!CFG.prefs.schedClean && !checkPro("Очистка по расписанию")) return;
   var on = !CFG.prefs.schedClean;
   setSchedClean(on, function (ok) {
-    if (!ok) setStatus("Не удалось изменить задачу Планировщика");
+    if (!ok) setStatus(on ? "Не удалось изменить задачу Планировщика" : "Не удалось снять задачу очистки: запустите Cool PC Pro от имени администратора");
     else { setStatus(on ? "Очистка по расписанию включена: раз в неделю" : "Очистка по расписанию выключена"); addLog(on ? "Очистка по расписанию включена" : "Очистка по расписанию выключена"); }
   });
 }
@@ -5054,7 +5179,7 @@ function renderCleanup() {
   for (var i = 0; i < CLEAN_CATS.length; i++) {
     var c = CLEAN_CATS[i], d = r[c.k], mb = d ? fmtMB(d.b) : 0, na = (c.k === "wu" && !r.admin);
     if (!na) total += mb;
-    html += "<label class=\"cl-row" + (na ? " cl-na" : "") + "\"><input type=\"checkbox\" id=\"cl_" + c.k + "\"" + (na || !mb ? "" : " checked") + (na ? " disabled" : "") + " onclick=\"updateCleanTotal()\" />" +
+    html += "<label class=\"cl-row" + (na ? " cl-na" : "") + "\"><input type=\"checkbox\" id=\"cl_" + c.k + "\"" + (na || !mb || c.k === "bin" ? "" : " checked") + (na ? " disabled" : "") + " onclick=\"updateCleanTotal()\" />" +
       "<span class=\"cl-txt\">" + trTag("span", c.t, "class=\"cl-t\"") + trTag("span", na ? "Нужны права администратора" : c.d, "class=\"cl-d\"") + "</span>" +
       "<span class=\"cl-size\" data-ru=\"{0} МБ\" data-args=\"" + (na ? "—" : mb) + "\">" + escHtml(TF("{0} МБ", [na ? "—" : mb])) + "</span></label>";
   }
@@ -5390,9 +5515,16 @@ document.onkeydown = function (e) {
    запускают окно развёрнутым, а здесь — запасной вариант, если HTA
    открыли двойным щелчком: растягиваем окно на всю рабочую область.
    --------------------------------------------------------------------- */
+var pendingFull = false;   // окно запущено свёрнутым: развернуть на весь экран при первом открытии
+function checkPendingFull() {
+  if (!pendingFull) return;
+  try { if (window.screenLeft < -10000 || window.screenTop < -10000) return; } catch (e) { return; }
+  pendingFull = false;
+  ensureFullWindow();
+}
 function ensureFullWindow() {
   try {
-    if (window.screenLeft < -10000 || window.screenTop < -10000) return;   // запущено свёрнутым (автозапуск) — не разворачиваем
+    if (window.screenLeft < -10000 || window.screenTop < -10000) { pendingFull = true; return; }   // запущено свёрнутым (автозапуск) — развернём, когда откроют
     if (document.documentElement.clientWidth < screen.availWidth * 0.9) {
       window.moveTo(screen.availLeft || 0, screen.availTop || 0);
       window.resizeTo(screen.availWidth, screen.availHeight);
@@ -5438,8 +5570,22 @@ function repairAutostart() {
 }
 // При закрытии окна не оставлять службы Windows остановленными
 window.onbeforeunload = function () { try { if (hardcoreBoostOn) disableGameBoost(false); } catch (e) {} releaseInstanceLock(); };
+/* Повторный запуск: просим открытое окно показаться (show.flag читает его фоновый процесс,
+   так появляется и окно, спрятанное в трей). Если за 2,5 с флаг не забрали — сообщаем. */
+function signalOtherInstance() {
+  try { window.moveTo(-32000, -32000); } catch (e0) {}
+  var f = shellObj().ExpandEnvironmentStrings("%LOCALAPPDATA%\\CoolPC_Data\\show.flag");
+  try { writeFile(f, "1", false); } catch (e1) {}
+  setTimeout(function () {
+    var left = true;
+    try { left = fsoObj().FileExists(f); } catch (e2) {}
+    if (left) { deleteFile(f); window.alert(T("Cool PC Pro уже запущен — используйте открытое окно")); }
+    window.close();
+  }, 2500);
+}
+window.onfocus = function () { checkPendingFull(); };
 window.onload = function () {
-  if (otherInstanceRunning()) { window.alert(T("Cool PC Pro уже запущен — используйте открытое окно")); window.close(); return; }
+  if (otherInstanceRunning()) { signalOtherInstance(); return; }
   ensureFullWindow();
   try { loadConfig(); }                  // config.json (+ перенос из старой папки %APPDATA%\CoolPC)
   catch (e) { CFG = normalizeConfig(null); window.alert(T("Не удалось открыть папку данных CoolPC_Data — настройки не будут сохранены")); }
@@ -5475,8 +5621,18 @@ window.onload = function () {
   setInterval(gameWatch, 5000);
   setInterval(checkLicenseExpiry, 60000);
   applyVersionLabels();
+  syncAppsVersion();
   setTimeout(function () { autoCheckUpdates(); }, 4000);
+  setTimeout(function () { ensureRestorePoint(true); }, 20000);   // точка восстановления заранее, а не одновременно с изменением
 };
+// Версия в «Параметры → Приложения»: автообновление заменяет только CoolPC.hta, запись обновляем сами
+function syncAppsVersion() {
+  if (getAppDir().toLowerCase().indexOf("\\coolpc_app") === -1) return;
+  var k = "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\CoolPCPro\\", sh = shellObj();
+  try { sh.RegRead(k + "DisplayName"); } catch (e) { return; }   // записи нет (портативный запуск) — не создаём
+  try { if (String(sh.RegRead(k + "DisplayVersion")) === APP_VERSION) return; } catch (e1) {}
+  try { sh.RegWrite(k + "DisplayVersion", APP_VERSION, "REG_SZ"); } catch (e2) {}
+}
 </script>
 </head>
 <body>
@@ -5765,7 +5921,7 @@ window.onload = function () {
   <div class="modal-card" style="width:620px;padding:28px;">
     <div class="m-head">
       <div><div class="m-title">Проверка здоровья ПК</div><div id="healthSummary" class="t-sub" style="font-size:12px;margin-top:2px;"></div></div>
-      <div><button class="clean-btn" data-pro="1" style="margin:0 6px 0 0;" onclick="fixAllHealth()">Исправить всё</button><button class="clean-btn" style="margin:0 6px 0 0;" onclick="healthBusy=false;openHealthCheck()">Повторить</button><button class="clean-btn no-m" onclick="hideModal('healthModal')">Закрыть</button></div>
+      <div><button class="clean-btn" data-pro="1" style="margin:0 6px 0 0;" onclick="fixAllHealth()">Исправить всё</button><button class="clean-btn" style="margin:0 6px 0 0;" onclick="retryHealthCheck()">Повторить</button><button class="clean-btn no-m" onclick="hideModal('healthModal')">Закрыть</button></div>
     </div>
     <div id="healthList" class="m-list" style="max-height:420px;"></div>
   </div>
