@@ -95,7 +95,7 @@ button, input { font-family: inherit; }
 .seg-btn:hover { color: #ffffff; background: rgba(56, 189, 248, 0.08); }
 .seg-btn.seg-active { background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(56, 189, 248, 0.18)); border-color: #38bdf8; color: #38bdf8; }
 .qa-grid { display: block; width: 100%; margin-top: 4px; }
-.qa-grid .clean-btn { display: inline-block; width: 18.8%; margin: 0 0.6% 8px 0.6%; padding: 9px 2px; text-align: center; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.2s ease; }
+.qa-grid .clean-btn { display: inline-block; width: 23.8%; margin: 0 0.6% 6px 0.6%; padding: 7px 2px; text-align: center; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.2s ease; }
 .qa-grid .clean-btn:hover { transform: translateY(-1.5px); }
 .link { color: #38bdf8; cursor: pointer; text-decoration: underline; }
 .link-gold { color: #facc15; cursor: pointer; text-decoration: underline; }
@@ -381,8 +381,8 @@ body.theme-light .ping-name { color: #0f172a; }
 body.theme-light .ping-bar { background: #e2e8f0; }
 /* ---------- 9. Account Hub (#profilePopover) ---------- */
 #profilePopover { z-index: 1035; background: rgba(2, 5, 10, 0.88); }
-.hub-box { position: relative; width: 1120px; height: 660px; max-width: calc(100% - 32px); max-height: calc(100% - 32px); background: #090d16; border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 26px; display: flex; overflow: hidden; text-align: left; opacity: 0; transform: scale(0.96) translateY(14px); transition: opacity 0.22s ease, transform 0.26s ease, border-color 0.3s ease; }
-.hub-box.hub-open { opacity: 1; transform: none; }
+.hub-box { position: relative; width: 1120px; height: 660px; max-width: calc(100% - 32px); max-height: calc(100% - 32px); background: #090d16; border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 26px; display: flex; overflow: hidden; text-align: left; opacity: 0; transition: opacity 0.15s ease; }   /* без масштаба: в IE11 он перерисовывал всё окно на каждом кадре */
+.hub-box.hub-open { opacity: 1; }
 .hub-side { position: relative; width: 260px; flex-shrink: 0; background: #060911; border-right: 1px solid rgba(255, 255, 255, 0.06); padding: 34px 22px; }
 .hub-side-foot { position: absolute; left: 22px; right: 22px; bottom: 26px; }
 .hub-brand { font-size: 11px; font-weight: 800; color: #38bdf8; letter-spacing: 1.2px; margin-bottom: 18px; padding-left: 6px; }
@@ -604,7 +604,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.6.1";
+var APP_VERSION = "7.7.0";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -1585,8 +1585,8 @@ function fsoObj() { return new ActiveXObject("Scripting.FileSystemObject"); }
 function shellObj() { return new ActiveXObject("WScript.Shell"); }
 function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function jsArg(s) { return escHtml("'" + String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "'"); }
-function showModal(id) { var m = byId(id); if (m) m.style.display = "flex"; }
-function hideModal(id) { var m = byId(id); if (m) m.style.display = "none"; }
+function showModal(id) { var m = byId(id); if (m) m.style.display = "flex"; if (typeof syncCovered === "function") syncCovered(); }
+function hideModal(id) { var m = byId(id); if (m) m.style.display = "none"; if (typeof refreshMainUi === "function") setTimeout(refreshMainUi, 30); }
 function isShown(id) { var m = byId(id); return !!m && m.style.display !== "none" && m.style.display !== ""; }
 
 function readFile(path, unicode) {
@@ -1748,13 +1748,25 @@ function renderLog() { var box = byId("sysLog"); if (box) box.innerHTML = "<div>
 function addLogF(tpl, args) { addLogRaw(TF(tpl, args)); }
 /* Журнал в файл CoolPC_Data\coolpc.log (ошибки и все изменения системы) — для поддержки.
    Больше 256 КБ — старый журнал переименовывается в coolpc.log.1. */
+// Строки копятся и дописываются пачкой через 0,5 с — уже после того, как окно обновилось
+// (открытие файла на каждую строку блокировало окно на ~50 мс). При закрытии окна — сразу.
+var logQueue = [], logFlushT = null;
 function writeLogFile(text) {
+  var d = new Date();
+  logQueue.push(d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) + " " +
+    ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2) + "  " + String(text));
+  if (logQueue.length > 500) logQueue.shift();
+  if (!logFlushT) logFlushT = setTimeout(flushLogFile, 500);
+}
+function flushLogFile() {
+  logFlushT = null;
+  if (!logQueue.length) return;
+  var lines = logQueue; logQueue = [];
   try {
-    var fso = fsoObj(), p = getConfigDir() + "\\coolpc.log", d = new Date();
+    var fso = fsoObj(), p = getConfigDir() + "\\coolpc.log";
     if (fso.FileExists(p) && fso.GetFile(p).Size > 262144) { if (fso.FileExists(p + ".1")) fso.DeleteFile(p + ".1", true); fso.MoveFile(p, p + ".1"); }
     var f = fso.OpenTextFile(p, 8, true, -1);
-    f.WriteLine(d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) + " " +
-      ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2) + "  " + String(text));
+    for (var i = 0; i < lines.length; i++) f.WriteLine(lines[i]);
     f.Close();
   } catch (e) {}
 }
@@ -2804,6 +2816,186 @@ var S14_VALUES = {
     "{0} (codice {1})", "Ghiaccio", "Turbo"]
 };
 mergeI18n(mergeKeyed(S14_KEYS, S14_VALUES));
+// Версия 7.7: удаление программ, игровые сессии, «Сообщить о проблеме»
+var S15_KEYS = [
+  "Последняя игровая сессия", "Как отправить в поддержку", "Откройте бот @CoolPC_Pro_Store_bot в Telegram и отправьте команду /support.",
+  "Опишите проблему и приложите файл CoolPC_Support.zip.", "Что внутри: отчёт о компьютере, журнал программы и её настройки.",
+  "Имя пользователя, имя компьютера, почта и адреса в сети заменены на <user>, <pc>, <email>, <ip>. Пароли, аккаунты и лицензионный ключ не включаются.",
+  "Файлы можно открыть и проверить перед отправкой.", "Подготовка файлов для поддержки...", "Не удалось подготовить файлы для поддержки", "Подготовлены файлы для поддержки",
+  "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support", "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support",
+  "Игровая сессия {0}: {1} мин, ЦП в среднем {2}%", "{0} мин", "ЦП {0}%", "ОЗУ {0}%", "Видеокарта {0}%",
+  "Был включён профиль «{0}» с ограничением частоты — для игр выберите «Стандарт» или «Турбо»",
+  "Процессор работал на пределе даже с Game Boost — закройте фоновые программы", "Процессор работал на пределе — закройте фоновые программы или включите Game Boost",
+  "Памяти не хватало — перед игрой закройте браузер и другие программы", "Частота процессора падала больше чем на 40% — возможен перегрев или режим экономии энергии",
+  "Видеокарта загружена почти полностью — FPS ограничивает она; снизьте настройки графики", "Высокая температура: {0} °C — проверьте охлаждение и чистоту вентиляторов",
+  "Ресурсов хватало — компьютер справлялся с игрой", "Сессий пока нет. Сводка появится после игры длиннее 2 минут — запущенные игры определяются автоматически.",
+  "ДЛИТЕЛЬНОСТЬ", "ПРОЦЕССОР", "{0}% • макс. {1}%", "ПАМЯТЬ", "ЧАСТОТА", "{0} ГГц • мин. {1}", "ВИДЕОКАРТА", "ТЕМПЕРАТУРА", "нет данных", "использовался", "не использовался", "не измеряется",
+  "Сводка после игры включена", "Сводка после игры выключена", "Программа удаления от разработчика, затем поиск остатков",
+  "Идёт удаление. Следуйте указаниям программы удаления — когда она закончит, Cool PC Pro сам найдёт остатки.", "Удаление завершено — найти остатки",
+  "Поиск остатков программы...", "Поиск установленных программ...", "Установлено программ: {0}", "Удалить", "Ничего не найдено", "Программы не найдены",
+  "Программа удаления «{0}» не найдена — похоже, программа уже удалена. Убрать её из списка и найти остатки?",
+  "Удалить «{0}»? Откроется программа удаления от разработчика — следуйте её указаниям.", "Не удалось запустить удаление", "Удаление программы: {0}",
+  "Удаление «{0}» не запущено: отменено или ошибка", "Программа удалена: {0}", "Программа ещё установлена — дождитесь окончания удаления или запустите его снова",
+  "Остатки «{0}»: найдено {1}", "Реестр", "Ярлык", "Остатков не найдено — программа удалена чисто",
+  "Часть остатков в системных папках — чтобы удалить их, перезапустите Cool PC Pro от имени администратора (Настройки)", "Выбрано: {0} • {1} МБ",
+  "Удаление остатков программ", "Удалить выбранные остатки ({0})? Папки и ярлыки попадут в Корзину, разделы реестра сохранятся в резервной копии.",
+  "Удаление остатков...", "Остатки удалены: {0} из {1}. Папки — в Корзине, реестр — в CoolPC_Data\\uninstall_backup", "Удалены остатки {0}: {1} из {2}",
+  "Может содержать настройки и сохранения программы", "Запись в списке установленных программ", "Папка установки", "Папка в меню «Пуск»",
+  "Ярлык ведёт в несуществующий файл", "Раздел реестра", "Папка программы", "Удаление программ", "Игровые сессии", "Сообщить о проблеме",
+  "Архив для поддержки на рабочем столе: отчёт и журнал без личных данных. Ничего не отправляется само", "Подготовить", "Что нового в версии 7.7",
+  "Удаление программ с поиском остатков: папки, ярлыки и реестр", "Сводка игровой сессии: процессор, память, видеокарта и советы",
+  "«Сообщить о проблеме»: архив для поддержки без личных данных", "Окна открываются без подвисаний, трей и удаление программы работают надёжнее",
+  "Поиск по названию или издателю", "К списку программ", "Удалить выбранное", "Нагрузка на компьютер во время игры", "История", "Показывать сводку после игры",
+  "Процессор, память и видеокарта за игру длиннее 2 минут. FPS не измеряется", "Отмена"
+];
+var S15_VALUES = {
+  en: ["Last gaming session", "How to send to support", "Open the @CoolPC_Pro_Store_bot bot in Telegram and send the /support command.",
+    "Describe the problem and attach the CoolPC_Support.zip file.", "What's inside: a PC report, the program log and its settings.",
+    "User name, computer name, email and network addresses are replaced with <user>, <pc>, <email>, <ip>. Passwords, accounts and the license key are not included.",
+    "You can open and check the files before sending.", "Preparing files for support...", "Could not prepare files for support", "Files for support prepared",
+    "Done: CoolPC_Support.zip on the desktop — send it to the bot with /support", "Done: CoolPC_Support folder on the desktop — send its files to the bot with /support",
+    "Gaming session {0}: {1} min, CPU average {2}%", "{0} min", "CPU {0}%", "RAM {0}%", "GPU {0}%",
+    "The \"{0}\" profile limited the CPU frequency — choose \"Balanced\" or \"Turbo\" for games",
+    "The CPU was maxed out even with Game Boost — close background programs", "The CPU was maxed out — close background programs or turn on Game Boost",
+    "Memory ran short — close the browser and other programs before playing", "CPU frequency dropped by more than 40% — possible overheating or power saving mode",
+    "The GPU was almost fully loaded — it limits FPS; lower the graphics settings", "High temperature: {0} °C — check cooling and clean the fans",
+    "There were enough resources — the PC handled the game", "No sessions yet. A summary appears after a game longer than 2 minutes — running games are detected automatically.",
+    "DURATION", "CPU", "{0}% • max {1}%", "MEMORY", "FREQUENCY", "{0} GHz • min {1}", "GPU", "TEMPERATURE", "no data", "used", "not used", "not measured",
+    "Game summary turned on", "Game summary turned off", "The developer's uninstaller, then a search for leftovers",
+    "Uninstalling. Follow the uninstaller's instructions — when it finishes, Cool PC Pro will find the leftovers itself.", "Uninstall finished — find leftovers",
+    "Searching for program leftovers...", "Searching for installed programs...", "Installed programs: {0}", "Uninstall", "Nothing found", "No programs found",
+    "The uninstaller for \"{0}\" was not found — the program seems to be removed already. Remove it from the list and find leftovers?",
+    "Uninstall \"{0}\"? The developer's uninstaller will open — follow its instructions.", "Could not start the uninstaller", "Uninstalling program: {0}",
+    "Uninstall of \"{0}\" did not start: canceled or failed", "Program uninstalled: {0}", "The program is still installed — wait for the uninstaller to finish or run it again",
+    "Leftovers of \"{0}\": {1} found", "Registry", "Shortcut", "No leftovers found — the program was removed cleanly",
+    "Some leftovers are in system folders — to remove them, restart Cool PC Pro as administrator (Settings)", "Selected: {0} • {1} MB",
+    "Removing program leftovers", "Remove the selected leftovers ({0})? Folders and shortcuts go to the Recycle Bin, registry keys are backed up.",
+    "Removing leftovers...", "Leftovers removed: {0} of {1}. Folders are in the Recycle Bin, registry backup in CoolPC_Data\\uninstall_backup", "Leftovers of {0} removed: {1} of {2}",
+    "May contain the program's settings and saves", "Entry in the installed programs list", "Install folder", "Start menu folder",
+    "Shortcut points to a missing file", "Registry key", "Program folder", "Uninstall programs", "Gaming sessions", "Report a problem",
+    "A support archive on the desktop: report and log without personal data. Nothing is sent automatically", "Prepare", "What's new in 7.7",
+    "Uninstall programs and find leftovers: folders, shortcuts and registry", "Gaming session summary: CPU, memory, GPU and tips",
+    "\"Report a problem\": a support archive without personal data", "Windows open without lag; tray and uninstall work more reliably",
+    "Search by name or publisher", "Back to programs", "Remove selected", "PC load during games", "History", "Show a summary after games",
+    "CPU, memory and GPU for games longer than 2 minutes. FPS is not measured", "Cancel"],
+  fr: ["Dernière session de jeu", "Comment envoyer au support", "Ouvrez le bot @CoolPC_Pro_Store_bot dans Telegram et envoyez la commande /support.",
+    "Décrivez le problème et joignez le fichier CoolPC_Support.zip.", "Contenu : rapport du PC, journal du programme et ses paramètres.",
+    "Le nom d'utilisateur, le nom de l'ordinateur, l'e-mail et les adresses réseau sont remplacés par <user>, <pc>, <email>, <ip>. Les mots de passe, comptes et la clé de licence ne sont pas inclus.",
+    "Vous pouvez ouvrir et vérifier les fichiers avant l'envoi.", "Préparation des fichiers pour le support...", "Impossible de préparer les fichiers pour le support", "Fichiers pour le support préparés",
+    "Terminé : CoolPC_Support.zip sur le bureau — envoyez-le au bot avec /support", "Terminé : dossier CoolPC_Support sur le bureau — envoyez ses fichiers au bot avec /support",
+    "Session de jeu {0} : {1} min, CPU moyen {2} %", "{0} min", "CPU {0} %", "RAM {0} %", "GPU {0} %",
+    "Le profil « {0} » limitait la fréquence du CPU — choisissez « Équilibré » ou « Turbo » pour jouer",
+    "Le CPU était au maximum même avec Game Boost — fermez les programmes en arrière-plan", "Le CPU était au maximum — fermez les programmes en arrière-plan ou activez Game Boost",
+    "La mémoire manquait — fermez le navigateur et les autres programmes avant de jouer", "La fréquence du CPU a baissé de plus de 40 % — surchauffe possible ou mode économie d'énergie",
+    "Le GPU était presque entièrement chargé — c'est lui qui limite les FPS ; baissez les réglages graphiques", "Température élevée : {0} °C — vérifiez le refroidissement et nettoyez les ventilateurs",
+    "Les ressources suffisaient — le PC a bien géré le jeu", "Aucune session pour l'instant. Un résumé apparaît après une partie de plus de 2 minutes — les jeux lancés sont détectés automatiquement.",
+    "DURÉE", "PROCESSEUR", "{0} % • max {1} %", "MÉMOIRE", "FRÉQUENCE", "{0} GHz • min {1}", "CARTE GRAPHIQUE", "TEMPÉRATURE", "pas de données", "utilisé", "non utilisé", "non mesuré",
+    "Résumé après le jeu activé", "Résumé après le jeu désactivé", "Le désinstalleur de l'éditeur, puis la recherche des restes",
+    "Désinstallation en cours. Suivez les instructions du désinstalleur — une fois terminé, Cool PC Pro trouvera les restes.", "Désinstallation terminée — trouver les restes",
+    "Recherche des restes du programme...", "Recherche des programmes installés...", "Programmes installés : {0}", "Désinstaller", "Rien trouvé", "Aucun programme trouvé",
+    "Le désinstalleur de « {0} » est introuvable — le programme semble déjà supprimé. Le retirer de la liste et chercher les restes ?",
+    "Désinstaller « {0} » ? Le désinstalleur de l'éditeur va s'ouvrir — suivez ses instructions.", "Impossible de lancer la désinstallation", "Désinstallation du programme : {0}",
+    "La désinstallation de « {0} » n'a pas démarré : annulée ou erreur", "Programme désinstallé : {0}", "Le programme est toujours installé — attendez la fin de la désinstallation ou relancez-la",
+    "Restes de « {0} » : {1} trouvés", "Registre", "Raccourci", "Aucun reste trouvé — le programme a été supprimé proprement",
+    "Certains restes sont dans des dossiers système — pour les supprimer, relancez Cool PC Pro en tant qu'administrateur (Paramètres)", "Sélection : {0} • {1} Mo",
+    "Suppression des restes de programmes", "Supprimer les restes sélectionnés ({0}) ? Les dossiers et raccourcis vont dans la Corbeille, les clés de registre sont sauvegardées.",
+    "Suppression des restes...", "Restes supprimés : {0} sur {1}. Dossiers dans la Corbeille, sauvegarde du registre dans CoolPC_Data\\uninstall_backup", "Restes de {0} supprimés : {1} sur {2}",
+    "Peut contenir les paramètres et sauvegardes du programme", "Entrée dans la liste des programmes installés", "Dossier d'installation", "Dossier du menu Démarrer",
+    "Le raccourci pointe vers un fichier inexistant", "Clé de registre", "Dossier du programme", "Désinstaller des programmes", "Sessions de jeu", "Signaler un problème",
+    "Une archive pour le support sur le bureau : rapport et journal sans données personnelles. Rien n'est envoyé automatiquement", "Préparer", "Nouveautés de la version 7.7",
+    "Désinstallation des programmes et recherche des restes : dossiers, raccourcis et registre", "Résumé de session de jeu : CPU, mémoire, GPU et conseils",
+    "« Signaler un problème » : une archive pour le support sans données personnelles", "Les fenêtres s'ouvrent sans ralentissement ; la zone de notification et la désinstallation sont plus fiables",
+    "Rechercher par nom ou éditeur", "Retour aux programmes", "Supprimer la sélection", "Charge du PC pendant les jeux", "Historique", "Afficher un résumé après le jeu",
+    "CPU, mémoire et GPU pour les parties de plus de 2 minutes. Les FPS ne sont pas mesurés", "Annuler"],
+  de: ["Letzte Spielsitzung", "So senden Sie es an den Support", "Öffnen Sie den Bot @CoolPC_Pro_Store_bot in Telegram und senden Sie den Befehl /support.",
+    "Beschreiben Sie das Problem und hängen Sie die Datei CoolPC_Support.zip an.", "Inhalt: PC-Bericht, Programmprotokoll und Einstellungen.",
+    "Benutzername, Computername, E-Mail und Netzwerkadressen werden durch <user>, <pc>, <email>, <ip> ersetzt. Passwörter, Konten und der Lizenzschlüssel sind nicht enthalten.",
+    "Sie können die Dateien vor dem Senden öffnen und prüfen.", "Dateien für den Support werden vorbereitet...", "Dateien für den Support konnten nicht vorbereitet werden", "Dateien für den Support vorbereitet",
+    "Fertig: CoolPC_Support.zip auf dem Desktop — senden Sie es mit /support an den Bot", "Fertig: Ordner CoolPC_Support auf dem Desktop — senden Sie die Dateien mit /support an den Bot",
+    "Spielsitzung {0}: {1} Min., CPU im Schnitt {2} %", "{0} Min.", "CPU {0} %", "RAM {0} %", "GPU {0} %",
+    "Das Profil „{0}“ hat den CPU-Takt begrenzt — wählen Sie für Spiele „Ausgewogen“ oder „Turbo“",
+    "Die CPU war selbst mit Game Boost am Limit — schließen Sie Hintergrundprogramme", "Die CPU war am Limit — schließen Sie Hintergrundprogramme oder schalten Sie Game Boost ein",
+    "Der Arbeitsspeicher reichte nicht — schließen Sie vor dem Spielen Browser und andere Programme", "Der CPU-Takt fiel um mehr als 40 % — mögliche Überhitzung oder Energiesparmodus",
+    "Die Grafikkarte war fast voll ausgelastet — sie begrenzt die FPS; senken Sie die Grafikeinstellungen", "Hohe Temperatur: {0} °C — prüfen Sie die Kühlung und reinigen Sie die Lüfter",
+    "Die Ressourcen reichten aus — der PC kam mit dem Spiel zurecht", "Noch keine Sitzungen. Eine Übersicht erscheint nach einem Spiel von über 2 Minuten — laufende Spiele werden automatisch erkannt.",
+    "DAUER", "PROZESSOR", "{0} % • max. {1} %", "SPEICHER", "TAKT", "{0} GHz • min. {1}", "GRAFIKKARTE", "TEMPERATUR", "keine Daten", "verwendet", "nicht verwendet", "wird nicht gemessen",
+    "Übersicht nach dem Spiel eingeschaltet", "Übersicht nach dem Spiel ausgeschaltet", "Das Deinstallationsprogramm des Herstellers, dann die Suche nach Resten",
+    "Deinstallation läuft. Folgen Sie den Anweisungen des Deinstallationsprogramms — danach findet Cool PC Pro die Reste selbst.", "Deinstallation fertig — Reste suchen",
+    "Programmreste werden gesucht...", "Installierte Programme werden gesucht...", "Installierte Programme: {0}", "Deinstallieren", "Nichts gefunden", "Keine Programme gefunden",
+    "Das Deinstallationsprogramm von „{0}“ wurde nicht gefunden — das Programm ist wohl schon entfernt. Aus der Liste entfernen und Reste suchen?",
+    "„{0}“ deinstallieren? Das Deinstallationsprogramm des Herstellers öffnet sich — folgen Sie seinen Anweisungen.", "Deinstallation konnte nicht gestartet werden", "Programm wird deinstalliert: {0}",
+    "Deinstallation von „{0}“ nicht gestartet: abgebrochen oder Fehler", "Programm deinstalliert: {0}", "Das Programm ist noch installiert — warten Sie das Ende der Deinstallation ab oder starten Sie sie erneut",
+    "Reste von „{0}“: {1} gefunden", "Registry", "Verknüpfung", "Keine Reste gefunden — das Programm wurde sauber entfernt",
+    "Einige Reste liegen in Systemordnern — um sie zu entfernen, starten Sie Cool PC Pro als Administrator neu (Einstellungen)", "Ausgewählt: {0} • {1} MB",
+    "Programmreste entfernen", "Ausgewählte Reste ({0}) entfernen? Ordner und Verknüpfungen kommen in den Papierkorb, Registry-Schlüssel werden gesichert.",
+    "Reste werden entfernt...", "Reste entfernt: {0} von {1}. Ordner im Papierkorb, Registry-Sicherung in CoolPC_Data\\uninstall_backup", "Reste von {0} entfernt: {1} von {2}",
+    "Kann Einstellungen und Spielstände des Programms enthalten", "Eintrag in der Liste installierter Programme", "Installationsordner", "Ordner im Startmenü",
+    "Verknüpfung zeigt auf eine fehlende Datei", "Registry-Schlüssel", "Programmordner", "Programme deinstallieren", "Spielsitzungen", "Problem melden",
+    "Ein Support-Archiv auf dem Desktop: Bericht und Protokoll ohne persönliche Daten. Es wird nichts automatisch gesendet", "Vorbereiten", "Neu in Version 7.7",
+    "Programme deinstallieren und Reste finden: Ordner, Verknüpfungen und Registry", "Übersicht der Spielsitzung: CPU, Speicher, Grafikkarte und Tipps",
+    "„Problem melden“: ein Support-Archiv ohne persönliche Daten", "Fenster öffnen sich ohne Ruckeln; Infobereich und Deinstallation funktionieren zuverlässiger",
+    "Nach Name oder Hersteller suchen", "Zurück zu den Programmen", "Auswahl entfernen", "PC-Auslastung beim Spielen", "Verlauf", "Übersicht nach dem Spiel anzeigen",
+    "CPU, Speicher und Grafikkarte für Spiele über 2 Minuten. FPS werden nicht gemessen", "Abbrechen"],
+  es: ["Última sesión de juego", "Cómo enviarlo a soporte", "Abre el bot @CoolPC_Pro_Store_bot en Telegram y envía el comando /support.",
+    "Describe el problema y adjunta el archivo CoolPC_Support.zip.", "Contenido: informe del PC, registro del programa y su configuración.",
+    "El nombre de usuario, el nombre del equipo, el correo y las direcciones de red se sustituyen por <user>, <pc>, <email>, <ip>. No se incluyen contraseñas, cuentas ni la clave de licencia.",
+    "Puedes abrir y revisar los archivos antes de enviarlos.", "Preparando archivos para soporte...", "No se pudieron preparar los archivos para soporte", "Archivos para soporte preparados",
+    "Listo: CoolPC_Support.zip en el escritorio — envíalo al bot con /support", "Listo: carpeta CoolPC_Support en el escritorio — envía sus archivos al bot con /support",
+    "Sesión de juego {0}: {1} min, CPU media {2}%", "{0} min", "CPU {0}%", "RAM {0}%", "GPU {0}%",
+    "El perfil «{0}» limitaba la frecuencia de la CPU — para jugar elige «Equilibrado» o «Turbo»",
+    "La CPU estuvo al límite incluso con Game Boost — cierra los programas en segundo plano", "La CPU estuvo al límite — cierra los programas en segundo plano o activa Game Boost",
+    "Faltó memoria — cierra el navegador y otros programas antes de jugar", "La frecuencia de la CPU bajó más del 40% — posible sobrecalentamiento o modo de ahorro de energía",
+    "La tarjeta gráfica estuvo casi al máximo — es la que limita los FPS; baja los ajustes gráficos", "Temperatura alta: {0} °C — revisa la refrigeración y limpia los ventiladores",
+    "Hubo recursos suficientes — el PC manejó bien el juego", "Aún no hay sesiones. El resumen aparece tras una partida de más de 2 minutos — los juegos se detectan automáticamente.",
+    "DURACIÓN", "PROCESADOR", "{0}% • máx. {1}%", "MEMORIA", "FRECUENCIA", "{0} GHz • mín. {1}", "TARJETA GRÁFICA", "TEMPERATURA", "sin datos", "usado", "no usado", "no se mide",
+    "Resumen tras el juego activado", "Resumen tras el juego desactivado", "El desinstalador del desarrollador y luego la búsqueda de restos",
+    "Desinstalando. Sigue las indicaciones del desinstalador — cuando termine, Cool PC Pro encontrará los restos.", "Desinstalación terminada — buscar restos",
+    "Buscando restos del programa...", "Buscando programas instalados...", "Programas instalados: {0}", "Desinstalar", "No se encontró nada", "No se encontraron programas",
+    "No se encontró el desinstalador de «{0}» — parece que el programa ya se eliminó. ¿Quitarlo de la lista y buscar restos?",
+    "¿Desinstalar «{0}»? Se abrirá el desinstalador del desarrollador — sigue sus indicaciones.", "No se pudo iniciar la desinstalación", "Desinstalando programa: {0}",
+    "La desinstalación de «{0}» no se inició: cancelada o error", "Programa desinstalado: {0}", "El programa sigue instalado — espera a que termine la desinstalación o iníciala de nuevo",
+    "Restos de «{0}»: {1} encontrados", "Registro", "Acceso directo", "No se encontraron restos — el programa se eliminó limpiamente",
+    "Algunos restos están en carpetas del sistema — para eliminarlos, reinicia Cool PC Pro como administrador (Ajustes)", "Seleccionado: {0} • {1} MB",
+    "Eliminación de restos de programas", "¿Eliminar los restos seleccionados ({0})? Las carpetas y accesos directos irán a la Papelera y las claves del registro se guardarán en una copia.",
+    "Eliminando restos...", "Restos eliminados: {0} de {1}. Carpetas en la Papelera, copia del registro en CoolPC_Data\\uninstall_backup", "Restos de {0} eliminados: {1} de {2}",
+    "Puede contener la configuración y partidas guardadas del programa", "Entrada en la lista de programas instalados", "Carpeta de instalación", "Carpeta del menú Inicio",
+    "El acceso directo apunta a un archivo inexistente", "Clave del registro", "Carpeta del programa", "Desinstalar programas", "Sesiones de juego", "Informar de un problema",
+    "Un archivo para soporte en el escritorio: informe y registro sin datos personales. No se envía nada automáticamente", "Preparar", "Novedades de la versión 7.7",
+    "Desinstalación de programas con búsqueda de restos: carpetas, accesos directos y registro", "Resumen de la sesión de juego: CPU, memoria, GPU y consejos",
+    "«Informar de un problema»: un archivo para soporte sin datos personales", "Las ventanas se abren sin tirones; la bandeja y la desinstalación funcionan con más fiabilidad",
+    "Buscar por nombre o editor", "Volver a los programas", "Eliminar selección", "Carga del PC durante los juegos", "Historial", "Mostrar un resumen tras el juego",
+    "CPU, memoria y GPU para partidas de más de 2 minutos. Los FPS no se miden", "Cancelar"],
+  it: ["Ultima sessione di gioco", "Come inviarlo al supporto", "Apri il bot @CoolPC_Pro_Store_bot su Telegram e invia il comando /support.",
+    "Descrivi il problema e allega il file CoolPC_Support.zip.", "Contenuto: report del PC, registro del programma e impostazioni.",
+    "Nome utente, nome del computer, e-mail e indirizzi di rete sono sostituiti con <user>, <pc>, <email>, <ip>. Password, account e chiave di licenza non sono inclusi.",
+    "Puoi aprire e controllare i file prima di inviarli.", "Preparazione dei file per il supporto...", "Impossibile preparare i file per il supporto", "File per il supporto preparati",
+    "Fatto: CoolPC_Support.zip sul desktop — invialo al bot con /support", "Fatto: cartella CoolPC_Support sul desktop — invia i suoi file al bot con /support",
+    "Sessione di gioco {0}: {1} min, CPU media {2}%", "{0} min", "CPU {0}%", "RAM {0}%", "GPU {0}%",
+    "Il profilo «{0}» limitava la frequenza della CPU — per giocare scegli «Bilanciato» o «Turbo»",
+    "La CPU era al limite anche con Game Boost — chiudi i programmi in background", "La CPU era al limite — chiudi i programmi in background o attiva Game Boost",
+    "La memoria non bastava — prima di giocare chiudi il browser e gli altri programmi", "La frequenza della CPU è scesa di oltre il 40% — possibile surriscaldamento o modalità risparmio energia",
+    "La scheda video era quasi al massimo — è lei a limitare gli FPS; abbassa le impostazioni grafiche", "Temperatura alta: {0} °C — controlla il raffreddamento e pulisci le ventole",
+    "Le risorse bastavano — il PC ha gestito il gioco", "Nessuna sessione per ora. Il riepilogo compare dopo una partita di oltre 2 minuti — i giochi avviati vengono rilevati automaticamente.",
+    "DURATA", "PROCESSORE", "{0}% • max {1}%", "MEMORIA", "FREQUENZA", "{0} GHz • min {1}", "SCHEDA VIDEO", "TEMPERATURA", "nessun dato", "usato", "non usato", "non misurato",
+    "Riepilogo dopo il gioco attivato", "Riepilogo dopo il gioco disattivato", "Il programma di disinstallazione dello sviluppatore, poi la ricerca dei residui",
+    "Disinstallazione in corso. Segui le istruzioni del programma di disinstallazione — al termine Cool PC Pro troverà i residui da solo.", "Disinstallazione terminata — trova i residui",
+    "Ricerca dei residui del programma...", "Ricerca dei programmi installati...", "Programmi installati: {0}", "Disinstalla", "Nessun risultato", "Nessun programma trovato",
+    "Il programma di disinstallazione di «{0}» non è stato trovato — il programma sembra già rimosso. Toglierlo dall'elenco e cercare i residui?",
+    "Disinstallare «{0}»? Si aprirà il programma di disinstallazione dello sviluppatore — segui le sue istruzioni.", "Impossibile avviare la disinstallazione", "Disinstallazione del programma: {0}",
+    "La disinstallazione di «{0}» non è partita: annullata o errore", "Programma disinstallato: {0}", "Il programma è ancora installato — attendi la fine della disinstallazione o avviala di nuovo",
+    "Residui di «{0}»: trovati {1}", "Registro", "Collegamento", "Nessun residuo trovato — il programma è stato rimosso in modo pulito",
+    "Alcuni residui sono in cartelle di sistema — per rimuoverli riavvia Cool PC Pro come amministratore (Impostazioni)", "Selezionati: {0} • {1} MB",
+    "Rimozione dei residui dei programmi", "Rimuovere i residui selezionati ({0})? Cartelle e collegamenti finiranno nel Cestino, le chiavi di registro saranno salvate in un backup.",
+    "Rimozione dei residui...", "Residui rimossi: {0} su {1}. Cartelle nel Cestino, backup del registro in CoolPC_Data\\uninstall_backup", "Residui di {0} rimossi: {1} su {2}",
+    "Può contenere impostazioni e salvataggi del programma", "Voce nell'elenco dei programmi installati", "Cartella di installazione", "Cartella del menu Start",
+    "Il collegamento punta a un file inesistente", "Chiave di registro", "Cartella del programma", "Disinstalla programmi", "Sessioni di gioco", "Segnala un problema",
+    "Un archivio per il supporto sul desktop: report e registro senza dati personali. Nulla viene inviato automaticamente", "Prepara", "Novità della versione 7.7",
+    "Disinstallazione dei programmi con ricerca dei residui: cartelle, collegamenti e registro", "Riepilogo della sessione di gioco: CPU, memoria, GPU e consigli",
+    "«Segnala un problema»: un archivio per il supporto senza dati personali", "Le finestre si aprono senza scatti; area di notifica e disinstallazione funzionano in modo più affidabile",
+    "Cerca per nome o editore", "Torna ai programmi", "Rimuovi selezionati", "Carico del PC durante i giochi", "Cronologia", "Mostra un riepilogo dopo il gioco",
+    "CPU, memoria e scheda video per partite di oltre 2 minuti. Gli FPS non vengono misurati", "Annulla"]
+};
+mergeI18n(mergeKeyed(S15_KEYS, S15_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -3196,20 +3388,31 @@ function junkHwId(s) {
   return v.length < 4 || /^(.)\1+$/.test(v) || v === "03000200040005000006000700080009" ||
     /(OEM|DEFAULT|SYSTEMSERIAL|TOBEFILLED|NONE|NOTAPPLICABLE|NOTSPECIFIED|SERIALNUMBER|123456789)/.test(v);
 }
+/* С 7.7 ID — 64 бита (первые 16 hex SHA-256): WIN-PC-XXXX-XXXX-XXXX-XXXX. 32-битный ID
+   (FNV, WIN-PC-XXXX-XXXX) можно было подобрать перебором UUID в виртуальной машине. Ключи,
+   выписанные на старый ID этого ПК, по-прежнему принимаются (legacyDeviceId); новые бот
+   выдаёт только под длинный ID. */
+var legacyIdCache = "", legacyIdTmp = "", LEGACY_ID_RE = /^WIN-PC-[0-9A-F]{4}-[0-9A-F]{4}$/;
 function getDeviceId() {
   if (deviceIdCache) return deviceIdCache;
-  var uuid = "", serial = "", src, wmiOk = false;
+  var uuid = "", serial = "", body, wmiOk = false;
   try { var a = new Enumerator(getWmi().ExecQuery("SELECT UUID FROM Win32_ComputerSystemProduct")); if (!a.atEnd()) uuid = String(a.item().UUID || ""); wmiOk = true; } catch (e) {}
   try { var b = new Enumerator(getWmi().ExecQuery("SELECT SerialNumber FROM Win32_BIOS")); if (!b.atEnd()) serial = String(b.item().SerialNumber || ""); wmiOk = true; } catch (e2) {}
-  src = "CPID2|" + (junkHwId(uuid) ? "" : uuid) + "|" + (junkHwId(serial) ? "" : serial);
+  body = (junkHwId(uuid) ? "" : uuid) + "|" + (junkHwId(serial) ? "" : serial);
   if (junkHwId(uuid) && junkHwId(serial)) {
-    try { src += "|" + String(shellObj().RegRead("HKLM\\SOFTWARE\\Microsoft\\Cryptography\\MachineGuid")); } catch (e3) {}
+    try { body += "|" + String(shellObj().RegRead("HKLM\\SOFTWARE\\Microsoft\\Cryptography\\MachineGuid")); } catch (e3) {}
   }
-  var hex = ("00000000" + fnv32(src.toUpperCase(), 0x811c9dc5).toString(16).toUpperCase()).slice(-8);
-  var id = "WIN-PC-" + hex.substr(0, 4) + "-" + hex.substr(4, 4);
-  if (wmiOk) deviceIdCache = id;   // WMI ещё не готов (автозапуск) — не запоминаем временный ID
+  var h = bytesHex(sha256(utf8Bytes(("CPID3|" + body).toUpperCase()))).toUpperCase();
+  var id = "WIN-PC-" + h.substr(0, 4) + "-" + h.substr(4, 4) + "-" + h.substr(8, 4) + "-" + h.substr(12, 4);
+  var hex = ("00000000" + fnv32(("CPID2|" + body).toUpperCase(), 0x811c9dc5).toString(16).toUpperCase()).slice(-8);
+  var legacy = "WIN-PC-" + hex.substr(0, 4) + "-" + hex.substr(4, 4);
+  if (wmiOk) { deviceIdCache = id; legacyIdCache = legacy; }   // WMI ещё не готов (автозапуск) — не запоминаем временный ID
+  legacyIdTmp = legacy;
   return id;
 }
+function legacyDeviceId() { if (!legacyIdCache) getDeviceId(); return legacyIdCache || legacyIdTmp; }
+// Ключ подходит этому ПК: по новому ID или (ключи до 7.7) по старому ID этого же ПК
+function keyFitsDevice(dev) { return dev === getDeviceId() || (LEGACY_ID_RE.test(dev) && dev === legacyDeviceId()); }
 function parseLicense(k) {
   var p = trim(k).split(":");
   if (p.length !== 6 || p[0] !== "CPK1" || (p[1] !== "PRO" && p[1] !== "TRIAL")) return null;
@@ -3240,7 +3443,7 @@ function licenseStatus(key) {
   if (!key) return { ok: false, reason: "none" };
   var info = parseLicense(key);
   if (!info) return { ok: false, reason: "format" };
-  if (info.device !== getDeviceId()) return { ok: false, reason: "device", info: info };
+  if (!keyFitsDevice(info.device)) return { ok: false, reason: "device", info: info };
   if (!verifySignatureSync(info)) return { ok: false, reason: "signature", info: info };
   if (isRevoked(info)) return { ok: false, reason: "revoked", info: info };
   if (info.expires && (new Date().getTime() / 1000 > info.expires || clockRolledBack(info))) return { ok: false, reason: "expired", info: info };
@@ -3544,14 +3747,15 @@ function openProfileHub() {
   byId("langDdMenu").style.display = "none";
   hb.className = "hub-box";
   p.style.display = "flex";
+  syncCovered();
   setTimeout(function () { hb.className = "hub-box hub-open"; }, 20);
 }
 function closeProfileHub(instant) {
   var p = byId("profilePopover"), hb = byId("hubMainBox");
   hb.className = "hub-box";
-  if (instant) { p.style.display = "none"; return; }
+  if (instant) { p.style.display = "none"; setTimeout(refreshMainUi, 30); return; }
   if (hubHideT) clearTimeout(hubHideT);
-  hubHideT = setTimeout(function () { hubHideT = null; p.style.display = "none"; }, 200);
+  hubHideT = setTimeout(function () { hubHideT = null; p.style.display = "none"; refreshMainUi(); }, 160);
 }
 function hubBackdropClick(e) { var t = e ? (e.target || e.srcElement) : null; if (t && t.id === "profilePopover") closeProfileHub(); }
 function switchHubTab(n) {
@@ -3704,6 +3908,16 @@ function exportReport() {
 }
 function buildReport(events) {
   try {
+    var html = buildReportHtml(events);
+    if (!html) throw new Error("build");
+    var path = shellObj().SpecialFolders("Desktop") + "\\CoolPC_Report.html";
+    if (!writeUtf8(path, html)) throw new Error("write");
+    addLog("Отчет сохранен на рабочий стол");
+    setStatus("Отчёт сохранён: CoolPC_Report.html на рабочем столе");
+  } catch (e) { setStatus("Не удалось сохранить отчёт"); }
+}
+function buildReportHtml(events) {
+  try {
     var h = [], i, d = new Date();
     var row = function (k, v) { h.push("<tr><th>" + escHtml(T(k)) + "</th><td>" + escHtml(v) + "</td></tr>"); };
     var modeNames = { mHard: "Ледяной", mQuiet: "Тихий", mBal: "Стандарт", mTurbo: "Турбо" };
@@ -3724,7 +3938,7 @@ function buildReport(events) {
     for (i = 0; i < gpu.length; i++) row("Видеокарта", gpu[i].Name + " (" + gpu[i].DriverVersion + ")");
     var disks = wmiRows("SELECT DeviceID, Size, FreeSpace FROM Win32_LogicalDisk WHERE DriveType=3", ["DeviceID", "Size", "FreeSpace"]);
     for (i = 0; i < disks.length; i++) row(TF("Диск {0}", [disks[i].DeviceID]), TF("свободно {0} из {1} ГБ", [Math.round(Number(disks[i].FreeSpace) / 1073741824), Math.round(Number(disks[i].Size) / 1073741824)]));
-    var st = collectStartup(), on = 0;
+    var st = collectStartupCached(), on = 0;
     for (i = 0; i < st.length; i++) if (st[i].on) on++;
     row("Программ в автозагрузке", String(on));
     var bad = wmiRows("SELECT Name, ConfigManagerErrorCode FROM Win32_PnPEntity WHERE ConfigManagerErrorCode <> 0", ["Name", "ConfigManagerErrorCode"]);
@@ -3744,12 +3958,91 @@ function buildReport(events) {
       for (i = 0; i < events.length; i++) h.push("<tr><td>" + escHtml(events[i].t) + "</td><td>" + escHtml(events[i].s) + "</td><td>" + escHtml(String(events[i].id)) + "</td><td>" + escHtml(events[i].m) + "</td></tr>");
       h.push("</table>");
     }
-    var html = "<!doctype html><html><head><meta charset=\"utf-8\"><title>Cool PC Pro</title><style>body{font-family:Segoe UI,Arial;margin:24px;color:#0f172a}th{text-align:left;padding:6px 16px 6px 0;color:#475569;font-weight:600}td{padding:6px 0}table{border-collapse:collapse}tr{border-bottom:1px solid #e2e8f0}h2{font-size:16px;margin-top:24px}.ev th,.ev td{padding:5px 12px 5px 0;vertical-align:top;font-size:12.5px}</style></head><body>" + h.join("") + "</body></html>";
-    var path = shellObj().SpecialFolders("Desktop") + "\\CoolPC_Report.html";
-    if (!writeUtf8(path, html)) throw new Error("write");
-    addLog("Отчет сохранен на рабочий стол");
-    setStatus("Отчёт сохранён: CoolPC_Report.html на рабочем столе");
-  } catch (e) { setStatus("Не удалось сохранить отчёт"); }
+    var gs = (CFG && CFG.prefs.gameSessions) || [];
+    if (gs.length) {
+      var g = gs[gs.length - 1];
+      h.push("<h2>" + escHtml(T("Последняя игровая сессия")) + "</h2><p>" + escHtml(gameSessionLine(g)) + "</p>");
+    }
+    return "<!doctype html><html><head><meta charset=\"utf-8\"><title>Cool PC Pro</title><style>body{font-family:Segoe UI,Arial;margin:24px;color:#0f172a}th{text-align:left;padding:6px 16px 6px 0;color:#475569;font-weight:600}td{padding:6px 0}table{border-collapse:collapse}tr{border-bottom:1px solid #e2e8f0}h2{font-size:16px;margin-top:24px}.ev th,.ev td{padding:5px 12px 5px 0;vertical-align:top;font-size:12.5px}</style></head><body>" + h.join("") + "</body></html>";
+  } catch (e) { return ""; }
+}
+
+/* ---------------------------------------------------------------------
+   «Сообщить о проблеме» (7.7): папка CoolPC_Support и архив на рабочем столе —
+   отчёт, журнал программы и настройки без личных данных. Ничего не отправляется
+   само: пользователь прикладывает архив в боте командой /support.
+   --------------------------------------------------------------------- */
+var ZIP_PS = "param([string]$Out, [string]$Dir, [string]$Zip)\r\n" +
+  "$res = '{\"ok\":false}'\r\n" +
+  "try { if (Test-Path -LiteralPath $Zip) { Remove-Item -LiteralPath $Zip -Force }; Compress-Archive -Path (Join-Path $Dir '*') -DestinationPath $Zip -Force -ErrorAction Stop; $res = '{\"ok\":true}' } catch {}\r\n" +
+  "[IO.File]::WriteAllText($Out + '.tmp', $res); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
+function reEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+// Замена личных данных: путь профиля, имя пользователя, компьютера и домена, логины и имена
+// аккаунтов программы (без учёта регистра), затем почта, SID, MAC и IP-адреса
+function scrubPrivate(text) {
+  var t = String(text || ""), sh = shellObj(), pairs = [], i, k;
+  function env(n) { try { var v = sh.ExpandEnvironmentStrings("%" + n + "%"); return v.indexOf("%") === 0 ? "" : v; } catch (e) { return ""; } }
+  pairs.push([env("USERPROFILE"), "%USERPROFILE%"], [env("USERNAME"), "<user>"], [env("COMPUTERNAME"), "<pc>"], [env("USERDOMAIN"), "<domain>"]);
+  if (CFG) for (k in CFG.accounts) if (CFG.accounts.hasOwnProperty(k)) pairs.push([CFG.accounts[k].login || k, "<login>"], [CFG.accounts[k].name, "<name>"]);
+  for (i = 0; i < pairs.length; i++) {
+    var v = trim(String(pairs[i][0] || ""));
+    if (v.length >= 3) t = t.replace(new RegExp(reEsc(v), "gi"), pairs[i][1]);
+  }
+  return t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/g, "<email>")
+    .replace(/S-1-5-21-\d+-\d+-\d+(-\d+)?/g, "<sid>")
+    .replace(/\b([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}\b/g, "<mac>")
+    .replace(/\b(\d{1,3}\.){3}\d{1,3}\b/g, "<ip>");
+}
+function supportBaseDir() { return shellObj().SpecialFolders("Desktop"); }
+function revealPath(p) { try { shellObj().Run("explorer.exe /select,\"" + p + "\"", 1, false); } catch (e) {} }
+function supportLogText() {
+  flushLogFile();
+  var p = getConfigDir() + "\\coolpc.log", lines = ((readFile(p + ".1", true) || "") + (readFile(p, true) || "")).split(/\r?\n/);
+  if (lines.length > 600) lines = lines.slice(lines.length - 600);
+  return lines.join("\r\n");
+}
+function supportSettingsText() {
+  var p = (CFG && CFG.prefs) || {}, out = [];
+  out.push("Cool PC Pro " + APP_VERSION, "Device ID: " + getDeviceId(), "Plan: " + userPlan, "Administrator: " + isAdmin(),
+    "Installed copy: " + (getAppDir().toLowerCase().indexOf("\\coolpc_app") !== -1), "Language: " + activeLang, "CPU profile: " + curCpuMode(),
+    "Fast DNS: " + !!(p.fastDns && p.fastDns.on), "Game Boost active: " + hardcoreBoostOn, "Auto Game Boost: " + autoBoostOn,
+    "RAM autopilot: " + (p.autopilot !== false), "Tray icon: " + (p.trayIcon !== false), "Minimize to tray: " + !!p.minToTray,
+    "Start minimized: " + !!p.startMin, "Scheduled cleanup: " + !!p.schedClean, "Game summary: " + (p.gameSummary !== false),
+    "Screen: " + screen.width + "x" + screen.height, "Window: " + document.documentElement.clientWidth + "x" + document.documentElement.clientHeight);
+  return out.join("\r\n");
+}
+function supportReadme() {
+  return [T("Как отправить в поддержку"), "",
+    "1. " + T("Откройте бот @CoolPC_Pro_Store_bot в Telegram и отправьте команду /support."),
+    "2. " + T("Опишите проблему и приложите файл CoolPC_Support.zip."), "",
+    T("Что внутри: отчёт о компьютере, журнал программы и её настройки."),
+    T("Имя пользователя, имя компьютера, почта и адреса в сети заменены на <user>, <pc>, <email>, <ip>. Пароли, аккаунты и лицензионный ключ не включаются."),
+    T("Файлы можно открыть и проверить перед отправкой.")].join("\r\n");
+}
+var supportBusy = false;
+function prepareSupport() {
+  if (supportBusy) return;
+  supportBusy = true;
+  setStatus("Подготовка файлов для поддержки...");
+  runPsJob("events", EVENTS_PS, "", function (r) {
+    var dir = "", zip = "", ok = false;
+    try {
+      var base = supportBaseDir(), fso = fsoObj();
+      dir = base + "\\CoolPC_Support"; zip = base + "\\CoolPC_Support.zip";
+      if (!fso.FolderExists(dir)) fso.CreateFolder(dir);
+      var html = buildReportHtml(r ? asArr(r.ev) : null);
+      ok = !!html && writeUtf8(dir + "\\report.html", scrubPrivate(html)) && writeUtf8(dir + "\\coolpc_log.txt", scrubPrivate(supportLogText())) &&
+        writeUtf8(dir + "\\settings.txt", scrubPrivate(supportSettingsText())) && writeUtf8(dir + "\\README.txt", supportReadme());
+    } catch (e) { ok = false; }
+    if (!ok) { supportBusy = false; setStatus("Не удалось подготовить файлы для поддержки"); return; }
+    runPsJob("zip", ZIP_PS, " -Dir \"" + dir + "\" -Zip \"" + zip + "\"", function (z) {
+      supportBusy = false;
+      var zipped = !!(z && z.ok);
+      addLog("Подготовлены файлы для поддержки");
+      setStatus(zipped ? "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support" : "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support");
+      revealPath(zipped ? zip : dir);
+    }, 60000);
+  }, 60000);
 }
 // Перезапуск с правами администратора (нужны для Fast DNS, остановки служб в Game Boost и бенчмарка диска)
 var relaunching = false;
@@ -3782,6 +4075,7 @@ function undoAllChanges() {
   if (setMode(0, "mBal")) done.push(T("профиль ЦП"));
   var st = collectStartup(), back = 0;
   for (i = 0; i < st.length; i++) if (!st[i].on && !st[i].ro && (!st[i].system || isAdmin()) && restoreStartupCore(st[i])) back++;
+  startupReg = null; startupCache = null;   // реестр изменился — следующее открытие прочитает заново
   if (back) done.push(TF("автозагрузка ({0})", [back]));
   setStatusF("Изменения отменены: {0}", [done.join(", ") || "—"]);
 }
@@ -3878,6 +4172,15 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "  [void]$menu.Items.Add($TOpen, $null, $show); [void]$menu.Items.Add($TExit, $null, $exit)\r\n" +
   "  $ni.ContextMenuStrip = $menu; $ni.add_MouseDoubleClick($show); $ni.Visible = $true\r\n" +
   "}\r\n" +
+  // Только во время игры: загрузка видеокарты (сумма 3D-движков) и температура (ACPI, с правами администратора)
+  "$gpuC = @{}; $gpu = -1; $tmp = -1\r\n" +
+  "function Gpu3D {\r\n" +
+  "  try { $names = @((New-Object Diagnostics.PerformanceCounterCategory('GPU Engine')).GetInstanceNames() | Where-Object { $_ -like '*engtype_3D' }) } catch { return -1 }\r\n" +
+  "  foreach ($k in @($gpuC.Keys)) { if ($names -notcontains $k) { $gpuC[$k].Dispose(); $gpuC.Remove($k) } }\r\n" +
+  "  $s = 0.0\r\n" +
+  "  foreach ($n in $names) { if ($gpuC.ContainsKey($n)) { try { $s += $gpuC[$n].NextValue() } catch {} } else { try { $c = New-Object Diagnostics.PerformanceCounter('GPU Engine', 'Utilization Percentage', $n); [void]$c.NextValue(); $gpuC[$n] = $c } catch {} } }\r\n" +
+  "  return [int][math]::Min(100, [math]::Round($s))\r\n" +
+  "}\r\n" +
   "$heavy = $null; $tick = 0; Start-Sleep -Milliseconds 900\r\n" +
   "while ($true) {\r\n" +
   "  $pp.Refresh(); if ($pp.HasExited) { break }\r\n" +
@@ -3890,8 +4193,12 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "    $top = @($procs | Where-Object { $_.WorkingSet64 -gt 30MB -and $skip -notcontains $_.ProcessName.ToLower() } | Sort-Object WorkingSet64 -Descending | Select-Object -First 40 | ForEach-Object { @{ n = $_.ProcessName + '.exe'; p = $_.Id; m = [int]($_.WorkingSet64 / 1MB) } })\r\n" +
   "    $heavy = @{ bat = $bat; dfree = [long]$d.AvailableFreeSpace; dsize = [long]$d.TotalSize; procs = $top }\r\n" +
   "  }\r\n" +
+  "  if ($game) {\r\n" +
+  "    if ($tick % 2 -eq 0) { $gpu = Gpu3D }\r\n" +
+  "    if ($admin -and $tick % 5 -eq 0) { $tz = @(Get-CimInstance -Namespace root/wmi -ClassName MSAcpi_ThermalZoneTemperature -ErrorAction SilentlyContinue | ForEach-Object { [int]($_.CurrentTemperature / 10 - 273.15) } | Where-Object { $_ -gt 0 -and $_ -lt 120 }); $tmp = -1; if ($tz.Count) { $tmp = [int]($tz | Measure-Object -Maximum).Maximum } }\r\n" +
+  "  } elseif ($gpuC.Count -or $gpu -ne -1) { foreach ($c in @($gpuC.Values)) { $c.Dispose() }; $gpuC.Clear(); $gpu = -1; $tmp = -1 }\r\n" +
   "  $pv = 0; if ($perf) { $pv = [int][math]::Round($perf.NextValue()) }\r\n" +
-  "  $o = @{ t = [long][DateTimeOffset]::Now.ToUnixTimeMilliseconds(); cpu = [int][math]::Round($cpu.NextValue()); perf = $pv; mhz = $mhz; tot = [long]$ci.TotalPhysicalMemory; free = [long]$ci.AvailablePhysicalMemory; game = $game; admin = $admin; heavy = $heavy }\r\n" +
+  "  $o = @{ t = [long][DateTimeOffset]::Now.ToUnixTimeMilliseconds(); cpu = [int][math]::Round($cpu.NextValue()); perf = $pv; mhz = $mhz; tot = [long]$ci.TotalPhysicalMemory; free = [long]$ci.AvailablePhysicalMemory; game = $game; gpu = $gpu; tmp = $tmp; admin = $admin; heavy = $heavy }\r\n" +
   "  try { [IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $o -Depth 5 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force } catch {}\r\n" +
   "  if ($ni) { $tip = 'Cool PC Pro — CPU ' + $o.cpu + '% / RAM ' + [int](100 * ($o.tot - $o.free) / [math]::Max(1, $o.tot)) + '%'; $ni.Text = $tip.Substring(0, [math]::Min(63, $tip.Length)) }\r\n" +
   "  if ($script:hwnd -eq [IntPtr]::Zero) { $script:hwnd = Find-HtaWindow }\r\n" +
@@ -3914,7 +4221,7 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   "  $ni.Visible = $false; $ni.Dispose()\r\n" +
   "}\r\n" +
   "Remove-Item -LiteralPath $Out -Force -ErrorAction SilentlyContinue\r\n";
-var statsFile = "", legacyTick = 0, lastFreshAt = new Date().getTime(), lastSamplerStart = 0, samplerSeq = 0;
+var appStartedAt = new Date().getTime(), statsFile = "", legacyTick = 0, lastFreshAt = new Date().getTime(), lastSamplerStart = 0, samplerSeq = 0;
 function startSampler() {
   try {
     var dir = getConfigDir(), fso = fsoObj(), now = new Date().getTime();
@@ -3964,7 +4271,9 @@ function updateStats() {
       if (s.mhz && s.perf) ghz = (s.mhz * s.perf / 100000).toFixed(2);
       else ghz = s.mhz ? (s.mhz / 1000).toFixed(2) : "--";
     } else {
-      // Запасной путь без фонового процесса: опрос раз в 6 с, без медленного счётчика частоты
+      // Запасной путь без фонового процесса: опрос раз в 6 с, без медленного счётчика частоты.
+      // Первые 10 с после запуска ждём фоновый процесс — WMI здесь занимал ~0,3 с
+      if (new Date().getTime() - appStartedAt < 10000) return;
       if (legacyTick++ % 3 !== 0) return;
       var svc = getWmi();
       var cpus = new Enumerator(svc.ExecQuery("SELECT PercentProcessorTime FROM Win32_PerfFormattedData_PerfOS_Processor WHERE Name='_Total'"));
@@ -3973,19 +4282,52 @@ function updateStats() {
       for (; !os.atEnd(); os.moveNext()) ramPct = Math.round(((Number(os.item().TotalVisibleMemorySize) - Number(os.item().FreePhysicalMemory)) / Number(os.item().TotalVisibleMemorySize)) * 100);
       ghz = byId("ghzVal").getAttribute("data-args") || "--";
     }
+    if (gameSess && s) gameSessionSample(rawCpu, ramPct, s);
     cpuHist.push(rawCpu); if (cpuHist.length > 3) cpuHist.shift();
     var sum = 0;
     for (var i = 0; i < cpuHist.length; i++) sum += cpuHist[i];
     var cpuLoad = Math.round(sum / cpuHist.length);
     chartData.push(cpuLoad); if (chartData.length > 24) chartData.shift();
     ramData.push(ramPct); if (ramData.length > 26) ramData.shift();
-    byId("cpuVal").innerText = cpuLoad + "%";
-    byId("ramVal").innerText = ramPct + "%";
-    setTxtF("ghzVal", "{0} ГГц", [ghz]);
-    renderCharts();
-    updateHealth(cpuLoad, ramPct, lastDiskUsedPct);
+    lastStatsUi = { cpu: cpuLoad, ram: ramPct, ghz: ghz };
+    if (mainCovered()) statsDirty = true;   // главный экран закрыт окном — не перерисовываем его (см. mainCovered)
+    else paintStats();
     autoPilotCheck(ramPct);
   } catch (e) {}
+}
+/* Пока открыт профиль или другое окно поверх главного экрана, графики и списки под ним не
+   перерисовываются: окна закрывают весь экран полупрозрачным фоном, и каждое изменение
+   (анимация 50 столбиков, кольцо, список процессов) заставляло перерисовать и смешать весь
+   экран — в IE11 без аппаратного ускорения это давало заметные подвисания. Данные при этом
+   собираются как обычно; после закрытия окна экран сразу обновляется. */
+var lastStatsUi = null, statsDirty = false, heavyDirty = false, modalBgEls = null;
+function mainCovered() {
+  if (!modalBgEls) modalBgEls = document.getElementsByClassName("modal-bg");
+  for (var i = 0; i < modalBgEls.length; i++) { var d = modalBgEls[i].style.display; if (d && d !== "none") return true; }
+  return false;
+}
+function paintStats() {
+  var u = lastStatsUi;
+  statsDirty = false;
+  if (!u) return;
+  byId("cpuVal").innerText = u.cpu + "%";
+  byId("ramVal").innerText = u.ram + "%";
+  setTxtF("ghzVal", "{0} ГГц", [u.ghz]);
+  renderCharts();
+  updateHealth(u.cpu, u.ram, lastDiskUsedPct);
+}
+// Бесконечная пульсация кольца (CSS-анимация) под полупрозрачным окном перерисовывала весь экран на каждом кадре
+var ringEls = null;
+function syncCovered() {
+  var c = mainCovered();
+  if (!ringEls) ringEls = document.getElementsByClassName("ring");
+  for (var i = 0; i < ringEls.length; i++) ringEls[i].style.display = c ? "none" : "";
+  return c;
+}
+function refreshMainUi() {
+  if (syncCovered()) return;
+  if (statsDirty) paintStats();
+  if (heavyDirty) { heavyDirty = false; updateHeavy(); }
 }
 
 /* PC Health Score 0–100%: считается из уже собранных значений ЦП, ОЗУ и диска,
@@ -4008,6 +4350,7 @@ function updateHealth(cpu, ram, disk) {
 }
 function updateHeavy() {
   if (isShown("authOverlay")) return;
+  if (mainCovered()) { heavyDirty = true; return; }   // обновим, когда окно закроют
   try {
     var st = freshStats(), h = st && st.heavy, batPct = null, freeGb = -1, tg, list = [], i;
     if (h) {   // данные фонового процесса — без запросов WMI в окне
@@ -4232,12 +4575,15 @@ function coolNow() {
    и пользователь видит честный статус. */
 var boostByAuto = false, adminCache = null, boostBusy = false, boostPrevMode = "", boostStopped = [], boostSuppressedFor = "";
 var BOOST_SERVICES = ["SysMain", "WSearch", "WerSvc", "wuauserv"];
+/* Права администратора: точно — из фонового процесса; до его первых данных — мгновенная проверка
+   (раздел HKEY_USERS\S-1-5-19 читает только администратор). Раньше здесь синхронно запускался
+   net session — окно при запуске замирало на ~0,3 с. */
+var adminSure = false;
 function isAdmin() {
-  if (adminCache === null) {
-    var st = freshStats();
-    if (st && typeof st.admin === "boolean") adminCache = st.admin;   // без запуска net session (0,4 с)
-    else { try { adminCache = (shellObj().Run("cmd /c net session >nul 2>&1", 0, true) === 0); } catch (e) { adminCache = false; } }
-  }
+  if (adminSure) return adminCache;
+  var st = freshStats();
+  if (st && typeof st.admin === "boolean") { adminCache = st.admin; adminSure = true; return adminCache; }
+  if (adminCache === null) { try { shellObj().RegRead("HKEY_USERS\\S-1-5-19\\Environment\\TEMP"); adminCache = true; } catch (e) { adminCache = false; } }
   return adminCache;
 }
 function runningServices(names) {
@@ -4374,7 +4720,104 @@ function toggleAutoBoost() {
   if (autoBoostOn) gameWatch();
   else if (boostByAuto && hardcoreBoostOn) disableGameBoost(false);
 }
+/* ---------------------------------------------------------------------
+   Игровая сессия (7.7): пока запущена игра из списка, раз в 2 с копятся показатели
+   фонового процесса (ЦП, ОЗУ, частота, видеокарта, температура). После игры длиннее
+   2 минут — сводка и советы; последние 10 сессий хранятся в config.json. FPS не измеряется:
+   для этого нужно встраиваться в игру, а программа этого не делает.
+   --------------------------------------------------------------------- */
+var gameSess = null, gameGoneTicks = 0;
+function gameSessionTick() {
+  if (!CFG || CFG.prefs.gameSummary === false) { gameSess = null; return; }
+  var st = freshStats();
+  if (!st || typeof st.game !== "string") return;   // нет данных фонового процесса — состояние не меняем
+  var g = st.game, now = new Date().getTime();
+  if (g) {
+    gameGoneTicks = 0;
+    if (gameSess && gameSess.g !== g) finishGameSession();
+    if (!gameSess) gameSess = { g: g, t0: now, last: now, n: 0, cpuS: 0, cpuM: 0, ramS: 0, ramM: 0, ghzS: 0, ghzN: 0, ghzMin: 0, ghzMax: 0, gpuS: 0, gpuN: 0, gpuM: 0, tmpM: -1, boost: false, mode: curCpuMode() };
+    if (hardcoreBoostOn) gameSess.boost = true;
+  } else if (gameSess && ++gameGoneTicks >= 2) finishGameSession();   // 10 с без игры — сессия закончилась
+}
+function gameSessionSample(cpu, ram, s) {
+  var g = gameSess;
+  if (!g || !s) return;
+  g.n++; g.last = new Date().getTime();
+  g.cpuS += cpu; g.cpuM = Math.max(g.cpuM, cpu);
+  g.ramS += ram; g.ramM = Math.max(g.ramM, ram);
+  if (s.mhz && s.perf) {
+    var ghz = s.mhz * s.perf / 100000;
+    g.ghzS += ghz; g.ghzN++;
+    g.ghzMax = Math.max(g.ghzMax, ghz); g.ghzMin = g.ghzMin ? Math.min(g.ghzMin, ghz) : ghz;
+  }
+  if (typeof s.gpu === "number" && s.gpu >= 0) { g.gpuS += s.gpu; g.gpuN++; g.gpuM = Math.max(g.gpuM, s.gpu); }
+  if (typeof s.tmp === "number" && s.tmp > 0) g.tmpM = Math.max(g.tmpM, s.tmp);
+}
+function finishGameSession() {
+  var s = gameSess;
+  gameSess = null; gameGoneTicks = 0;
+  if (!s || !s.n) return;
+  var dur = Math.round((s.last - s.t0) / 1000);
+  if (dur < 120) return;   // короткие запуски (лаунчер, проверка файлов) не сохраняем
+  var r = { g: s.g, t: Math.floor(s.t0 / 1000), dur: dur, cpu: Math.round(s.cpuS / s.n), cpuM: s.cpuM, ram: Math.round(s.ramS / s.n), ramM: s.ramM,
+    ghz: s.ghzN ? Math.round(s.ghzS / s.ghzN * 100) / 100 : 0, ghzMin: Math.round(s.ghzMin * 100) / 100, ghzMax: Math.round(s.ghzMax * 100) / 100,
+    gpu: s.gpuN ? Math.round(s.gpuS / s.gpuN) : -1, gpuM: s.gpuN ? s.gpuM : -1, tmp: s.tmpM, boost: s.boost, mode: s.mode };
+  var hist = CFG.prefs.gameSessions instanceof Array ? CFG.prefs.gameSessions : [];
+  hist.push(r); if (hist.length > 10) hist.shift();
+  CFG.prefs.gameSessions = hist; saveConfig();
+  addLogF("Игровая сессия {0}: {1} мин, ЦП в среднем {2}%", [r.g, Math.round(dur / 60), r.cpu]);
+  showGameSession(hist.length - 1);
+}
+function gameSessionLine(r) {
+  var d = new Date(r.t * 1000);
+  return fmtDate(r.t) + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + " • " + r.g + " • " +
+    TF("{0} мин", [Math.round(r.dur / 60)]) + " • " + TF("ЦП {0}%", [r.cpu]) + " • " + TF("ОЗУ {0}%", [r.ram]) + (r.gpu >= 0 ? " • " + TF("Видеокарта {0}%", [r.gpu]) : "");
+}
+// Советы по сводке: что, скорее всего, ограничивало игру
+function gameTips(r) {
+  var t = [], lim = { mHard: "Ледяной", mQuiet: "Тихий" };
+  if (lim[r.mode]) t.push(TF("Был включён профиль «{0}» с ограничением частоты — для игр выберите «Стандарт» или «Турбо»", [T(lim[r.mode])]));
+  if (r.cpuM >= 95) t.push(T(r.boost ? "Процессор работал на пределе даже с Game Boost — закройте фоновые программы" : "Процессор работал на пределе — закройте фоновые программы или включите Game Boost"));
+  if (r.ramM >= 90) t.push(T("Памяти не хватало — перед игрой закройте браузер и другие программы"));
+  if (r.ghzMax > 0 && r.ghzMin < r.ghzMax * 0.6) t.push(T("Частота процессора падала больше чем на 40% — возможен перегрев или режим экономии энергии"));
+  if (r.gpu >= 90) t.push(T("Видеокарта загружена почти полностью — FPS ограничивает она; снизьте настройки графики"));
+  if (r.tmp >= 90) t.push(TF("Высокая температура: {0} °C — проверьте охлаждение и чистоту вентиляторов", [r.tmp]));
+  if (!t.length) t.push(T("Ресурсов хватало — компьютер справлялся с игрой"));
+  return t;
+}
+function showGameSession(idx) {
+  var hist = (CFG && CFG.prefs.gameSessions) || [], r = hist[idx], html = "", i;
+  if (!r) html = trTag("div", "Сессий пока нет. Сводка появится после игры длиннее 2 минут — запущенные игры определяются автоматически.", "class=\"t-dim\" style=\"font-size:12px;padding:6px 0;line-height:1.5;\"");
+  else {
+    var cell = function (k, v) { return "<div class=\"ab-cell\"><div class=\"hub-k\">" + escHtml(T(k)) + "</div><div class=\"hub-v\" data-notr=\"1\">" + escHtml(v) + "</div></div>"; };
+    html = "<div class=\"hub-lbl\" data-notr=\"1\">" + escHtml(r.g + " • " + fmtDate(r.t)) + "</div>" +
+      "<div class=\"ab-info\" style=\"margin-top:6px;\">" + cell("ДЛИТЕЛЬНОСТЬ", TF("{0} мин", [Math.round(r.dur / 60)])) + cell("ПРОЦЕССОР", TF("{0}% • макс. {1}%", [r.cpu, r.cpuM])) +
+      cell("ПАМЯТЬ", TF("{0}% • макс. {1}%", [r.ram, r.ramM])) + cell("ЧАСТОТА", r.ghz ? TF("{0} ГГц • мин. {1}", [r.ghz, r.ghzMin]) : "—") + "</div>" +
+      "<div class=\"ab-info\" style=\"margin-top:6px;\">" + cell("ВИДЕОКАРТА", r.gpu >= 0 ? TF("{0}% • макс. {1}%", [r.gpu, r.gpuM]) : T("нет данных")) +
+      cell("ТЕМПЕРАТУРА", r.tmp > 0 ? r.tmp + " °C" : T("нет данных")) + cell("GAME BOOST", T(r.boost ? "использовался" : "не использовался")) + cell("FPS", T("не измеряется")) + "</div>";
+    var tips = gameTips(r);
+    html += "<div class=\"soft-box\" style=\"margin-top:10px;padding:10px 12px;font-size:12px;line-height:1.5;\">";
+    for (i = 0; i < tips.length; i++) html += "<div data-notr=\"1\">• " + escHtml(tips[i]) + "</div>";
+    html += "</div>";
+  }
+  byId("gameLast").innerHTML = html;
+  var rows = "";
+  for (i = hist.length - 1; i >= 0; i--) rows += "<div class=\"proc-row\" style=\"cursor:pointer;" + (i === idx ? "font-weight:700;" : "") + "\" onclick=\"showGameSession(" + i + ")\"><span class=\"proc-name\" data-notr=\"1\">" + escHtml(gameSessionLine(hist[i])) + "</span></div>";
+  byId("gameHist").innerHTML = rows || trTag("div", "—", "class=\"t-dim\" style=\"font-size:12px;\"");
+  byId("btnGameSum").className = (CFG && CFG.prefs.gameSummary === false) ? "switch" : "switch on";
+  showModal("gameModal");
+}
+function openGameSessions() { var h = (CFG && CFG.prefs.gameSessions) || []; showGameSession(h.length - 1); }
+function toggleGameSummary() {
+  if (!CFG) return;
+  CFG.prefs.gameSummary = CFG.prefs.gameSummary === false;
+  saveConfig();
+  byId("btnGameSum").className = CFG.prefs.gameSummary ? "switch on" : "switch";
+  if (!CFG.prefs.gameSummary) gameSess = null;
+  setStatus(CFG.prefs.gameSummary ? "Сводка после игры включена" : "Сводка после игры выключена");
+}
 function gameWatch() {
+  gameSessionTick();
   // PRO закончился или авто-режим выключен, а авто-Boost ещё активен — вернуть систему
   if (hardcoreBoostOn && boostByAuto && (userPlan !== "PRO" || !autoBoostOn)) { disableGameBoost(false); return; }
   if (!autoBoostOn || userPlan !== "PRO" || isShown("authOverlay")) return;
@@ -4387,10 +4830,16 @@ function gameWatch() {
 /* Автопилот очистки ОЗУ: при превышении порога (40/60/80%) тихо сжимает рабочие
    наборы процессов текущего пользователя (EmptyWorkingSet) — не чаще раза в 3 минуты. */
 var lastAutoClean = 0, autoCleanRunning = false;
+// Скрипт уже записан в этом сеансе с тем же текстом — не переписываем (запись .ps1 и проверка
+// антивирусом занимали до 0,1 с на каждый фоновый запуск)
+var writtenScripts = {};
 function writeTempScript(name, body) {
   var p;
   try { p = getConfigDir() + "\\" + name; } catch (e) { return ""; }
-  return writeUtf8(p, body) ? p : "";   // UTF-8 с BOM: пути с любыми символами не ломают скрипт
+  try { if (writtenScripts[p] === body && fsoObj().FileExists(p)) return p; } catch (e1) {}
+  if (!writeUtf8(p, body)) { delete writtenScripts[p]; return ""; }   // UTF-8 с BOM: пути с любыми символами не ломают скрипт
+  writtenScripts[p] = body;
+  return p;
 }
 function trimWorkingSets() {
   // Не трогаем само приложение (mshta), системные процессы и игры — иначе возможны фризы
@@ -4805,19 +5254,79 @@ function folderFiles(dir) {
   } catch (e) {}
   return out;
 }
-function collectStartup() {
+/* Реестр автозагрузки одним фоновым PowerShell (7.7): раньше 30–40 вызовов WMI по ~10 мс замораживали
+   окно на 0,3–0,45 с при открытии менеджера и после каждого «Отключить»/«Вернуть». Значения читаются
+   как есть (%WINDIR% не подставляется), отключённые в Диспетчере задач — из StartupApproved. */
+var STARTUP_REG_PS = "param([string]$Out, [string]$Req)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
+  "$q = [IO.File]::ReadAllText($Req) | ConvertFrom-Json\r\n" +
+  "function Open($k) { if ($k.h -eq 'HKLM') { $r = 'Registry::HKEY_LOCAL_MACHINE\\' } else { $r = 'Registry::HKEY_CURRENT_USER\\' }; return (Get-Item -LiteralPath ($r + [string]$k.k)) }\r\n" +
+  "$vals = @{}\r\n" +
+  "foreach ($k in @($q.keys)) {\r\n" +
+  "  $list = New-Object System.Collections.ArrayList; $key = Open $k\r\n" +
+  "  if ($key) { foreach ($n in $key.GetValueNames()) { if (-not $n) { continue }; $kind = [string]$key.GetValueKind($n); if ($kind -ne 'String' -and $kind -ne 'ExpandString') { continue }\r\n" +
+  "    $t = 1; if ($kind -eq 'ExpandString') { $t = 2 }; [void]$list.Add(@{ name = $n; data = [string]$key.GetValue($n, '', 'DoNotExpandEnvironmentNames'); type = $t }) } }\r\n" +
+  "  $vals[[string]$k.id] = @($list)\r\n" +
+  "}\r\n" +
+  "$tm = @{}\r\n" +
+  "foreach ($k in @($q.approved)) {\r\n" +
+  "  $off = New-Object System.Collections.ArrayList; $key = Open $k\r\n" +
+  "  if ($key) { foreach ($n in $key.GetValueNames()) { $b = $key.GetValue($n); if ($b -is [byte[]] -and $b.Length -and ($b[0] -band 1)) { [void]$off.Add($n.ToLower()) } } }\r\n" +
+  "  $tm[[string]$k.id] = @($off)\r\n" +
+  "}\r\n" +
+  "$res = @{ vals = $vals; tm = $tm }\r\n" +
+  "[IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $res -Depth 6 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
+var startupReg = null, startupRegAt = 0, startupRegBusy = false;   // результат фонового чтения
+function startupRegSpec() {
+  return [
+    { id: "u", hive: HKCU, key: RUN_KEY, off: DISABLED_KEY, system: false, tm: "u" },
+    { id: "l", hive: HKLM, key: RUN_KEY, off: DISABLED_KEY, system: true, tm: "l" },
+    { id: "l32", hive: HKLM, key: LM_RUN32, off: DISABLED_KEY + "32", system: true, tm: "l32" }
+  ];
+}
+var startupRegWait = [];
+function loadStartupReg(done) {
+  if (startupRegBusy) { if (done) startupRegWait.push(done); return; }   // чтение уже идёт — ответим вместе с ним
+  if (done) startupRegWait.push(done);
+  done = function (ok) { var w = startupRegWait; startupRegWait = []; for (var k = 0; k < w.length; k++) w[k](ok); };
+  var spec = startupRegSpec(), keys = [], i, hn = function (h) { return h === HKLM ? "HKLM" : "HKCU"; };
+  for (i = 0; i < spec.length; i++) keys.push({ id: spec[i].id, h: hn(spec[i].hive), k: spec[i].key }, { id: spec[i].id + "_off", h: hn(spec[i].hive), k: spec[i].off });
+  var ap = [{ id: "u", h: "HKCU", k: APPROVED + "Run" }, { id: "uf", h: "HKCU", k: APPROVED + "StartupFolder" }, { id: "l", h: "HKLM", k: APPROVED + "Run" },
+    { id: "l32", h: "HKLM", k: APPROVED + "Run32" }, { id: "lf", h: "HKLM", k: APPROVED + "StartupFolder" }];
+  var req = getConfigDir() + "\\startup_req.json";
+  if (!writeUtf8(req, JSON.stringify({ keys: keys, approved: ap }))) { if (done) done(false); return; }
+  startupRegBusy = true;
+  runPsJob("startupreg", STARTUP_REG_PS, " -Req \"" + req + "\"", function (r) {
+    startupRegBusy = false; deleteFile(req);
+    if (r && r.vals) { startupReg = r; startupRegAt = new Date().getTime(); }
+    if (done) done(!!(r && r.vals));
+  }, 60000);
+}
+function regListFrom(r, id) { var a = asArr(r.vals[id]), out = []; for (var i = 0; i < a.length; i++) out.push({ name: String(a[i].name), data: String(a[i].data || ""), type: Number(a[i].type) === 2 ? 2 : 1 }); return out; }
+function tmFrom(r, id) { var a = asArr(r.tm[id]), o = {}; for (var i = 0; i < a.length; i++) o[String(a[i])] = true; return o; }
+// После «Отключить»/«Вернуть» список меняется в памяти — без повторного чтения реестра
+function moveStartupReg(it, toOff) {
+  if (!startupReg || it.kind !== "reg") return;
+  var spec = startupRegSpec(), id = "", i;
+  for (i = 0; i < spec.length; i++) if (spec[i].hive === it.hive && spec[i].key === it.key && spec[i].off === it.off) id = spec[i].id;
+  if (!id) { startupReg = null; return; }
+  var from = toOff ? id : id + "_off", to = toOff ? id + "_off" : id, a = asArr(startupReg.vals[from]), b = asArr(startupReg.vals[to]), keep = [];
+  for (i = 0; i < a.length; i++) if (String(a[i].name) !== it.name) keep.push(a[i]);
+  b.push({ name: it.name, data: it.data, type: it.type });
+  startupReg.vals[from] = keep; startupReg.vals[to] = b;
+}
+function collectStartup(useReg) {
   var items = [], i, j, sh = shellObj();
   var userDir = sh.SpecialFolders("Startup"), commonDir = sh.SpecialFolders("AllUsersStartup");
   var offDir = "", offCommon = "";
   try { offDir = getConfigDir() + "\\startup_disabled"; offCommon = offDir + "\\common"; } catch (e0) {}
-  var tmU = approvedOff(HKCU, "Run"), tmUF = approvedOff(HKCU, "StartupFolder"), tmL = approvedOff(HKLM, "Run"), tmL32 = approvedOff(HKLM, "Run32"), tmLF = approvedOff(HKLM, "StartupFolder");
-  var regs = [
-    { hive: HKCU, key: RUN_KEY, off: DISABLED_KEY, system: false, tm: tmU },
-    { hive: HKLM, key: RUN_KEY, off: DISABLED_KEY, system: true, tm: tmL },
-    { hive: HKLM, key: LM_RUN32, off: DISABLED_KEY + "32", system: true, tm: tmL32 }
-  ];
+  var rr = (useReg && startupReg) ? startupReg : null;   // без фонового результата — прежний путь через WMI
+  var tmU = rr ? tmFrom(rr, "u") : approvedOff(HKCU, "Run"), tmUF = rr ? tmFrom(rr, "uf") : approvedOff(HKCU, "StartupFolder"),
+    tmL = rr ? tmFrom(rr, "l") : approvedOff(HKLM, "Run"), tmL32 = rr ? tmFrom(rr, "l32") : approvedOff(HKLM, "Run32"), tmLF = rr ? tmFrom(rr, "lf") : approvedOff(HKLM, "StartupFolder");
+  var regs = startupRegSpec(), tms = { u: tmU, l: tmL, l32: tmL32 };
+  for (j = 0; j < regs.length; j++) regs[j].tm = tms[regs[j].tm];
   for (j = 0; j < regs.length; j++) {
-    var R = regs[j], act = regValues(R.hive, R.key), dis = regValues(R.hive, R.off);
+    var R = regs[j], act = rr ? regListFrom(rr, R.id) : regValues(R.hive, R.key), dis = rr ? regListFrom(rr, R.id + "_off") : regValues(R.hive, R.off);
     for (i = 0; i < act.length; i++) items.push({ kind: "reg", hive: R.hive, key: R.key, off: R.off, name: act[i].name, data: act[i].data, type: act[i].type, on: true, system: R.system, tmOff: !!R.tm[act[i].name.toLowerCase()] });
     for (i = 0; i < dis.length; i++) items.push({ kind: "reg", hive: R.hive, key: R.key, off: R.off, name: dis[i].name, data: dis[i].data, type: dis[i].type, on: false, system: R.system });
   }
@@ -4832,7 +5341,16 @@ function collectStartup() {
   }
   var tasks = startupTasks || [];
   for (i = 0; i < tasks.length; i++) items.push({ kind: "task", name: String(tasks[i].n), data: String(tasks[i].x || ""), on: true, system: true, ro: true });
+  startupCache = items; startupCacheAt = new Date().getTime();
   return items;
+}
+/* Сбор автозагрузки — 30–40 вызовов WMI (~0,4 с, окно в это время не отвечает). Проверка здоровья
+   и отчёт берут результат не старше минуты; менеджер автозагрузки всегда собирает заново. */
+var startupCache = null, startupCacheAt = 0;
+function collectStartupCached(maxAgeMs) {
+  var now = new Date().getTime(), age = maxAgeMs || 60000;
+  if (startupCache && now - startupCacheAt < age) return startupCache;
+  return collectStartup(!!startupReg && now - startupRegAt < age);   // свежий фоновый результат — без WMI
 }
 // Задачи Планировщика, запускающиеся при входе или старте (кроме встроенных \Microsoft\...) — в фоне
 var TASKS_PS = "param([string]$Out)\r\n" +
@@ -4857,7 +5375,7 @@ function startupLabel(it) {
 }
 function renderStartupList() {
   var box = byId("startupListBox"), html = "", active = 0, admin = isAdmin();
-  startupItems = collectStartup();
+  startupItems = collectStartup(true);
   for (var i = 0; i < startupItems.length; i++) {
     var it = startupItems[i];
     if (it.on && !it.tmOff) active++;
@@ -4876,11 +5394,13 @@ function openStartupManager() {
   var box = byId("startupListBox");
   box.innerHTML = trTag("div", "Сканирование автозагрузки...", "class=\"t-sub\" style=\"font-size:12px;\"");
   showModal("startupModal");
-  setTimeout(function () {
+  // реестр — в фоне (окно не замирает); задачи Планировщика — отдельным фоновым запросом
+  loadStartupReg(function () {
+    if (!isShown("startupModal")) return;
     var active = renderStartupList();
     addLogF("Открыт менеджер автозагрузки ({0})", [active]);
     if (!startupTasks) loadStartupTasks(function () { if (isShown("startupModal")) renderStartupList(); });
-  }, 100);
+  });
 }
 function disableStartupItem(i) {
   var it = startupItems[i];
@@ -4891,7 +5411,7 @@ function disableStartupItem(i) {
     if (it.kind === "file") {
       if (!fsoObj().FolderExists(it.offDir)) { disabledStartupDir(); if (!fsoObj().FolderExists(it.offDir)) fsoObj().CreateFolder(it.offDir); }
       fsoObj().MoveFile(it.path, it.offDir + "\\" + it.name);
-    } else if (regSetStr(it.hive, it.off, it.name, it.data, it.type)) regDel(it.hive, it.key, it.name);
+    } else if (regSetStr(it.hive, it.off, it.name, it.data, it.type)) { regDel(it.hive, it.key, it.name); moveStartupReg(it, true); }
     addLogF("Отключено: {0}", [it.name]);
   } catch (e) {}
   renderStartupList();
@@ -4908,9 +5428,308 @@ function restoreStartupCore(it) {
 function restoreStartupItem(i) {
   var it = startupItems[i];
   if (!it || it.on || it.ro || (it.system && !isAdmin())) return;
-  restoreStartupCore(it);
+  if (restoreStartupCore(it)) moveStartupReg(it, false);
   renderStartupList();
 }
+/* ---------------------------------------------------------------------
+   Удаление программ (7.7): список из реестра Uninstall, запуск программы удаления
+   от разработчика, затем поиск остатков — папок, ярлыков и разделов реестра с точным
+   именем программы. Папки и ярлыки уходят в Корзину, разделы реестра перед удалением
+   сохраняются в CoolPC_Data\uninstall_backup. Удаление остатков — PRO.
+   --------------------------------------------------------------------- */
+var PS_ATOMIC = "[IO.File]::WriteAllText($Out + '.tmp', (ConvertTo-Json $res -Depth 5 -Compress)); Move-Item -LiteralPath ($Out + '.tmp') -Destination $Out -Force\r\n";
+var APPS_PS = "param([string]$Out)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
+  "$roots = @('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall')\r\n" +
+  "$seen = @{}; $list = New-Object System.Collections.ArrayList\r\n" +
+  "foreach ($r in $roots) {\r\n" +
+  "  foreach ($k in @(Get-ChildItem -LiteralPath $r)) {\r\n" +
+  "    $p = Get-ItemProperty -LiteralPath $k.PSPath\r\n" +
+  "    $n = ([string]$p.DisplayName).Trim(); $u = ([string]$p.UninstallString).Trim()\r\n" +
+  "    if (-not $n -or -not $u -or $k.PSChildName -eq 'CoolPCPro') { continue }\r\n" +   // себя удаляем через «Параметры → Приложения»
+  "    if ([int]$p.SystemComponent -eq 1 -or $p.ParentKeyName -or @('Update', 'Hotfix', 'Security Update') -contains [string]$p.ReleaseType) { continue }\r\n" +
+  "    $id = ($n + '|' + [string]$p.DisplayVersion).ToLower(); if ($seen.ContainsKey($id)) { continue }; $seen[$id] = 1\r\n" +
+  "    [void]$list.Add(@{ n = $n; p = ([string]$p.Publisher).Trim(); v = [string]$p.DisplayVersion; s = [long]$p.EstimatedSize; loc = ([string]$p.InstallLocation).Trim().Trim([char]34); u = $u; k = [string]$k.Name })\r\n" +
+  "  }\r\n" +
+  "}\r\n" +
+  "$res = @{ apps = @($list) }\r\n" + PS_ATOMIC;
+// Запуск программы удаления: путь и аргументы передаются файлом, без разбора строки командной оболочкой
+var UNINST_PS = "param([string]$Out, [string]$Req)\r\n" +
+  "$res = @{ ok = $false; err = '' }\r\n" +
+  "try {\r\n" +
+  "  $q = [IO.File]::ReadAllText($Req) | ConvertFrom-Json; $f = [Environment]::ExpandEnvironmentVariables([string]$q.f)\r\n" +
+  "  if ([string]$q.a) { [void](Start-Process -FilePath $f -ArgumentList ([string]$q.a) -ErrorAction Stop) } else { [void](Start-Process -FilePath $f -ErrorAction Stop) }\r\n" +
+  "  $res.ok = $true\r\n" +
+  "} catch { $res.err = $_.Exception.Message }\r\n" + PS_ATOMIC;
+// Общие правила безопасности для поиска и удаления остатков
+var LEFT_COMMON_PS =
+  "$admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)\r\n" +
+  "function Norm([string]$p) { try { return ([IO.Path]::GetFullPath($p)).TrimEnd([char]92).ToLower() } catch { return '' } }\r\n" +
+  "$pf = @(@($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:ProgramW6432) | Where-Object { $_ } | Select-Object -Unique)\r\n" +
+  "$adminRoots = @($pf) + @($env:ProgramData)\r\n" +
+  "$userRoots = @($env:APPDATA, $env:LOCALAPPDATA, (Join-Path $env:LOCALAPPDATA 'Programs'), (Join-Path $env:USERPROFILE 'AppData\\LocalLow'))\r\n" +
+  "$menus = @(@((Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs'), $false), @((Join-Path $env:ProgramData 'Microsoft\\Windows\\Start Menu\\Programs'), $true))\r\n" +
+  "$sysRoot = Norm $env:SystemRoot\r\n" +
+  "$deny = @(@($adminRoots) + @($userRoots) + @($menus | ForEach-Object { $_[0] }) + @($env:USERPROFILE, $env:SystemRoot, ($env:SystemDrive + '\\'), $env:PUBLIC, (Join-Path $env:PUBLIC 'Desktop'), [Environment]::GetFolderPath('Desktop')) | Where-Object { $_ } | ForEach-Object { Norm $_ })\r\n" +
+  "function SafeDir([string]$p) {\r\n" +
+  "  $n = Norm $p; if (-not $n) { return $false }\r\n" +
+  "  if ($n.Split([char]92).Count -lt 3 -or $deny -contains $n -or $n.StartsWith($sysRoot + '\\')) { return $false }\r\n" +
+  "  if ($n -match '\\\\coolpc_(app|data)(\\\\|$)') { return $false }\r\n" +
+  "  return $true\r\n" +
+  "}\r\n" +
+  "function SafeReg([string]$p) {\r\n" +
+  "  if ($p -notmatch '^HKEY_(CURRENT_USER\\\\Software|LOCAL_MACHINE\\\\SOFTWARE)\\\\[^\\\\]+') { return $false }\r\n" +
+  "  if ($p -match '^HKEY_(CURRENT_USER\\\\Software|LOCAL_MACHINE\\\\SOFTWARE)\\\\(WOW6432Node\\\\)?(Microsoft|Classes|Policies|WOW6432Node|CoolPC)$') { return $false }\r\n" +
+  "  if ($p -match '\\\\(Classes|Policies)(\\\\|$)') { return $false }\r\n" +
+  "  if ($p -match '\\\\Microsoft\\\\' -and $p -notmatch '\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\[^\\\\]+$') { return $false }\r\n" +
+  "  return $true\r\n" +
+  "}\r\n";
+var LEFTOVER_PS = "param([string]$Out, [string]$Req)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'\r\n" + LEFT_COMMON_PS +
+  "$q = [IO.File]::ReadAllText($Req) | ConvertFrom-Json\r\n" +
+  // название без версии, разрядности и скобок: «7-Zip 23.01 (x64)» → «7-Zip»
+  "function Clean([string]$s) {\r\n" +
+  "  $s = $s -replace '\\([^)]*\\)', ' ' -replace '\\[[^\\]]*\\]', ' '\r\n" +
+  "  $s = $s -replace '(?i)\\b(v(er(sion)?)?\\.?\\s*)?\\d+([._]\\d+)+[a-z]?\\b', ' '\r\n" +
+  "  $s = $s -replace '(?i)\\b(x64|x86|64-bit|32-bit|amd64|arm64|win64|win32)\\b', ' '\r\n" +
+  "  $s = $s -replace '\\s+-\\s+.*$', ''\r\n" +
+  "  return (($s -replace '\\s{2,}', ' ').Trim(' ', '-', '_', '.', ','))\r\n" +
+  "}\r\n" +
+  // общие папки производителей и Windows никогда не предлагаются
+  "$block = @('microsoft', 'windows', 'common files', 'microsoft shared', 'packages', 'temp', 'programs', 'program files', 'google', 'intel', 'nvidia', 'nvidia corporation', 'amd', 'ati', 'adobe', 'mozilla', 'steam', 'package cache', 'coolpc', 'coolpc_app', 'coolpc_data', 'installer', 'windowsapps', 'application data', 'microsoft corporation', 'oracle', 'java', 'realtek', 'dell', 'hp', 'lenovo', 'asus', 'acer', 'apple', 'apple inc', 'python', 'nodejs', 'git', 'updates', 'update', 'cache', 'crashpad', 'logs', 'local', 'roaming', 'locallow', 'desktop', 'documents', 'downloads', 'classes', 'policies', 'wow6432node', 'clients', 'registeredapplications')\r\n" +
+  "$names = @(@((Clean $q.n), ([string]$q.n).Trim()) | Where-Object { $_.Length -ge 3 -and $block -notcontains $_.ToLower() } | Select-Object -Unique)\r\n" +
+  "$pub = (([string]$q.p) -replace '(?i)[,.]?\\s*\\b(inc|llc|ltd|gmbh|corp|corporation|co|s\\.?a|ag|limited|software|technologies)\\.?$', '').Trim(' ', ',', '.')\r\n" +
+  "if ($pub.Length -lt 2) { $pub = '' }\r\n" +   // издатель используется только как «издатель\\программа», сам по себе не предлагается
+  // папки других установленных программ (и папки, внутри которых они лежат) не трогаем
+  "$prot = @(@($q.others) | Where-Object { $_ } | ForEach-Object { Norm ([Environment]::ExpandEnvironmentVariables([string]$_)) } | Where-Object { $_ })\r\n" +
+  "$items = New-Object System.Collections.ArrayList; $seenP = @{}\r\n" +
+  "function AddDir([string]$p, [bool]$adm, [bool]$def, [string]$why) {\r\n" +
+  "  if (-not $p -or -not [IO.Directory]::Exists($p)) { return }\r\n" +
+  "  if ([IO.File]::GetAttributes($p) -band [IO.FileAttributes]::ReparsePoint) { return }\r\n" +
+  "  if (-not (SafeDir $p)) { return }\r\n" +
+  "  $n = Norm $p; foreach ($o in $prot) { if ($o -eq $n -or $o.StartsWith($n + '\\')) { return } }\r\n" +
+  "  if ($seenP.ContainsKey($n)) { return }; $seenP[$n] = 1\r\n" +
+  "  $b = (Get-ChildItem -LiteralPath $p -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum\r\n" +
+  "  [void]$items.Add(@{ t = 'dir'; path = $p; b = [long]$b; adm = ($adm -and -not $admin); def = $def; w = $why })\r\n" +
+  "}\r\n" +
+  "if ($q.loc) { $loc = [Environment]::ExpandEnvironmentVariables([string]$q.loc); AddDir $loc (-not (Norm $loc).StartsWith((Norm $env:USERPROFILE) + '\\')) $true 'loc' }\r\n" +
+  "foreach ($n in $names) {\r\n" +
+  "  foreach ($r in $adminRoots) { AddDir (Join-Path $r $n) $true $true 'pf'; if ($pub) { AddDir (Join-Path (Join-Path $r $pub) $n) $true $true 'pf' } }\r\n" +
+  "  foreach ($r in $userRoots) { AddDir (Join-Path $r $n) $false $false 'user'; if ($pub) { AddDir (Join-Path (Join-Path $r $pub) $n) $false $false 'user' } }\r\n" +
+  "  foreach ($m in $menus) { AddDir (Join-Path $m[0] $n) $m[1] $true 'menu' }\r\n" +
+  "}\r\n" +
+  // ярлыки с названием программы, которые ведут в несуществующий файл
+  "$ws = New-Object -ComObject WScript.Shell\r\n" +
+  "foreach ($ld in @(@([Environment]::GetFolderPath('Desktop'), $false), @((Join-Path $env:PUBLIC 'Desktop'), $true), $menus[0], $menus[1])) {\r\n" +
+  "  foreach ($f in @(Get-ChildItem -LiteralPath $ld[0] -Filter '*.lnk' -File -ErrorAction SilentlyContinue)) {\r\n" +
+  "    $bn = [IO.Path]::GetFileNameWithoutExtension($f.Name); $hit = $false\r\n" +
+  "    foreach ($n in $names) { if ($bn.ToLower().StartsWith($n.ToLower())) { $hit = $true } }\r\n" +
+  "    if (-not $hit) { continue }\r\n" +
+  "    $tp = ''; try { $tp = [string]$ws.CreateShortcut($f.FullName).TargetPath } catch {}\r\n" +
+  "    if ($tp -and -not (Test-Path -LiteralPath $tp)) { [void]$items.Add(@{ t = 'lnk'; path = $f.FullName; b = [long]$f.Length; adm = ($ld[1] -and -not $admin); def = $true; w = 'lnk' }) }\r\n" +
+  "  }\r\n" +
+  "}\r\n" +
+  // разделы реестра с точным именем программы (или издатель\\программа)
+  "$regs = New-Object System.Collections.ArrayList\r\n" +
+  "foreach ($n in $names) {\r\n" +
+  "  [void]$regs.Add(@(('HKCU:\\Software\\' + $n), $false)); if ($pub) { [void]$regs.Add(@(('HKCU:\\Software\\' + $pub + '\\' + $n), $false)) }\r\n" +
+  "  foreach ($h in @('HKLM:\\SOFTWARE\\', 'HKLM:\\SOFTWARE\\WOW6432Node\\')) { [void]$regs.Add(@(($h + $n), $true)); if ($pub) { [void]$regs.Add(@(($h + $pub + '\\' + $n), $true)) } }\r\n" +
+  "}\r\n" +
+  "$seenR = @{}\r\n" +
+  "foreach ($rg in $regs) {\r\n" +
+  "  if (-not (Test-Path -LiteralPath $rg[0])) { continue }\r\n" +
+  "  $kn = [string](Get-Item -LiteralPath $rg[0]).Name\r\n" +
+  "  if (-not (SafeReg $kn) -or $seenR.ContainsKey($kn.ToLower())) { continue }; $seenR[$kn.ToLower()] = 1\r\n" +
+  "  [void]$items.Add(@{ t = 'reg'; path = $kn; b = 0; adm = ($rg[1] -and -not $admin); def = $true; w = 'reg' })\r\n" +
+  "}\r\n" +
+  // запись в списке программ, если программа удаления пропала (программа уже удалена)
+  "if ($q.key -and (SafeReg ([string]$q.key)) -and (Test-Path -LiteralPath ('Registry::' + $q.key))) { [void]$items.Add(@{ t = 'reg'; path = [string]$q.key; b = 0; adm = ([string]$q.key -like 'HKEY_LOCAL_MACHINE*' -and -not $admin); def = $true; w = 'entry' }) }\r\n" +
+  "$res = @{ admin = $admin; items = @($items) }\r\n" + PS_ATOMIC;
+// Удаление выбранного: те же проверки ещё раз; папки и ярлыки — в Корзину (SHFileOperation без окон)
+var LEFTDEL_PS = "param([string]$Out, [string]$Req, [string]$Bak)\r\n" +
+  "$ErrorActionPreference = 'SilentlyContinue'\r\n" + LEFT_COMMON_PS +
+  "Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; namespace CoolPC { public static class Rb { [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct OP { public IntPtr hwnd; public uint func; public string from; public string to; public ushort flags; public bool aborted; public IntPtr maps; public string title; } [DllImport(\"shell32.dll\", CharSet = CharSet.Unicode)] static extern int SHFileOperation(ref OP op); public static int Recycle(string path) { OP o = new OP(); o.func = 3; o.from = path + \"\\0\\0\"; o.flags = 0x0454; return SHFileOperation(ref o); } } }'\r\n" +
+  "$q = [IO.File]::ReadAllText($Req) | ConvertFrom-Json\r\n" +
+  "New-Item -ItemType Directory -Force -Path $Bak | Out-Null\r\n" +
+  "$done = New-Object System.Collections.ArrayList; $i = 0\r\n" +   // не $out: имена переменных PowerShell не различают регистр ($Out — путь результата)
+  "foreach ($it in @($q.items)) {\r\n" +
+  "  $i++; $p = [string]$it.path; $ok = $false\r\n" +
+  "  try {\r\n" +
+  "    if ($it.t -eq 'reg') {\r\n" +
+  "      if (SafeReg $p) { & reg.exe export $p (Join-Path $Bak ('{0:D2}.reg' -f $i)) /y | Out-Null; if ($LASTEXITCODE -eq 0) { Remove-Item -LiteralPath ('Registry::' + $p) -Recurse -Force -ErrorAction Stop; $ok = -not (Test-Path -LiteralPath ('Registry::' + $p)) } }\r\n" +
+  "    } elseif (($it.t -eq 'dir' -and (SafeDir $p)) -or ($it.t -eq 'lnk' -and $p -like '*.lnk')) {\r\n" +
+  "      [void][CoolPC.Rb]::Recycle($p); $ok = -not (Test-Path -LiteralPath $p)\r\n" +
+  "    }\r\n" +
+  "  } catch {}\r\n" +
+  "  [void]$done.Add(@{ path = $p; ok = $ok })\r\n" +
+  "}\r\n" +
+  "$res = @{ res = @($done) }\r\n" + PS_ATOMIC;
+var uninstApps = null, uninstBusy = false, uninstView = "list", uninstCur = null, uninstPoll = null, leftItems = [];
+// Строка UninstallString → файл и аргументы (как CreateProcess: путь в кавычках или до «.exe», который существует)
+function splitCmd(s) {
+  s = trim(String(s || ""));
+  var m = /^"([^"]+)"\s*(.*)$/.exec(s);
+  if (m) return { f: m[1], a: m[2] };
+  var low = s.toLowerCase(), idx, from = 0;
+  while ((idx = low.indexOf(".exe", from)) !== -1) {
+    var cand = s.substring(0, idx + 4);
+    try { if (fsoObj().FileExists(shellObj().ExpandEnvironmentStrings(cand))) return { f: cand, a: trim(s.substring(idx + 4)) }; } catch (e) {}
+    from = idx + 4;
+  }
+  var sp = s.indexOf(" ");
+  return sp === -1 ? { f: s, a: "" } : { f: s.substring(0, sp), a: trim(s.substring(sp + 1)) };
+}
+function appKeyExists(a) {
+  var m = /^HKEY_(LOCAL_MACHINE|CURRENT_USER)\\(.+)$/i.exec(String((a && a.k) || ""));
+  if (!m) return false;
+  try { return regCall("EnumValues", { hDefKey: m[1].toUpperCase() === "LOCAL_MACHINE" ? HKLM : HKCU, sSubKeyName: m[2] }).ReturnValue === 0; } catch (e) { return true; }
+}
+function openUninstall() {
+  showModal("uninstModal");
+  if (uninstView === "list") loadUninstApps(); else renderUninst();   // идёт удаление или показаны остатки — не сбрасываем
+}
+function loadUninstApps() {
+  if (uninstBusy) return;
+  uninstBusy = true; uninstApps = null; renderUninst();
+  runPsJob("apps", APPS_PS, "", function (r) {
+    uninstBusy = false;
+    uninstApps = r ? asArr(r.apps) : [];
+    uninstApps.sort(function (x, y) { var a = String(x.n).toLowerCase(), b = String(y.n).toLowerCase(); return a < b ? -1 : (a > b ? 1 : 0); });
+    renderUninst();
+  }, 90000);
+}
+function renderUninst() {
+  var box = byId("uninstList");
+  byId("uninstSearch").style.display = uninstView === "list" ? "" : "none";
+  byId("uninstFoot").style.display = uninstView === "left" ? "" : "none";
+  if (uninstView === "wait") {
+    setTxt("uninstSub", "Программа удаления от разработчика, затем поиск остатков");
+    box.innerHTML = "<div class=\"soft-box\" style=\"padding:14px;\"><div data-notr=\"1\" style=\"font-weight:700;margin-bottom:6px;\">" + escHtml(uninstCur.n) + "</div>" +
+      trTag("div", "Идёт удаление. Следуйте указаниям программы удаления — когда она закончит, Cool PC Pro сам найдёт остатки.", "class=\"t-sub\" style=\"font-size:12px;line-height:1.5;\"") +
+      "<div style=\"margin-top:12px;\">" + trTag("button", "Удаление завершено — найти остатки", "class=\"clean-btn\" style=\"margin:0 6px 0 0;\" onclick=\"manualLeftovers()\"") +
+      trTag("button", "Отмена", "class=\"clean-btn no-m\" onclick=\"backToUninstList()\"") + "</div></div>";
+  } else if (uninstView === "scan") {
+    box.innerHTML = trTag("div", "Поиск остатков программы...", "class=\"t-sub\" style=\"font-size:12px;padding:10px 0;\"");
+  } else if (uninstView === "left") renderUninstLeft();
+  else renderUninstList();
+}
+function renderUninstList() {
+  var box = byId("uninstList"), q = trim(byId("uninstSearch").value || "").toLowerCase(), html = "", n = 0, i;
+  if (!uninstApps) { setTxt("uninstSub", "Программа удаления от разработчика, затем поиск остатков"); box.innerHTML = trTag("div", "Поиск установленных программ...", "class=\"t-sub\" style=\"font-size:12px;padding:10px 0;\""); return; }
+  setTxtF("uninstSub", "Установлено программ: {0}", [uninstApps.length]);
+  for (i = 0; i < uninstApps.length && n < 400; i++) {
+    var a = uninstApps[i], meta = [];
+    if (q && (String(a.n) + " " + String(a.p || "")).toLowerCase().indexOf(q) === -1) continue;
+    n++;
+    if (a.p) meta.push(a.p);
+    if (a.v) meta.push(a.v);
+    if (a.s > 0) meta.push(TF("{0} МБ", [Math.round(a.s / 102.4) / 10]));
+    html += "<div class=\"proc-row\"><span class=\"proc-name\"><span data-notr=\"1\">" + escHtml(a.n) + "</span><br><span class=\"t-dim\" style=\"font-size:10.5px;\" data-notr=\"1\">" + escHtml(meta.join(" • ")) + "</span></span>" +
+      trTag("button", "Удалить", "class=\"kill-x wide\" onclick=\"startUninstall(" + i + ")\"") + "</div>";
+  }
+  if (!n) html = trTag("div", q ? "Ничего не найдено" : "Программы не найдены", "class=\"t-dim\" style=\"font-size:12px;padding:10px 0;\"");
+  box.innerHTML = html;
+}
+function startUninstall(i) {
+  var a = uninstApps && uninstApps[i];
+  if (!a || uninstView !== "list" || uninstBusy) return;
+  var c = splitCmd(a.u), isMsi = /(^|\\)msiexec(\.exe)?$/i.test(c.f), exists = true;
+  if (isMsi) c.a = c.a.replace(/\/I\s*(\{[0-9A-Fa-f-]+\})/i, "/X$1");   // /I открывает «Изменить/Восстановить», /X — удаление
+  else if (!/^(rundll32|cmd|wscript|cscript)(\.exe)?$/i.test(c.f)) { try { exists = fsoObj().FileExists(shellObj().ExpandEnvironmentStrings(c.f)); } catch (e) { exists = false; } }
+  if (!exists) {   // программа удаления пропала — запись в списке осталась от уже удалённой программы
+    if (!window.confirm(TF("Программа удаления «{0}» не найдена — похоже, программа уже удалена. Убрать её из списка и найти остатки?", [a.n]))) return;
+    uninstCur = a; scanLeftovers(true); return;
+  }
+  if (!window.confirm(TF("Удалить «{0}»? Откроется программа удаления от разработчика — следуйте её указаниям.", [a.n]))) return;
+  var req = getConfigDir() + "\\uninst_req.json";
+  if (!writeUtf8(req, JSON.stringify({ f: c.f, a: c.a }))) { setStatus("Не удалось запустить удаление"); return; }
+  ensureRestorePoint();
+  uninstCur = a; uninstView = "wait"; renderUninst();
+  addLogF("Удаление программы: {0}", [a.n]);
+  runPsJob("uninst", UNINST_PS, " -Req \"" + req + "\"", function (r) {
+    deleteFile(req);
+    if (!r || !r.ok) { uninstView = "list"; uninstCur = null; renderUninst(); setStatusF("Удаление «{0}» не запущено: отменено или ошибка", [a.n]); return; }
+    waitUninstall();
+  }, 60000);
+}
+function waitUninstall() {
+  clearInterval(uninstPoll);
+  var started = new Date().getTime();
+  uninstPoll = setInterval(function () {
+    if (uninstView !== "wait" || !uninstCur) { clearInterval(uninstPoll); return; }
+    if (!appKeyExists(uninstCur)) { clearInterval(uninstPoll); addLogF("Программа удалена: {0}", [uninstCur.n]); scanLeftovers(false); }
+    else if (new Date().getTime() - started > 1800000) clearInterval(uninstPoll);   // 30 мин — дальше только кнопкой
+  }, 3000);
+}
+function manualLeftovers() {
+  if (!uninstCur) return;
+  if (appKeyExists(uninstCur)) { setStatus("Программа ещё установлена — дождитесь окончания удаления или запустите его снова"); return; }
+  clearInterval(uninstPoll); scanLeftovers(false);
+}
+function scanLeftovers(includeKey) {
+  var a = uninstCur, others = [], i;
+  if (!a) return;
+  clearInterval(uninstPoll);
+  uninstView = "scan"; renderUninst();
+  for (i = 0; uninstApps && i < uninstApps.length; i++) if (uninstApps[i] !== a && uninstApps[i].loc) others.push(String(uninstApps[i].loc));
+  var req = getConfigDir() + "\\left_req.json";
+  writeUtf8(req, JSON.stringify({ n: String(a.n), p: String(a.p || ""), loc: String(a.loc || ""), key: includeKey ? String(a.k) : "", others: others }));
+  runPsJob("leftovers", LEFTOVER_PS, " -Req \"" + req + "\"", function (r) {
+    deleteFile(req);
+    leftItems = r ? asArr(r.items) : [];
+    uninstView = "left"; renderUninst();
+  }, 180000);
+}
+function renderUninstLeft() {
+  var html = "", anyAdm = false, i, hints = { user: "Может содержать настройки и сохранения программы", entry: "Запись в списке установленных программ", loc: "Папка установки", menu: "Папка в меню «Пуск»", lnk: "Ярлык ведёт в несуществующий файл", reg: "Раздел реестра", pf: "Папка программы" };
+  setTxtF("uninstSub", "Остатки «{0}»: найдено {1}", [uninstCur ? uninstCur.n : "", leftItems.length]);
+  for (i = 0; i < leftItems.length; i++) {
+    var it = leftItems[i], na = !!it.adm;
+    if (na) anyAdm = true;
+    html += "<label class=\"cl-row" + (na ? " cl-na" : "") + "\"><input type=\"checkbox\" id=\"lf_" + i + "\"" + (it.def && !na ? " checked" : "") + (na ? " disabled" : "") + " onclick=\"updateLeftTotal()\" />" +
+      "<span class=\"cl-txt\"><span class=\"cl-t\" data-notr=\"1\" style=\"word-break:break-all;\">" + escHtml(it.path) + "</span>" + trTag("span", na ? "Нужны права администратора" : (hints[it.w] || ""), "class=\"cl-d\"") + "</span>" +
+      (it.t === "dir" ? "<span class=\"cl-size\" data-ru=\"{0} МБ\" data-args=\"" + fmtMB(it.b) + "\">" + escHtml(TF("{0} МБ", [fmtMB(it.b)])) + "</span>" : trTag("span", it.t === "reg" ? "Реестр" : "Ярлык", "class=\"cl-size\"")) + "</label>";
+  }
+  if (!leftItems.length) html = trTag("div", "Остатков не найдено — программа удалена чисто", "class=\"t-ok\" style=\"font-size:13px;padding:12px 0;\"");
+  else if (anyAdm) html += trTag("div", "Часть остатков в системных папках — чтобы удалить их, перезапустите Cool PC Pro от имени администратора (Настройки)", "class=\"t-dim\" style=\"font-size:11px;padding:8px 2px;\"");
+  byId("uninstList").innerHTML = html;
+  updateLeftTotal();
+}
+function selectedLeftovers() {
+  var sel = [], mb = 0;
+  for (var i = 0; i < leftItems.length; i++) {
+    var cb = byId("lf_" + i);
+    if (cb && cb.checked && !cb.disabled) { sel.push({ t: leftItems[i].t, path: leftItems[i].path }); if (leftItems[i].t === "dir") mb += fmtMB(leftItems[i].b); }
+  }
+  return { items: sel, mb: Math.round(mb * 10) / 10 };
+}
+function updateLeftTotal() {
+  var s = selectedLeftovers();
+  setTxtF("uninstTotal", "Выбрано: {0} • {1} МБ", [s.items.length, s.mb]);
+  byId("btnLeftGo").disabled = !s.items.length || uninstBusy;
+}
+function removeLeftovers() {
+  var s = selectedLeftovers();
+  if (!s.items.length || uninstBusy) return;
+  if (!checkPro("Удаление остатков программ")) return;
+  if (!window.confirm(TF("Удалить выбранные остатки ({0})? Папки и ярлыки попадут в Корзину, разделы реестра сохранятся в резервной копии.", [s.items.length]))) return;
+  var d = new Date(), pad = function (n) { return ("0" + n).slice(-2); };
+  var bak = getConfigDir() + "\\uninstall_backup\\" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "_" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+  var req = getConfigDir() + "\\leftdel_req.json", name = uninstCur ? uninstCur.n : "";
+  if (!writeUtf8(req, JSON.stringify({ items: s.items }))) return;
+  uninstBusy = true; byId("btnLeftGo").disabled = true;
+  setTxt("uninstTotal", "Удаление остатков...");
+  runPsJob("leftdel", LEFTDEL_PS, " -Req \"" + req + "\" -Bak \"" + bak + "\"", function (r) {
+    uninstBusy = false; deleteFile(req);
+    var res = r ? asArr(r.res) : [], ok = 0;
+    for (var j = 0; j < res.length; j++) if (res[j].ok) ok++;
+    setStatusF("Остатки удалены: {0} из {1}. Папки — в Корзине, реестр — в CoolPC_Data\\uninstall_backup", [ok, s.items.length]);
+    addLogF("Удалены остатки {0}: {1} из {2}", [name, ok, s.items.length]);
+    backToUninstList();
+  }, 300000);
+}
+function backToUninstList() { clearInterval(uninstPoll); uninstView = "list"; uninstCur = null; leftItems = []; byId("uninstSearch").value = ""; loadUninstApps(); }
+
 /* ---------------------------------------------------------------------
    Проверка здоровья ПК (в фоне, PowerShell): диски (SMART), антивирус,
    обновления Windows, перезагрузка, устройства с ошибками, батарея,
@@ -4994,6 +5813,7 @@ function openHealthCheck() {
   byId("healthSummary").innerHTML = trTag("span", "Проверка компьютера... это займёт до минуты");
   byId("healthList").innerHTML = "";
   showModal("healthModal");
+  loadStartupReg();   // параллельно: к концу проверки список автозагрузки уже прочитан в фоне
   runPsJob("health", HEALTH_PS, "", function (r) {
     healthBusy = false;
     if (!r) { byId("healthSummary").innerHTML = trTag("span", "Не удалось выполнить проверку"); return; }
@@ -5044,7 +5864,7 @@ function renderHealth(r) {
     else if (r.cFreePct < 20) add("warn", "Места на диске C: становится мало ({0} ГБ)", [r.cFreeGb], "", "Очистить", function () { hideModal("healthModal"); openCleanup(); });
     else add("ok", "Свободно на диске C: {0} ГБ", [r.cFreeGb]);
   }
-  var st = collectStartup(), act = 0;
+  var st = collectStartupCached(), act = 0;
   for (i = 0; i < st.length; i++) if (st[i].on && !st[i].tmOff) act++;
   if (act > 10) add("warn", "Программ в автозагрузке: {0}", [act], T("Из-за них компьютер дольше включается"), "Открыть", function () { hideModal("healthModal"); openStartupManager(); });
   else add("ok", "Программ в автозагрузке: {0}", [act]);
@@ -5224,7 +6044,8 @@ function runSecurityAudit() {
   var items = collectStartup(), all = [], sus = [], i;
   for (i = 0; i < items.length; i++) if (items[i].on) all.push(items[i]);
   for (i = 0; i < all.length; i++) {
-    var cmd = String(all[i].data || all[i].path || "").toLowerCase();
+    var cmd = String(all[i].data || all[i].path || ""); try { cmd = shellObj().ExpandEnvironmentStrings(cmd); } catch (e) {}
+    cmd = cmd.toLowerCase();
     if (/\\(temp|tmp)\\/.test(cmd) || /powershell[^|]*\s-(e|en|enc|encodedcommand)\s/.test(cmd) || /\b(wscript|cscript)\b/.test(cmd) ||
         (/\bmshta\b/.test(cmd) && cmd.indexOf("coolpc") === -1) || /\.(vbs|vbe|js|jse|bat|cmd|scr)("|\s|$)/.test(cmd)) sus.push(all[i].name);
   }
@@ -5569,7 +6390,7 @@ function repairAutostart() {
   } catch (e) {}
 }
 // При закрытии окна не оставлять службы Windows остановленными
-window.onbeforeunload = function () { try { if (hardcoreBoostOn) disableGameBoost(false); } catch (e) {} releaseInstanceLock(); };
+window.onbeforeunload = function () { try { if (hardcoreBoostOn) disableGameBoost(false); } catch (e) {} try { flushLogFile(); } catch (e2) {} releaseInstanceLock(); };
 /* Повторный запуск: просим открытое окно показаться (show.flag читает его фоновый процесс,
    так появляется и окно, спрятанное в трей). Если за 2,5 с флаг не забрали — сообщаем. */
 function signalOtherInstance() {
@@ -5599,8 +6420,6 @@ window.onload = function () {
   applyTheme(isLightTheme);
   applyLimit(/^(40|60|80)$/.test(String(pr.limit)) ? String(pr.limit) : "60");
   syncSoundBtn();
-  repairAutostart();
-  syncStartupBtn();
   syncPrefSwitches();
   markMode(curCpuMode());
   syncFastDnsBtn();
@@ -5609,10 +6428,9 @@ window.onload = function () {
   changeLang((pr.lang === "ru" || I18N[pr.lang]) ? pr.lang : "ru", true);
   logItems = ["<span class='log-ts'>[INIT]</span> " + escHtml(T("Система готова"))]; renderLog();
   authShow("login");
-  touchLastSeen();
   if (curAcc()) applyUserUI(); else showModal("authOverlay");
   setTimeout(restoreBoostAfterCrash, 1500);   // прошлый сеанс закрылся во время Game Boost
-  startSampler();
+  setTimeout(startSampler, 30);   // запуск фонового процесса (~0,2 с) — после первой отрисовки окна
   touchInstanceLock(); setInterval(touchInstanceLock, 2000);
   updateStats();
   setTimeout(updateHeavy, 600);
@@ -5621,7 +6439,9 @@ window.onload = function () {
   setInterval(gameWatch, 5000);
   setInterval(checkLicenseExpiry, 60000);
   applyVersionLabels();
-  syncAppsVersion();
+  // не нужно в первую секунду: ярлык автозапуска (первое обращение к папкам Windows ~0,4 с), время запуска, версия в «Приложениях»
+  setTimeout(function () { repairAutostart(); syncStartupBtn(); }, 1500);
+  setTimeout(function () { touchLastSeen(); syncAppsVersion(); }, 3500);
   setTimeout(function () { autoCheckUpdates(); }, 4000);
   setTimeout(function () { ensureRestorePoint(true); }, 20000);   // точка восстановления заранее, а не одновременно с изменением
 };
@@ -5713,7 +6533,7 @@ function syncAppsVersion() {
   </div></div>
   <div class="b-col"><div class="b-card">
     <div class="card-hdr"><span>Быстрый доступ Windows</span></div>
-    <div class="qa-grid"><button class="clean-btn" onclick="runTool('taskmgr')">Диспетчер задач</button><button class="clean-btn" onclick="runTool('power')">Электропитание</button><button class="clean-btn" onclick="testNetPing()">Пинг сети</button><button class="clean-btn" onclick="openHealthCheck()">Проверка здоровья</button><button class="clean-btn" onclick="openCleanup()">Очистка диска</button><button class="clean-btn" onclick="checkBatteryHealth()">Износ батареи</button><button class="clean-btn" onclick="runDiskBenchmark()">Бенчмарк диска</button><button id="btnFastDns" class="clean-btn" onclick="toggleFastDns()">Fast DNS</button><button class="clean-btn" onclick="scanLargeFiles()">Крупные файлы</button><button class="clean-btn" onclick="scanNetRadar()">Сетевой радар</button></div>
+    <div class="qa-grid"><button class="clean-btn" onclick="runTool('taskmgr')">Диспетчер задач</button><button class="clean-btn" onclick="runTool('power')">Электропитание</button><button class="clean-btn" onclick="testNetPing()">Пинг сети</button><button class="clean-btn" onclick="openHealthCheck()">Проверка здоровья</button><button class="clean-btn" onclick="openCleanup()">Очистка диска</button><button class="clean-btn" onclick="checkBatteryHealth()">Износ батареи</button><button class="clean-btn" onclick="runDiskBenchmark()">Бенчмарк диска</button><button id="btnFastDns" class="clean-btn" onclick="toggleFastDns()">Fast DNS</button><button class="clean-btn" onclick="scanLargeFiles()">Крупные файлы</button><button class="clean-btn" onclick="scanNetRadar()">Сетевой радар</button><button class="clean-btn" onclick="openUninstall()">Удаление программ</button><button class="clean-btn" onclick="openGameSessions()">Игровые сессии</button></div>
   </div></div>
 </div>
 
@@ -5801,7 +6621,8 @@ function syncAppsVersion() {
           <div id="rowRunAdmin" class="set-row"><div class="set-txt"><div class="set-t">Права администратора</div><div class="set-d">Нужны для Fast DNS, остановки служб в Game Boost и бенчмарка диска</div></div><button id="btnRunAdmin" class="clean-btn no-m" onclick="relaunchAsAdmin()">Перезапустить</button></div>
           <div class="set-row"><div class="set-txt"><div class="set-t">Точка восстановления Windows</div><div class="set-d">Создаётся автоматически перед первым изменением системы (нужны права администратора)</div></div><button class="clean-btn no-m" onclick="createRestorePoint(true)">Создать</button></div>
           <div class="set-row"><div class="set-txt"><div class="set-t">Отменить все изменения системы</div><div class="set-d">Вернуть исходный профиль ЦП, DNS, службы и автозагрузку</div></div><button class="clean-btn no-m" onclick="undoAllChanges()">Отменить</button></div>
-          <div class="set-row last"><div class="set-txt"><div class="set-t">Диагностический отчёт</div><div class="set-d">HTML-файл на рабочем столе без личных данных</div></div><button class="clean-btn no-m" onclick="exportReport()">Сохранить</button></div>
+          <div class="set-row"><div class="set-txt"><div class="set-t">Диагностический отчёт</div><div class="set-d">HTML-файл на рабочем столе без личных данных</div></div><button class="clean-btn no-m" onclick="exportReport()">Сохранить</button></div>
+          <div class="set-row last"><div class="set-txt"><div class="set-t">Сообщить о проблеме</div><div class="set-d">Архив для поддержки на рабочем столе: отчёт и журнал без личных данных. Ничего не отправляется само</div></div><button class="clean-btn no-m" onclick="prepareSupport()">Подготовить</button></div>
         </div>
         <div class="hub-card">
           <div class="hub-lbl">Цвет интерфейса</div>
@@ -5858,11 +6679,11 @@ function syncAppsVersion() {
       </div>
     </div>
     <div class="soft-box ab-new">
-      <div class="t-acc" style="font-weight:700;font-size:12px;margin-bottom:6px;">Что нового в версии 7.3</div>
-      <div>• <span>Сворачивание окна в область уведомлений</span></div>
-      <div>• <span>«Исправить всё» и история в проверке здоровья</span></div>
-      <div>• <span>Очистка диска по расписанию раз в неделю</span></div>
-      <div>• <span>Отчёт с ошибками из журнала Windows</span></div>
+      <div class="t-acc" style="font-weight:700;font-size:12px;margin-bottom:6px;">Что нового в версии 7.7</div>
+      <div>• <span>Удаление программ с поиском остатков: папки, ярлыки и реестр</span></div>
+      <div>• <span>Сводка игровой сессии: процессор, память, видеокарта и советы</span></div>
+      <div>• <span>«Сообщить о проблеме»: архив для поддержки без личных данных</span></div>
+      <div>• <span>Окна открываются без подвисаний, трей и удаление программы работают надёжнее</span></div>
     </div>
     <div class="ab-info">
       <div class="ab-cell"><div class="hub-k">ВЕРСИЯ</div><div id="aboutVer2" class="hub-v" data-notr="1">7.3.0</div></div>
@@ -5870,7 +6691,7 @@ function syncAppsVersion() {
       <div class="ab-cell"><div class="hub-k">ЛИЦЕНЗИЯ</div><div id="aboutLic" class="hub-v" data-notr="1">FREE</div></div>
       <div class="ab-cell"><div class="hub-k">ДАННЫЕ</div><div class="hub-v" data-notr="1">%LOCALAPPDATA%\CoolPC_Data</div></div>
     </div>
-    <div class="ab-links"><span class="link" onclick="hideModal('aboutModal');openLegal()">Соглашение и конфиденциальность</span><span class="ab-dot">•</span><span class="link" onclick="openUrl(STORE_BOT_URL)">Поддержка</span><span class="ab-dot">•</span><span class="link" onclick="hideModal('aboutModal');openProfileHub();switchHubTab(4);checkForUpdates(true)">Проверить обновления</span></div>
+    <div class="ab-links"><span class="link" onclick="hideModal('aboutModal');openLegal()">Соглашение и конфиденциальность</span><span class="ab-dot">•</span><span class="link" onclick="openUrl(STORE_BOT_URL)">Поддержка</span><span class="ab-dot">•</span><span class="link" onclick="hideModal('aboutModal');prepareSupport()">Сообщить о проблеме</span><span class="ab-dot">•</span><span class="link" onclick="hideModal('aboutModal');openProfileHub();switchHubTab(4);checkForUpdates(true)">Проверить обновления</span></div>
     <button class="primary-btn btn-h42" style="margin-top:16px;" onclick="hideModal('aboutModal');openProModal('Активация PRO');">Купить или ввести PRO-ключ</button>
   </div>
 </div>
@@ -5937,6 +6758,31 @@ function syncAppsVersion() {
     <div id="cleanList" class="m-list" style="max-height:360px;margin-bottom:12px;"></div>
     <div class="set-row" style="padding:10px 2px;" onclick="toggleSchedClean()"><div class="set-txt"><div class="set-t" data-pro="1">Очищать автоматически раз в неделю</div><div id="schedInfo" class="set-d">Воскресенье, 12:00 (или при ближайшем включении компьютера)</div></div><div id="btnSchedClean" class="switch"><div class="switch-dot"></div></div></div>
     <div class="dev-row"><span id="cleanTotal" class="t-acc" style="font-size:13px;font-weight:700;"></span><button id="btnCleanGo" class="primary-btn" style="width:auto;margin:0 0 0 auto;padding:10px 22px;" onclick="runCleanup()">Очистить выбранное</button></div>
+  </div>
+</div>
+<!-- ============================== Удаление программ ============================== -->
+<div id="uninstModal" class="modal-bg" style="display:none;">
+  <div class="modal-card" style="width:640px;padding:28px;">
+    <div class="m-head">
+      <div><div class="m-title">Удаление программ</div><div id="uninstSub" class="t-sub" style="font-size:11.5px;">Программа удаления от разработчика, затем поиск остатков</div></div>
+      <button class="clean-btn no-m" onclick="hideModal('uninstModal')">Закрыть</button>
+    </div>
+    <input id="uninstSearch" class="inp-field" placeholder="Поиск по названию или издателю" onkeyup="renderUninst()" />
+    <div id="uninstList" class="m-list" style="max-height:380px;margin-bottom:12px;"></div>
+    <div id="uninstFoot" class="dev-row" style="display:none;"><span id="uninstTotal" class="t-acc" style="font-size:13px;font-weight:700;"></span><button class="clean-btn" style="margin:0 6px 0 auto;" onclick="backToUninstList()">К списку программ</button><button id="btnLeftGo" class="primary-btn" data-pro="1" style="width:auto;margin:0;padding:10px 22px;" onclick="removeLeftovers()">Удалить выбранное</button></div>
+  </div>
+</div>
+<!-- ============================== Игровые сессии ============================== -->
+<div id="gameModal" class="modal-bg" style="display:none;">
+  <div class="modal-card" style="width:620px;padding:28px;">
+    <div class="m-head">
+      <div><div class="m-title">Игровые сессии</div><div id="gameSub" class="t-sub" style="font-size:11.5px;">Нагрузка на компьютер во время игры</div></div>
+      <button class="clean-btn no-m" onclick="hideModal('gameModal')">Закрыть</button>
+    </div>
+    <div id="gameLast"></div>
+    <div class="hub-lbl" style="margin-top:14px;">История</div>
+    <div id="gameHist" class="m-list" style="max-height:170px;"></div>
+    <div class="set-row last" style="padding:10px 2px;" onclick="toggleGameSummary()"><div class="set-txt"><div class="set-t">Показывать сводку после игры</div><div class="set-d">Процессор, память и видеокарта за игру длиннее 2 минут. FPS не измеряется</div></div><div id="btnGameSum" class="switch on"><div class="switch-dot"></div></div></div>
   </div>
 </div>
 <!-- ============================== Менеджер автозагрузки ============================== -->
@@ -6062,8 +6908,8 @@ function syncAppsVersion() {
 <div id="legalModal" class="modal-bg" style="display:none;">
   <div class="modal-card" style="width:680px;padding:28px;">
     <div class="m-head"><div class="m-title">Соглашение и конфиденциальность</div><button class="clean-btn no-m" onclick="hideModal('legalModal')">Закрыть</button></div>
-    <div id="legalRu" class="legal-box" data-notr="1"><h3>Лицензионное соглашение и политика конфиденциальности Cool PC Pro</h3><p>Черновик от 26.11.2026. Перед публикацией замените поле в квадратных скобках и покажите текст юристу.</p><h4>1. Общие положения</h4><p>Это соглашение заключается между правообладателем программы Cool PC Pro ([имя или название правообладателя], далее — «Правообладатель») и вами (далее — «Пользователь»). Устанавливая или используя программу, вы принимаете условия соглашения. Если вы не согласны — не устанавливайте программу и удалите её.</p><p>Если вам меньше 14 лет, используйте программу и совершайте покупки только с согласия родителей или законных представителей.</p><h4>2. Лицензия</h4><ul><li>Программа предоставляется по простой (неисключительной) лицензии без права передачи третьим лицам.</li><li>Версия FREE бесплатна и не ограничена по сроку.</li><li>Лицензия PRO бессрочна и действует на одном компьютере — на том, чей ID устройства указан при покупке.</li><li>Пробный период PRO длится 3 дня и выдаётся один раз на компьютер.</li><li>Нельзя передавать, продавать или публиковать лицензионный ключ, обходить проверку лицензии, а также распространять изменённые копии программы.</li></ul><h4>3. Оплата и возврат</h4><ul><li>PRO оплачивается в боте @CoolPC_Pro_Store_bot банковской картой, через СБП или электронный кошелёк на защищённой странице ЮKassa либо звёздами Telegram (Telegram Stars); цена указана в боте и в программе.</li><li>В течение 14 дней после покупки можно вернуть деньги через команду /paysupport, если ключ не подошёл или куплен по ошибке. Деньги возвращаются тем же способом, которым была оплата. После возврата право на PRO прекращается.</li><li>При замене материнской платы ID устройства меняется — для переноса лицензии обратитесь через /paysupport.</li></ul><h4>4. Какие изменения программа вносит в Windows</h4><p>Программа меняет настройки системы только по вашему действию или по включённой вами автоматической функции (Автопилот ОЗУ, Авто Game Boost):</p><ul><li>лимит частоты процессора в текущей схеме электропитания (профили «Ледяной», «Тихий», «Стандарт», «Турбо»);</li><li>DNS-серверы сетевых адаптеров (Fast DNS, нужны права администратора);</li><li>временная остановка служб SysMain, WSearch, WerSvc и wuauserv на время Game Boost (нужны права администратора);</li><li>отключение программ автозагрузки (их можно вернуть);</li><li>удаление временных файлов старше суток и кэша браузеров (Шредер, после подтверждения);</li><li>сжатие памяти процессов и, по вашей команде, завершение выбранного процесса — несохранённые данные в нём будут потеряны.</li></ul><p>Исходные значения сохраняются. Вернуть их можно кнопкой «Отменить все изменения системы» в параметрах программы; при удалении программы они возвращаются автоматически. Перед изменениями рекомендуется создать точку восстановления Windows.</p><h4>5. Ограничение ответственности</h4><p>Программа предоставляется «как есть». Правообладатель не гарантирует, что она подойдёт для ваших целей и будет работать без ошибок на любом компьютере. В пределах, допустимых законом, Правообладатель не отвечает за потерю данных, сбои системы, упущенную выгоду и иной косвенный ущерб; ответственность Правообладателя ограничена суммой, уплаченной вами за лицензию PRO.</p><h4>6. Обновления</h4><p>Раз в сутки программа проверяет наличие новой версии. Устанавливаются только обновления, подписанные Правообладателем; перед установкой проверяются подпись и контрольная сумма файла.</p><h4>7. Конфиденциальность: что хранится на компьютере</h4><p>В папке %LOCALAPPDATA%\CoolPC_Data хранятся: локальный профиль (имя, необязательный email и хэш пароля PBKDF2 — сам пароль не сохраняется), лицензионный ключ, настройки, исходные значения изменённых параметров Windows и журнал работы coolpc.log. Эти данные никуда не отправляются.</p><h4>8. Конфиденциальность: что передаётся в сеть</h4><ul><li>Проверка обновлений — запрос к raw.githubusercontent.com (GitHub получает ваш IP-адрес).</li><li>Проверка пинга — запросы к 8.8.8.8 и тестовым серверам облачных провайдеров (Amazon Web Services, Yandex Cloud); им известен только ваш IP-адрес.</li><li>Покупка и пробный период — открывается бот @CoolPC_Pro_Store_bot, ему передаётся ID устройства (код, вычисленный из серийных номеров оборудования; он не содержит имени и других сведений о вас).</li><li>Бот не хранит ваше имя, username, номер телефона и платёжные данные. ID устройства сохраняется только в виде необратимого хэша (HMAC-SHA256 с секретным ключом), лицензионные ключи не сохраняются — бот выпускает их заново по ID устройства.</li><li>При оплате картой данные карты вводятся на странице ЮKassa и не передаются правообладателю. Пока платёж ожидает оплаты (не дольше часа), бот хранит ID устройства и ID чата, чтобы прислать ключ, и затем удаляет их.</li><li>При оплате звёздами ваш Telegram ID нужен только для возврата звёзд: он хранится вместе с записью о покупке не дольше 14 дней (срок возврата) и затем удаляется автоматически. Для пробного периода Telegram ID не сохраняется.</li><li>Идентификатор платежа Telegram, сумма и дата покупки хранятся для учёта продаж и не позволяют установить вашу личность без данных Telegram.</li><li>Программа не собирает телеметрию и не показывает стороннюю рекламу. Диагностический отчёт создаётся только по вашей кнопке, сохраняется на рабочий стол и не содержит имени и почты.</li></ul><h4>9. Удаление данных</h4><p>Удалите программу через «Параметры → Приложения» и выберите удаление данных — папка CoolPC_Data будет удалена. Чтобы удалить записи бота о вашем компьютере (хэш ID устройства), напишите в /paysupport и укажите ID устройства; учтите, что после этого бот не сможет повторно выдать ключ.</p><h4>10. Прочее</h4><p>Соглашение действует до удаления программы или до его прекращения из-за нарушения условий. Применимое право: законодательство Российской Федерации. Связь с Правообладателем: @CoolPC_Pro_Store_bot, команда /paysupport.</p></div>
-    <div id="legalEn" class="legal-box" data-notr="1" style="display:none;"><h3>Cool PC Pro License Agreement and Privacy Policy</h3><p>Draft of 26 Nov 2026. Replace the field in square brackets and have the text reviewed by a lawyer before publishing.</p><h4>1. General</h4><p>This agreement is made between the owner of Cool PC Pro ([owner name], the "Owner") and you (the "User"). By installing or using the program you accept this agreement. If you do not agree, do not install the program and remove it.</p><p>If you are under 14, use the program and make purchases only with the consent of a parent or legal guardian.</p><h4>2. License</h4><ul><li>The program is provided under a simple (non-exclusive), non-transferable license.</li><li>The FREE version is free of charge with no time limit.</li><li>The PRO license is perpetual and valid on one computer — the one whose device ID was given at purchase.</li><li>The PRO trial lasts 3 days and is issued once per computer.</li><li>You may not transfer, sell or publish the license key, bypass the license check, or distribute modified copies of the program.</li></ul><h4>3. Payment and refunds</h4><ul><li>PRO is paid in the @CoolPC_Pro_Store_bot bot by bank card, SBP or e-wallet on a secure YooKassa page, or with Telegram Stars; the price is shown in the bot and in the program.</li><li>Within 14 days of purchase you can get your money back via the /paysupport command if the key did not work or was bought by mistake. The money is returned the same way you paid. After a refund the PRO right ends.</li><li>Replacing the motherboard changes the device ID — contact /paysupport to move the license.</li></ul><h4>4. What the program changes in Windows</h4><p>The program changes system settings only on your action or through an automatic feature you turned on (RAM Autopilot, Auto Game Boost):</p><ul><li>the processor frequency limit in the current power plan (Ice, Quiet, Standard and Turbo profiles);</li><li>the DNS servers of network adapters (Fast DNS, requires administrator rights);</li><li>temporarily stopping the SysMain, WSearch, WerSvc and wuauserv services during Game Boost (requires administrator rights);</li><li>disabling startup programs (they can be restored);</li><li>deleting temporary files older than one day and browser caches (Shredder, after confirmation);</li><li>trimming process memory and, on your command, closing a selected process — its unsaved data will be lost.</li></ul><p>The original values are saved. You can restore them with "Undo all system changes" in the program settings; uninstalling the program restores them automatically. Creating a Windows restore point before making changes is recommended.</p><h4>5. Limitation of liability</h4><p>The program is provided "as is". The Owner does not guarantee that it fits your purpose or works without errors on every computer. To the extent permitted by law, the Owner is not liable for data loss, system failures, lost profits or other indirect damage; the Owner's liability is limited to the amount you paid for the PRO license.</p><h4>6. Updates</h4><p>Once a day the program checks for a new version. Only updates signed by the Owner are installed; the signature and the file checksum are verified before installation.</p><h4>7. Privacy: what is stored on the computer</h4><p>The %LOCALAPPDATA%\CoolPC_Data folder stores: the local profile (name, optional email and a PBKDF2 password hash — the password itself is not stored), the license key, settings, the original values of changed Windows settings and the coolpc.log activity log. This data is not sent anywhere.</p><h4>8. Privacy: what is sent over the network</h4><ul><li>Update check — a request to raw.githubusercontent.com (GitHub receives your IP address).</li><li>Ping test — requests to 8.8.8.8 and test servers of cloud providers (Amazon Web Services, Yandex Cloud); they only see your IP address.</li><li>Purchase and trial — the @CoolPC_Pro_Store_bot bot opens and receives your device ID (a code computed from hardware serial numbers; it contains no name or other details about you).</li><li>The bot does not store your name, username, phone number or payment details. The device ID is stored only as an irreversible hash (HMAC-SHA256 with a secret key); license keys are not stored — the bot re-issues them from the device ID.</li><li>With card payment, card details are entered on the YooKassa page and are not shared with the Owner. While a payment is pending (no longer than one hour), the bot keeps the device ID and chat ID to send the key, then deletes them.</li><li>With Stars payment, your Telegram ID is needed only to refund Stars: it is kept with the purchase record for no longer than 14 days (the refund period) and is then deleted automatically. No Telegram ID is stored for trials.</li><li>The Telegram payment ID, amount and date are kept for sales accounting and cannot identify you without Telegram's data.</li><li>The program collects no telemetry and shows no third-party ads. The diagnostic report is created only when you press the button, is saved to the desktop and contains no name or email.</li></ul><h4>9. Deleting data</h4><p>Uninstall the program in "Settings → Apps" and choose to delete data — the CoolPC_Data folder will be removed. To delete the bot's records about your computer (the device ID hash), write to /paysupport with your device ID; after that the bot cannot re-issue your key.</p><h4>10. Other</h4><p>The agreement is valid until the program is removed or terminated for breach of its terms. Governing law: the laws of the Russian Federation. Contact the Owner: @CoolPC_Pro_Store_bot, /paysupport command.</p></div>
+    <div id="legalRu" class="legal-box" data-notr="1"><h3>Лицензионное соглашение и политика конфиденциальности Cool PC Pro</h3><p>Черновик от 26.11.2026. Перед публикацией замените поле в квадратных скобках и покажите текст юристу.</p><h4>1. Общие положения</h4><p>Это соглашение заключается между правообладателем программы Cool PC Pro ([имя или название правообладателя], далее — «Правообладатель») и вами (далее — «Пользователь»). Устанавливая или используя программу, вы принимаете условия соглашения. Если вы не согласны — не устанавливайте программу и удалите её.</p><p>Если вам меньше 14 лет, используйте программу и совершайте покупки только с согласия родителей или законных представителей.</p><h4>2. Лицензия</h4><ul><li>Программа предоставляется по простой (неисключительной) лицензии без права передачи третьим лицам.</li><li>Версия FREE бесплатна и не ограничена по сроку.</li><li>Лицензия PRO бессрочна и действует на одном компьютере — на том, чей ID устройства указан при покупке.</li><li>Пробный период PRO длится 3 дня и выдаётся один раз на компьютер.</li><li>Нельзя передавать, продавать или публиковать лицензионный ключ, обходить проверку лицензии, а также распространять изменённые копии программы.</li></ul><h4>3. Оплата и возврат</h4><ul><li>PRO оплачивается в боте @CoolPC_Pro_Store_bot банковской картой, через СБП или электронный кошелёк на защищённой странице ЮKassa либо звёздами Telegram (Telegram Stars); цена указана в боте и в программе.</li><li>В течение 14 дней после покупки можно вернуть деньги через команду /paysupport, если ключ не подошёл или куплен по ошибке. Деньги возвращаются тем же способом, которым была оплата. После возврата право на PRO прекращается.</li><li>При замене материнской платы ID устройства меняется — для переноса лицензии обратитесь через /paysupport.</li></ul><h4>4. Какие изменения программа вносит в Windows</h4><p>Программа меняет настройки системы только по вашему действию или по включённой вами автоматической функции (Автопилот ОЗУ, Авто Game Boost):</p><ul><li>лимит частоты процессора в текущей схеме электропитания (профили «Ледяной», «Тихий», «Стандарт», «Турбо»);</li><li>DNS-серверы сетевых адаптеров (Fast DNS, нужны права администратора);</li><li>временная остановка служб SysMain, WSearch, WerSvc и wuauserv на время Game Boost (нужны права администратора);</li><li>отключение программ автозагрузки (их можно вернуть);</li><li>удаление временных файлов старше суток и кэша браузеров (Шредер, после подтверждения);</li><li>удаление выбранных вами программ их собственной программой удаления и, по вашему выбору, их остатков: папки и ярлыки перемещаются в Корзину, разделы реестра перед удалением сохраняются в CoolPC_Data\uninstall_backup;</li><li>сжатие памяти процессов и, по вашей команде, завершение выбранного процесса — несохранённые данные в нём будут потеряны.</li></ul><p>Исходные значения сохраняются. Вернуть их можно кнопкой «Отменить все изменения системы» в параметрах программы; при удалении программы они возвращаются автоматически. Перед изменениями рекомендуется создать точку восстановления Windows.</p><h4>5. Ограничение ответственности</h4><p>Программа предоставляется «как есть». Правообладатель не гарантирует, что она подойдёт для ваших целей и будет работать без ошибок на любом компьютере. В пределах, допустимых законом, Правообладатель не отвечает за потерю данных, сбои системы, упущенную выгоду и иной косвенный ущерб; ответственность Правообладателя ограничена суммой, уплаченной вами за лицензию PRO.</p><h4>6. Обновления</h4><p>Раз в сутки программа проверяет наличие новой версии. Устанавливаются только обновления, подписанные Правообладателем; перед установкой проверяются подпись и контрольная сумма файла.</p><h4>7. Конфиденциальность: что хранится на компьютере</h4><p>В папке %LOCALAPPDATA%\CoolPC_Data хранятся: локальный профиль (имя, необязательный email и хэш пароля PBKDF2 — сам пароль не сохраняется), лицензионный ключ, настройки, исходные значения изменённых параметров Windows, история игровых сессий (название игры и нагрузка на компьютер) и журнал работы coolpc.log. Эти данные никуда не отправляются.</p><h4>8. Конфиденциальность: что передаётся в сеть</h4><ul><li>Проверка обновлений — запрос к raw.githubusercontent.com (GitHub получает ваш IP-адрес).</li><li>Проверка пинга — запросы к 8.8.8.8 и тестовым серверам облачных провайдеров (Amazon Web Services, Yandex Cloud); им известен только ваш IP-адрес.</li><li>Покупка и пробный период — открывается бот @CoolPC_Pro_Store_bot, ему передаётся ID устройства (код, вычисленный из серийных номеров оборудования; он не содержит имени и других сведений о вас).</li><li>Бот не хранит ваше имя, username, номер телефона и платёжные данные. ID устройства сохраняется только в виде необратимого хэша (HMAC-SHA256 с секретным ключом), лицензионные ключи не сохраняются — бот выпускает их заново по ID устройства.</li><li>При оплате картой данные карты вводятся на странице ЮKassa и не передаются правообладателю. Пока платёж ожидает оплаты (не дольше часа), бот хранит ID устройства и ID чата, чтобы прислать ключ, и затем удаляет их.</li><li>При оплате звёздами ваш Telegram ID нужен только для возврата звёзд: он хранится вместе с записью о покупке не дольше 14 дней (срок возврата) и затем удаляется автоматически. Для пробного периода Telegram ID не сохраняется.</li><li>Идентификатор платежа Telegram, сумма и дата покупки хранятся для учёта продаж и не позволяют установить вашу личность без данных Telegram.</li><li>Программа не собирает телеметрию и не показывает стороннюю рекламу. Диагностический отчёт создаётся только по вашей кнопке, сохраняется на рабочий стол и не содержит имени и почты.</li><li>Обращение в поддержку — только если вы сами отправите боту команду /support: ваше сообщение и приложенные файлы (например, CoolPC_Support.zip, в котором имя пользователя, имя компьютера, почта и адреса заменены) копируются Правообладателю без вашего имени и username. Чтобы ответить, бот хранит номер чата 14 дней; команда /delete_support удаляет его сразу.</li></ul><h4>9. Удаление данных</h4><p>Удалите программу через «Параметры → Приложения» и выберите удаление данных — папка CoolPC_Data будет удалена. Чтобы удалить записи бота о вашем компьютере (хэш ID устройства), напишите в /paysupport и укажите ID устройства; учтите, что после этого бот не сможет повторно выдать ключ.</p><h4>10. Прочее</h4><p>Соглашение действует до удаления программы или до его прекращения из-за нарушения условий. Применимое право: законодательство Российской Федерации. Связь с Правообладателем: @CoolPC_Pro_Store_bot, команда /paysupport.</p></div>
+    <div id="legalEn" class="legal-box" data-notr="1" style="display:none;"><h3>Cool PC Pro License Agreement and Privacy Policy</h3><p>Draft of 26 Nov 2026. Replace the field in square brackets and have the text reviewed by a lawyer before publishing.</p><h4>1. General</h4><p>This agreement is made between the owner of Cool PC Pro ([owner name], the "Owner") and you (the "User"). By installing or using the program you accept this agreement. If you do not agree, do not install the program and remove it.</p><p>If you are under 14, use the program and make purchases only with the consent of a parent or legal guardian.</p><h4>2. License</h4><ul><li>The program is provided under a simple (non-exclusive), non-transferable license.</li><li>The FREE version is free of charge with no time limit.</li><li>The PRO license is perpetual and valid on one computer — the one whose device ID was given at purchase.</li><li>The PRO trial lasts 3 days and is issued once per computer.</li><li>You may not transfer, sell or publish the license key, bypass the license check, or distribute modified copies of the program.</li></ul><h4>3. Payment and refunds</h4><ul><li>PRO is paid in the @CoolPC_Pro_Store_bot bot by bank card, SBP or e-wallet on a secure YooKassa page, or with Telegram Stars; the price is shown in the bot and in the program.</li><li>Within 14 days of purchase you can get your money back via the /paysupport command if the key did not work or was bought by mistake. The money is returned the same way you paid. After a refund the PRO right ends.</li><li>Replacing the motherboard changes the device ID — contact /paysupport to move the license.</li></ul><h4>4. What the program changes in Windows</h4><p>The program changes system settings only on your action or through an automatic feature you turned on (RAM Autopilot, Auto Game Boost):</p><ul><li>the processor frequency limit in the current power plan (Ice, Quiet, Standard and Turbo profiles);</li><li>the DNS servers of network adapters (Fast DNS, requires administrator rights);</li><li>temporarily stopping the SysMain, WSearch, WerSvc and wuauserv services during Game Boost (requires administrator rights);</li><li>disabling startup programs (they can be restored);</li><li>deleting temporary files older than one day and browser caches (Shredder, after confirmation);</li><li>uninstalling programs you select with their own uninstaller and, if you choose, their leftovers: folders and shortcuts are moved to the Recycle Bin, registry keys are backed up to CoolPC_Data\uninstall_backup before removal;</li><li>trimming process memory and, on your command, closing a selected process — its unsaved data will be lost.</li></ul><p>The original values are saved. You can restore them with "Undo all system changes" in the program settings; uninstalling the program restores them automatically. Creating a Windows restore point before making changes is recommended.</p><h4>5. Limitation of liability</h4><p>The program is provided "as is". The Owner does not guarantee that it fits your purpose or works without errors on every computer. To the extent permitted by law, the Owner is not liable for data loss, system failures, lost profits or other indirect damage; the Owner's liability is limited to the amount you paid for the PRO license.</p><h4>6. Updates</h4><p>Once a day the program checks for a new version. Only updates signed by the Owner are installed; the signature and the file checksum are verified before installation.</p><h4>7. Privacy: what is stored on the computer</h4><p>The %LOCALAPPDATA%\CoolPC_Data folder stores: the local profile (name, optional email and a PBKDF2 password hash — the password itself is not stored), the license key, settings, the original values of changed Windows settings, the gaming session history (game name and PC load) and the coolpc.log activity log. This data is not sent anywhere.</p><h4>8. Privacy: what is sent over the network</h4><ul><li>Update check — a request to raw.githubusercontent.com (GitHub receives your IP address).</li><li>Ping test — requests to 8.8.8.8 and test servers of cloud providers (Amazon Web Services, Yandex Cloud); they only see your IP address.</li><li>Purchase and trial — the @CoolPC_Pro_Store_bot bot opens and receives your device ID (a code computed from hardware serial numbers; it contains no name or other details about you).</li><li>The bot does not store your name, username, phone number or payment details. The device ID is stored only as an irreversible hash (HMAC-SHA256 with a secret key); license keys are not stored — the bot re-issues them from the device ID.</li><li>With card payment, card details are entered on the YooKassa page and are not shared with the Owner. While a payment is pending (no longer than one hour), the bot keeps the device ID and chat ID to send the key, then deletes them.</li><li>With Stars payment, your Telegram ID is needed only to refund Stars: it is kept with the purchase record for no longer than 14 days (the refund period) and is then deleted automatically. No Telegram ID is stored for trials.</li><li>The Telegram payment ID, amount and date are kept for sales accounting and cannot identify you without Telegram's data.</li><li>The program collects no telemetry and shows no third-party ads. The diagnostic report is created only when you press the button, is saved to the desktop and contains no name or email.</li><li>Support request — only if you send the /support command to the bot yourself: your message and attached files (for example CoolPC_Support.zip, in which the user name, computer name, email and addresses are replaced) are copied to the Owner without your name or username. To reply, the bot keeps the chat number for 14 days; the /delete_support command deletes it at once.</li></ul><h4>9. Deleting data</h4><p>Uninstall the program in "Settings → Apps" and choose to delete data — the CoolPC_Data folder will be removed. To delete the bot's records about your computer (the device ID hash), write to /paysupport with your device ID; after that the bot cannot re-issue your key.</p><h4>10. Other</h4><p>The agreement is valid until the program is removed or terminated for breach of its terms. Governing law: the laws of the Russian Federation. Contact the Owner: @CoolPC_Pro_Store_bot, /paysupport command.</p></div>
     <div class="m-actions" style="margin-top:14px;"><div style="display:table-cell;padding-right:8px;"><button id="btnLegalAccept" class="primary-btn btn-h42" onclick="acceptLegal()">Принимаю</button></div><div style="display:table-cell;padding-left:8px;"><button class="clean-btn btn-h42" style="width:100%;" onclick="hideModal('legalModal')">Закрыть</button></div></div>
   </div>
 </div>
