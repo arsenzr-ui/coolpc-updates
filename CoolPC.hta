@@ -604,7 +604,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "7.7.0";
+var APP_VERSION = "7.8.0";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 var UPDATE_ALLOW_ANY_PATH = false;   // true только для тестов: обновлять копию вне %LOCALAPPDATA%\CoolPC_App
@@ -1616,6 +1616,9 @@ function getAppPath() {
   }
   return p;
 }
+// Чем запускается программа: mshta.exe + путь к CoolPC.hta или оболочка WebView2 (CoolPC.exe, страницу она собирает из того же CoolPC.hta)
+function launcherTarget() { return window.__wv2 ? String(window.__native.ExePath) : shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe"); }
+function launcherArgs() { return window.__wv2 ? "" : "\"" + getAppPath() + "\""; }
 function getAppDir() { var p = getAppPath(); return p.substring(0, p.lastIndexOf("\\")); }
 
 function playBeep(seq) {
@@ -2996,6 +2999,22 @@ var S15_VALUES = {
     "CPU, memoria e scheda video per partite di oltre 2 minuti. Gli FPS non vengono misurati", "Annulla"]
 };
 mergeI18n(mergeKeyed(S15_KEYS, S15_VALUES));
+// Версия 7.8: оболочка WebView2
+var S16_KEYS = ["Что нового в версии 7.8", "Новый движок окна — Microsoft Edge (WebView2): плавнее и чётче", "Профиль и окна открываются мгновенно, без подвисаний",
+  "Трей, автозапуск и перезапуск работают и в новом движке", "Без WebView2 программа работает как раньше"];
+var S16_VALUES = {
+  en: ["What's new in 7.8", "New window engine — Microsoft Edge (WebView2): smoother and sharper", "Profile and windows open instantly, without lag",
+    "Tray, autostart and restart work with the new engine too", "Without WebView2 the program works as before"],
+  fr: ["Nouveautés de la version 7.8", "Nouveau moteur de fenêtre — Microsoft Edge (WebView2) : plus fluide et plus net", "Le profil et les fenêtres s'ouvrent instantanément, sans ralentissement",
+    "La zone de notification, le démarrage auto et le redémarrage fonctionnent aussi avec le nouveau moteur", "Sans WebView2, le programme fonctionne comme avant"],
+  de: ["Neu in Version 7.8", "Neue Fenster-Engine — Microsoft Edge (WebView2): flüssiger und schärfer", "Profil und Fenster öffnen sich sofort, ohne Ruckeln",
+    "Infobereich, Autostart und Neustart funktionieren auch mit der neuen Engine", "Ohne WebView2 funktioniert das Programm wie bisher"],
+  es: ["Novedades de la versión 7.8", "Nuevo motor de ventana — Microsoft Edge (WebView2): más fluido y nítido", "El perfil y las ventanas se abren al instante, sin tirones",
+    "La bandeja, el inicio automático y el reinicio también funcionan con el nuevo motor", "Sin WebView2 el programa funciona como antes"],
+  it: ["Novità della versione 7.8", "Nuovo motore della finestra — Microsoft Edge (WebView2): più fluido e nitido", "Profilo e finestre si aprono all'istante, senza scatti",
+    "Area di notifica, avvio automatico e riavvio funzionano anche con il nuovo motore", "Senza WebView2 il programma funziona come prima"]
+};
+mergeI18n(mergeKeyed(S16_KEYS, S16_VALUES));
 
 /* ---------------------------------------------------------------------
    7. Хранилище: %LOCALAPPDATA%\CoolPC_Data\config.json
@@ -3861,8 +3880,8 @@ function toggleWinStartup() {
     if (fso.FileExists(lnk)) { fso.DeleteFile(lnk); addLog("Автозапуск отключен"); }
     else {
       var sc = shellObj().CreateShortcut(lnk);
-      sc.TargetPath = shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe");   // полный путь, не поиск по PATH
-      sc.Arguments = "\"" + getAppPath() + "\"";
+      sc.TargetPath = launcherTarget();   // mshta.exe (полный путь) или CoolPC.exe в версии на WebView2
+      sc.Arguments = launcherArgs();
       sc.IconLocation = getAppDir() + "\\coolpc.ico,0";
       sc.WindowStyle = autostartStyle();   // 3 — на весь экран, 7 — свёрнутым
       sc.Save();
@@ -4051,7 +4070,7 @@ function relaunchAsAdmin() {
   if (relaunching) return;
   try {
     writeFile(relaunchFlagPath(), String(new Date().getTime()), false);
-    new ActiveXObject("Shell.Application").ShellExecute(shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe"), "\"" + getAppPath() + "\"", "", "runas", 1);
+    new ActiveXObject("Shell.Application").ShellExecute(launcherTarget(), launcherArgs(), "", "runas", 1);
   } catch (e) { setStatus("Не удалось перезапустить с правами администратора"); return; }
   relaunching = true;
   setStatus("Подтвердите запуск от имени администратора в окне Windows...");
@@ -4126,7 +4145,7 @@ function addFreed(mb) { freedTotal = Math.round((freedTotal + mb) * 10) / 10; se
    stats_<время>.json, а окно только читает файл (~1 мс). Процесс сам
    завершается, когда закрывается окно-родитель (mshta).
    --------------------------------------------------------------------- */
-var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [string]$Ico = '', [string]$TOpen = 'Open', [string]$TExit = 'Exit', [string]$MinTray = '', [string]$TTip = '')\r\n" +
+var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [string]$Ico = '', [string]$TOpen = 'Open', [string]$TExit = 'Exit', [string]$MinTray = '', [string]$TTip = '', [string]$Hwnd = '')\r\n" +
   "$ErrorActionPreference = 'SilentlyContinue'\r\n" +
   "$parent = (Get-CimInstance Win32_Process -Filter \"ProcessId=$PID\").ParentProcessId\r\n" +
   "try { $pp = [Diagnostics.Process]::GetProcessById([int]$parent) } catch { exit }\r\n" +   // без родителя — сразу выходим
@@ -4143,6 +4162,7 @@ var SAMPLER_PS = "param([string]$Out, [string]$Games, [string]$Tray = '', [strin
   /* Окно программы — «HTML Application Host Window Class» с окном-владельцем. MainWindowHandle у mshta
      указывает на служебное «Internet Explorer_Hidden»: его нельзя ни прятать, ни показывать (замирают таймеры) */
   "function Find-HtaWindow {\r\n" +
+  "  if ($Hwnd -match '^\\d+$') { return [IntPtr][long]$Hwnd }\r\n" +   // оболочка WebView2 передаёт дескриптор своего окна
   "  $h = [IntPtr]::Zero; $vis = [IntPtr]::Zero\r\n" +
   "  while ($true) {\r\n" +
   "    $h = [CoolPC.WinApi]::FindWindowEx([IntPtr]::Zero, $h, 'HTML Application Host Window Class', [NullString]::Value)\r\n" +
@@ -4239,7 +4259,7 @@ function startSampler() {
     statsFile = dir + "\\stats_" + now + (++samplerSeq) + ".json";   // уникально даже при двух перезапусках за 1 мс
     lastSamplerStart = now;
     var tray = (CFG && CFG.prefs.trayIcon === false) ? "" : " -Tray 1 -Ico \"" + getAppDir() + "\\coolpc.ico\" -TOpen \"" + T("Открыть Cool PC Pro").replace(/"/g, "") + "\" -TExit \"" + T("Выход").replace(/"/g, "") + "\"" +
-      ((CFG && CFG.prefs.minToTray) ? " -MinTray 1 -TTip \"" + T("Cool PC Pro работает в области уведомлений — дважды щёлкните значок, чтобы открыть окно").replace(/"/g, "") + "\"" : "");
+      (window.__wv2 ? " -Hwnd " + String(window.__native.WindowHandle) : "") + ((CFG && CFG.prefs.minToTray) ? " -MinTray 1 -TTip \"" + T("Cool PC Pro работает в области уведомлений — дважды щёлкните значок, чтобы открыть окно").replace(/"/g, "") + "\"" : "");
     shellObj().Run("powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + p + "\" -Out \"" + statsFile + "\" -Games \"" + games.join(",") + "\"" + tray, 0, false);
   } catch (e) { statsFile = ""; }
 }
@@ -4843,7 +4863,7 @@ function writeTempScript(name, body) {
 }
 function trimWorkingSets() {
   // Не трогаем само приложение (mshta), системные процессы и игры — иначе возможны фризы
-  var skip = ["mshta", "Idle", "System", "Registry", "Memory Compression", "dwm", "csrss", "audiodg"];
+  var skip = ["mshta", "CoolPC", "msedgewebview2", "Idle", "System", "Registry", "Memory Compression", "dwm", "csrss", "audiodg"];
   for (var i = 0; i < GAME_EXES.length; i++) skip.push(GAME_EXES[i].replace(/\.exe$/i, ""));
   var ps = "$sig = '[DllImport(\"psapi.dll\")] public static extern bool EmptyWorkingSet(System.IntPtr h);'\r\n" +
     "$t = Add-Type -MemberDefinition $sig -Name Mem -Namespace CoolPC -PassThru\r\n" +
@@ -6055,7 +6075,7 @@ function runSecurityAudit() {
 }
 /* Сетевой радар (Anti-Lag): соединения процессов через netstat + фильтр системных служб
    и тест задержки до игровых регионов (время TCP-подключения к порту 443 ≈ 1 RTT). */
-var SYS_PROCS = ",system,idle,svchost.exe,lsass.exe,services.exe,wininit.exe,csrss.exe,smss.exe,spoolsv.exe,mshta.exe,explorer.exe,msmpeng.exe,mpdefendercoreservice.exe,nissrv.exe,securityhealthservice.exe,sgrmbroker.exe,lms.exe,searchhost.exe,searchindexer.exe,runtimebroker.exe,wmiprvse.exe,dllhost.exe,sihost.exe,taskhostw.exe,startmenuexperiencehost.exe,shellexperiencehost.exe,textinputhost.exe,backgroundtaskhost.exe,wudfhost.exe,dashost.exe,jhi_service.exe,igfxcuiservice.exe,";
+var SYS_PROCS = ",system,idle,svchost.exe,lsass.exe,services.exe,wininit.exe,csrss.exe,smss.exe,spoolsv.exe,mshta.exe,coolpc.exe,msedgewebview2.exe,explorer.exe,msmpeng.exe,mpdefendercoreservice.exe,nissrv.exe,securityhealthservice.exe,sgrmbroker.exe,lms.exe,searchhost.exe,searchindexer.exe,runtimebroker.exe,wmiprvse.exe,dllhost.exe,sihost.exe,taskhostw.exe,startmenuexperiencehost.exe,shellexperiencehost.exe,textinputhost.exe,backgroundtaskhost.exe,wudfhost.exe,dashost.exe,jhi_service.exe,igfxcuiservice.exe,";
 function isSysProc(name) { return SYS_PROCS.indexOf("," + String(name).toLowerCase() + ",") !== -1; }
 function scanNetRadar() {
   var firstOpen = !isShown("netRadarModal");
@@ -6301,7 +6321,7 @@ function installUpdate() {
 }
 function relaunchApp() {
   writeFile(relaunchFlagPath(), String(new Date().getTime()), false);   // новое окно не примет старое за второй экземпляр
-  try { shellObj().Run("\"" + shellObj().ExpandEnvironmentStrings("%WINDIR%\\System32\\mshta.exe") + "\" \"" + getAppPath() + "\"", 3, false); } catch (e) { return; }
+  try { shellObj().Run("\"" + launcherTarget() + "\" " + launcherArgs(), 3, false); } catch (e) { return; }
   window.close();
 }
 
@@ -6679,11 +6699,11 @@ function syncAppsVersion() {
       </div>
     </div>
     <div class="soft-box ab-new">
-      <div class="t-acc" style="font-weight:700;font-size:12px;margin-bottom:6px;">Что нового в версии 7.7</div>
-      <div>• <span>Удаление программ с поиском остатков: папки, ярлыки и реестр</span></div>
-      <div>• <span>Сводка игровой сессии: процессор, память, видеокарта и советы</span></div>
-      <div>• <span>«Сообщить о проблеме»: архив для поддержки без личных данных</span></div>
-      <div>• <span>Окна открываются без подвисаний, трей и удаление программы работают надёжнее</span></div>
+      <div class="t-acc" style="font-weight:700;font-size:12px;margin-bottom:6px;">Что нового в версии 7.8</div>
+      <div>• <span>Новый движок окна — Microsoft Edge (WebView2): плавнее и чётче</span></div>
+      <div>• <span>Профиль и окна открываются мгновенно, без подвисаний</span></div>
+      <div>• <span>Трей, автозапуск и перезапуск работают и в новом движке</span></div>
+      <div>• <span>Без WebView2 программа работает как раньше</span></div>
     </div>
     <div class="ab-info">
       <div class="ab-cell"><div class="hub-k">ВЕРСИЯ</div><div id="aboutVer2" class="hub-v" data-notr="1">7.3.0</div></div>
