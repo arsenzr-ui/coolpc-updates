@@ -850,8 +850,8 @@ body:not(.theme-light) .footer-bar .clean-btn.pill-on { background: rgba(16, 185
 .ram-chart { position: relative; display: block; }
 .ram-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ram-grid { stroke: rgba(148, 163, 184, 0.12); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
-.ram-line { fill: none; stroke: #818cf8; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.ram-area { fill: #818cf8; fill-opacity: 0.14; stroke: none; }
+.ram-line { fill: none; stroke: #818cf8; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ram-area { fill: url(#ramGrad); stroke: none; }
 .ram-now { position: absolute; right: 2px; top: 0; font-size: 18px; font-weight: 700; color: #a5b4fc; }
 body.theme-light .ram-grid { stroke: #e2e8f0; }
 body.theme-light .ram-now { color: #6366f1; }
@@ -872,7 +872,7 @@ var STORE_BOT_URL = "https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION = 2;
 // Версия приложения. При выпуске обновления увеличьте её и подпишите файл:
 //   python license_tool.py --sign-update CoolPC.hta --url <адрес CoolPC.hta>
-var APP_VERSION = "8.0.2";
+var APP_VERSION = "8.0.3";
 // Адрес манифеста update.json (HTTPS). Пусто — работает только «Обновить из файла».
 var UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";   // публичный репозиторий только для обновлений
 // Запасные адреса update.json: проверяются по очереди, если основной недоступен. Ещё зеркала приходят
@@ -3809,6 +3809,16 @@ var S60_VALUES = {
   it: ["Il controllo degli aggiornamenti funziona di nuovo", "La schermata «Aggiornamenti» mostra l'elenco delle modifiche", "La schermata principale è più ordinata"]
 };
 mergeI18n(mergeKeyed(S60_KEYS, S60_VALUES));
+// S61: новость версии 8.0.3 (27_whats_new.js)
+var S61_KEYS = ["«Динамика памяти» — плавная линия с мягкой заливкой"];
+var S61_VALUES = {
+  en: ["\"Memory timeline\" — a smooth line with a soft fill"],
+  fr: ["« Mémoire en direct » — une courbe douce avec un remplissage léger"],
+  de: ["„Speicherverlauf\" — eine weiche Linie mit sanfter Füllung"],
+  es: ["«Memoria en vivo»: una línea suave con relleno tenue"],
+  it: ["«Andamento memoria» — una linea morbida con riempimento sfumato"]
+};
+mergeI18n(mergeKeyed(S61_KEYS, S61_VALUES));
 /* Сгенерировано build_hta.py из src/lang/*.json — не править вручную (правки — в src/lang) */
 var LANG_PACKS = {
   "ja": { meta: {
@@ -3916,6 +3926,7 @@ var LANG_PACKS = {
  "«{0}»: лимит {1}% во всех схемах питания — турбо-ускорение выключено, частота не выше {2} ГГц": "「{0}」: すべての電源プランで上限 {1}% — ターボ無効、周波数は最大 {2} GHz",
  "«{0}»: обновление уже не требуется": "「{0}」: 更新は不要になりました",
  "«{0}»: ограничение частоты снято во всех схемах питания": "「{0}」: すべての電源プランで周波数制限を解除しました",
+ "«Динамика памяти» — плавная линия с мягкой заливкой": "「メモリの推移」——柔らかな塗りのなめらかな線",
  "«Исправить всё» и история в проверке здоровья": "ヘルスチェックの「すべて修正」と履歴",
  "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке": "「すべて修正」は PRO の機能です。各問題はその行のボタンで手動でも修正できます",
  "«Ледяной» и «Турбо»": "「アイス」と「ターボ」",
@@ -5276,6 +5287,7 @@ var LANG_PACKS = {
  "«{0}»: лимит {1}% во всех схемах питания — турбо-ускорение выключено, частота не выше {2} ГГц": "«{0}»: барлық қуат сұлбаларында шек {1}% — турбо өшірулі, жиілік {2} ГГц-тен аспайды",
  "«{0}»: обновление уже не требуется": "«{0}»: жаңарту енді қажет емес",
  "«{0}»: ограничение частоты снято во всех схемах питания": "«{0}»: барлық қуат сұлбаларында жиілік шегі алынды",
+ "«Динамика памяти» — плавная линия с мягкой заливкой": "«Жады динамикасы» — жұмсақ толтырылған тегіс сызық",
  "«Исправить всё» и история в проверке здоровья": "Денсаулықты тексерудегі «Бәрін түзету» және тарих",
  "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке": "«Барлығын түзету» — PRO функциясы. Әр мәселені қолмен де түзетуге болады — оның жолындағы батырмамен",
  "«Ледяной» и «Турбо»": "«Мұзды» және «Турбо»",
@@ -6636,6 +6648,7 @@ var LANG_PACKS = {
  "«{0}»: лимит {1}% во всех схемах питания — турбо-ускорение выключено, частота не выше {2} ГГц": "„{0}”: limit {1}% we wszystkich planach zasilania — turbo wyłączone, częstotliwość do {2} GHz",
  "«{0}»: обновление уже не требуется": "«{0}»: aktualizacja nie jest już potrzebna",
  "«{0}»: ограничение частоты снято во всех схемах питания": "„{0}”: limit częstotliwości zniesiony we wszystkich planach zasilania",
+ "«Динамика памяти» — плавная линия с мягкой заливкой": "«Pamięć na żywo» — płynna linia z delikatnym wypełnieniem",
  "«Исправить всё» и история в проверке здоровья": "„Napraw wszystko” i historia w kontroli kondycji",
  "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке": "„Napraw wszystko” to funkcja PRO. Każdy problem możesz też naprawić ręcznie — przyciskiem w jego wierszu",
  "«Ледяной» и «Турбо»": "„Lodowy” i „Turbo”",
@@ -7996,6 +8009,7 @@ var LANG_PACKS = {
  "«{0}»: лимит {1}% во всех схемах питания — турбо-ускорение выключено, частота не выше {2} ГГц": "“{0}”: limite de {1}% em todos os planos de energia — turbo desligado, frequência até {2} GHz",
  "«{0}»: обновление уже не требуется": "«{0}»: a atualização não é mais necessária",
  "«{0}»: ограничение частоты снято во всех схемах питания": "“{0}”: limite de frequência removido em todos os planos de energia",
+ "«Динамика памяти» — плавная линия с мягкой заливкой": "«Memória em tempo real» — uma linha suave com preenchimento leve",
  "«Исправить всё» и история в проверке здоровья": "“Corrigir tudo” e histórico na verificação de saúde",
  "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке": "“Corrigir tudo” é um recurso PRO. Cada problema também pode ser corrigido manualmente — pelo botão na sua linha",
  "«Ледяной» и «Турбо»": "“Gelo” e “Turbo”",
@@ -9356,6 +9370,7 @@ var LANG_PACKS = {
  "«{0}»: лимит {1}% во всех схемах питания — турбо-ускорение выключено, частота не выше {2} ГГц": "“{0}”: tüm güç planlarında %{1} sınır — turbo kapalı, frekans en fazla {2} GHz",
  "«{0}»: обновление уже не требуется": "«{0}»: güncelleme artık gerekmiyor",
  "«{0}»: ограничение частоты снято во всех схемах питания": "“{0}”: tüm güç planlarında frekans sınırı kaldırıldı",
+ "«Динамика памяти» — плавная линия с мягкой заливкой": "«Bellek akışı» — yumuşak dolgulu akıcı bir çizgi",
  "«Исправить всё» и история в проверке здоровья": "«Tümünü düzelt» ve sağlık kontrolünde geçmiş",
  "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке": "“Tümünü düzelt” bir PRO özelliğidir. Her sorunu kendi satırındaki düğmeyle elle de düzeltebilirsiniz",
  "«Ледяной» и «Турбо»": "«Buz» ve «Turbo»",
@@ -10716,6 +10731,7 @@ var LANG_PACKS = {
  "«{0}»: лимит {1}% во всех схемах питания — турбо-ускорение выключено, частота не выше {2} ГГц": "«{0}»: ліміт {1}% в усіх схемах живлення — турбо вимкнено, частота не вище {2} ГГц",
  "«{0}»: обновление уже не требуется": "«{0}»: оновлення вже не потрібне",
  "«{0}»: ограничение частоты снято во всех схемах питания": "«{0}»: обмеження частоти знято в усіх схемах живлення",
+ "«Динамика памяти» — плавная линия с мягкой заливкой": "«Динаміка памʼяті» — плавна лінія з мʼякою заливкою",
  "«Исправить всё» и история в проверке здоровья": "«Виправити все» та історія в перевірці стану",
  "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке": "«Виправити все» — функція PRO. Кожну проблему можна виправити й вручну — кнопкою в її рядку",
  "«Ледяной» и «Турбо»": "«Крижаний» і «Турбо»",
@@ -12076,6 +12092,7 @@ var LANG_PACKS = {
  "«{0}»: лимит {1}% во всех схемах питания — турбо-ускорение выключено, частота не выше {2} ГГц": "“{0}”:所有电源计划限制为 {1}% — 睿频关闭,频率不超过 {2} GHz",
  "«{0}»: обновление уже не требуется": "「{0}」：已无需更新",
  "«{0}»: ограничение частоты снято во всех схемах питания": "“{0}”:已在所有电源计划中取消频率限制",
+ "«Динамика памяти» — плавная линия с мягкой заливкой": "“内存动态”——带柔和填充的平滑曲线",
  "«Исправить всё» и история в проверке здоровья": "健康检查中的“全部修复”和历史记录",
  "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке": "“全部修复”是 PRO 功能。每个问题也可以通过其所在行的按钮手动修复",
  "«Ледяной» и «Турбо»": "“冰爽”和“涡轮”",
@@ -14698,8 +14715,12 @@ function getWmi() {
 function initCharts() {
   var h1 = "", h2 = "";
   for (var i = 0; i < 24; i++) h1 += "<div id=\"cb" + i + "\" class=\"bar-col\" style=\"height:8%;\"></div>";
-  // «Динамика памяти» (12.2026): плавная линия с заливкой вместо столбиков — память меняется медленно, линия читается проще
+  // «Динамика памяти» (12.2026): плавная линия с градиентной заливкой (тает книзу) — вид нарисованной линии, не «блока»
   h2 = "<svg class=\"ram-svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 300 100\" preserveAspectRatio=\"none\">" +
+    "<defs><linearGradient id=\"ramGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">" +
+    "<stop id=\"ramG0\" offset=\"0\" stop-color=\"#818cf8\" stop-opacity=\"0.36\" />" +
+    "<stop id=\"ramGmid\" offset=\"0.6\" stop-color=\"#818cf8\" stop-opacity=\"0.1\" />" +
+    "<stop id=\"ramG1\" offset=\"1\" stop-color=\"#818cf8\" stop-opacity=\"0\" /></linearGradient></defs>" +
     "<line class=\"ram-grid\" x1=\"0\" y1=\"50\" x2=\"300\" y2=\"50\" />" +
     "<path id=\"ramArea\" class=\"ram-area\" d=\"\" /><path id=\"ramLine\" class=\"ram-line\" d=\"\" /></svg>" +
     "<span id=\"ramNow\" class=\"ram-now\" data-notr=\"1\"></span>";
@@ -14725,8 +14746,14 @@ function renderRamLine(custom) {
   var d = smoothPath(pts);
   line.setAttribute("d", d);
   area.setAttribute("d", d ? d + " L" + pts[n - 1][0] + ",100 L" + pts[0][0] + ",100 Z" : "");
+  // цвет линии, заливки-градиента и свечения — под акцент темы (заливка окрашивается через стопы градиента, не fill)
+  var col = custom ? curAccent : "#818cf8";
   line.style.stroke = custom ? curAccent : "";
-  area.style.fill = custom ? curAccent : "";
+  try { line.style.filter = "drop-shadow(0 0 2px " + col + ")"; } catch (e) {}   // мягкое свечение «нарисованной» линии (WebView2; в mshta игнорируется)
+  var g0 = byId("ramG0"), gm = byId("ramGmid"), g1 = byId("ramG1");
+  if (g0) g0.setAttribute("stop-color", col);
+  if (gm) gm.setAttribute("stop-color", col);
+  if (g1) g1.setAttribute("stop-color", col);
   var now = byId("ramNow");
   if (now) now.innerText = n ? ramData[n - 1] + "%" : "";
 }
@@ -18830,6 +18857,7 @@ function updRunNext() {
    Версия, о которой уже сказали, — CFG.prefs.seenVer. Список — главное из «Что нового» в окне «О программе».
    --------------------------------------------------------------------- */
 var NEWS_BY_VERSION = {
+  "8.0.3": ["«Динамика памяти» — плавная линия с мягкой заливкой"],
   "8.0.2": ["Проверка обновлений снова работает", "На экране «Обновления» виден список изменений", "Главный экран стал аккуратнее"],
   "8.0.1": ["Программа открывается быстрее — показатели видны сразу", "Автозапуск с Windows открывает установленную версию программы"],
   "8.0.0": ["Полная оптимизация одной кнопкой с отчётом «было / стало»", "Боковая панель: все разделы под рукой", "Мои игры: Game Boost узнаёт игры из Steam, Epic Games и GOG",
