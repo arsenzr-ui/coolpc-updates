@@ -1,10 +1,12 @@
 {
-  "version": "7.8.0",
+  "version": "8.0.0",
   "url": "CoolPC.hta",
-  "sha256": "54F0D56063EC9785EC99D2FAE948BF739AB2B9035E2D3EBFE609537103CE0D83",
-  "signature": "mfGy1zz1fX1E6m2snaLcnjfxxJf1Rp3ra0eBDk9Kgz8DY80efXJLpXEXRr0lsb7ZSOD7pzfJs_bEPxYPaeteTTAr0UGNbcooOLUtvUISgevV4OXjbhzncjUZ9Iw_Z3PZzJpK3NQRhE-QCRKL62hJDVmiRVjn2Jh3SFFni3JPeJYzGdnoI8f7bomea5NIm4HbyaFfmrcj2G9UTpvOy6r-YqlDY2C1i_xGejuDWFADE7tOU9TC9zlIBvHesqsTMqkSa54yQRyKHwU9EHbZlwTVH9xuxvGmmTt2G4L9OJo__SLp-2ZYMf9tCvgDnQQo2SMki9Fx4TwYMDFuDFTkD_Vt8g",
-  "notes": "",
-  "published": 1795770995,
+  "sha256": "8107BADE51070EEAF19F993F9112659F571D6B6D7465F8EA25F79342E1AAE5F3",
+  "signature": "DQH-zX9lCRBZmrJ8ZBZxmpS6WTqlHS0i7AasX3VxBJY7bA1JGRBvRsmg1I880DGKDnu1qrGEg5Syh_kDwRgVVDr5hiYOUbA6lI-TxUPbmva5FC5GTNBQfimsoItuOGbebJTF_mDLovdkfeVvrKSbk3Sx0dclL6PV_E5Gr8nJADcVo5ieawXp1_kmx6zHNa-QGVBHt43gVbL-LZi7GQtaOyoU4zlwIXRlgUi_IQd9-NDFfR2P4gmzut9pFy3ano-EFlwaZFmFIOl7wCJKh6AI-NZcL_AIdNyDhazEnugSCTvetPjdNHwO_iIDHLA7mpsaJMb-dt-EW1EbBkt6Yb-k4Q",
+  "notes": "Исправить всё: итог по каждой проблеме прямо в окне; Новый экран обновлений и предупреждение о новой версии; Game Boost сильнее и без прав администратора; Экономия энергии: включение при 10, 20, 30 или 50% заряда; Окно «Что нагружает компьютер» с закрытием выбранных программ; Уведомления Windows от имени Cool PC Pro; Профили ЦП во всех схемах питания; F11 — полный экран, флаг языка, исправления вёрстки",
+  "published": 1798096597,
   "revoked": [],
-  "rsig": "LIfUdfA4CAn-gzyKdne-fX_fCf9NC_xPwdVUwS9AeP5c0NPRLl8DeRrbUioYJX_amKAcnoZFQoFP5SLWtumkHUDFMZn4s_i3_nONyzWUQT9huci7YP3rdQXIvtm0zSK3gSoJDNW4JPKe2a1mJ3VcNykVHjYWhEcg807alvqJKoRio9DpF1YRtzUZcEvGPqy0UIQQmw1oXSHy5H3XKoFSCMW4GqcLkwoWP-3lnWfy3zZ80CBHBMJ3MUqtsMT11zmtWCIUHyPxggSkLT3O0_Jol117s4mPjPLp4Wl836C7TAnP0OnBGY6dd7eMP_2_VpEU1oDav_COU431v0DzszarSw"
+  "rsig": "LZlIpqPUKN2Xpr9pzF3Ul48y64k_ZoawYPJ1_fUPzfdQPLLIjd7UCHQD9A1UMaWheFCFTHpvJNcGna_Ujbi_nMNH_pB31IvdW10g7FIlmMw99fBKScJmrrTFTu1oEB9IXE8Vb3KQrljQGRTldRr0fw60HpjrvHubQxIHncWJ3KU-ZY070PZY5gZEa4pjkwBP3NRarhLBkutG1lzr7HQ_Ma-5s679aWV650iPeGMoIUC9qesViVMUFxuJ0FG3NjTY1F58qWzkl7z67x7Bg_89ZziDECiBMFiRObHZxt_TcRSHcHZ6DlTKMrkrlMhL-2qfYJArXsSJlsqkaSpmuabVOA",
+  "mirrors": [],
+  "msig": "r5WOm_L3BcIKgzAP-o_dJSAuJZjjQMT34UHnZubmS8GgRLVpCkpzMQcfsmNm-jM7xvGqiH6TjCsP9v7wxpMeJmx8P4Lld6EGbMsy36qc-K_aRG48ZmIVMfNinAs9xFEZ1n6byPjDO9cziEnnrulL5i3ZbBenGxdZW5Hy56I8lN1yaw2USaKAUt766g76TEtIsMMl9VYkG5nhBefbmSbbtVI_vOD5rRfoJphwu61IFCRwKimseiWEzngKqyR6vt2PyPJzK2yZoKfxCORZBHMg2O1g7E-eu90RmFmLEawSE7o_agrKh65LRvzF3tLZNu8pINXgrvWp6uglWCPQSK2BGg"
 }
