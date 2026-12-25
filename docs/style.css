@@ -78,3 +78,55 @@ details p { color: #cbd5e1; margin: 10px 0 0; }
 .grid.g3 { grid-template-columns: repeat(3, 1fr); }
 .for-sec { padding-bottom: 0; }
 @media (max-width: 960px) { .grid.g3 { grid-template-columns: 1fr; } }
+
+/* ===== Живее (12.2026): иконки, гейдж, доверие, шаги, галерея, появление при прокрутке ===== */
+.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.grad { background: linear-gradient(90deg, #38bdf8, #2dd4bf 60%, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card { transition: border-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(2, 132, 199, 0.18); }
+.card .ic { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; margin-bottom: 12px; color: var(--acc);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.14)); border: 1px solid rgba(56, 189, 248, 0.25); }
+/* Гейдж в hero: насечки (stroke-dasharray), дуга с переливом и свечением заполняется до 92% */
+.dial::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle, rgba(45, 212, 191, 0.28), transparent 70%); filter: blur(20px); }
+.gauge { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.g-ticks { fill: none; stroke: rgba(103, 232, 249, 0.32); stroke-width: 9; stroke-dasharray: 1.6 5.78; }
+.g-track { fill: none; stroke: rgba(148, 163, 184, 0.12); stroke-width: 11; }
+.g-arc { fill: none; stroke: url(#gg); stroke-width: 11; stroke-linecap: round; stroke-dasharray: 766.5; stroke-dashoffset: 766.5; filter: url(#glow);
+  animation: gfill 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s forwards; }
+@keyframes gfill { to { stroke-dashoffset: 61.3; } }
+.g-rim { fill: none; stroke: rgba(56, 189, 248, 0.45); stroke-width: 1.5; }
+.dial-btn { inset: 18%; border-color: rgba(56, 189, 248, 0.35); box-shadow: 0 0 40px rgba(34, 211, 238, 0.22), inset 0 0 26px rgba(34, 211, 238, 0.07); }
+.d-lg { font-size: 20px; white-space: nowrap; }
+.dial-btn { padding: 0 10px; text-align: center; }
+.dial-btn .d-sm { font-size: 11.5px; line-height: 1.4; }
+/* Полоса доверия под hero */
+.trust { border-bottom: 1px solid var(--line); background: rgba(13, 19, 34, 0.6); }
+.trust-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 22px 20px; }
+.t-item { display: flex; align-items: center; gap: 12px; color: #cbd5e1; font-weight: 600; font-size: 15px; }
+.t-item .i { flex-shrink: 0; width: 38px; height: 38px; padding: 8px; border-radius: 11px; color: var(--acc); background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.22); }
+/* «Как это работает» */
+.how-sec { padding-bottom: 0; }
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.how-step { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px 22px; }
+.how-step::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, #22c55e, #2dd4bf, #38bdf8); opacity: 0.75; }
+.how-n { position: absolute; right: 18px; top: 8px; font-size: 56px; font-weight: 800; line-height: 1; color: rgba(56, 189, 248, 0.1); }
+.how-step .i { width: 30px; height: 30px; color: var(--acc); margin-bottom: 12px; }
+.how-step h3 { margin: 0 0 8px; color: #fff; font-size: 18px; }
+.how-step p { margin: 0; color: var(--dim); font-size: 14.5px; }
+/* Галерея скриншотов: большой снимок + миниатюры-переключатели */
+.shots .big { margin-bottom: 18px; }
+#shotBig { transition: opacity 0.25s ease; }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.thumb { padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; color: var(--dim); font: 600 13.5px "Segoe UI", system-ui, sans-serif; text-align: center; transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+.thumb img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 8px; opacity: 0.7; transition: opacity 0.2s ease; }
+.thumb:hover { transform: translateY(-3px); color: #fff; }
+.thumb:hover img, .thumb.on img { opacity: 1; }
+.thumb.on { border-color: rgba(56, 189, 248, 0.6); color: var(--acc); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 12px 30px rgba(2, 132, 199, 0.15); }
+.thumb:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+/* Появление при прокрутке (только с JS и без «меньше анимации») */
+.js-rv .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s ease, box-shadow 0.25s ease; }
+.js-rv .rv.in { opacity: 1; transform: none; }
+.js-rv .card.rv.in:hover { transform: translateY(-4px); }
+@media (max-width: 960px) { .trust-in { grid-template-columns: repeat(2, 1fr); } .how { grid-template-columns: 1fr; } .thumbs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .trust-in { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .g-arc { animation: none; stroke-dashoffset: 61.3; } .card:hover, .thumb:hover { transform: none; } }

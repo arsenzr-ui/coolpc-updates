@@ -21,6 +21,27 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7z"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 6.6a5 5 0 0 0-8.8-2 5 5 0 0 0-8.8 2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M4 11h3.5l1.5-2.5 3 5 1.5-2.5H20"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><path d="M7 7h10a4.5 4.5 0 0 1 4.3 5.8l-1 3.4a2.6 2.6 0 0 1-4.4 1L14 15h-4l-1.9 2.2a2.6 2.6 0 0 1-4.4-1l-1-3.4A4.5 4.5 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12 4 7.5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M5.5 9c1.7 3.5 4.3 5.7 7.5 6.8M10.5 5c-.8 4.6-3.3 7.8-6.5 9.8M13.5 20l4-9 4 9M14.8 17h5.4"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H13"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.2"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A9.6 9.6 0 0 1 12 5c6 0 9.5 7 9.5 7a16.8 16.8 0 0 1-3 3.9M6.4 6.4A16.6 16.6 0 0 0 2.5 12s3.5 7 9.5 7a9.4 9.4 0 0 0 4.6-1.2"/></symbol>
+<symbol id="i-noad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+<symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.8a10 10 0 0 1 4.2-2.4M18.9 12.8a10 10 0 0 0-2.6-1.8M2 8.8a15 15 0 0 1 3.6-2.3M12 4.9c3.7 0 7.1 1.4 10 3.9M12 20h.01"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><path d="M4 20v-9M10 20V5M16 20v-7M2 20h20"/></symbol>
+</svg>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#"><span class="logo">CP</span> Cool PC Pro</a>
@@ -32,7 +53,7 @@
   <div class="wrap hero-in">
     <div class="hero-text">
       <div class="chip">Windows 10 and 11 • version 8.0.6</div>
-      <h1>A quiet, fast and&nbsp;clean PC — without&nbsp;the hassle</h1>
+      <h1>A quiet, fast and&nbsp;clean PC — <span class="grad">without&nbsp;the hassle</span></h1>
       <p class="lead">Cool PC Pro reduces heat and fan noise, frees up memory and disk space, finds problems, updates your programs and removes them together with their leftovers. Every system change can be undone with one button.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/arsenzr-ui/coolpc-updates/raw/main/CoolPC_Pro_Setup.exe">Download for free</a>
@@ -41,46 +62,63 @@
       <p class="note">The free version has no time limit. No telemetry, no third-party ads. The app switches to your Windows language automatically.</p>
     </div>
     <div class="dial" aria-hidden="true">
-      <div class="pulse"></div><div class="pulse p2"></div>
-      <div class="dial-btn"><span class="d-sm">OPTIMIZATION</span><span class="d-lg">Free Up PC</span><span class="d-sm">Resource reserve <b>92%</b> (example)</span></div>
+      <svg class="gauge" viewBox="0 0 300 300"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset=".45" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle class="g-ticks" cx="150" cy="150" r="141"/><circle class="g-track" cx="150" cy="150" r="122"/><circle class="g-arc" cx="150" cy="150" r="122" transform="rotate(-90 150 150)"/><circle class="g-rim" cx="150" cy="150" r="99"/></svg>
+      <div class="dial-btn"><span class="d-sm">OPTIMIZATION</span><span class="d-lg">Free Up PC</span><span class="d-sm">Resource reserve <b class="d-pct">92%</b> (example)</span></div>
     </div>
+  </div>
+</section>
+
+<section class="trust"><div class="wrap trust-in">
+  <div class="t-item"><svg class="i"><use href="#i-eyeoff"/></svg><span>No telemetry</span></div>
+  <div class="t-item"><svg class="i"><use href="#i-noad"/></svg><span>No third-party ads</span></div>
+  <div class="t-item"><svg class="i"><use href="#i-undo"/></svg><span>Undo with one button</span></div>
+  <div class="t-item"><svg class="i"><use href="#i-offline"/></svg><span>Core features work offline</span></div>
+</div></section>
+
+<section id="how" class="wrap sec how-sec">
+  <h2>How it works</h2>
+  <div class="how">
+    <div class="how-step"><div class="how-n">1</div><svg class="i"><use href="#i-download"/></svg><h3>Download and install</h3><p>The installer puts the app in your user folder — no administrator rights needed.</p></div>
+    <div class="how-step"><div class="how-n">2</div><svg class="i"><use href="#i-bolt"/></svg><h3>Press one button</h3><p>“Free Up PC” frees memory, and “Full optimization” takes care of the disk, startup apps and program updates.</p></div>
+    <div class="how-step"><div class="how-n">3</div><svg class="i"><use href="#i-report"/></svg><h3>See the result</h3><p>A before/after report — and every system change can be undone with one button.</p></div>
   </div>
 </section>
 
 <section id="for" class="wrap sec for-sec">
   <h2>Who it's for</h2>
   <div class="grid g3">
-    <div class="card"><div class="ic">🎮</div><h3>Gamers</h3><p>Cool PC Pro finds your Steam, Epic Games and GOG games and switches on Game Boost when one starts: maximum CPU power and fewer background services. After the game you see what held it back — CPU, memory, GPU or heat. We don't promise "+50% FPS"; we show what is actually happening.</p></div>
-    <div class="card"><div class="ic">💻</div><h3>Laptops</h3><p>The "Quiet" and "Ice" profiles cap CPU frequency, so the laptop runs cooler and the fans are quieter. The battery window shows wear, current runtime versus a new battery, and how capacity has changed over time.</p></div>
-    <div class="card"><div class="ic">🐢</div><h3>"My PC is slow"</h3><p>Full optimization in one click: disk cleanup, unneeded startup apps, memory and program updates. You see everything before it runs and get a before/after report. The health check finds disk, antivirus and update problems.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-game"/></svg></div><h3>Gamers</h3><p>Cool PC Pro finds your Steam, Epic Games and GOG games and switches on Game Boost when one starts: maximum CPU power and fewer background services. After the game you see what held it back — CPU, memory, GPU or heat. We don't promise "+50% FPS"; we show what is actually happening.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-laptop"/></svg></div><h3>Laptops</h3><p>The "Quiet" and "Ice" profiles cap CPU frequency, so the laptop runs cooler and the fans are quieter. The battery window shows wear, current runtime versus a new battery, and how capacity has changed over time.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-gauge"/></svg></div><h3>"My PC is slow"</h3><p>Full optimization in one click: disk cleanup, unneeded startup apps, memory and program updates. You see everything before it runs and get a before/after report. The health check finds disk, antivirus and update problems.</p></div>
   </div>
 </section>
 
 <section id="features" class="wrap sec">
   <h2>What it does</h2>
   <div class="grid">
-    <div class="card"><div class="ic">⚡</div><h3>Full optimization</h3><p>One button: disk cleanup, unnecessary startup apps, memory and program updates. You see what will be done first, and a before/after report at the end.</p></div>
-    <div class="card"><div class="ic">❄</div><h3>CPU profiles</h3><p>Limit the CPU frequency for silence and less heat, or unlock full power for games. The original values are saved for every power plan.</p></div>
-    <div class="card"><div class="ic">🩺</div><h3>PC health check</h3><p>Disks, antivirus, Windows updates, devices with errors and free space — "Fix all" cleans temporary files and updates Defender signatures, and the rest links straight to the right Windows setting. On laptops: battery wear in plain language — capacity left and hours of runtime.</p></div>
-    <div class="card"><div class="ic">🧹</div><h3>Disk cleanup</h3><p>Temporary files, thumbnails, error reports and the update cache. The size is shown before deleting; only what you tick is removed.</p></div>
-    <div class="card"><div class="ic">🗑</div><h3>Uninstall programs</h3><p>Runs the program's own uninstaller, then finds leftover folders, shortcuts and registry entries. Folders go to the Recycle Bin, registry entries are backed up.</p></div>
-    <div class="card"><div class="ic">📦</div><h3>Program updates</h3><p>See which programs have new versions and install them in one click through winget — no hunting on websites.</p></div>
-    <div class="card"><div class="ic">📂</div><h3>What takes up space</h3><p>Large files, duplicates and folder sizes with drill-down. What you remove goes to the Recycle Bin, not deleted forever.</p></div>
-    <div class="card"><div class="ic">🎮</div><h3>Games</h3><p>Finds your Steam, Epic Games and GOG games and recognizes them at launch, so Game Boost turns on by itself. After each game — a summary: CPU, memory, GPU and tips on what slowed things down.</p></div>
-    <div class="card"><div class="ic">🛡</div><h3>Startup apps</h3><p>Everything that starts with Windows, including all-users entries and Task Scheduler tasks. Anything disabled can be restored.</p></div>
-    <div class="card"><div class="ic">🌐</div><h3>Network</h3><p>Fast DNS, ping to gaming regions and a network radar: which programs are using the internet right now.</p></div>
-    <div class="card"><div class="ic">🌍</div><h3>13 languages</h3><p>English, German, French, Spanish, Italian, Portuguese, Polish, Turkish, Chinese, Japanese, Russian, Ukrainian and Kazakh.</p></div>
-    <div class="card"><div class="ic">↩</div><h3>Careful with your system</h3><p>Original settings are remembered and "Undo all system changes" restores them. Found files and program leftovers go to the Recycle Bin. A restore point is created before the first change (with administrator rights).</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-bolt"/></svg></div><h3>Full optimization</h3><p>One button: disk cleanup, unnecessary startup apps, memory and program updates. You see what will be done first, and a before/after report at the end.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-snow"/></svg></div><h3>CPU profiles</h3><p>Limit the CPU frequency for silence and less heat, or unlock full power for games. The original values are saved for every power plan.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-heart"/></svg></div><h3>PC health check</h3><p>Disks, antivirus, Windows updates, devices with errors and free space — "Fix all" cleans temporary files and updates Defender signatures, and the rest links straight to the right Windows setting. On laptops: battery wear in plain language — capacity left and hours of runtime.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-sparkle"/></svg></div><h3>Disk cleanup</h3><p>Temporary files, thumbnails, error reports and the update cache. The size is shown before deleting; only what you tick is removed.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-trash"/></svg></div><h3>Uninstall programs</h3><p>Runs the program's own uninstaller, then finds leftover folders, shortcuts and registry entries. Folders go to the Recycle Bin, registry entries are backed up.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-box"/></svg></div><h3>Program updates</h3><p>See which programs have new versions and install them in one click through winget — no hunting on websites.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-folder"/></svg></div><h3>What takes up space</h3><p>Large files, duplicates and folder sizes with drill-down. What you remove goes to the Recycle Bin, not deleted forever.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-game"/></svg></div><h3>Games</h3><p>Finds your Steam, Epic Games and GOG games and recognizes them at launch, so Game Boost turns on by itself. After each game — a summary: CPU, memory, GPU and tips on what slowed things down.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><h3>Startup apps</h3><p>Everything that starts with Windows, including all-users entries and Task Scheduler tasks. Anything disabled can be restored.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-globe"/></svg></div><h3>Network</h3><p>Fast DNS, ping to gaming regions and a network radar: which programs are using the internet right now.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-lang"/></svg></div><h3>13 languages</h3><p>English, German, French, Spanish, Italian, Portuguese, Polish, Turkish, Chinese, Japanese, Russian, Ukrainian and Kazakh.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-undo"/></svg></div><h3>Careful with your system</h3><p>Original settings are remembered and "Undo all system changes" restores them. Found files and program leftovers go to the Recycle Bin. A restore point is created before the first change (with administrator rights).</p></div>
   </div>
 </section>
 
 <section id="shots" class="wrap sec shots">
   <h2>How it looks</h2>
-  <figure class="shot big"><img src="img/en/main.png" width="1270" height="800" alt="Cool PC Pro main screen: the Cool Down PC button, CPU and memory load, power profiles and the programs using the most memory" loading="lazy"><figcaption>Main screen: live load and one-click cool-down</figcaption></figure>
-  <div class="shot-row">
-    <figure class="shot"><img src="img/en/health.png" width="1270" height="800" alt="PC health check window: disk, antivirus, updates, devices, battery, free space, startup apps" loading="lazy"><figcaption>PC health check</figcaption></figure>
-    <figure class="shot"><img src="img/en/cleanup.png" width="1270" height="800" alt="Disk cleanup window: categories with their size before deleting" loading="lazy"><figcaption>Disk cleanup: the size is shown in advance</figcaption></figure>
-    <figure class="shot"><img src="img/en/pro.png" width="1270" height="800" alt="PRO window: features, price and payment" loading="lazy"><figcaption>PRO: payment and key activation</figcaption></figure>
+  <figure class="shot big"><img id="shotBig" src="img/en/main.png" width="1270" height="800" alt="Cool PC Pro main screen: the Cool Down PC button, CPU and memory load, power profiles and the programs using the most memory" loading="lazy"><figcaption id="shotCap">Main screen: live load and one-click cool-down</figcaption></figure>
+  <div class="thumbs">
+    <button type="button" class="thumb on" aria-pressed="true" data-src="img/en/main.png" data-cap="Main screen: live load and one-click cool-down" data-alt="Cool PC Pro main screen: the Cool Down PC button, CPU and memory load, power profiles and the programs using the most memory"><img src="img/en/main.png" width="1270" height="800" alt="" loading="lazy"><span>Main screen</span></button>
+    <button type="button" class="thumb" aria-pressed="false" data-src="img/en/health.png" data-cap="PC health check" data-alt="PC health check window: disk, antivirus, updates, devices, battery, free space, startup apps"><img src="img/en/health.png" width="1270" height="800" alt="" loading="lazy"><span>Health check</span></button>
+    <button type="button" class="thumb" aria-pressed="false" data-src="img/en/cleanup.png" data-cap="Disk cleanup: the size is shown in advance" data-alt="Disk cleanup window: categories with their size before deleting"><img src="img/en/cleanup.png" width="1270" height="800" alt="" loading="lazy"><span>Disk cleanup</span></button>
+    <button type="button" class="thumb" aria-pressed="false" data-src="img/en/pro.png" data-cap="PRO: payment and key activation" data-alt="PRO window: features, price and payment"><img src="img/en/pro.png" width="1270" height="800" alt="" loading="lazy"><span>PRO</span></button>
   </div>
   <p class="note">Screenshots were taken on a demo account; the list of programs on the main screen is an example.</p>
 </section>
@@ -129,6 +167,31 @@
     <div class="req"></div>
   </div>
 </footer>
+<script>
+(function () {
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var big = document.getElementById("shotBig"), cap = document.getElementById("shotCap"), th = document.querySelectorAll(".thumb"), i;
+  function pick() {
+    for (var j = 0; j < th.length; j++) { th[j].className = "thumb"; th[j].setAttribute("aria-pressed", "false"); }
+    this.className = "thumb on"; this.setAttribute("aria-pressed", "true");
+    big.src = this.getAttribute("data-src"); big.alt = this.getAttribute("data-alt"); cap.textContent = this.getAttribute("data-cap");
+  }
+  for (i = 0; i < th.length; i++) th[i].addEventListener("click", pick);
+  var pct = document.querySelector(".d-pct");
+  if (pct && !reduce) {
+    var n = 0; pct.textContent = "0%";
+    setTimeout(function () { var t = setInterval(function () { n += 2; if (n >= 92) { n = 92; clearInterval(t); } pct.textContent = n + "%"; }, 34); }, 300);
+  }
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.className += " js-rv";
+    var els = document.querySelectorAll(".card, .how-step, .t-item, .plan, details, .thumb, .steps li");
+    var io = new IntersectionObserver(function (es) {
+      for (var k = 0; k < es.length; k++) if (es[k].isIntersecting) { es[k].target.className += " in"; io.unobserve(es[k].target); }
+    }, { rootMargin: "0px 0px -6% 0px" });
+    for (i = 0; i < els.length; i++) { els[i].className += " rv"; io.observe(els[i]); }
+  }
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
