@@ -689,6 +689,7 @@ body.theme-light .plan-chip.pro { background: #fef3c7; color: #b45309; }
 body.theme-light .ad-text { color: #1e293b; }
 body.theme-light .proc-tab { border-color: #cbd5e1; }
 body.theme-light .proc-tab:hover { color: #334155; }
+body.theme-light .cm-btn.on { color: #0284c7; border-color: currentColor; background: rgba(2, 132, 199, 0.08); }
 body.theme-light ::-webkit-scrollbar-thumb { background-color: rgba(100, 116, 139, 0.35); }
 /* =====================================================================
    12. ЦВЕТОВЫЕ АКЦЕНТЫ (после светлой темы, чтобы акцент имел приоритет)
@@ -696,17 +697,20 @@ body.theme-light ::-webkit-scrollbar-thumb { background-color: rgba(100, 116, 13
 body.acc-green #btn, body.acc-green .ring { border-color: #22c55e; }
 body.acc-green #diskBar, body.acc-green #btnTogglePlan { background: #22c55e; }
 body.acc-green .seg-btn.seg-active, body.acc-green .safe-btn.safe-on { border-color: #22c55e; color: #22c55e; }
-body.acc-green .proc-mem, body.acc-green .proc-tab.on, body.acc-green #mOpt, body.acc-green #vTag, body.acc-green #status, body.acc-green .log-ts { color: #22c55e; }
+body.acc-green .proc-mem, body.acc-green .proc-tab.on, body.acc-green .cm-btn.on, body.acc-green #mOpt, body.acc-green #vTag, body.acc-green #status, body.acc-green .log-ts { color: #22c55e; }
+body.acc-green .cm-btn.on { background: rgba(34, 197, 94, 0.12); }
 body.acc-green .hub-box { border-color: #22c55e; }
 body.acc-purple #btn, body.acc-purple .ring { border-color: #a855f7; }
 body.acc-purple #diskBar, body.acc-purple #btnTogglePlan { background: #a855f7; }
 body.acc-purple .seg-btn.seg-active, body.acc-purple .safe-btn.safe-on { border-color: #a855f7; color: #a855f7; }
-body.acc-purple .proc-mem, body.acc-purple .proc-tab.on, body.acc-purple #mOpt, body.acc-purple #vTag, body.acc-purple #status, body.acc-purple .log-ts { color: #a855f7; }
+body.acc-purple .proc-mem, body.acc-purple .proc-tab.on, body.acc-purple .cm-btn.on, body.acc-purple #mOpt, body.acc-purple #vTag, body.acc-purple #status, body.acc-purple .log-ts { color: #a855f7; }
+body.acc-purple .cm-btn.on { background: rgba(168, 85, 247, 0.12); }
 body.acc-purple .hub-box { border-color: #a855f7; }
 body.acc-gold #btn, body.acc-gold .ring { border-color: #f59e0b; }
 body.acc-gold #diskBar, body.acc-gold #btnTogglePlan { background: #f59e0b; }
 body.acc-gold .seg-btn.seg-active, body.acc-gold .safe-btn.safe-on { border-color: #f59e0b; color: #f59e0b; }
-body.acc-gold .proc-mem, body.acc-gold .proc-tab.on, body.acc-gold #mOpt, body.acc-gold #vTag, body.acc-gold #status, body.acc-gold .log-ts { color: #f59e0b; }
+body.acc-gold .proc-mem, body.acc-gold .proc-tab.on, body.acc-gold .cm-btn.on, body.acc-gold #mOpt, body.acc-gold #vTag, body.acc-gold #status, body.acc-gold .log-ts { color: #f59e0b; }
+body.acc-gold .cm-btn.on { background: rgba(245, 158, 11, 0.12); }
 body.acc-gold .hub-box { border-color: #f59e0b; }
 /* ---------- 14. Компактный главный экран для невысоких окон ----------
    Экран 1920×1080 при масштабе 150% (или 1366×768) даёт окно высотой ~640px, а главный экран — ~930px: нижний ряд
@@ -851,21 +855,37 @@ body:not(.theme-light) .footer-bar .clean-btn { background: #0d1320; border-colo
 body:not(.theme-light) .footer-bar .clean-btn:hover { border-color: rgba(56, 189, 248, 0.4); background: #121a2b; }
 body:not(.theme-light) .footer-bar .clean-btn.pill-on { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.4); }
 
-/* Динамика памяти: плавная линия с заливкой и непрерывной прокруткой (14_monitoring.js, renderRamLine) */
+/* Динамика памяти и ЦП: плавная линия с заливкой и непрерывной прокруткой (14_monitoring.js, renderLineChart) */
+.chart-box.is-line { position: relative; display: block; padding-top: 0; overflow: hidden; }
 .ram-chart { position: relative; display: block; overflow: hidden; }
+.ram-chart.is-bars { display: flex; align-items: flex-end; padding-top: 6px; }
+.ram-chart.is-bars .bar-col { width: 3.3%; margin-right: 0.85%; border-radius: 2px 2px 0 0; }
+.ram-chart.is-bars .bar-col:last-child { margin-right: 0; }
 .ram-grid-line { position: absolute; left: 0; right: 0; top: 50%; height: 0; border-top: 1px dashed rgba(148, 163, 184, 0.14); pointer-events: none; }
 .ram-track { position: absolute; left: 0; top: 0; width: 108%; height: 100%; will-change: transform; }
 .ram-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ram-line { fill: none; stroke: #818cf8; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.ram-area { fill: url(#ramGrad); stroke: none; }
+.ram-area { stroke: none; }
 .ram-now { position: absolute; right: 2px; top: 0; font-size: 18px; font-weight: 700; color: #a5b4fc; }
+.cpu-now { top: 4px; color: #38bdf8; }
 body.theme-light .ram-grid-line { border-top-color: #e2e8f0; }
 body.theme-light .ram-now { color: #6366f1; }
+body.theme-light .cpu-now { color: #0284c7; }
+/* Переключатель стиля графиков (Столбики / Линия) в шапке карточки */
+.card-hdr > span:first-child { min-width: 0; }
+.hdr-right { display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0; margin-left: 6px; }
+.cm-sw { display: inline-flex; align-items: center; margin-right: 6px; vertical-align: middle; }
+.cm-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 17px; padding: 0; margin: 0 2px 0 0; background: transparent; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 5px; color: #64748b; cursor: pointer; outline: none; transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease; }
+.cm-btn:last-child { margin-right: 0; }
+.cm-btn:hover { color: #cbd5e1; border-color: rgba(255, 255, 255, 0.25); }
+.cm-btn.on { color: #38bdf8; border-color: currentColor; background: rgba(56, 189, 248, 0.1); cursor: default; }
+body.theme-light .cm-btn { border-color: #cbd5e1; color: #64748b; }
+body.theme-light .cm-btn:hover { color: #334155; border-color: #94a3b8; }
 </style>
 
 <script language="JScript">var STORE_BOT_URL="https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION=2;
-var APP_VERSION = "8.0.5";
+var APP_VERSION = "8.0.6";
 var UPDATE_MANIFEST_URL="https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";
 var UPDATE_MIRRORS=[];
 var UPDATE_ALLOW_ANY_PATH=false;
@@ -880,6 +900,7 @@ var LANG_NATIVE={ru:"Русский",en:"English",fr:"Français",de:"Deutsch",es
 var LANG_FLAG={ru:"ru",en:"gb",fr:"fr",de:"de",es:"es",it:"it"};
 var userPlan="FREE",CFG=null;
 var activeLang="ru",isLightTheme=false,curAccentKey="blue",curAccent="#38bdf8",soundEnabled=true,autoLimitVal="80";
+var cpuChartStyle="bars",ramChartStyle="line";
 var cpuHist=[],chartData=[],ramData=[];
 var wmiSvc=null,freedTotal=0,safeList={},diskWarnShown=false;
 var aiPilot=false,focusActive=false,focusWatchId=null,pomoSec=1500,pomoTimerId=null;
@@ -3714,6 +3735,15 @@ es:["La aplicación es más compacta y carga un poco más rápido"],
 it:["L'app è più compatta e si avvia un po' più in fretta"]
 };
 mergeI18n(mergeKeyed(S63_KEYS,S63_VALUES));
+var S64_KEYS=["Графики ЦП и памяти можно переключать: столбики или плавная линия"];
+var S64_VALUES={
+en:["Switch the CPU and memory charts between bars and a smooth line"],
+fr:["Basculez les graphiques du processeur et de la mémoire entre barres et courbe douce"],
+de:["CPU- und Speicherdiagramme zwischen Balken und weicher Linie umschaltbar"],
+es:["Cambia los gráficos de CPU y memoria entre barras y línea suave"],
+it:["Alterna i grafici di CPU e memoria tra barre e linea morbida"]
+};
+mergeI18n(mergeKeyed(S64_KEYS,S64_VALUES));
 var LANG_PACKS={
 "ja":{meta:{
 "code":"ja",
@@ -4043,6 +4073,7 @@ s:{
 "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support":"完了：デスクトップに CoolPC_Support.zip を作成しました。/support コマンドでボットに送信してください",
 "Готово: исправлено автоматически — {0}, нужно ваше решение — {1}. «Повторить» проверит компьютер заново":"完了：自動で修正 — {0}、判断が必要 — {1}。「再試行」でコンピューターを再チェックします",
 "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support":"完了：デスクトップに CoolPC_Support フォルダーを作成しました。/support コマンドでその中のファイルをボットに送信してください",
+"Графики ЦП и памяти можно переключать: столбики или плавная линия":"CPU とメモリのグラフを棒グラフか滑らかな折れ線に切り替え",
 "Групп одинаковых файлов: {0} • лишние копии занимают {1}":"同一ファイルのグループ：{0} • 余分なコピーの使用量：{1}",
 "ДАННЫЕ":"データ",
 "ДЛИТЕЛЬНОСТЬ":"期間",
@@ -5406,6 +5437,7 @@ s:{
 "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support":"Дайын: CoolPC_Support.zip жұмыс үстелінде — оны ботқа /support командасымен жіберіңіз",
 "Готово: исправлено автоматически — {0}, нужно ваше решение — {1}. «Повторить» проверит компьютер заново":"Дайын: автоматты түрде түзетілді — {0}, сіздің шешіміңіз қажет — {1}. «Қайталау» компьютерді қайта тексереді",
 "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support":"Дайын: CoolPC_Support қалтасы жұмыс үстелінде — оның файлдарын ботқа /support командасымен жіберіңіз",
+"Графики ЦП и памяти можно переключать: столбики или плавная линия":"Процессор мен жад графиктерін ауыстыруға болады: бағандар немесе тегіс сызық",
 "Групп одинаковых файлов: {0} • лишние копии занимают {1}":"Бірдей файлдар топтары: {0} • артық көшірмелер {1} алады",
 "ДАННЫЕ":"ДЕРЕКТЕР",
 "ДЛИТЕЛЬНОСТЬ":"ҰЗАҚТЫҒЫ",
@@ -6769,6 +6801,7 @@ s:{
 "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support":"Gotowe: CoolPC_Support.zip na pulpicie — wyślij go do bota poleceniem /support",
 "Готово: исправлено автоматически — {0}, нужно ваше решение — {1}. «Повторить» проверит компьютер заново":"Gotowe: naprawiono automatycznie — {0}, wymaga Twojej decyzji — {1}. „Ponów” sprawdzi komputer ponownie",
 "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support":"Gotowe: folder CoolPC_Support na pulpicie — wyślij jego pliki do bota poleceniem /support",
+"Графики ЦП и памяти можно переключать: столбики или плавная линия":"Wykresy procesora i pamięci można przełączać: słupki lub płynna linia",
 "Групп одинаковых файлов: {0} • лишние копии занимают {1}":"Grup identycznych plików: {0} • zbędne kopie zajmują {1}",
 "ДАННЫЕ":"DANE",
 "ДЛИТЕЛЬНОСТЬ":"CZAS TRWANIA",
@@ -8132,6 +8165,7 @@ s:{
 "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support":"Pronto: CoolPC_Support.zip na área de trabalho — envie ao bot com o comando /support",
 "Готово: исправлено автоматически — {0}, нужно ваше решение — {1}. «Повторить» проверит компьютер заново":"Pronto: corrigidos automaticamente — {0}, precisam da sua decisão — {1}. “Tentar novamente” verificará o computador de novo",
 "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support":"Pronto: pasta CoolPC_Support na área de trabalho — envie os arquivos dela ao bot com o comando /support",
+"Графики ЦП и памяти можно переключать: столбики или плавная линия":"Alterne os gráficos de CPU e memória entre barras e linha suave",
 "Групп одинаковых файлов: {0} • лишние копии занимают {1}":"Grupos de arquivos idênticos: {0} • cópias extras ocupam {1}",
 "ДАННЫЕ":"DADOS",
 "ДЛИТЕЛЬНОСТЬ":"DURAÇÃO",
@@ -9495,6 +9529,7 @@ s:{
 "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support":"Hazır: masaüstünde CoolPC_Support.zip — /support komutuyla bota gönderin",
 "Готово: исправлено автоматически — {0}, нужно ваше решение — {1}. «Повторить» проверит компьютер заново":"Tamam: otomatik düzeltilen — {0}, kararınızı bekleyen — {1}. “Yeniden dene” bilgisayarı tekrar kontrol eder",
 "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support":"Hazır: masaüstünde CoolPC_Support klasörü — dosyalarını /support komutuyla bota gönderin",
+"Графики ЦП и памяти можно переключать: столбики или плавная линия":"İşlemci ve bellek grafiklerini çubuk veya akıcı çizgi olarak değiştirin",
 "Групп одинаковых файлов: {0} • лишние копии занимают {1}":"Özdeş dosya grupları: {0} • fazla kopyalar {1} yer kaplıyor",
 "ДАННЫЕ":"VERİLER",
 "ДЛИТЕЛЬНОСТЬ":"SÜRE",
@@ -10858,6 +10893,7 @@ s:{
 "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support":"Готово: CoolPC_Support.zip на робочому столі — надішліть його боту командою /support",
 "Готово: исправлено автоматически — {0}, нужно ваше решение — {1}. «Повторить» проверит компьютер заново":"Готово: виправлено автоматично — {0}, потрібне ваше рішення — {1}. «Повторити» перевірить комп'ютер заново",
 "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support":"Готово: папка CoolPC_Support на робочому столі — надішліть її файли боту командою /support",
+"Графики ЦП и памяти можно переключать: столбики или плавная линия":"Графіки ЦП і пам'яті можна перемикати: стовпчики або плавна лінія",
 "Групп одинаковых файлов: {0} • лишние копии занимают {1}":"Груп однакових файлів: {0} • зайві копії займають {1}",
 "ДАННЫЕ":"ДАНІ",
 "ДЛИТЕЛЬНОСТЬ":"ТРИВАЛІСТЬ",
@@ -12221,6 +12257,7 @@ s:{
 "Готово: CoolPC_Support.zip на рабочем столе — отправьте его в бот командой /support":"完成：CoolPC_Support.zip 已保存到桌面 — 请使用 /support 命令发送给机器人",
 "Готово: исправлено автоматически — {0}, нужно ваше решение — {1}. «Повторить» проверит компьютер заново":"完成：已自动修复 — {0}，需要您决定 — {1}。“重试”将重新检查电脑",
 "Готово: папка CoolPC_Support на рабочем столе — отправьте её файлы в бот командой /support":"完成：CoolPC_Support 文件夹已保存到桌面 — 请使用 /support 命令将其中的文件发送给机器人",
+"Графики ЦП и памяти можно переключать: столбики или плавная линия":"CPU 和内存图表可切换：柱状图或平滑曲线",
 "Групп одинаковых файлов: {0} • лишние копии занимают {1}":"相同文件组：{0} • 多余副本占用 {1}",
 "ДАННЫЕ":"数据",
 "ДЛИТЕЛЬНОСТЬ":"时长",
@@ -13381,7 +13418,7 @@ try{t=navigator.browserLanguage||navigator.language||navigator.userLanguage||nav
 return mapLang(t);
 }
 function defaultConfig(){
-return{version:CONFIG_VERSION,prefs:{lang:detectSystemLang(),theme:"dark",accent:"blue",sound:true,limit:"80",autopilot:true,autoBoost:false},session:"",accounts:{}};
+return{version:CONFIG_VERSION,prefs:{lang:detectSystemLang(),theme:"dark",accent:"blue",sound:true,limit:"80",autopilot:true,autoBoost:false,cpuChartStyle:"bars",ramChartStyle:"line"},session:"",accounts:{}};
 }
 function normalizeConfig(c){
 var d=defaultConfig();
@@ -13475,6 +13512,7 @@ var pilot=(userPlan==="PRO")?aiPilot:(CFG.prefs.autopilot!==false);
 var p=CFG.prefs;
 p.lang=activeLang;p.theme=isLightTheme?"light":"dark";p.accent=curAccentKey;p.sound=soundEnabled;
 p.limit=autoLimitVal;p.autopilot=pilot;p.autoBoost=autoBoostOn;
+p.cpuChartStyle=cpuChartStyle;p.ramChartStyle=ramChartStyle;
 saveConfig();
 }
 function updateBodyClass(){
@@ -13520,6 +13558,32 @@ byId("limDdMenu").style.display="none";
 applyLimit(val);
 savePrefs();
 addLogF("Автопилот ОЗУ: порог {0}%",[val]);
+}
+function chartStyleOk(v,def){return v==="bars"||v==="line"?v:def;}
+function syncChartStyleBtns(){
+var cb=byId("cpuStBars"),cl=byId("cpuStLine"),rb=byId("ramStBars"),rl=byId("ramStLine");
+if(cb){cb.className=cpuChartStyle==="bars"?"cm-btn on":"cm-btn";cb.setAttribute("aria-pressed",cpuChartStyle==="bars"?"true":"false");}
+if(cl){cl.className=cpuChartStyle==="line"?"cm-btn on":"cm-btn";cl.setAttribute("aria-pressed",cpuChartStyle==="line"?"true":"false");}
+if(rb){rb.className=ramChartStyle==="bars"?"cm-btn on":"cm-btn";rb.setAttribute("aria-pressed",ramChartStyle==="bars"?"true":"false");}
+if(rl){rl.className=ramChartStyle==="line"?"cm-btn on":"cm-btn";rl.setAttribute("aria-pressed",ramChartStyle==="line"?"true":"false");}
+}
+function setCpuChartStyle(s){
+s=chartStyleOk(s,"bars");
+if(s===cpuChartStyle)return;
+cpuChartStyle=s;
+buildCpuChart();
+renderCpuChart(curAccentKey!=="blue");
+syncChartStyleBtns();
+savePrefs();
+}
+function setRamChartStyle(s){
+s=chartStyleOk(s,"line");
+if(s===ramChartStyle)return;
+ramChartStyle=s;
+buildRamChart();
+renderRamChart(curAccentKey!=="blue");
+syncChartStyleBtns();
+savePrefs();
 }
 var SHA_K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
 0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
@@ -14479,21 +14543,63 @@ if(!wmiSvc)wmiSvc=new ActiveXObject("WbemScripting.SWbemLocator").ConnectServer(
 return wmiSvc;
 }
 var ramTail=[],ramSeq=0,ramDrawnSeq=-1,ramStepMs=2000;
-function initCharts(){
-var h1="",h2="";
-for(var i=0;i<24;i++)h1+="<div id=\"cb"+i+"\" class=\"bar-col\" style=\"height:8%;\"></div>";
+var cpuTail=[],cpuSeq=0,cpuDrawnSeq=-1,cpuStepMs=2000;
+var CPU_LINE_CFG={
+track:"cpuTrack",svgCls:"ram-svg cpu-svg",line:"cpuLine",area:"cpuArea",
+grad:"cpuGrad",g0:"cpuG0",gm:"cpuGmid",g1:"cpuG1",now:"cpuNow",
+defaultColor:"#38bdf8",nowCls:"ram-now cpu-now"
+};
+var RAM_LINE_CFG={
+track:"ramTrack",svgCls:"ram-svg",line:"ramLine",area:"ramArea",
+grad:"ramGrad",g0:"ramG0",gm:"ramGmid",g1:"ramG1",now:"ramNow",
+defaultColor:"#818cf8",nowCls:"ram-now"
+};
+function buildBarsHtml(prefix){
+var h="",i;
+for(i=0;i<24;i++)h+="<div id=\""+prefix+i+"\" class=\"bar-col\" style=\"height:0%;\"></div>";
+return h;
+}
+function buildLineHtml(cfg){
+var c=cfg.defaultColor;
+return "<div class=\"ram-grid-line\"></div>"+
+"<div id=\""+cfg.track+"\" class=\"ram-track\">"+
+"<svg class=\""+cfg.svgCls+"\" width=\"100%\" height=\"100%\" viewBox=\"0 0 324 100\" preserveAspectRatio=\"none\">"+
+"<defs><linearGradient id=\""+cfg.grad+"\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">"+
+"<stop id=\""+cfg.g0+"\" offset=\"0\" stop-color=\""+c+"\" stop-opacity=\"0.36\" />"+
+"<stop id=\""+cfg.gm+"\" offset=\"0.6\" stop-color=\""+c+"\" stop-opacity=\"0.1\" />"+
+"<stop id=\""+cfg.g1+"\" offset=\"1\" stop-color=\""+c+"\" stop-opacity=\"0\" /></linearGradient></defs>"+
+"<path id=\""+cfg.area+"\" class=\"ram-area\" fill=\"url(#"+cfg.grad+")\" d=\"\" />"+
+"<path id=\""+cfg.line+"\" class=\"ram-line\" stroke=\""+c+"\" d=\"\" /></svg></div>"+
+"<span id=\""+cfg.now+"\" class=\""+cfg.nowCls+"\" data-notr=\"1\"></span>";
+}
+function buildCpuChart(){
+var box=byId("chartBox");
+if(!box)return;
+if(cpuChartStyle==="line"){
+cpuDrawnSeq=-1;
+box.className="chart-box is-line";
+box.innerHTML=buildLineHtml(CPU_LINE_CFG);
+}else{
+box.className="chart-box";
+box.innerHTML=buildBarsHtml("cb");
+}
+}
+function buildRamChart(){
+var box=byId("ramChartBox");
+if(!box)return;
+if(ramChartStyle==="bars"){
+box.className="ram-chart is-bars";
+box.innerHTML=buildBarsHtml("rb");
+}else{
 ramDrawnSeq=-1;
-h2="<div class=\"ram-grid-line\"></div>"+
-"<div id=\"ramTrack\" class=\"ram-track\">"+
-"<svg class=\"ram-svg\" width=\"100%\" height=\"100%\" viewBox=\"0 0 324 100\" preserveAspectRatio=\"none\">"+
-"<defs><linearGradient id=\"ramGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">"+
-"<stop id=\"ramG0\" offset=\"0\" stop-color=\"#818cf8\" stop-opacity=\"0.36\" />"+
-"<stop id=\"ramGmid\" offset=\"0.6\" stop-color=\"#818cf8\" stop-opacity=\"0.1\" />"+
-"<stop id=\"ramG1\" offset=\"1\" stop-color=\"#818cf8\" stop-opacity=\"0\" /></linearGradient></defs>"+
-"<path id=\"ramArea\" class=\"ram-area\" d=\"\" /><path id=\"ramLine\" class=\"ram-line\" d=\"\" /></svg></div>"+
-"<span id=\"ramNow\" class=\"ram-now\" data-notr=\"1\"></span>";
-byId("chartBox").innerHTML=h1;
-byId("ramChartBox").innerHTML=h2;
+box.className="ram-chart";
+box.innerHTML=buildLineHtml(RAM_LINE_CFG);
+}
+}
+function initCharts(){
+buildCpuChart();
+buildRamChart();
+if(typeof syncChartStyleBtns==="function")syncChartStyleBtns();
 }
 function smoothPath(pts){
 if(pts.length<2)return "";
@@ -14504,22 +14610,21 @@ d+=" Q"+pts[i][0]+","+pts[i][1]+" "+mx+","+my;
 }
 return d+" L"+pts[pts.length-1][0]+","+pts[pts.length-1][1];
 }
-function renderRamLine(custom){
-var line=byId("ramLine"),area=byId("ramArea"),track=byId("ramTrack");
-if(!line||!area)return;
-var n=ramData.length,isNew=(ramSeq!==ramDrawnSeq);
-var col=custom?curAccent:"#818cf8";
-line.style.stroke=custom?curAccent:"";
+function renderLineChart(cfg,data,tail,seq,drawnSeq,stepMs,custom){
+var line=byId(cfg.line),area=byId(cfg.area),track=byId(cfg.track);
+if(!line||!area)return drawnSeq;
+var n=data.length,isNew=(seq!==drawnSeq);
+var col=custom?curAccent:cfg.defaultColor;
+line.style.stroke=col;
 try{line.style.filter="drop-shadow(0 0 2px "+col+")";}catch(e){}
-var g0=byId("ramG0"),gm=byId("ramGmid"),g1=byId("ramG1");
+var g0=byId(cfg.g0),gm=byId(cfg.gm),g1=byId(cfg.g1);
 if(g0)g0.setAttribute("stop-color",col);
 if(gm)gm.setAttribute("stop-color",col);
 if(g1)g1.setAttribute("stop-color",col);
-var now=byId("ramNow");
-if(now)now.innerText=n?ramData[n-1]+"%":"";
-if(!isNew)return;
-ramDrawnSeq=ramSeq;
-var all=ramTail.concat(ramData),m=all.length,pts=[],i;
+var now=byId(cfg.now);
+if(now){now.innerText=n?data[n-1]+"%":"";now.style.color=custom?curAccent:"";}
+if(!isNew)return drawnSeq;
+var all=tail.concat(data),m=all.length,pts=[],i;
 for(i=0;i<m;i++)pts.push([Math.round((318-(m-1-i)*12)*10)/10,Math.round((96-Math.max(0,Math.min(100,all[i]))*0.88)*10)/10]);
 var d=smoothPath(pts);
 line.setAttribute("d",d);
@@ -14528,23 +14633,39 @@ if(track&&m>=2){
 track.style.transition="none";
 track.style.transform="translateX(0%)";
 void track.offsetWidth;
-track.style.transition="transform "+ramStepMs+"ms linear";
+track.style.transition="transform "+stepMs+"ms linear";
 track.style.transform="translateX(-3.703704%)";
 }
+return seq;
+}
+function renderRamLine(custom){
+ramDrawnSeq=renderLineChart(RAM_LINE_CFG,ramData,ramTail,ramSeq,ramDrawnSeq,ramStepMs,custom);
+}
+function renderBarsChart(prefix,data,loadColors,baseColor,custom){
+var slice=data.length>24?data.slice(data.length-24):data;
+var off=24-slice.length;
+for(var i=0;i<24;i++){
+var el=byId(prefix+i);
+if(!el)continue;
+if(i>=off){
+var raw=Math.max(0,Math.min(100,slice[i-off])),v=Math.max(2,raw);
+el.style.height=Math.round(v*0.906)+"%";
+el.style.backgroundColor=custom?curAccent:(loadColors?(raw>70?"#ef4444":(raw>45?"#f59e0b":baseColor)):baseColor);
+}else{el.style.height="0%";el.style.backgroundColor=custom?curAccent:"";}
+}
+}
+function renderCpuChart(custom){
+if(cpuChartStyle==="line")cpuDrawnSeq=renderLineChart(CPU_LINE_CFG,chartData,cpuTail,cpuSeq,cpuDrawnSeq,cpuStepMs,custom);
+else renderBarsChart("cb",chartData,true,"#38bdf8",custom);
+}
+function renderRamChart(custom){
+if(ramChartStyle==="bars")renderBarsChart("rb",ramData,false,"#818cf8",custom);
+else renderRamLine(custom);
 }
 function renderCharts(){
 var custom=(curAccentKey!=="blue");
-var off=24-chartData.length;
-for(var i=0;i<24;i++){
-var el=byId("cb"+i);
-if(!el)continue;
-if(i>=off){
-var raw=Math.max(0,Math.min(100,chartData[i-off])),v=Math.max(2,raw);
-el.style.height=Math.round(v*0.906)+"%";
-el.style.backgroundColor=custom?curAccent:(raw>70?"#ef4444":(raw>45?"#f59e0b":"#38bdf8"));
-}else{el.style.height="0%";el.style.backgroundColor=custom?curAccent:"";}
-}
-renderRamLine(custom);
+renderCpuChart(custom);
+renderRamChart(custom);
 }
 function getFolderMB(path){try{var fso=fsoObj();if(fso.FolderExists(path))return fso.GetFolder(path).Size/1048576;}catch(e){}return 0;}
 function getFreeRamMB(){
@@ -14807,7 +14928,10 @@ ghz="--";
 }
 if(gameSess&&s)gameSessionSample(rawCpu,ramPct,s);
 var cpuLoad=Math.round(rawCpu);
-chartData.push(cpuLoad);if(chartData.length>24)chartData.shift();
+chartData.push(cpuLoad);
+if(chartData.length>24){var cpuOld=chartData.shift();if(typeof cpuTail!=="undefined"){cpuTail.push(cpuOld);if(cpuTail.length>5)cpuTail.shift();}}
+if(typeof cpuStepMs!=="undefined")cpuStepMs=legacyUsed?6000:2000;
+if(typeof cpuSeq!=="undefined")cpuSeq++;
 ramData.push(ramPct);
 if(ramData.length>26){var ramOld=ramData.shift();if(typeof ramTail!=="undefined"){ramTail.push(ramOld);if(ramTail.length>3)ramTail.shift();}}
 if(typeof ramStepMs!=="undefined")ramStepMs=legacyUsed?6000:2000;
@@ -17423,6 +17547,8 @@ if(typeof syncWinNotifyBtn==="function")syncWinNotifyBtn();
 syncPrefSwitches();
 markMode(curCpuMode());
 syncFastDnsBtn();
+cpuChartStyle=chartStyleOk(pr.cpuChartStyle,"bars");
+ramChartStyle=chartStyleOk(pr.ramChartStyle,"line");
 initCharts();
 renderCharts();
 loadExternalLangPacks();
@@ -18222,6 +18348,7 @@ updRunNext();
 },1200000);
 }
 var NEWS_BY_VERSION={
+"8.0.6":["Графики ЦП и памяти можно переключать: столбики или плавная линия"],
 "8.0.5":["Программа стала компактнее и чуть быстрее загружается"],
 "8.0.4":["«Динамика памяти» плавно движется, как живой график"],
 "8.0.3":["«Динамика памяти» — плавная линия с мягкой заливкой"],
@@ -19556,7 +19683,7 @@ var DNS_ADMIN_PS="param([string]$Out, [string]$Pairs = '')\r\n"+
 
 <!-- ============================== Мониторинг ============================== -->
 <div class="main-grid">
-  <div class="col-side"><div class="glass-card"><div class="card-hdr"><span>История нагрузки ЦП</span><span>LIVE</span></div><div class="chart-box" id="chartBox"></div></div></div>
+  <div class="col-side"><div class="glass-card"><div class="card-hdr"><span>История нагрузки ЦП</span><span class="hdr-right"><span class="cm-sw" data-notr="1"><button type="button" id="cpuStBars" class="cm-btn on" title="Столбики" onclick="setCpuChartStyle('bars')"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="5" width="2" height="4" fill="currentColor" /><rect x="4" y="2" width="2" height="7" fill="currentColor" /><rect x="7" y="4" width="2" height="5" fill="currentColor" /></svg></button><button type="button" id="cpuStLine" class="cm-btn" title="Плавная линия" onclick="setCpuChartStyle('line')"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1,7 Q3.5,2 6,5 T11,3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button></span><span>LIVE</span></span></div><div class="chart-box" id="chartBox"></div></div></div>
   <div class="col-center">
     <div class="center-zone" id="zone">
       <!-- PC Health Score: кольцо вокруг кнопки -->
@@ -19599,7 +19726,7 @@ var DNS_ADMIN_PS="param([string]$Out, [string]$Pairs = '')\r\n"+
   </div></div>
 </div>
 <div class="row-grid">
-  <div class="b-col"><div class="b-card"><div class="card-hdr"><span>Динамика памяти (RAM)</span><span>LIVE</span></div><div id="ramChartBox" class="ram-chart"></div></div></div>
+  <div class="b-col"><div class="b-card"><div class="card-hdr"><span>Динамика памяти (RAM)</span><span class="hdr-right"><span class="cm-sw" data-notr="1"><button type="button" id="ramStBars" class="cm-btn" title="Столбики" onclick="setRamChartStyle('bars')"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="5" width="2" height="4" fill="currentColor" /><rect x="4" y="2" width="2" height="7" fill="currentColor" /><rect x="7" y="4" width="2" height="5" fill="currentColor" /></svg></button><button type="button" id="ramStLine" class="cm-btn on" title="Плавная линия" onclick="setRamChartStyle('line')"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1,7 Q3.5,2 6,5 T11,3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button></span><span>LIVE</span></span></div><div id="ramChartBox" class="ram-chart"></div></div></div>
   <div class="b-col"><div class="b-card">
     <div class="card-hdr"><span>Лицензия и Аккаунт</span><span id="planBadge" class="t-acc">FREE ТАРИФ</span></div>
     <!-- аватар, имя, статус лицензии и действия по состоянию (renderAccCard, 10_license.js) -->
