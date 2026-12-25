@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arsenzr-ui.github.io/coolpc-updates/sitemap.xml
