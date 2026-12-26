@@ -154,3 +154,4 @@ details p { color: #cbd5e1; margin: 10px 0 0; }
   .how-step p { clear: both; }
   .sec { padding: 44px 16px; }
 }.grad { white-space: nowrap; }   /* «без лишних усилий» — одной строкой; в тексте обычные пробелы (копируется без склеек) */
+.nw { white-space: nowrap; }   /* тире в заголовке не уходит на отдельную строку */
