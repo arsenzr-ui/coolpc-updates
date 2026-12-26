@@ -95,12 +95,24 @@ body.theme-light .dup-head { color: #475569; border-color: #e2e8f0; }
 
 /* ---------- 4. Центральная кнопка «Разгрузить ПК» ---------- */
 .center-zone { position: relative; width: 270px; height: 270px; margin: 0 auto 18px auto; }
-.ring { position: absolute; top: 12px; left: 12px; width: 246px; height: 246px; border-radius: 50%; border: 2px solid rgba(56, 189, 248, 0.45); animation: idlePulse 3s 3 ease-out; opacity: 0; pointer-events: none; }
-/* Бесконечная пульсация перерисовывала окно 60 раз в секунду всё время работы (~30% одного ядра в процессах WebView2) —
-   теперь 3 волны при открытии, при наведении мыши и во время работы кнопки */
-.center-zone:hover .ring { animation: idlePulse 3s infinite ease-out; }
-@keyframes idlePulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.38); opacity: 0; } }
-@keyframes fastWave { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.65); opacity: 0; } }
+/* Спокойная постоянная пульсация: мягкое «дыхание» свечения (.ring-aura) и тонкая расходящаяся волна (.ring) раз в 3,6 с.
+   Анимируются только transform и opacity (композитинг на видеокарте, без перерисовки), а в неактивном или свёрнутом окне
+   (body.win-idle, см. 43_home_ui.js) и при «уменьшении движения» Windows анимация стоит — в фоне нагрузки нет. */
+.ring-aura { position: absolute; top: 12px; left: 12px; width: 246px; height: 246px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 46%, rgba(56, 189, 248, 0.07) 68%, rgba(56, 189, 248, 0) 76%); pointer-events: none; z-index: 0; will-change: transform, opacity; transform: translateZ(0); animation: auraBreath 3.6s ease-in-out infinite; }
+body.theme-light .ring-aura { background: radial-gradient(circle, rgba(2, 132, 199, 0.18) 46%, rgba(2, 132, 199, 0.05) 68%, rgba(2, 132, 199, 0) 76%); }
+.ring { position: absolute; top: 12px; left: 12px; width: 246px; height: 246px; border-radius: 50%; border: 1.5px solid rgba(56, 189, 248, 0.52); opacity: 0; pointer-events: none; z-index: 1; will-change: transform, opacity; transform: translateZ(0); animation: calmWave 3.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; }
+.center-zone:hover .ring, .center-zone:hover .ring-aura { animation-duration: 2.2s; }
+.center-zone.cooling .ring { border: 3px solid #38bdf8; animation: fastWave 0.85s ease-out infinite; }
+.center-zone.cooling .ring-aura { animation: auraFast 0.85s ease-in-out infinite; }
+.center-zone.done .ring { border: 2.5px solid #10b981; animation: doneWave 1.4s ease-out 1 forwards; }
+.center-zone.done .ring-aura { background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 46%, rgba(16, 185, 129, 0) 76%); }
+body.win-idle .ring, body.win-idle .ring-aura { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .ring, .ring-aura { animation: none !important; } }
+@keyframes auraBreath { 0%, 100% { transform: scale(1.01) translateZ(0); opacity: 0.35; } 50% { transform: scale(1.13) translateZ(0); opacity: 0.9; } }
+@keyframes auraFast { 0%, 100% { transform: scale(1.03) translateZ(0); opacity: 0.45; } 50% { transform: scale(1.22) translateZ(0); opacity: 1; } }
+@keyframes calmWave { 0% { transform: scale(1.01) translateZ(0); opacity: 0; } 14% { opacity: 0.62; } 85% { transform: scale(1.25) translateZ(0); opacity: 0; } 100% { transform: scale(1.25) translateZ(0); opacity: 0; } }
+@keyframes fastWave { 0% { transform: scale(1.01) translateZ(0); opacity: 0.92; } 100% { transform: scale(1.42) translateZ(0); opacity: 0; } }
+@keyframes doneWave { 0% { transform: scale(1.01) translateZ(0); opacity: 0.95; } 100% { transform: scale(1.34) translateZ(0); opacity: 0; } }
 #btn { position: absolute; top: 12px; left: 12px; z-index: 2; width: 246px; height: 246px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #11192c 0%, #080c15 100%); border: 1.5px solid rgba(56, 189, 248, 0.35); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; outline: none; transition: transform 0.25s ease, border-color 0.25s ease; }
 #btn:hover { transform: scale(1.03); border-color: #38bdf8; background: radial-gradient(circle at 50% 35%, #16223b 0%, #0a101c 100%); }
 /* Спокойное кольцо оптимизации: одна светящаяся дуга здоровья (#hsArc красит сэмплер через setAttribute("stroke"))
@@ -111,7 +123,6 @@ body.theme-light #btn { border-color: rgba(148, 163, 184, 0.35); box-shadow: 0 6
 body.theme-light #btn:hover { border-color: rgba(2, 132, 199, 0.5); box-shadow: 0 8px 24px rgba(2, 132, 199, 0.14); }
 #mOpt { font-size: 10px; letter-spacing: 1.5px; color: #38bdf8; margin-bottom: 4px; font-weight: 700; }
 #btnText { font-size: 22px; font-weight: 700; }
-.center-zone.cooling .ring { border: 4px solid #38bdf8; animation: fastWave 0.75s infinite ease-out; }
 .center-zone.cooling #btn { border-color: #38bdf8; background: radial-gradient(circle at 30% 30%, #0369a1, #082f49); color: #fff; }
 .center-zone.done #btn { border-color: #10b981; background: radial-gradient(circle at 30% 30%, #047857, #022c22); color: #fff; }
 .health-svg { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
@@ -809,6 +820,10 @@ body.acc-gold .seg-btn.seg-active, body.acc-gold .safe-btn.safe-on { border-colo
 body.acc-gold .proc-mem, body.acc-gold .proc-tab.on, body.acc-gold .cm-btn.on, body.acc-gold #mOpt, body.acc-gold #vTag, body.acc-gold #status, body.acc-gold .log-ts { color: #f59e0b; }
 body.acc-gold .cm-btn.on { background: rgba(245, 158, 11, 0.12); }
 body.acc-gold .hub-box { border-color: #f59e0b; }
+/* свечение круга оптимизации в цвет акцента (цвета прямо в rgba — mshta не знает CSS-переменных) */
+body.acc-green .ring-aura { background: radial-gradient(circle, rgba(34, 197, 94, 0.26) 46%, rgba(34, 197, 94, 0) 76%); }
+body.acc-purple .ring-aura { background: radial-gradient(circle, rgba(168, 85, 247, 0.26) 46%, rgba(168, 85, 247, 0) 76%); }
+body.acc-gold .ring-aura { background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 46%, rgba(245, 158, 11, 0) 76%); }
 /* ---------- 14. Компактный главный экран для невысоких окон ----------
    Экран 1920×1080 при масштабе 150% (или 1366×768) даёт окно высотой ~640px, а главный экран — ~930px: нижний ряд
    (график памяти, лицензия, «Быстрый доступ») был виден только после прокрутки. Здесь — меньше кольцо, графики и отступы.
@@ -821,7 +836,7 @@ body.acc-gold .hub-box { border-color: #f59e0b; }
   .chart-box { height: 222px; }
   .card-hdr { margin-bottom: 10px; padding-bottom: 8px; }
   .center-zone { width: 214px; height: 214px; margin-bottom: 10px; }
-  .ring, #btn { top: 10px; left: 10px; width: 194px; height: 194px; }
+  .ring-aura, .ring, #btn { top: 10px; left: 10px; width: 194px; height: 194px; }
   .health-svg { width: 214px; height: 214px; }
   #btnText { font-size: 19px; }
   .stat-card { padding: 9px 4px; }
@@ -850,7 +865,7 @@ body.acc-gold .hub-box { border-color: #f59e0b; }
   .chart-box { height: 172px; padding-top: 8px; }
   .card-hdr { margin-bottom: 8px; padding-bottom: 6px; }
   .center-zone { width: 166px; height: 166px; margin-bottom: 8px; }
-  .ring, #btn { top: 8px; left: 8px; width: 150px; height: 150px; }
+  .ring-aura, .ring, #btn { top: 8px; left: 8px; width: 150px; height: 150px; }
   .health-svg { width: 166px; height: 166px; }
   #mOpt { font-size: 9px; margin-bottom: 2px; }
   #btnText { font-size: 16px; }
@@ -898,7 +913,7 @@ body.has-rail { padding-left: 112px; }
 body.has-rail #optModal, body.has-rail #cleanModal, body.has-rail #largeModal, body.has-rail #uninstModal, body.has-rail #healthModal,
 body.has-rail #startupModal, body.has-rail #gameModal, body.has-rail #netRadarModal, body.has-rail #profilePopover, body.has-rail #aboutModal, body.has-rail #battModal, body.has-rail #unloadModal, body.has-rail #privModal { left: 96px; width: calc(100% - 96px); }
 /* невысокое окно: всё помещается без прокрутки панели */
-@media (max-height: 700px) {
+@media (max-height: 760px) {   /* 1280×720: иначе «Настройки» внизу панели обрезаются */
   .nav-rail { padding-top: 8px; }
   .rail-logo { width: 32px; height: 32px; line-height: 32px; font-size: 13px; border-radius: 50%; margin-bottom: 6px; }
   .rail-btn { padding: 3px 4px 4px; margin-bottom: 1px; }
@@ -981,6 +996,8 @@ body.theme-light .hs-item:hover, body.theme-light .hs-item.first { background: #
 
 /* Активные потребители ОЗУ: кружок с буквой слева, белый размер, кнопка S по наведению */
 .proc-av { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; text-align: center; font-size: 11px; font-weight: 800; color: #ffffff; margin-right: 9px; flex-shrink: 0; }
+.proc-av.proc-av-img { border-radius: 6px; background: transparent; line-height: 0; }   /* настоящий значок программы вместо буквы */
+.proc-av-img img { display: block; width: 20px; height: 20px; margin: 1px; }
 .proc-row .proc-name { flex: 1; min-width: 0; max-width: none; margin-right: 8px; }
 body:not(.theme-light) .proc-mem { color: #f1f5f9; }
 body.theme-light .proc-mem { color: #0f172a; }
@@ -1273,7 +1290,7 @@ body.theme-light.acc-gold .set-seg-btn.on { border-color: #f59e0b; color: #f59e0
 
 <script language="JScript">var STORE_BOT_URL="https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION=2;
-var APP_VERSION = "8.1.0";
+var APP_VERSION = "8.1.1";
 var UPDATE_MANIFEST_URL="https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";
 var UPDATE_MIRRORS=[];
 var UPDATE_ALLOW_ANY_PATH=false;
@@ -4201,6 +4218,24 @@ es:["Nueva pantalla principal más tranquila: búsqueda de funciones y anillo de
 it:["Nuova schermata principale più sobria: ricerca funzioni e anello di stato chiaro","Finestra «Il mio profilo» rinnovata: statistiche, sicurezza della password e dati del dispositivo","Nuova schermata impostazioni: tema, grafici e autopilota in un unico posto","Grafico in tempo reale dell'attività di rete nel Radar di rete","Report di sistema più dettagliato: unità, rete, batteria e aggiornamenti di Windows"]
 };
 mergeI18n(mergeKeyed(S71_KEYS,S71_VALUES));
+var S72_KEYS=["Настоящие значки программ в списке «Активные потребители»","Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер","«Запас ресурсов» меняется плавно, без скачков","Исправлено: после обновления не открывалась вкладка «Обновления»","Боковое меню целиком помещается на экранах 1280×720"];
+var S72_VALUES={
+en:["Real app icons in the “Active consumers” list","A calm pulse on the optimization ring — it doesn’t load the PC in the background","“Resource headroom” now changes smoothly, without jumps","Fixed: the “Updates” tab didn’t open after an update","The sidebar now fits entirely on 1280×720 screens"],
+fr:["Vraies icônes des programmes dans la liste « Consommateurs actifs »","Pulsation douce du cercle d’optimisation — elle ne sollicite pas le PC en arrière-plan","La « Réserve de ressources » évolue en douceur, sans à-coups","Corrigé : l’onglet « Mises à jour » ne s’ouvrait pas après une mise à jour","Le menu latéral tient entièrement sur les écrans 1280×720"],
+de:["Echte Programmsymbole in der Liste „Aktive Verbraucher“","Ruhiges Pulsieren des Optimierungskreises – im Hintergrund belastet es den PC nicht","„Ressourcenreserve“ ändert sich sanft, ohne Sprünge","Behoben: Der Tab „Updates“ ließ sich nach einem Update nicht öffnen","Die Seitenleiste passt jetzt vollständig auf 1280×720-Bildschirme"],
+es:["Iconos reales de los programas en la lista «Consumidores activos»","Pulso suave del círculo de optimización: en segundo plano no carga el PC","La «Reserva de recursos» cambia con suavidad, sin saltos","Corregido: la pestaña «Actualizaciones» no se abría tras actualizar","El menú lateral cabe completo en pantallas de 1280×720"],
+it:["Icone reali dei programmi nell’elenco «Consumatori attivi»","Pulsazione tranquilla del cerchio di ottimizzazione: in background non carica il PC","La «Riserva di risorse» cambia in modo fluido, senza salti","Corretto: la scheda «Aggiornamenti» non si apriva dopo un aggiornamento","Il menu laterale entra per intero negli schermi 1280×720"]
+};
+mergeI18n(mergeKeyed(S72_KEYS,S72_VALUES));
+var S73_KEYS=["Уведомления Windows показывают значок и имя Cool PC Pro"];
+var S73_VALUES={
+en:["Windows notifications show the Cool PC Pro icon and name"],
+fr:["Les notifications Windows affichent l’icône et le nom de Cool PC Pro"],
+de:["Windows-Benachrichtigungen zeigen Symbol und Namen von Cool PC Pro"],
+es:["Las notificaciones de Windows muestran el icono y el nombre de Cool PC Pro"],
+it:["Le notifiche di Windows mostrano l’icona e il nome di Cool PC Pro"]
+};
+mergeI18n(mergeKeyed(S73_KEYS,S73_VALUES));
 var LANG_PACKS={
 "ja":{meta:{
 "code":"ja",
@@ -4313,6 +4348,7 @@ s:{
 "«{0}»: ограничение частоты снято во всех схемах питания":"「{0}」: すべての電源プランで周波数制限を解除しました",
 "«Динамика памяти» плавно движется, как живой график":"「メモリの推移」がライブグラフのように滑らかに動きます",
 "«Динамика памяти» — плавная линия с мягкой заливкой":"「メモリの推移」——柔らかな塗りのなめらかな線",
+"«Запас ресурсов» меняется плавно, без скачков":"「リソースの余裕」がなめらかに変化し、急に跳ねません",
 "«Исправить всё» и история в проверке здоровья":"ヘルスチェックの「すべて修正」と履歴",
 "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке":"「すべて修正」は PRO の機能です。各問題はその行のボタンで手動でも修正できます",
 "«Ледяной» и «Турбо»":"「アイス」と「ターボ」",
@@ -4416,6 +4452,7 @@ s:{
 "Бенчмарк диска: идет тестирование (около 30-60 сек)...":"ディスク ベンチマーク：テスト中（約 30～60 秒）...",
 "Бесплатная версия — без ограничений по времени":"無料版 — 期間の制限なし",
 "Боковая панель: все разделы под рукой":"サイドバー: すべてのセクションにすぐアクセス",
+"Боковое меню целиком помещается на экранах 1280×720":"サイドメニューが1280×720の画面に収まるように",
 "Больше всего нагружают":"負荷が大きい順",
 "Бот пришлёт ключ":"ボットがキーを送信します",
 "Браузер-Шредер":"ブラウザー シュレッダー",
@@ -4699,6 +4736,7 @@ s:{
 "Исправление заняло слишком много времени — проверьте результат позже":"修正に時間がかかりすぎています。後で結果を確認してください",
 "Исправление... очистка временных файлов и обновление баз":"修正中... 一時ファイルを削除し、定義を更新しています",
 "Исправлено: освобождено {0} МБ{1}":"修正しました：{0} MB を解放{1}",
+"Исправлено: после обновления не открывалась вкладка «Обновления»":"修正：アップデート後に「アップデート」タブが開かない問題",
 "История":"履歴",
 "История нагрузки ЦП":"CPU 負荷の履歴",
 "Источник":"ソース",
@@ -4827,6 +4865,7 @@ s:{
 "Напоминания и итоги — в центре уведомлений Windows, когда окно программы свёрнуто или в трее":"アプリのウィンドウが最小化またはトレイにあるとき、リマインダーとまとめを Windows の通知センターに表示",
 "Например, Алекс":"例：Alex",
 "Например, Арсен":"例：Arsen",
+"Настоящие значки программ в списке «Активные потребители»":"「アクティブな消費元」に実際のアプリアイコンを表示",
 "Настройки":"設定",
 "Настройки Cool PC Pro":"Cool PC Pro の設定",
 "Настройки Windows без изменений — программа следит и чистит":"Windows の設定は変更しません — プログラムは監視とクリーンアップを行います",
@@ -5392,6 +5431,7 @@ s:{
 "Сохранить диагностический отчет на рабочий стол":"診断レポートをデスクトップに保存",
 "Сохранить изменения":"変更を保存",
 "Сохранить отчет на рабочий стол":"レポートをデスクトップに保存",
+"Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер":"最適化リングの穏やかな脈動 — バックグラウンドではPCに負荷をかけません",
 "Срабатываний Автопилота ОЗУ: {0}":"RAM オートパイロットの実行回数: {0}",
 "Средний пароль":"普通のパスワード",
 "Срок действия ключа истёк":"キーの有効期限が切れています",
@@ -5439,6 +5479,7 @@ s:{
 "Убить":"強制終了",
 "Убрать рекламу (PRO)":"広告を削除（PRO）",
 "Уведомления Windows":"Windows の通知",
+"Уведомления Windows показывают значок и имя Cool PC Pro":"Windows の通知に Cool PC Pro のアイコンと名前を表示",
 "Удаление «{0}» не запущено: отменено или ошибка":"「{0}」のアンインストールは開始されませんでした：キャンセルまたはエラー",
 "Удаление завершено — найти остатки":"アンインストール完了 — 残存ファイルを検索",
 "Удаление остатков программ":"プログラムの残存ファイルの削除",
@@ -5738,6 +5779,7 @@ s:{
 "«{0}»: ограничение частоты снято во всех схемах питания":"«{0}»: барлық қуат сұлбаларында жиілік шегі алынды",
 "«Динамика памяти» плавно движется, как живой график":"«Жады динамикасы» тірі график сияқты тегіс жылжиды",
 "«Динамика памяти» — плавная линия с мягкой заливкой":"«Жады динамикасы» — жұмсақ толтырылған тегіс сызық",
+"«Запас ресурсов» меняется плавно, без скачков":"«Ресурс қоры» секірмей, біркелкі өзгереді",
 "«Исправить всё» и история в проверке здоровья":"Денсаулықты тексерудегі «Бәрін түзету» және тарих",
 "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке":"«Барлығын түзету» — PRO функциясы. Әр мәселені қолмен де түзетуге болады — оның жолындағы батырмамен",
 "«Ледяной» и «Турбо»":"«Мұзды» және «Турбо»",
@@ -5841,6 +5883,7 @@ s:{
 "Бенчмарк диска: идет тестирование (около 30-60 сек)...":"Диск бенчмаркі: тестілеу жүріп жатыр (шамамен 30-60 с)...",
 "Бесплатная версия — без ограничений по времени":"Тегін нұсқа — уақыт шектеуінсіз",
 "Боковая панель: все разделы под рукой":"Бүйірлік панель: барлық бөлімдер қол астында",
+"Боковое меню целиком помещается на экранах 1280×720":"Бүйірлік мәзір 1280×720 экрандарына толық сыяды",
 "Больше всего нагружают":"Ең көп жүктейтіндер",
 "Бот пришлёт ключ":"Бот кілт жібереді",
 "Браузер-Шредер":"Браузер-Шредер",
@@ -6124,6 +6167,7 @@ s:{
 "Исправление заняло слишком много времени — проверьте результат позже":"Түзету тым ұзаққа созылды — нәтижені кейінірек тексеріңіз",
 "Исправление... очистка временных файлов и обновление баз":"Түзету... уақытша файлдарды тазалау және дерекқорларды жаңарту",
 "Исправлено: освобождено {0} МБ{1}":"Түзетілді: {0} МБ босатылды{1}",
+"Исправлено: после обновления не открывалась вкладка «Обновления»":"Түзетілді: жаңартудан кейін «Жаңартулар» қойындысы ашылмайтын",
 "История":"Тарих",
 "История нагрузки ЦП":"Процессор жүктемесінің тарихы",
 "Источник":"Дереккөз",
@@ -6252,6 +6296,7 @@ s:{
 "Напоминания и итоги — в центре уведомлений Windows, когда окно программы свёрнуто или в трее":"Еске салғыштар мен қорытындылар — бағдарлама терезесі жиырылған не трейде болғанда Windows хабарландыру орталығында",
 "Например, Алекс":"Мысалы, Алекс",
 "Например, Арсен":"Мысалы, Арсен",
+"Настоящие значки программ в списке «Активные потребители»":"«Белсенді тұтынушылар» тізімінде бағдарламалардың нақты белгішелері",
 "Настройки":"Баптаулар",
 "Настройки Cool PC Pro":"Cool PC Pro баптаулары",
 "Настройки Windows без изменений — программа следит и чистит":"Windows баптаулары өзгермейді — бағдарлама бақылап, тазалайды",
@@ -6817,6 +6862,7 @@ s:{
 "Сохранить диагностический отчет на рабочий стол":"Диагностикалық есепті жұмыс үстеліне сақтау",
 "Сохранить изменения":"Өзгерістерді сақтау",
 "Сохранить отчет на рабочий стол":"Есепті жұмыс үстеліне сақтау",
+"Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер":"Оңтайландыру шеңберінің баяу пульсациясы — фонда компьютерді жүктемейді",
 "Срабатываний Автопилота ОЗУ: {0}":"ЖЖҚ автопилотының іске қосылуы: {0}",
 "Средний пароль":"Орташа құпиясөз",
 "Срок действия ключа истёк":"Кілттің әрекет ету мерзімі аяқталды",
@@ -6864,6 +6910,7 @@ s:{
 "Убить":"Жою",
 "Убрать рекламу (PRO)":"Жарнаманы алып тастау (PRO)",
 "Уведомления Windows":"Windows хабарландырулары",
+"Уведомления Windows показывают значок и имя Cool PC Pro":"Windows хабарландырулары Cool PC Pro белгішесі мен атауын көрсетеді",
 "Удаление «{0}» не запущено: отменено или ошибка":"«{0}» жою іске қосылмады: тоқтатылды немесе қате",
 "Удаление завершено — найти остатки":"Жою аяқталды — қалдықтарды іздеу",
 "Удаление остатков программ":"Бағдарлама қалдықтарын жою",
@@ -7163,6 +7210,7 @@ s:{
 "«{0}»: ограничение частоты снято во всех схемах питания":"„{0}”: limit częstotliwości zniesiony we wszystkich planach zasilania",
 "«Динамика памяти» плавно движется, как живой график":"«Pamięć na żywo» płynnie przesuwa się jak żywy wykres",
 "«Динамика памяти» — плавная линия с мягкой заливкой":"«Pamięć na żywo» — płynna linia z delikatnym wypełnieniem",
+"«Запас ресурсов» меняется плавно, без скачков":"„Zapas zasobów” zmienia się płynnie, bez skoków",
 "«Исправить всё» и история в проверке здоровья":"„Napraw wszystko” i historia w kontroli kondycji",
 "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке":"„Napraw wszystko” to funkcja PRO. Każdy problem możesz też naprawić ręcznie — przyciskiem w jego wierszu",
 "«Ледяной» и «Турбо»":"„Lodowy” i „Turbo”",
@@ -7266,6 +7314,7 @@ s:{
 "Бенчмарк диска: идет тестирование (около 30-60 сек)...":"Test dysku: trwa testowanie (około 30-60 s)...",
 "Бесплатная версия — без ограничений по времени":"Wersja darmowa — bez limitu czasu",
 "Боковая панель: все разделы под рукой":"Panel boczny: wszystkie sekcje pod ręką",
+"Боковое меню целиком помещается на экранах 1280×720":"Menu boczne w całości mieści się na ekranach 1280×720",
 "Больше всего нагружают":"Najbardziej obciążają",
 "Бот пришлёт ключ":"Bot wyśle klucz",
 "Браузер-Шредер":"Niszczarka przeglądarki",
@@ -7549,6 +7598,7 @@ s:{
 "Исправление заняло слишком много времени — проверьте результат позже":"Naprawa trwała zbyt długo — sprawdź wynik później",
 "Исправление... очистка временных файлов и обновление баз":"Naprawianie... czyszczenie plików tymczasowych i aktualizacja definicji",
 "Исправлено: освобождено {0} МБ{1}":"Naprawiono: zwolniono {0} MB{1}",
+"Исправлено: после обновления не открывалась вкладка «Обновления»":"Naprawiono: po aktualizacji nie otwierała się karta „Aktualizacje”",
 "История":"Historia",
 "История нагрузки ЦП":"Historia obciążenia CPU",
 "Источник":"Źródło",
@@ -7677,6 +7727,7 @@ s:{
 "Напоминания и итоги — в центре уведомлений Windows, когда окно программы свёрнуто или в трее":"Przypomnienia i podsumowania w centrum powiadomień Windows, gdy okno programu jest zminimalizowane lub w zasobniku",
 "Например, Алекс":"Na przykład Alex",
 "Например, Арсен":"Na przykład Arsen",
+"Настоящие значки программ в списке «Активные потребители»":"Prawdziwe ikony programów na liście „Aktywni konsumenci”",
 "Настройки":"Ustawienia",
 "Настройки Cool PC Pro":"Ustawienia Cool PC Pro",
 "Настройки Windows без изменений — программа следит и чистит":"Ustawienia Windows bez zmian — program pilnuje i czyści",
@@ -8242,6 +8293,7 @@ s:{
 "Сохранить диагностический отчет на рабочий стол":"Zapisz raport diagnostyczny na pulpicie",
 "Сохранить изменения":"Zapisz zmiany",
 "Сохранить отчет на рабочий стол":"Zapisz raport na pulpicie",
+"Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер":"Spokojne pulsowanie koła optymalizacji — w tle nie obciąża komputera",
 "Срабатываний Автопилота ОЗУ: {0}":"Uruchomienia autopilota RAM: {0}",
 "Средний пароль":"Średnie hasło",
 "Срок действия ключа истёк":"Klucz wygasł",
@@ -8289,6 +8341,7 @@ s:{
 "Убить":"Zakończ",
 "Убрать рекламу (PRO)":"Usuń reklamy (PRO)",
 "Уведомления Windows":"Powiadomienia Windows",
+"Уведомления Windows показывают значок и имя Cool PC Pro":"Powiadomienia Windows pokazują ikonę i nazwę Cool PC Pro",
 "Удаление «{0}» не запущено: отменено или ошибка":"Deinstalacja „{0}” nie została uruchomiona: anulowano lub wystąpił błąd",
 "Удаление завершено — найти остатки":"Deinstalacja zakończona — znajdź pozostałości",
 "Удаление остатков программ":"Usuwanie pozostałości programów",
@@ -8588,6 +8641,7 @@ s:{
 "«{0}»: ограничение частоты снято во всех схемах питания":"“{0}”: limite de frequência removido em todos os planos de energia",
 "«Динамика памяти» плавно движется, как живой график":"«Memória em tempo real» desliza suavemente como um gráfico ao vivo",
 "«Динамика памяти» — плавная линия с мягкой заливкой":"«Memória em tempo real» — uma linha suave com preenchimento leve",
+"«Запас ресурсов» меняется плавно, без скачков":"A «Reserva de recursos» muda suavemente, sem saltos",
 "«Исправить всё» и история в проверке здоровья":"“Corrigir tudo” e histórico na verificação de saúde",
 "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке":"“Corrigir tudo” é um recurso PRO. Cada problema também pode ser corrigido manualmente — pelo botão na sua linha",
 "«Ледяной» и «Турбо»":"“Gelo” e “Turbo”",
@@ -8691,6 +8745,7 @@ s:{
 "Бенчмарк диска: идет тестирование (около 30-60 сек)...":"Benchmark de disco: testando (cerca de 30-60 s)...",
 "Бесплатная версия — без ограничений по времени":"Versão gratuita — sem limite de tempo",
 "Боковая панель: все разделы под рукой":"Barra lateral: todas as seções à mão",
+"Боковое меню целиком помещается на экранах 1280×720":"O menu lateral cabe por inteiro em ecrãs de 1280×720",
 "Больше всего нагружают":"O que mais carrega",
 "Бот пришлёт ключ":"O bot enviará uma chave",
 "Браузер-Шредер":"Triturador de navegador",
@@ -8974,6 +9029,7 @@ s:{
 "Исправление заняло слишком много времени — проверьте результат позже":"A correção demorou demais — verifique o resultado mais tarde",
 "Исправление... очистка временных файлов и обновление баз":"Corrigindo... limpando arquivos temporários e atualizando definições",
 "Исправлено: освобождено {0} МБ{1}":"Corrigido: {0} MB liberados{1}",
+"Исправлено: после обновления не открывалась вкладка «Обновления»":"Corrigido: o separador «Atualizações» não abria após uma atualização",
 "История":"Histórico",
 "История нагрузки ЦП":"Histórico de carga da CPU",
 "Источник":"Origem",
@@ -9102,6 +9158,7 @@ s:{
 "Напоминания и итоги — в центре уведомлений Windows, когда окно программы свёрнуто или в трее":"Lembretes e resumos na central de notificações do Windows quando a janela está minimizada ou na bandeja",
 "Например, Алекс":"Por exemplo, Alex",
 "Например, Арсен":"Por exemplo, Arsen",
+"Настоящие значки программ в списке «Активные потребители»":"Ícones reais dos programas na lista «Consumidores ativos»",
 "Настройки":"Configurações",
 "Настройки Cool PC Pro":"Configurações do Cool PC Pro",
 "Настройки Windows без изменений — программа следит и чистит":"Configurações do Windows sem alterações — o programa monitora e limpa",
@@ -9667,6 +9724,7 @@ s:{
 "Сохранить диагностический отчет на рабочий стол":"Salvar relatório de diagnóstico na área de trabalho",
 "Сохранить изменения":"Salvar alterações",
 "Сохранить отчет на рабочий стол":"Salvar relatório na área de trabalho",
+"Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер":"Pulsação suave do círculo de otimização — em segundo plano não sobrecarrega o PC",
 "Срабатываний Автопилота ОЗУ: {0}":"Execuções do piloto automático de RAM: {0}",
 "Средний пароль":"Senha média",
 "Срок действия ключа истёк":"A chave expirou",
@@ -9714,6 +9772,7 @@ s:{
 "Убить":"Encerrar",
 "Убрать рекламу (PRO)":"Remover anúncios (PRO)",
 "Уведомления Windows":"Notificações do Windows",
+"Уведомления Windows показывают значок и имя Cool PC Pro":"As notificações do Windows mostram o ícone e o nome do Cool PC Pro",
 "Удаление «{0}» не запущено: отменено или ошибка":"A desinstalação de “{0}” não foi iniciada: cancelada ou com erro",
 "Удаление завершено — найти остатки":"Desinstalação concluída — procurar resíduos",
 "Удаление остатков программ":"Remoção de resíduos de programas",
@@ -10013,6 +10072,7 @@ s:{
 "«{0}»: ограничение частоты снято во всех схемах питания":"“{0}”: tüm güç planlarında frekans sınırı kaldırıldı",
 "«Динамика памяти» плавно движется, как живой график":"«Bellek akışı» canlı bir grafik gibi akıcı şekilde kayar",
 "«Динамика памяти» — плавная линия с мягкой заливкой":"«Bellek akışı» — yumuşak dolgulu akıcı bir çizgi",
+"«Запас ресурсов» меняется плавно, без скачков":"“Kaynak payı” artık sıçramadan, yumuşakça değişiyor",
 "«Исправить всё» и история в проверке здоровья":"«Tümünü düzelt» ve sağlık kontrolünde geçmiş",
 "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке":"“Tümünü düzelt” bir PRO özelliğidir. Her sorunu kendi satırındaki düğmeyle elle de düzeltebilirsiniz",
 "«Ледяной» и «Турбо»":"«Buz» ve «Turbo»",
@@ -10116,6 +10176,7 @@ s:{
 "Бенчмарк диска: идет тестирование (около 30-60 сек)...":"Disk testi: test ediliyor (yaklaşık 30-60 sn)...",
 "Бесплатная версия — без ограничений по времени":"Ücretsiz sürüm — süre sınırı yok",
 "Боковая панель: все разделы под рукой":"Kenar çubuğu: tüm bölümler elinizin altında",
+"Боковое меню целиком помещается на экранах 1280×720":"Kenar menüsü artık 1280×720 ekranlara tamamen sığıyor",
 "Больше всего нагружают":"En çok yükleyenler",
 "Бот пришлёт ключ":"Bot bir anahtar gönderir",
 "Браузер-Шредер":"Tarayıcı Parçalayıcı",
@@ -10399,6 +10460,7 @@ s:{
 "Исправление заняло слишком много времени — проверьте результат позже":"Düzeltme çok uzun sürdü — sonucu daha sonra kontrol edin",
 "Исправление... очистка временных файлов и обновление баз":"Düzeltiliyor... geçici dosyalar temizleniyor ve tanımlar güncelleniyor",
 "Исправлено: освобождено {0} МБ{1}":"Düzeltildi: {0} MB boşaltıldı{1}",
+"Исправлено: после обновления не открывалась вкладка «Обновления»":"Düzeltildi: güncellemeden sonra “Güncellemeler” sekmesi açılmıyordu",
 "История":"Geçmiş",
 "История нагрузки ЦП":"CPU Yük Geçmişi",
 "Источник":"Kaynak",
@@ -10527,6 +10589,7 @@ s:{
 "Напоминания и итоги — в центре уведомлений Windows, когда окно программы свёрнуто или в трее":"Pencere simge durumundayken veya tepsideyken hatırlatmalar ve özetler Windows bildirim merkezinde",
 "Например, Алекс":"Örneğin, Alex",
 "Например, Арсен":"Örneğin, Arsen",
+"Настоящие значки программ в списке «Активные потребители»":"“Etkin tüketiciler” listesinde gerçek program simgeleri",
 "Настройки":"Ayarlar",
 "Настройки Cool PC Pro":"Cool PC Pro ayarları",
 "Настройки Windows без изменений — программа следит и чистит":"Windows ayarları değişmez — program izler ve temizler",
@@ -11092,6 +11155,7 @@ s:{
 "Сохранить диагностический отчет на рабочий стол":"Tanılama Raporunu Masaüstüne Kaydet",
 "Сохранить изменения":"Değişiklikleri kaydet",
 "Сохранить отчет на рабочий стол":"Raporu Masaüstüne Kaydet",
+"Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер":"Optimizasyon halkasında sakin nabız efekti — arka planda bilgisayarı yormaz",
 "Срабатываний Автопилота ОЗУ: {0}":"RAM otopilotu çalışma sayısı: {0}",
 "Средний пароль":"Orta düzey parola",
 "Срок действия ключа истёк":"Anahtarın süresi doldu",
@@ -11139,6 +11203,7 @@ s:{
 "Убить":"Sonlandır",
 "Убрать рекламу (PRO)":"Reklamları Kaldır (PRO)",
 "Уведомления Windows":"Windows bildirimleri",
+"Уведомления Windows показывают значок и имя Cool PC Pro":"Windows bildirimleri Cool PC Pro simgesini ve adını gösteriyor",
 "Удаление «{0}» не запущено: отменено или ошибка":"«{0}» kaldırma işlemi başlamadı: iptal edildi veya hata oluştu",
 "Удаление завершено — найти остатки":"Kaldırma tamamlandı — kalıntıları bul",
 "Удаление остатков программ":"Program kalıntılarını kaldırma",
@@ -11438,6 +11503,7 @@ s:{
 "«{0}»: ограничение частоты снято во всех схемах питания":"«{0}»: обмеження частоти знято в усіх схемах живлення",
 "«Динамика памяти» плавно движется, как живой график":"«Динаміка памʼяті» плавно рухається, як живий графік",
 "«Динамика памяти» — плавная линия с мягкой заливкой":"«Динаміка памʼяті» — плавна лінія з мʼякою заливкою",
+"«Запас ресурсов» меняется плавно, без скачков":"«Запас ресурсів» змінюється плавно, без стрибків",
 "«Исправить всё» и история в проверке здоровья":"«Виправити все» та історія в перевірці стану",
 "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке":"«Виправити все» — функція PRO. Кожну проблему можна виправити й вручну — кнопкою в її рядку",
 "«Ледяной» и «Турбо»":"«Крижаний» і «Турбо»",
@@ -11541,6 +11607,7 @@ s:{
 "Бенчмарк диска: идет тестирование (около 30-60 сек)...":"Бенчмарк диска: триває тестування (близько 30-60 с)...",
 "Бесплатная версия — без ограничений по времени":"Безкоштовна версія — без обмежень у часі",
 "Боковая панель: все разделы под рукой":"Бічна панель: усі розділи під рукою",
+"Боковое меню целиком помещается на экранах 1280×720":"Бічне меню повністю вміщується на екранах 1280×720",
 "Больше всего нагружают":"Найбільше навантажують",
 "Бот пришлёт ключ":"Бот надішле ключ",
 "Браузер-Шредер":"Браузер-Шредер",
@@ -11824,6 +11891,7 @@ s:{
 "Исправление заняло слишком много времени — проверьте результат позже":"Виправлення тривало надто довго — перевірте результат пізніше",
 "Исправление... очистка временных файлов и обновление баз":"Виправлення... очищення тимчасових файлів і оновлення баз",
 "Исправлено: освобождено {0} МБ{1}":"Виправлено: звільнено {0} МБ{1}",
+"Исправлено: после обновления не открывалась вкладка «Обновления»":"Виправлено: після оновлення не відкривалася вкладка «Оновлення»",
 "История":"Історія",
 "История нагрузки ЦП":"Історія навантаження ЦП",
 "Источник":"Джерело",
@@ -11952,6 +12020,7 @@ s:{
 "Напоминания и итоги — в центре уведомлений Windows, когда окно программы свёрнуто или в трее":"Нагадування та підсумки — у центрі сповіщень Windows, коли вікно програми згорнуте або в треї",
 "Например, Алекс":"Наприклад, Алекс",
 "Например, Арсен":"Наприклад, Арсен",
+"Настоящие значки программ в списке «Активные потребители»":"Справжні значки програм у списку «Активні споживачі»",
 "Настройки":"Налаштування",
 "Настройки Cool PC Pro":"Налаштування Cool PC Pro",
 "Настройки Windows без изменений — программа следит и чистит":"Налаштування Windows без змін — програма стежить і чистить",
@@ -12517,6 +12586,7 @@ s:{
 "Сохранить диагностический отчет на рабочий стол":"Зберегти діагностичний звіт на робочий стіл",
 "Сохранить изменения":"Зберегти зміни",
 "Сохранить отчет на рабочий стол":"Зберегти звіт на робочий стіл",
+"Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер":"Спокійна пульсація кола оптимізації — у фоні вона не навантажує комп’ютер",
 "Срабатываний Автопилота ОЗУ: {0}":"Спрацювань Автопілота ОЗП: {0}",
 "Средний пароль":"Середній пароль",
 "Срок действия ключа истёк":"Термін дії ключа минув",
@@ -12564,6 +12634,7 @@ s:{
 "Убить":"Завершити",
 "Убрать рекламу (PRO)":"Прибрати рекламу (PRO)",
 "Уведомления Windows":"Сповіщення Windows",
+"Уведомления Windows показывают значок и имя Cool PC Pro":"Сповіщення Windows показують значок і назву Cool PC Pro",
 "Удаление «{0}» не запущено: отменено или ошибка":"Видалення «{0}» не запущено: скасовано або помилка",
 "Удаление завершено — найти остатки":"Видалення завершено — знайти залишки",
 "Удаление остатков программ":"Видалення залишків програм",
@@ -12863,6 +12934,7 @@ s:{
 "«{0}»: ограничение частоты снято во всех схемах питания":"“{0}”:已在所有电源计划中取消频率限制",
 "«Динамика памяти» плавно движется, как живой график":"“内存动态”像实时图表一样平滑滚动",
 "«Динамика памяти» — плавная линия с мягкой заливкой":"“内存动态”——带柔和填充的平滑曲线",
+"«Запас ресурсов» меняется плавно, без скачков":"“资源余量”平滑变化，不再跳动",
 "«Исправить всё» и история в проверке здоровья":"健康检查中的“全部修复”和历史记录",
 "«Исправить всё» — функция PRO. Каждую проблему можно исправить и вручную — кнопкой в её строке":"“全部修复”是 PRO 功能。每个问题也可以通过其所在行的按钮手动修复",
 "«Ледяной» и «Турбо»":"“冰爽”和“涡轮”",
@@ -12966,6 +13038,7 @@ s:{
 "Бенчмарк диска: идет тестирование (около 30-60 сек)...":"磁盘测速：正在测试（约 30-60 秒）...",
 "Бесплатная версия — без ограничений по времени":"免费版——无时间限制",
 "Боковая панель: все разделы под рукой":"侧边栏：所有功能触手可及",
+"Боковое меню целиком помещается на экранах 1280×720":"侧边菜单在 1280×720 屏幕上可完整显示",
 "Больше всего нагружают":"占用最多的",
 "Бот пришлёт ключ":"机器人将发送密钥",
 "Браузер-Шредер":"浏览器粉碎机",
@@ -13249,6 +13322,7 @@ s:{
 "Исправление заняло слишком много времени — проверьте результат позже":"修复耗时过长 — 请稍后查看结果",
 "Исправление... очистка временных файлов и обновление баз":"正在修复... 清理临时文件并更新病毒库",
 "Исправлено: освобождено {0} МБ{1}":"已修复：释放 {0} MB{1}",
+"Исправлено: после обновления не открывалась вкладка «Обновления»":"已修复：更新后“更新”选项卡无法打开",
 "История":"历史记录",
 "История нагрузки ЦП":"CPU 负载历史",
 "Источник":"来源",
@@ -13377,6 +13451,7 @@ s:{
 "Напоминания и итоги — в центре уведомлений Windows, когда окно программы свёрнуто или в трее":"程序窗口最小化或在托盘中时,提醒和总结显示在 Windows 通知中心",
 "Например, Алекс":"例如：小明",
 "Например, Арсен":"例如：小强",
+"Настоящие значки программ в списке «Активные потребители»":"“活跃占用”列表显示程序的真实图标",
 "Настройки":"设置",
 "Настройки Cool PC Pro":"Cool PC Pro 设置",
 "Настройки Windows без изменений — программа следит и чистит":"Windows 设置保持不变 — 程序负责监控和清理",
@@ -13942,6 +14017,7 @@ s:{
 "Сохранить диагностический отчет на рабочий стол":"将诊断报告保存到桌面",
 "Сохранить изменения":"保存更改",
 "Сохранить отчет на рабочий стол":"将报告保存到桌面",
+"Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер":"优化圆环平稳脉动——在后台不占用电脑资源",
 "Срабатываний Автопилота ОЗУ: {0}":"内存自动驾驶运行次数:{0}",
 "Средний пароль":"中等强度密码",
 "Срок действия ключа истёк":"密钥已过期",
@@ -13989,6 +14065,7 @@ s:{
 "Убить":"结束",
 "Убрать рекламу (PRO)":"去除广告（PRO）",
 "Уведомления Windows":"Windows 通知",
+"Уведомления Windows показывают значок и имя Cool PC Pro":"Windows 通知显示 Cool PC Pro 的图标和名称",
 "Удаление «{0}» не запущено: отменено или ошибка":"“{0}”的卸载未启动：已取消或出错",
 "Удаление завершено — найти остатки":"卸载完成 — 查找残留",
 "Удаление остатков программ":"清除程序残留",
@@ -15063,11 +15140,11 @@ hubHideT=setTimeout(function(){hubHideT=null;p.style.display="none";refreshMainU
 }
 function hubBackdropClick(e){var t=e?(e.target||e.srcElement):null;if(t&&t.id==="profilePopover")closeProfileHub();}
 function switchHubTab(n){
-if(n===4&&typeof renderUpdHero==="function")renderUpdHero();
 for(var i=1;i<=4;i++){
 byId("hpage"+i).style.display=(i===n)?"block":"none";
 byId("htab"+i).className=(i===n)?"hub-tab hub-tab-active":"hub-tab";
 }
+if(n===4&&typeof renderUpdHero==="function"){try{renderUpdHero();}catch(e){}}
 }
 function openProModal(feat){setTxt("proFeatName",feat);setMsg("modalErr","");applyPricing();showModal("proModal");}
 function checkPro(feat){if(userPlan==="PRO")return true;openProModal(feat);return false;}
@@ -15756,6 +15833,7 @@ var SAMPLER_PS="param([string]$Out, [string]$Games, [string]$Tray = '', [string]
 "    $k = 'HKCU:\\Software\\Classes\\AppUserModelId\\' + $aumid\r\n"+
 "    if (-not (Test-Path $k)) { New-Item -Path $k -Force | Out-Null }\r\n"+
 "    Set-ItemProperty -Path $k -Name DisplayName -Value 'Cool PC Pro'\r\n"+
+"    Set-ItemProperty -Path $k -Name IconBackgroundColor -Value '0'; Set-ItemProperty -Path $k -Name ShowInSettings -Value 1 -Type DWord\r\n"+
 "    if (Test-Path -LiteralPath $png) { Set-ItemProperty -Path $k -Name IconUri -Value $png }\r\n"+
 "    $cl = [string](Get-CimInstance Win32_Process -Filter \"ProcessId=$parent\").CommandLine\r\n"+
 "    $cl = ($cl -replace '\\s+--minimized', '').Trim()\r\n"+
@@ -15772,7 +15850,9 @@ var SAMPLER_PS="param([string]$Out, [string]$Games, [string]$Tray = '', [string]
 "  try {\r\n"+
 "    $e = [Security.SecurityElement]\r\n"+
 "    $x = New-Object Windows.Data.Xml.Dom.XmlDocument\r\n"+
-"    $x.LoadXml('<toast launch=\"coolpcpro:open\" activationType=\"protocol\"><visual><binding template=\"ToastGeneric\"><text>' + $e::Escape([string]$t) + '</text><text>' + $e::Escape([string]$b) + '</text></binding></visual></toast>')\r\n"+
+"    $png = Join-Path $ndir 'toast_icon.png'; $img = ''\r\n"+
+"    if (Test-Path -LiteralPath $png) { $img = '<image placement=\"appLogoOverride\" hint-crop=\"circle\" src=\"' + $e::Escape(([Uri]$png).AbsoluteUri) + '\"/>' }\r\n"+
+"    $x.LoadXml('<toast launch=\"coolpcpro:open\" activationType=\"protocol\"><visual><binding template=\"ToastGeneric\">' + $img + '<text>' + $e::Escape([string]$t) + '</text><text>' + $e::Escape([string]$b) + '</text></binding></visual></toast>')\r\n"+
 "    [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($aumid).Show((New-Object Windows.UI.Notifications.ToastNotification $x))\r\n"+
 "    return $true\r\n"+
 "  } catch { return $false }\r\n"+
@@ -15804,6 +15884,22 @@ var SAMPLER_PS="param([string]$Out, [string]$Games, [string]$Tray = '', [string]
 "  return [int][math]::Min(100, [math]::Round($s))\r\n"+
 "}\r\n"+
 "$cmf = Join-Path (Split-Path -Parent $Out) 'cpu.mode'; $cores = [Environment]::ProcessorCount; $prevT = @{}; $prevAt = $null; $ctop = $null\r\n"+
+"$icoDir = Join-Path $ndir 'wv2_app\\icons'; $script:icoSeen = @{}; $script:icoOk = $null\r\n"+
+"function Save-Icons($list) {\r\n"+
+"  if ($null -eq $script:icoOk) { try { Add-Type -AssemblyName System.Drawing; New-Item -ItemType Directory -Force -Path $icoDir | Out-Null; $script:icoOk = $true } catch { $script:icoOk = $false } }\r\n"+
+"  if (-not $script:icoOk -or -not $list) { return }\r\n"+
+"  $new = 0\r\n"+
+"  foreach ($e in $list) {\r\n"+
+"    $k = ($e.n.ToLower() -replace '[^a-z0-9._-]', '_')\r\n"+
+"    if ($script:icoSeen.ContainsKey($k)) { if ($script:icoSeen[$k]) { $e.i = 1 }; continue }\r\n"+
+"    if ($new -ge 6) { continue }\r\n"+
+"    $new++; $ok = $false; $f = Join-Path $icoDir ($k + '.png')\r\n"+
+"    if (Test-Path -LiteralPath $f) { $ok = $true } else {\r\n"+
+"      try { $path = (Get-Process -Id $e.p -ErrorAction Stop).Path; if ($path) { $ic = [Drawing.Icon]::ExtractAssociatedIcon($path); if ($ic) { $bm = $ic.ToBitmap(); $bm.Save($f, [Drawing.Imaging.ImageFormat]::Png); $bm.Dispose(); $ic.Dispose(); $ok = $true } } } catch { $ok = $false }\r\n"+
+"    }\r\n"+
+"    $script:icoSeen[$k] = $ok; if ($ok) { $e.i = 1 }\r\n"+
+"  }\r\n"+
+"}\r\n"+
 "$heavy = $null; $tick = 0; Start-Sleep -Milliseconds 150\r\n"+
 "while ($true) {\r\n"+
 "  $pp.Refresh(); if ($pp.HasExited) { break }\r\n"+
@@ -15814,6 +15910,7 @@ var SAMPLER_PS="param([string]$Out, [string]$Games, [string]$Tray = '', [string]
 "    $bat = $null; $b = Get-CimInstance Win32_Battery -Property EstimatedChargeRemaining | Select-Object -First 1; if ($b) { $bat = [int]$b.EstimatedChargeRemaining }\r\n"+
 "    $d = New-Object IO.DriveInfo $sysDrv\r\n"+
 "    $top = @($procs | Where-Object { $_.WorkingSet64 -gt 30MB -and $skip -notcontains $_.ProcessName.ToLower() } | Sort-Object WorkingSet64 -Descending | Select-Object -First 40 | ForEach-Object { @{ n = $_.ProcessName + '.exe'; p = $_.Id; m = [int]($_.WorkingSet64 / 1MB) } })\r\n"+
+"    Save-Icons $top\r\n"+
 "    $heavy = @{ bat = $bat; dfree = [long]$d.AvailableFreeSpace; dsize = [long]$d.TotalSize; procs = $top }\r\n"+
 "  }\r\n"+
 "  if ($tick % 2 -eq 0) {\r\n"+
@@ -15823,7 +15920,7 @@ var SAMPLER_PS="param([string]$Out, [string]$Games, [string]$Tray = '', [string]
 "      if ($prevAt) {\r\n"+
 "        $el = ($now - $prevAt).TotalMilliseconds * $cores; $lst = @()\r\n"+
 "        if ($el -gt 0) { foreach ($p in $procs) { if ($cur.ContainsKey($p.Id) -and $prevT.ContainsKey($p.Id) -and $skip -notcontains $p.ProcessName.ToLower()) { $c = ($cur[$p.Id] - $prevT[$p.Id]) * 100 / $el; if ($c -ge 0.1) { $lst += @{ n = $p.ProcessName + '.exe'; p = $p.Id; c = [math]::Round([math]::Min(100, $c), 1) } } } } }\r\n"+
-"        $ctop = @($lst | Sort-Object { $_.c } -Descending | Select-Object -First 40)\r\n"+
+"        $ctop = @($lst | Sort-Object { $_.c } -Descending | Select-Object -First 40); Save-Icons $ctop\r\n"+
 "      }\r\n"+
 "      $prevT = $cur; $prevAt = $now\r\n"+
 "    } elseif ($prevAt) { $prevT = @{}; $prevAt = $null; $ctop = $null }\r\n"+
@@ -16002,16 +16099,37 @@ var score=(disk===null||disk===undefined)?100-(0.5625*pen(cpu,20,70)+0.4375*pen(
 :100-(0.45*pen(cpu,20,70)+0.35*pen(ram,50,45)+0.2*pen(disk,70,28));
 return Math.max(0,Math.min(100,Math.round(score)));
 }
-function updateHealth(cpu,ram,disk){
-var s=calcHealth(cpu,ram,disk),col=s>=75?"#22c55e":(s>=50?"#f59e0b":"#ef4444");
+var healthTarget=null,healthShown=null,healthTimer=null;
+function paintHealth(val){
+var s=Math.round(val),col=s>=75?"#22c55e":(s>=50?"#f59e0b":"#ef4444");
 var arc=byId("hsArc");
 if(arc){
-arc.setAttribute("stroke-dashoffset",String(Math.round(HEALTH_LEN*(1-s/100)*10)/10));
+arc.setAttribute("stroke-dashoffset",String(Math.round(HEALTH_LEN*(1-val/100)*10)/10));
 arc.setAttribute("stroke",col);
 }
 var v=byId("healthVal");
 if(v){v.innerText=s+"%";v.style.color=col;}
 }
+function healthStep(){
+healthTimer=null;
+if(healthShown===null||healthTarget===null)return;
+var d=healthTarget-healthShown;
+if(Math.abs(d)<0.3)healthShown=healthTarget;
+else healthShown+=d*0.22;
+paintHealth(healthShown);
+if(healthShown!==healthTarget)healthTimer=setTimeout(healthStep,40);
+}
+function updateHealth(cpu,ram,disk){
+var s=calcHealth(cpu,ram,disk);
+healthTarget=(healthTarget===null)?s:Math.round((healthTarget*0.55+s*0.45)*10)/10;
+var idle=document.body&&/\bwin-idle\b/.test(document.body.className);
+if(healthShown===null||idle){
+if(healthTimer){clearTimeout(healthTimer);healthTimer=null;}
+healthShown=healthTarget;paintHealth(healthShown);return;
+}
+if(!healthTimer)healthTimer=setTimeout(healthStep,40);
+}
+var procIcons={};
 function updateHeavy(){
 if(isShown("authOverlay"))return;
 if(mainCovered()){heavyDirty=true;return;}
@@ -16025,7 +16143,7 @@ batPct=(h.bat===null||h.bat===undefined)?null:h.bat;
 if(h.dsize){freeGb=Math.round(h.dfree/1073741824);tg=Math.round(h.dsize/1073741824);}
 var hp=h.procs||[];
 if(!(hp instanceof Array))hp=[hp];
-for(i=0;i<hp.length;i++)if(hp[i]&&!isSysProc(hp[i].n)&&!killedPids[hp[i].p])list.push({name:String(hp[i].n),pid:String(hp[i].p),mb:Number(hp[i].m)});
+for(i=0;i<hp.length;i++)if(hp[i]&&!isSysProc(hp[i].n)&&!killedPids[hp[i].p]){if(hp[i].i)procIcons[String(hp[i].n).toLowerCase()]=1;list.push({name:String(hp[i].n),pid:String(hp[i].p),mb:Number(hp[i].m)});}
 }else{
 var svc=getWmi();
 var bats=new Enumerator(svc.ExecQuery("SELECT EstimatedChargeRemaining FROM Win32_Battery"));
@@ -16077,6 +16195,7 @@ return;
 }
 var hp=asArr(st.ctop),list=[];
 for(var i=0;i<hp.length;i++)if(hp[i]&&!isSysProc(hp[i].n)&&!killedPids[hp[i].p]){
+if(hp[i].i)procIcons[String(hp[i].n).toLowerCase()]=1;
 var c=Number(hp[i].c)||0;
 if(c<0.1)continue;
 list.push({name:String(hp[i].n),pid:String(hp[i].p),c:c>=10?String(Math.round(c)):c.toFixed(1)});
@@ -18363,11 +18482,12 @@ var ic=byId("updIc"),head=byId("updHead");
 if(!ic||!head)return;
 var last=(CFG&&CFG.prefs.updLast)||null,sw=byId("btnAutoUpd");
 if(sw)sw.className=autoUpdOn()?"switch on":"switch";
-var st=updChecking?"run":(pendingUpdate?"avail":(last?last.r:"none"));
+var availVer=pendingUpdate?pendingUpdate.m.version:(last&&last.r==="avail"&&last.v&&cmpVersion(last.v,APP_VERSION)>0?last.v:"");
+var st=updChecking?"run":(availVer?"avail":(last?(last.r==="avail"?"latest":last.r):"none"));
 ic.className="upd-ic upd-"+st;
 ic.innerText={run:"⟳",avail:"↑",latest:"✓",err:"!",none:"?"}[st]||"?";
 if(st==="run")setTxt(head,"Проверяем обновления...");
-else if(st==="avail")setTxtF(head,"Доступна новая версия {0}",[pendingUpdate.m.version]);
+else if(st==="avail")setTxtF(head,"Доступна новая версия {0}",[availVer]);
 else if(st==="latest")setTxt(head,"У вас последняя версия");
 else if(st==="err")setTxt(head,"Сервер обновлений сейчас недоступен");
 else setTxt(head,"Обновления ещё не проверялись");
@@ -18517,6 +18637,7 @@ deleteFile(out);
 if(!r){setMsgF("updMsg","Не удалось установить обновление: {0}",["timeout"]);return;}
 updateRunning=false;
 if(r==="OK"){
+setUpdLast("latest",m.version);
 addLogF("Обновлено до версии {0}",[m.version]);
 setMsgF("updMsg","Версия {0} установлена — перезапуск...",[m.version],true);
 setTimeout(relaunchApp,900);
@@ -19486,6 +19607,8 @@ updRunNext();
 },1200000);
 }
 var NEWS_BY_VERSION={
+"8.1.1":["Настоящие значки программ в списке «Активные потребители»","Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер","«Запас ресурсов» меняется плавно, без скачков",
+"Исправлено: после обновления не открывалась вкладка «Обновления»","Боковое меню целиком помещается на экранах 1280×720","Уведомления Windows показывают значок и имя Cool PC Pro"],
 "8.1.0":["Новый спокойный главный экран: поиск по функциям и наглядное кольцо состояния","Обновлённое окно «Мой профиль»: статистика, надёжность пароля и сведения об устройстве",
 "Новый экран настроек: тема, графики и автопилот в одном месте","Живой график сетевой активности в «Сетевом радаре»","Отчёт о системе подробнее: накопитель, сеть, батарея и обновления Windows"],
 "8.0.6":["Графики ЦП и памяти можно переключать: столбики или плавная линия"],
@@ -20972,10 +21095,32 @@ ch=trim(nm.innerText||"?").charAt(0).toUpperCase()||"?";
 av=document.createElement("span");
 av.className="proc-av";
 av.setAttribute("data-notr","1");
+var key=String(trim(nm.innerText||"")).toLowerCase(),url=procIconUrl(key);
+if(url){
+av.className="proc-av proc-av-img";
+var im=document.createElement("img");
+im.alt="";im.width=20;im.height=20;
+im.onerror=procIconFail;
+im.src=url;
+av.appendChild(im);
+}else{
 av.style.backgroundColor=procAvColor(nm.innerText);
 av.innerText=ch;
+}
 row.insertBefore(av,nm);
 }
+}
+function procIconUrl(key){
+if(!key||typeof procIcons==="undefined"||!procIcons[key])return "";
+var f=key.replace(/[^a-z0-9._-]/g,"_")+".png";
+if(window.__wv2)return "https://app.coolpc/icons/"+encodeURIComponent(f);
+try{return getConfigDir()+"\\wv2_app\\icons\\"+f;}catch(e){return "";}
+}
+function procIconFail(){
+var av=this.parentNode;if(!av)return;
+var row=av.parentNode,nm=row?row.getElementsByClassName("proc-name")[0]:null,t=nm?trim(nm.innerText||"?"):"?";
+try{delete procIcons[t.toLowerCase()];}catch(e){}
+av.className="proc-av";av.innerHTML="";av.style.backgroundColor=procAvColor(t);av.innerText=t.charAt(0).toUpperCase()||"?";
 }
 function syncApBadge(){
 var el=byId("apBadge");
@@ -20987,10 +21132,25 @@ setTxt(el,on?"Автопилот: Активен":"Автопилот: Выкл"
 function syncHealthGlow(cpu,ram){
 var arc=byId("hsArc");
 if(!arc)return;
-var s=(typeof calcHealth==="function")?calcHealth(cpu,ram,typeof lastDiskUsedPct!=="undefined"?lastDiskUsedPct:null):80;
+var s=(typeof healthTarget!=="undefined"&&healthTarget!==null)?healthTarget
+:((typeof calcHealth==="function")?calcHealth(cpu,ram,typeof lastDiskUsedPct!=="undefined"?lastDiskUsedPct:null):80);
 var glow=s>=75?"rgba(34, 197, 94, 0.55)":(s>=50?"rgba(245, 158, 11, 0.55)":"rgba(239, 68, 68, 0.55)");
 try{arc.style.filter=isLightTheme?"none":"drop-shadow(0 0 6px "+glow+")";}catch(e){}
 }
+function syncRingIdle(){
+try{
+var b=document.body;if(!b)return;
+var idle=(document.hidden===true)||(document.hasFocus&&!document.hasFocus());
+var has=/\bwin-idle\b/.test(b.className);
+if(idle&&!has)b.className+=" win-idle";
+else if(!idle&&has)b.className=b.className.replace(/\s*\bwin-idle\b/g,"");
+}catch(e){}
+}
+(function(){
+if(document.addEventListener)document.addEventListener("visibilitychange",syncRingIdle,false);
+if(window.addEventListener){window.addEventListener("blur",syncRingIdle,false);window.addEventListener("focus",syncRingIdle,false);}
+else if(window.attachEvent){window.attachEvent("onblur",syncRingIdle);window.attachEvent("onfocus",syncRingIdle);}
+})();
 function homePaint(u){
 syncApBadge();
 if(u)syncHealthGlow(u.cpu,u.ram);
@@ -21154,6 +21314,7 @@ if(typeof origClick==="function")return origClick(e);
     <div class="center-zone" id="zone">
       <!-- PC Health Score: спокойная светящаяся дуга по здоровью (r=131, HEALTH_LEN=823.1 не менять) -->
       <svg class="health-svg" width="270" height="270" viewBox="0 0 270 270"><circle class="hs-track" cx="135" cy="135" r="131" fill="none" stroke-width="5" /><circle id="hsArc" cx="135" cy="135" r="131" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-dasharray="823.1" stroke-dashoffset="823.1" transform="rotate(-90 135 135)" /></svg>
+      <div class="ring-aura"></div>
       <div class="ring"></div>
       <button id="btn" onclick="coolNow()"><span id="mOpt">ОПТИМИЗАЦИЯ</span><span id="btnText">Разгрузить ПК</span><span class="health-lbl"><span>Запас ресурсов</span> <span id="healthVal" data-notr="1">--%</span></span></button>
     </div>
@@ -21642,8 +21803,8 @@ if(typeof origClick==="function")return origClick(e);
 <div id="legalModal" class="modal-bg" style="display:none;">
   <div class="modal-card" style="width:680px;padding:28px;">
     <div class="m-head"><div class="m-title">Соглашение и конфиденциальность</div><button class="clean-btn no-m" onclick="hideModal('legalModal')">Закрыть</button></div>
-    <div id="legalRu" class="legal-box" data-notr="1"><h3>Лицензионное соглашение и политика конфиденциальности Cool PC Pro</h3><p>Черновик от 26.11.2026. Перед публикацией замените поле в квадратных скобках и покажите текст юристу.</p><h4>1. Общие положения</h4><p>Это соглашение заключается между правообладателем программы Cool PC Pro ([имя или название правообладателя], далее — «Правообладатель») и вами (далее — «Пользователь»). Устанавливая или используя программу, вы принимаете условия соглашения. Если вы не согласны — не устанавливайте программу и удалите её.</p><p>Если вам меньше 14 лет, используйте программу и совершайте покупки только с согласия родителей или законных представителей.</p><h4>2. Лицензия</h4><ul><li>Программа предоставляется по простой (неисключительной) лицензии без права передачи третьим лицам.</li><li>Версия FREE бесплатна и не ограничена по сроку.</li><li>Лицензия PRO бессрочна и действует на одном компьютере — на том, чей ID устройства указан при покупке.</li><li>Пробный период PRO длится 3 дня и выдаётся один раз на компьютер.</li><li>Нельзя передавать, продавать или публиковать лицензионный ключ, обходить проверку лицензии, а также распространять изменённые копии программы.</li></ul><h4>3. Оплата и возврат</h4><ul><li>PRO оплачивается в боте @CoolPC_Pro_Store_bot банковской картой, через СБП или электронный кошелёк на защищённой странице ЮKassa либо звёздами Telegram (Telegram Stars); цена указана в боте и в программе.</li><li>В течение 14 дней после покупки можно вернуть деньги через команду /paysupport, если ключ не подошёл или куплен по ошибке. Деньги возвращаются тем же способом, которым была оплата. После возврата право на PRO прекращается.</li><li>При замене материнской платы ID устройства меняется — для переноса лицензии обратитесь через /paysupport.</li></ul><h4>4. Какие изменения программа вносит в Windows</h4><p>Программа меняет настройки системы только по вашему действию или по включённой вами автоматической функции (Автопилот ОЗУ, Авто Game Boost):</p><ul><li>лимит частоты процессора в текущей схеме электропитания (профили «Ледяной», «Тихий», «Стандарт», «Турбо»);</li><li>DNS-серверы сетевых адаптеров (Fast DNS, нужны права администратора);</li><li>временная остановка служб SysMain, WSearch, WerSvc и wuauserv на время Game Boost (нужны права администратора);</li><li>отключение программ автозагрузки (их можно вернуть);</li><li>удаление файлов по отмеченным вами категориям «Очистки диска»: временные файлы старше суток, миниатюры, отчёты об ошибках и дампы, кэш обновлений Windows (с правами администратора) и очистка Корзины — эти файлы удаляются без Корзины; кэш браузеров («Кэш браузеров и DNS», после подтверждения);</li><li>по вашему выбору — еженедельная задача Планировщика Windows \CoolPC\Cleanup (очистка по расписанию), ярлык автозапуска программы;</li><li>создание точки восстановления Windows перед первым изменением системы (с правами администратора, если защита системы включена, не чаще раза в сутки);</li><li>удаление выбранных вами программ их собственной программой удаления и, по вашему выбору, их остатков: папки и ярлыки перемещаются в Корзину, разделы реестра перед удалением сохраняются в CoolPC_Data\uninstall_backup;</li><li>сжатие памяти процессов и, по вашей команде, завершение выбранного процесса — несохранённые данные в нём будут потеряны.</li><li>обновление выбранных вами программ через winget (Диспетчер пакетов Windows): запускается установщик новой версии от разработчика программы, он может запросить права администратора и на время установки закрыть программу.</li><li>замер FPS в играх: Intel PresentMon (бесплатная программа Intel, лицензия MIT; скачивается по вашей кнопке «Скачать» с официальной страницы выпуска Intel на GitHub, программа проверяет контрольную сумму и подпись Intel и хранит её в CoolPC_Data\tools) записывает время вывода кадров только запущенной игры во временный файл в CoolPC_Data, после игры файл удаляется, в сводке остаются средний FPS и 1% low; в игру ничего не встраивается. Если Windows не разрешает такую запись, по вашей кнопке «Разрешить» (с правами администратора) ваша учётная запись добавляется в группу Windows «Пользователи журналов производительности»; убрать её оттуда можно в «Управлении компьютером».</li><li>по вашему выбору в окне «Приватность Windows» — настройки вашей учётной записи (раздел реестра HKCU): реклама и «предложения» в «Пуске» и Параметрах, автоустановка продвигаемых приложений, советы, подсказки на экране блокировки, рекламный идентификатор, персональные предложения, веб-поиск Bing в «Пуске», доступ сайтов к списку языков. Исходные значения сохраняются в CoolPC_Data\privacy_backup.json и возвращаются выключателем, кнопкой «Отменить все изменения системы» и при удалении программы; уровень телеметрии Windows не меняется.</li></ul><p>Исходные значения настроек сохраняются. Вернуть их можно кнопкой «Отменить все изменения системы» в параметрах программы; при удалении программы они возвращаются автоматически. Не отменяются: удалённые файлы (кроме перемещённых в Корзину — их можно восстановить из неё), завершённые процессы и установленные обновления программ. Перед изменениями рекомендуется создать точку восстановления Windows.</p><h4>5. Ограничение ответственности</h4><p>Программа предоставляется «как есть». Правообладатель не гарантирует, что она подойдёт для ваших целей и будет работать без ошибок на любом компьютере. В пределах, допустимых законом, Правообладатель не отвечает за потерю данных, сбои системы, упущенную выгоду и иной косвенный ущерб; ответственность Правообладателя ограничена суммой, уплаченной вами за лицензию PRO.</p><h4>6. Обновления</h4><p>Раз в сутки программа проверяет наличие новой версии. Устанавливаются только обновления, подписанные Правообладателем; перед установкой проверяются подпись и контрольная сумма файла.</p><h4>7. Конфиденциальность: что хранится на компьютере</h4><p>В папке %LOCALAPPDATA%\CoolPC_Data хранятся: локальный профиль (имя, необязательный email и хэш пароля PBKDF2 — сам пароль не сохраняется), лицензионный ключ, настройки, исходные значения изменённых параметров Windows, история игровых сессий (название игры и нагрузка на компьютер), список найденных игр («Мои игры»: название, лаунчер и имя файла игры — программа читает только списки установленных игр Steam, Epic Games и GOG на этом компьютере), история «Полной оптимизации» (дата и результат) и журнал работы coolpc.log. Окно «Батарея» читает отчёт Windows о батарее (powercfg) во временный файл в этой папке и сразу его удаляет. Эти данные никуда не отправляются.</p><h4>8. Конфиденциальность: что передаётся в сеть</h4><ul><li>Проверка обновлений программы — раз в сутки запрос к raw.githubusercontent.com, а если он недоступен — к резервным адресам из подписанного списка обновлений; эти серверы получают ваш IP-адрес.</li><li>Fast DNS — после включения все DNS-запросы компьютера (имена сайтов, которые вы открываете) идут на DNS-серверы Cloudflare (1.1.1.1) и Google (8.8.8.8) вместо серверов вашего провайдера.</li><li>Обновление баз Защитника Windows (кнопка «Исправить всё») — Защитник сам обращается к серверам Microsoft.</li><li>Проверка пинга — запросы к DNS-серверам Google (8.8.8.8), Cloudflare (1.1.1.1) и Яндекса (77.88.8.8) и к тестовым серверам облачных провайдеров (Amazon Web Services, Yandex Cloud); им известен только ваш IP-адрес.</li><li>Обновления программ — когда вы открываете вкладку «Обновления», проверку здоровья или «Полную оптимизацию», winget (Диспетчер пакетов Windows) загружает каталог программ Microsoft и сверяет его с установленными программами; для программ из Microsoft Store запрос уходит в Microsoft Store. При установке обновления winget скачивает установщик с сайта разработчика или из Microsoft Store. Этим сервисам известен ваш IP-адрес; Правообладателю ничего не передаётся. Программа принимает соглашения источников winget от вашего имени (так winget работает без вопросов); Microsoft Store при этом получает код вашего региона. Сам winget может отправлять в Microsoft диагностические данные по настройкам Windows.</li><li>Покупка и пробный период — открывается бот @CoolPC_Pro_Store_bot, ему передаётся ID устройства (код, вычисленный из серийных номеров оборудования; он не содержит имени и других сведений о вас).</li><li>Бот не хранит ваше имя, username, номер телефона и платёжные данные. ID устройства сохраняется только в виде необратимого хэша (HMAC-SHA256 с секретным ключом), лицензионные ключи не сохраняются — бот выпускает их заново по ID устройства.</li><li>При оплате картой данные карты вводятся на странице ЮKassa и не передаются правообладателю. Пока платёж ожидает оплаты (не дольше часа), бот хранит ID устройства и ID чата, чтобы прислать ключ, и затем удаляет их.</li><li>При оплате звёздами ваш Telegram ID нужен только для возврата звёзд: он хранится вместе с записью о покупке не дольше 14 дней (срок возврата) и затем удаляется автоматически. Для пробного периода Telegram ID не сохраняется.</li><li>Идентификатор платежа Telegram, сумма и дата покупки хранятся для учёта продаж и не позволяют установить вашу личность без данных Telegram.</li><li>Программа не собирает телеметрию и не показывает стороннюю рекламу. Диагностический отчёт создаётся только по вашей кнопке, сохраняется на рабочий стол и не содержит имени и почты.</li><li>Обращение в поддержку — только если вы сами отправите боту команду /support: ваше сообщение и приложенные файлы (например, CoolPC_Support.zip, в котором имя пользователя, имя компьютера, почта и адреса заменены) копируются Правообладателю без вашего имени и username. Чтобы ответить, бот хранит номер чата 14 дней; команда /delete_support удаляет его сразу.</li></ul><h4>9. Удаление данных</h4><p>Удалите программу через «Параметры → Приложения» и выберите удаление данных — папка CoolPC_Data будет удалена. Чтобы удалить записи бота о вашем компьютере (хэш ID устройства), напишите в /paysupport и укажите ID устройства; учтите, что после этого бот не сможет повторно выдать ключ.</p><h4>10. Прочее</h4><p>Соглашение действует до удаления программы или до его прекращения из-за нарушения условий. Применимое право: законодательство Российской Федерации. Связь с Правообладателем: @CoolPC_Pro_Store_bot, команда /paysupport.</p></div>
-    <div id="legalEn" class="legal-box" data-notr="1" style="display:none;"><h3>Cool PC Pro License Agreement and Privacy Policy</h3><p>Draft of 26 Nov 2026. Replace the field in square brackets and have the text reviewed by a lawyer before publishing.</p><h4>1. General</h4><p>This agreement is made between the owner of Cool PC Pro ([owner name], the "Owner") and you (the "User"). By installing or using the program you accept this agreement. If you do not agree, do not install the program and remove it.</p><p>If you are under 14, use the program and make purchases only with the consent of a parent or legal guardian.</p><h4>2. License</h4><ul><li>The program is provided under a simple (non-exclusive), non-transferable license.</li><li>The FREE version is free of charge with no time limit.</li><li>The PRO license is perpetual and valid on one computer — the one whose device ID was given at purchase.</li><li>The PRO trial lasts 3 days and is issued once per computer.</li><li>You may not transfer, sell or publish the license key, bypass the license check, or distribute modified copies of the program.</li></ul><h4>3. Payment and refunds</h4><ul><li>PRO is paid in the @CoolPC_Pro_Store_bot bot by bank card, SBP or e-wallet on a secure YooKassa page, or with Telegram Stars; the price is shown in the bot and in the program.</li><li>Within 14 days of purchase you can get your money back via the /paysupport command if the key did not work or was bought by mistake. The money is returned the same way you paid. After a refund the PRO right ends.</li><li>Replacing the motherboard changes the device ID — contact /paysupport to move the license.</li></ul><h4>4. What the program changes in Windows</h4><p>The program changes system settings only on your action or through an automatic feature you turned on (RAM Autopilot, Auto Game Boost):</p><ul><li>the processor frequency limit in the current power plan (Ice, Quiet, Standard and Turbo profiles);</li><li>the DNS servers of network adapters (Fast DNS, requires administrator rights);</li><li>temporarily stopping the SysMain, WSearch, WerSvc and wuauserv services during Game Boost (requires administrator rights);</li><li>disabling startup programs (they can be restored);</li><li>deleting files in the Disk Cleanup categories you select: temporary files older than one day, thumbnails, error reports and dumps, the Windows Update cache (with administrator rights) and emptying the Recycle Bin — these files are deleted without the Recycle Bin; browser caches (Shredder, after confirmation);</li><li>if you choose, a weekly Windows Task Scheduler task \CoolPC\Cleanup (scheduled cleanup) and the program's autostart shortcut;</li><li>creating a Windows restore point before the first system change (with administrator rights, if System Protection is on, at most once a day);</li><li>uninstalling programs you select with their own uninstaller and, if you choose, their leftovers: folders and shortcuts are moved to the Recycle Bin, registry keys are backed up to CoolPC_Data\uninstall_backup before removal;</li><li>trimming process memory and, on your command, closing a selected process — its unsaved data will be lost.</li><li>updating programs you select through winget (Windows Package Manager): the new version's installer from the program's developer runs; it may ask for administrator rights and close the program during installation.</li><li>FPS measurement in games: Intel PresentMon (a free Intel tool, MIT license; downloaded when you click "Download" from Intel's official release page on GitHub, the program checks its checksum and Intel signature and keeps it in CoolPC_Data\tools) records frame presentation times of the running game only into a temporary file in CoolPC_Data; the file is deleted after the game and the summary keeps the average FPS and 1% low; nothing is injected into the game. If Windows does not allow such recording, your "Allow" click (with administrator rights) adds your account to the Windows "Performance Log Users" group; you can remove it in Computer Management.</li><li>at your choice in the "Windows privacy" window — settings of your account (HKCU registry): ads and "suggestions" in Start and Settings, automatic install of promoted apps, tips, lock screen tips, the advertising ID, tailored experiences, Bing web search in Start, website access to the language list. Original values are saved in CoolPC_Data\privacy_backup.json and restored by the switch, "Undo all system changes" and uninstalling the program; the Windows telemetry level is not changed.</li></ul><p>The original setting values are saved. You can restore them with "Undo all system changes" in the program settings; uninstalling the program restores them automatically. Not undone: deleted files (except those moved to the Recycle Bin — restore them from there), closed processes and installed program updates. Creating a Windows restore point before making changes is recommended.</p><h4>5. Limitation of liability</h4><p>The program is provided "as is". The Owner does not guarantee that it fits your purpose or works without errors on every computer. To the extent permitted by law, the Owner is not liable for data loss, system failures, lost profits or other indirect damage; the Owner's liability is limited to the amount you paid for the PRO license.</p><h4>6. Updates</h4><p>Once a day the program checks for a new version. Only updates signed by the Owner are installed; the signature and the file checksum are verified before installation.</p><h4>7. Privacy: what is stored on the computer</h4><p>The %LOCALAPPDATA%\CoolPC_Data folder stores: the local profile (name, optional email and a PBKDF2 password hash — the password itself is not stored), the license key, settings, the original values of changed Windows settings, the gaming session history (game name and PC load), the list of found games ("My games": name, launcher and game file name — the program only reads the lists of installed Steam, Epic Games and GOG games on this computer), the Full optimization history (date and result) and the coolpc.log activity log. The Battery window reads the Windows battery report (powercfg) into a temporary file in this folder and deletes it right away. This data is not sent anywhere.</p><h4>8. Privacy: what is sent over the network</h4><ul><li>Program update check — once a day a request to raw.githubusercontent.com and, if it is unavailable, to backup addresses from the signed update list; these servers receive your IP address.</li><li>Fast DNS — once enabled, all of the computer's DNS queries (the names of sites you open) go to the Cloudflare (1.1.1.1) and Google (8.8.8.8) DNS servers instead of your provider's.</li><li>Windows Defender signature update (the Fix all button) — Defender itself contacts Microsoft servers.</li><li>Ping test — requests to the DNS servers of Google (8.8.8.8), Cloudflare (1.1.1.1) and Yandex (77.88.8.8) and to test servers of cloud providers (Amazon Web Services, Yandex Cloud); they only see your IP address.</li><li>Program updates — when you open the Updates tab, the health check or Full optimization, winget (Windows Package Manager) downloads the Microsoft program catalog and compares it with your installed programs; for Microsoft Store apps the request goes to the Microsoft Store. When you install an update, winget downloads the installer from the developer's site or the Microsoft Store. These services see your IP address; nothing is sent to the Owner. The program accepts the winget source agreements on your behalf (so winget runs without prompts); the Microsoft Store then receives your region code. winget itself may send diagnostic data to Microsoft according to your Windows settings.</li><li>Purchase and trial — the @CoolPC_Pro_Store_bot bot opens and receives your device ID (a code computed from hardware serial numbers; it contains no name or other details about you).</li><li>The bot does not store your name, username, phone number or payment details. The device ID is stored only as an irreversible hash (HMAC-SHA256 with a secret key); license keys are not stored — the bot re-issues them from the device ID.</li><li>With card payment, card details are entered on the YooKassa page and are not shared with the Owner. While a payment is pending (no longer than one hour), the bot keeps the device ID and chat ID to send the key, then deletes them.</li><li>With Stars payment, your Telegram ID is needed only to refund Stars: it is kept with the purchase record for no longer than 14 days (the refund period) and is then deleted automatically. No Telegram ID is stored for trials.</li><li>The Telegram payment ID, amount and date are kept for sales accounting and cannot identify you without Telegram's data.</li><li>The program collects no telemetry and shows no third-party ads. The diagnostic report is created only when you press the button, is saved to the desktop and contains no name or email.</li><li>Support request — only if you send the /support command to the bot yourself: your message and attached files (for example CoolPC_Support.zip, in which the user name, computer name, email and addresses are replaced) are copied to the Owner without your name or username. To reply, the bot keeps the chat number for 14 days; the /delete_support command deletes it at once.</li></ul><h4>9. Deleting data</h4><p>Uninstall the program in "Settings → Apps" and choose to delete data — the CoolPC_Data folder will be removed. To delete the bot's records about your computer (the device ID hash), write to /paysupport with your device ID; after that the bot cannot re-issue your key.</p><h4>10. Other</h4><p>The agreement is valid until the program is removed or terminated for breach of its terms. Governing law: the laws of the Russian Federation. Contact the Owner: @CoolPC_Pro_Store_bot, /paysupport command.</p></div>
+    <div id="legalRu" class="legal-box" data-notr="1"><h3>Лицензионное соглашение и политика конфиденциальности Cool PC Pro</h3><p>Редакция от 26.11.2026.</p><h4>1. Общие положения</h4><p>Это соглашение заключается между правообладателем программы Cool PC Pro (далее — «Правообладатель») и вами (далее — «Пользователь»). Устанавливая или используя программу, вы принимаете условия соглашения. Если вы не согласны — не устанавливайте программу и удалите её.</p><p>Если вам меньше 14 лет, используйте программу и совершайте покупки только с согласия родителей или законных представителей.</p><h4>2. Лицензия</h4><ul><li>Программа предоставляется по простой (неисключительной) лицензии без права передачи третьим лицам.</li><li>Версия FREE бесплатна и не ограничена по сроку.</li><li>Лицензия PRO бессрочна и действует на одном компьютере — на том, чей ID устройства указан при покупке.</li><li>Пробный период PRO длится 3 дня и выдаётся один раз на компьютер.</li><li>Нельзя передавать, продавать или публиковать лицензионный ключ, обходить проверку лицензии, а также распространять изменённые копии программы.</li></ul><h4>3. Оплата и возврат</h4><ul><li>PRO оплачивается в боте @CoolPC_Pro_Store_bot банковской картой, через СБП или электронный кошелёк на защищённой странице ЮKassa либо звёздами Telegram (Telegram Stars); цена указана в боте и в программе.</li><li>В течение 14 дней после покупки можно вернуть деньги через команду /paysupport, если ключ не подошёл или куплен по ошибке. Деньги возвращаются тем же способом, которым была оплата. После возврата право на PRO прекращается.</li><li>При замене материнской платы ID устройства меняется — для переноса лицензии обратитесь через /paysupport.</li></ul><h4>4. Какие изменения программа вносит в Windows</h4><p>Программа меняет настройки системы только по вашему действию или по включённой вами автоматической функции (Автопилот ОЗУ, Авто Game Boost):</p><ul><li>лимит частоты процессора в текущей схеме электропитания (профили «Ледяной», «Тихий», «Стандарт», «Турбо»);</li><li>DNS-серверы сетевых адаптеров (Fast DNS, нужны права администратора);</li><li>временная остановка служб SysMain, WSearch, WerSvc и wuauserv на время Game Boost (нужны права администратора);</li><li>отключение программ автозагрузки (их можно вернуть);</li><li>удаление файлов по отмеченным вами категориям «Очистки диска»: временные файлы старше суток, миниатюры, отчёты об ошибках и дампы, кэш обновлений Windows (с правами администратора) и очистка Корзины — эти файлы удаляются без Корзины; кэш браузеров («Кэш браузеров и DNS», после подтверждения);</li><li>по вашему выбору — еженедельная задача Планировщика Windows \CoolPC\Cleanup (очистка по расписанию), ярлык автозапуска программы;</li><li>создание точки восстановления Windows перед первым изменением системы (с правами администратора, если защита системы включена, не чаще раза в сутки);</li><li>удаление выбранных вами программ их собственной программой удаления и, по вашему выбору, их остатков: папки и ярлыки перемещаются в Корзину, разделы реестра перед удалением сохраняются в CoolPC_Data\uninstall_backup;</li><li>сжатие памяти процессов и, по вашей команде, завершение выбранного процесса — несохранённые данные в нём будут потеряны.</li><li>обновление выбранных вами программ через winget (Диспетчер пакетов Windows): запускается установщик новой версии от разработчика программы, он может запросить права администратора и на время установки закрыть программу.</li><li>замер FPS в играх: Intel PresentMon (бесплатная программа Intel, лицензия MIT; скачивается по вашей кнопке «Скачать» с официальной страницы выпуска Intel на GitHub, программа проверяет контрольную сумму и подпись Intel и хранит её в CoolPC_Data\tools) записывает время вывода кадров только запущенной игры во временный файл в CoolPC_Data, после игры файл удаляется, в сводке остаются средний FPS и 1% low; в игру ничего не встраивается. Если Windows не разрешает такую запись, по вашей кнопке «Разрешить» (с правами администратора) ваша учётная запись добавляется в группу Windows «Пользователи журналов производительности»; убрать её оттуда можно в «Управлении компьютером».</li><li>по вашему выбору в окне «Приватность Windows» — настройки вашей учётной записи (раздел реестра HKCU): реклама и «предложения» в «Пуске» и Параметрах, автоустановка продвигаемых приложений, советы, подсказки на экране блокировки, рекламный идентификатор, персональные предложения, веб-поиск Bing в «Пуске», доступ сайтов к списку языков. Исходные значения сохраняются в CoolPC_Data\privacy_backup.json и возвращаются выключателем, кнопкой «Отменить все изменения системы» и при удалении программы; уровень телеметрии Windows не меняется.</li></ul><p>Исходные значения настроек сохраняются. Вернуть их можно кнопкой «Отменить все изменения системы» в параметрах программы; при удалении программы они возвращаются автоматически. Не отменяются: удалённые файлы (кроме перемещённых в Корзину — их можно восстановить из неё), завершённые процессы и установленные обновления программ. Перед изменениями рекомендуется создать точку восстановления Windows.</p><h4>5. Ограничение ответственности</h4><p>Программа предоставляется «как есть». Правообладатель не гарантирует, что она подойдёт для ваших целей и будет работать без ошибок на любом компьютере. В пределах, допустимых законом, Правообладатель не отвечает за потерю данных, сбои системы, упущенную выгоду и иной косвенный ущерб; ответственность Правообладателя ограничена суммой, уплаченной вами за лицензию PRO.</p><h4>6. Обновления</h4><p>Раз в сутки программа проверяет наличие новой версии. Устанавливаются только обновления, подписанные Правообладателем; перед установкой проверяются подпись и контрольная сумма файла.</p><h4>7. Конфиденциальность: что хранится на компьютере</h4><p>В папке %LOCALAPPDATA%\CoolPC_Data хранятся: локальный профиль (имя, необязательный email и хэш пароля PBKDF2 — сам пароль не сохраняется), лицензионный ключ, настройки, исходные значения изменённых параметров Windows, история игровых сессий (название игры и нагрузка на компьютер), список найденных игр («Мои игры»: название, лаунчер и имя файла игры — программа читает только списки установленных игр Steam, Epic Games и GOG на этом компьютере), история «Полной оптимизации» (дата и результат) и журнал работы coolpc.log. Окно «Батарея» читает отчёт Windows о батарее (powercfg) во временный файл в этой папке и сразу его удаляет. Эти данные никуда не отправляются.</p><h4>8. Конфиденциальность: что передаётся в сеть</h4><ul><li>Проверка обновлений программы — раз в сутки запрос к raw.githubusercontent.com, а если он недоступен — к резервным адресам из подписанного списка обновлений; эти серверы получают ваш IP-адрес.</li><li>Fast DNS — после включения все DNS-запросы компьютера (имена сайтов, которые вы открываете) идут на DNS-серверы Cloudflare (1.1.1.1) и Google (8.8.8.8) вместо серверов вашего провайдера.</li><li>Обновление баз Защитника Windows (кнопка «Исправить всё») — Защитник сам обращается к серверам Microsoft.</li><li>Проверка пинга — запросы к DNS-серверам Google (8.8.8.8), Cloudflare (1.1.1.1) и Яндекса (77.88.8.8) и к тестовым серверам облачных провайдеров (Amazon Web Services, Yandex Cloud); им известен только ваш IP-адрес.</li><li>Обновления программ — когда вы открываете вкладку «Обновления», проверку здоровья или «Полную оптимизацию», winget (Диспетчер пакетов Windows) загружает каталог программ Microsoft и сверяет его с установленными программами; для программ из Microsoft Store запрос уходит в Microsoft Store. При установке обновления winget скачивает установщик с сайта разработчика или из Microsoft Store. Этим сервисам известен ваш IP-адрес; Правообладателю ничего не передаётся. Программа принимает соглашения источников winget от вашего имени (так winget работает без вопросов); Microsoft Store при этом получает код вашего региона. Сам winget может отправлять в Microsoft диагностические данные по настройкам Windows.</li><li>Покупка и пробный период — открывается бот @CoolPC_Pro_Store_bot, ему передаётся ID устройства (код, вычисленный из серийных номеров оборудования; он не содержит имени и других сведений о вас).</li><li>Бот не хранит ваше имя, username, номер телефона и платёжные данные. ID устройства сохраняется только в виде необратимого хэша (HMAC-SHA256 с секретным ключом), лицензионные ключи не сохраняются — бот выпускает их заново по ID устройства.</li><li>При оплате картой данные карты вводятся на странице ЮKassa и не передаются правообладателю. Пока платёж ожидает оплаты (не дольше часа), бот хранит ID устройства и ID чата, чтобы прислать ключ, и затем удаляет их.</li><li>При оплате звёздами ваш Telegram ID нужен только для возврата звёзд: он хранится вместе с записью о покупке не дольше 14 дней (срок возврата) и затем удаляется автоматически. Для пробного периода Telegram ID не сохраняется.</li><li>Идентификатор платежа Telegram, сумма и дата покупки хранятся для учёта продаж и не позволяют установить вашу личность без данных Telegram.</li><li>Программа не собирает телеметрию и не показывает стороннюю рекламу. Диагностический отчёт создаётся только по вашей кнопке, сохраняется на рабочий стол и не содержит имени и почты.</li><li>Обращение в поддержку — только если вы сами отправите боту команду /support: ваше сообщение и приложенные файлы (например, CoolPC_Support.zip, в котором имя пользователя, имя компьютера, почта и адреса заменены) копируются Правообладателю без вашего имени и username. Чтобы ответить, бот хранит номер чата 14 дней; команда /delete_support удаляет его сразу.</li></ul><h4>9. Удаление данных</h4><p>Удалите программу через «Параметры → Приложения» и выберите удаление данных — папка CoolPC_Data будет удалена. Чтобы удалить записи бота о вашем компьютере (хэш ID устройства), напишите в /paysupport и укажите ID устройства; учтите, что после этого бот не сможет повторно выдать ключ.</p><h4>10. Прочее</h4><p>Соглашение действует до удаления программы или до его прекращения из-за нарушения условий. Применимое право: законодательство Российской Федерации. Связь с Правообладателем: @CoolPC_Pro_Store_bot, команда /paysupport.</p></div>
+    <div id="legalEn" class="legal-box" data-notr="1" style="display:none;"><h3>Cool PC Pro License Agreement and Privacy Policy</h3><p>Version of 26 Nov 2026.</p><h4>1. General</h4><p>This agreement is made between the owner of Cool PC Pro (the "Owner") and you (the "User"). By installing or using the program you accept this agreement. If you do not agree, do not install the program and remove it.</p><p>If you are under 14, use the program and make purchases only with the consent of a parent or legal guardian.</p><h4>2. License</h4><ul><li>The program is provided under a simple (non-exclusive), non-transferable license.</li><li>The FREE version is free of charge with no time limit.</li><li>The PRO license is perpetual and valid on one computer — the one whose device ID was given at purchase.</li><li>The PRO trial lasts 3 days and is issued once per computer.</li><li>You may not transfer, sell or publish the license key, bypass the license check, or distribute modified copies of the program.</li></ul><h4>3. Payment and refunds</h4><ul><li>PRO is paid in the @CoolPC_Pro_Store_bot bot by bank card, SBP or e-wallet on a secure YooKassa page, or with Telegram Stars; the price is shown in the bot and in the program.</li><li>Within 14 days of purchase you can get your money back via the /paysupport command if the key did not work or was bought by mistake. The money is returned the same way you paid. After a refund the PRO right ends.</li><li>Replacing the motherboard changes the device ID — contact /paysupport to move the license.</li></ul><h4>4. What the program changes in Windows</h4><p>The program changes system settings only on your action or through an automatic feature you turned on (RAM Autopilot, Auto Game Boost):</p><ul><li>the processor frequency limit in the current power plan (Ice, Quiet, Standard and Turbo profiles);</li><li>the DNS servers of network adapters (Fast DNS, requires administrator rights);</li><li>temporarily stopping the SysMain, WSearch, WerSvc and wuauserv services during Game Boost (requires administrator rights);</li><li>disabling startup programs (they can be restored);</li><li>deleting files in the Disk Cleanup categories you select: temporary files older than one day, thumbnails, error reports and dumps, the Windows Update cache (with administrator rights) and emptying the Recycle Bin — these files are deleted without the Recycle Bin; browser caches (Shredder, after confirmation);</li><li>if you choose, a weekly Windows Task Scheduler task \CoolPC\Cleanup (scheduled cleanup) and the program's autostart shortcut;</li><li>creating a Windows restore point before the first system change (with administrator rights, if System Protection is on, at most once a day);</li><li>uninstalling programs you select with their own uninstaller and, if you choose, their leftovers: folders and shortcuts are moved to the Recycle Bin, registry keys are backed up to CoolPC_Data\uninstall_backup before removal;</li><li>trimming process memory and, on your command, closing a selected process — its unsaved data will be lost.</li><li>updating programs you select through winget (Windows Package Manager): the new version's installer from the program's developer runs; it may ask for administrator rights and close the program during installation.</li><li>FPS measurement in games: Intel PresentMon (a free Intel tool, MIT license; downloaded when you click "Download" from Intel's official release page on GitHub, the program checks its checksum and Intel signature and keeps it in CoolPC_Data\tools) records frame presentation times of the running game only into a temporary file in CoolPC_Data; the file is deleted after the game and the summary keeps the average FPS and 1% low; nothing is injected into the game. If Windows does not allow such recording, your "Allow" click (with administrator rights) adds your account to the Windows "Performance Log Users" group; you can remove it in Computer Management.</li><li>at your choice in the "Windows privacy" window — settings of your account (HKCU registry): ads and "suggestions" in Start and Settings, automatic install of promoted apps, tips, lock screen tips, the advertising ID, tailored experiences, Bing web search in Start, website access to the language list. Original values are saved in CoolPC_Data\privacy_backup.json and restored by the switch, "Undo all system changes" and uninstalling the program; the Windows telemetry level is not changed.</li></ul><p>The original setting values are saved. You can restore them with "Undo all system changes" in the program settings; uninstalling the program restores them automatically. Not undone: deleted files (except those moved to the Recycle Bin — restore them from there), closed processes and installed program updates. Creating a Windows restore point before making changes is recommended.</p><h4>5. Limitation of liability</h4><p>The program is provided "as is". The Owner does not guarantee that it fits your purpose or works without errors on every computer. To the extent permitted by law, the Owner is not liable for data loss, system failures, lost profits or other indirect damage; the Owner's liability is limited to the amount you paid for the PRO license.</p><h4>6. Updates</h4><p>Once a day the program checks for a new version. Only updates signed by the Owner are installed; the signature and the file checksum are verified before installation.</p><h4>7. Privacy: what is stored on the computer</h4><p>The %LOCALAPPDATA%\CoolPC_Data folder stores: the local profile (name, optional email and a PBKDF2 password hash — the password itself is not stored), the license key, settings, the original values of changed Windows settings, the gaming session history (game name and PC load), the list of found games ("My games": name, launcher and game file name — the program only reads the lists of installed Steam, Epic Games and GOG games on this computer), the Full optimization history (date and result) and the coolpc.log activity log. The Battery window reads the Windows battery report (powercfg) into a temporary file in this folder and deletes it right away. This data is not sent anywhere.</p><h4>8. Privacy: what is sent over the network</h4><ul><li>Program update check — once a day a request to raw.githubusercontent.com and, if it is unavailable, to backup addresses from the signed update list; these servers receive your IP address.</li><li>Fast DNS — once enabled, all of the computer's DNS queries (the names of sites you open) go to the Cloudflare (1.1.1.1) and Google (8.8.8.8) DNS servers instead of your provider's.</li><li>Windows Defender signature update (the Fix all button) — Defender itself contacts Microsoft servers.</li><li>Ping test — requests to the DNS servers of Google (8.8.8.8), Cloudflare (1.1.1.1) and Yandex (77.88.8.8) and to test servers of cloud providers (Amazon Web Services, Yandex Cloud); they only see your IP address.</li><li>Program updates — when you open the Updates tab, the health check or Full optimization, winget (Windows Package Manager) downloads the Microsoft program catalog and compares it with your installed programs; for Microsoft Store apps the request goes to the Microsoft Store. When you install an update, winget downloads the installer from the developer's site or the Microsoft Store. These services see your IP address; nothing is sent to the Owner. The program accepts the winget source agreements on your behalf (so winget runs without prompts); the Microsoft Store then receives your region code. winget itself may send diagnostic data to Microsoft according to your Windows settings.</li><li>Purchase and trial — the @CoolPC_Pro_Store_bot bot opens and receives your device ID (a code computed from hardware serial numbers; it contains no name or other details about you).</li><li>The bot does not store your name, username, phone number or payment details. The device ID is stored only as an irreversible hash (HMAC-SHA256 with a secret key); license keys are not stored — the bot re-issues them from the device ID.</li><li>With card payment, card details are entered on the YooKassa page and are not shared with the Owner. While a payment is pending (no longer than one hour), the bot keeps the device ID and chat ID to send the key, then deletes them.</li><li>With Stars payment, your Telegram ID is needed only to refund Stars: it is kept with the purchase record for no longer than 14 days (the refund period) and is then deleted automatically. No Telegram ID is stored for trials.</li><li>The Telegram payment ID, amount and date are kept for sales accounting and cannot identify you without Telegram's data.</li><li>The program collects no telemetry and shows no third-party ads. The diagnostic report is created only when you press the button, is saved to the desktop and contains no name or email.</li><li>Support request — only if you send the /support command to the bot yourself: your message and attached files (for example CoolPC_Support.zip, in which the user name, computer name, email and addresses are replaced) are copied to the Owner without your name or username. To reply, the bot keeps the chat number for 14 days; the /delete_support command deletes it at once.</li></ul><h4>9. Deleting data</h4><p>Uninstall the program in "Settings → Apps" and choose to delete data — the CoolPC_Data folder will be removed. To delete the bot's records about your computer (the device ID hash), write to /paysupport with your device ID; after that the bot cannot re-issue your key.</p><h4>10. Other</h4><p>The agreement is valid until the program is removed or terminated for breach of its terms. Governing law: the laws of the Russian Federation. Contact the Owner: @CoolPC_Pro_Store_bot, /paysupport command.</p></div>
     <div class="m-actions" style="margin-top:14px;"><div style="display:table-cell;padding-right:8px;"><button id="btnLegalAccept" class="primary-btn btn-h42" onclick="acceptLegal()">Принимаю</button></div><div style="display:table-cell;padding-left:8px;"><button class="clean-btn btn-h42" style="width:100%;" onclick="hideModal('legalModal')">Закрыть</button></div></div>
   </div>
 </div>
