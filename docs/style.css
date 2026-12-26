@@ -155,3 +155,6 @@ details p { color: #cbd5e1; margin: 10px 0 0; }
   .sec { padding: 44px 16px; }
 }.grad { white-space: nowrap; }   /* «без лишних усилий» — одной строкой; в тексте обычные пробелы (копируется без склеек) */
 .nw { white-space: nowrap; }   /* тире в заголовке не уходит на отдельную строку */
+.nf { min-height: 60vh; text-align: center; padding-top: 80px; }
+.nf .nf-code { font-size: 96px; font-weight: 800; line-height: 1; background: linear-gradient(90deg, #38bdf8, #2dd4bf 60%, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px; }
+.nf .cta { justify-content: center; }
