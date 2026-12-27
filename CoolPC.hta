@@ -961,19 +961,19 @@ body.theme-light .stat-card:hover { border-color: #93c5fd; }
 .top-brand-col .title #vTag { display: inline-block; vertical-align: middle; line-height: 1.3; padding: 0 7px; }
 .top-title-row .opt-pill.sm { margin-left: 10px; }
 .top-sub-pills { display: flex; align-items: center; flex-wrap: nowrap; margin-top: 5px; }
-.hud-pill.sm { display: inline-flex; align-items: center; height: 24px; line-height: 22px; padding: 0 9px; margin: 0 5px 0 0; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap; cursor: default; }
+.hud-pill.sm { display: inline-flex; align-items: center; height: 30px; line-height: 28px; padding: 0 12px; margin: 0 6px 0 0; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: default; }
 button.hud-pill.sm, .lang-pill { cursor: pointer; font-family: inherit; }
-#batBadge::before { content: "🔋 "; font-size: 10.5px; margin-right: 3px; }
-#apBadge::before { content: "🛡 "; font-size: 10.5px; margin-right: 3px; }
+#batBadge::before { content: "🔋 "; font-size: 11.5px; margin-right: 3px; }
+#apBadge::before { content: "🛡 "; font-size: 11.5px; margin-right: 3px; }
 #apBadge.pill-on { color: #34d399; border-color: rgba(52, 211, 153, 0.4); background: rgba(16, 185, 129, 0.12); }
 body.theme-light #apBadge.pill-on { color: #047857; border-color: #6ee7b7; background: #ecfdf5; }
-.top-sub-pills .lang-dd-wrap { margin-right: 5px; }
-.top-sub-pills .lang-dd-menu { top: 28px; left: 0; }
-.top-bar .nav-pill { height: 32px; line-height: 30px; padding: 0 12px; border-radius: 10px; margin-left: 6px; vertical-align: middle; white-space: nowrap; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.top-sub-pills .lang-dd-wrap { margin-right: 6px; }
+.top-sub-pills .lang-dd-menu { top: 34px; left: 0; }
+.top-bar .nav-pill { height: 38px; line-height: 36px; padding: 0 16px; border-radius: 10px; margin-left: 8px; font-size: 13px; vertical-align: middle; white-space: nowrap; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
 .top-bar .nav-pill:hover { transform: none; }
-.top-bar .opt-pill.sm { height: 24px; line-height: 22px; padding: 0 10px; margin: 0 0 0 14px; border-radius: 8px; font-size: 11px; }
+.top-bar .opt-pill.sm { height: 30px; line-height: 28px; padding: 0 14px; margin: 0 0 0 14px; border-radius: 8px; font-size: 12.5px; }
 .top-right-col { display: flex; align-items: center; flex-shrink: 0; white-space: nowrap; }
-#userBadge::before { content: "👤 "; font-size: 11px; margin-right: 2px; }
+#userBadge::before { content: "👤 "; font-size: 12.5px; margin-right: 4px; }
 body:not(.theme-light) .hud-pill.sm { background: rgba(15, 23, 40, 0.85); border: 1px solid rgba(148, 163, 184, 0.12); color: #94a3b8; }
 body:not(.theme-light) .hud-pill.sm:hover { border-color: rgba(56, 189, 248, 0.35); color: #e2e8f0; }
 body:not(.theme-light) .top-bar .nav-pill { background: rgba(15, 23, 40, 0.8); border-color: rgba(148, 163, 184, 0.11); }
@@ -984,9 +984,9 @@ body.theme-light .hud-pill.sm { background: #ffffff; border: 1px solid #cbd5e1; 
 
 /* Поле «Поиск…» по центру шапки */
 .home-search-wrap { position: relative; flex: 0 1 280px; max-width: 280px;   /* без flex-grow: IE11 с grow+max-width выталкивал правые кнопки за край */ min-width: 120px; margin: 0 12px; }
-.home-search-inp { width: 100%; height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.14); background: rgba(15, 23, 40, 0.82); color: #e2e8f0; font-size: 12px; outline: none; transition: border-color 0.18s ease; }
+.home-search-inp { width: 100%; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.14); background: rgba(15, 23, 40, 0.82); color: #e2e8f0; font-size: 13px; outline: none; transition: border-color 0.18s ease; }
 .home-search-inp:focus { border-color: #38bdf8; }
-.home-search-menu { position: absolute; top: 36px; left: 0; right: 0; background: #0c1220; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 11px; padding: 4px; z-index: 999; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); text-align: left; }
+.home-search-menu { position: absolute; top: 42px; left: 0; right: 0; background: #0c1220; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 11px; padding: 4px; z-index: 999; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); text-align: left; }
 .hs-item { padding: 7px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: #cbd5e1; cursor: pointer; }
 .hs-item:hover, .hs-item.first { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
 body.theme-light .home-search-inp { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
@@ -998,12 +998,23 @@ body.theme-light .hs-item:hover, body.theme-light .hs-item.first { background: #
 .proc-av { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; text-align: center; font-size: 11px; font-weight: 800; color: #ffffff; margin-right: 9px; flex-shrink: 0; }
 .proc-av.proc-av-img { border-radius: 6px; background: transparent; line-height: 0; }   /* настоящий значок программы вместо буквы */
 .proc-av-img img { display: block; width: 20px; height: 20px; margin: 1px; }
+/* Иконки приложений в модальных списках (Программы, Обновления, Автозагрузка, Радар, Разгрузить ПК, Мои игры) */
+.m-list .proc-av, #gameLibList .proc-av { width: 26px; height: 26px; line-height: 26px; font-size: 12px; margin-right: 11px; }
+.m-list .proc-av.proc-av-img, #gameLibList .proc-av.proc-av-img { line-height: 0; }
+.m-list .proc-av-img img, #gameLibList .proc-av-img img { width: 24px; height: 24px; margin: 1px; }
 .proc-row .proc-name { flex: 1; min-width: 0; max-width: none; margin-right: 8px; }
 body:not(.theme-light) .proc-mem { color: #f1f5f9; }
 body.theme-light .proc-mem { color: #0f172a; }
 .proc-row .safe-btn { opacity: 0; transition: opacity 0.16s ease; }
 .proc-row:hover .safe-btn, .proc-row .safe-btn.safe-on, .proc-row .safe-btn:focus { opacity: 1; }
 .proc-tab { padding: 1px 6px; font-size: 10px; }
+/* Кнопки закрытия процессов и модальных окон — крупнее для удобного нажатия (без изменения стиля) */
+.kill-x { width: 28px; height: 28px; font-size: 13px; border-radius: 7px; }
+.kill-x.wide { width: auto; height: 28px; padding: 0 12px; font-size: 12px; }
+.safe-btn { width: 28px; height: 28px; font-size: 11.5px; border-radius: 7px; }
+.m-head .clean-btn { min-height: 34px; padding: 7px 16px; font-size: 13px; }
+.pro-x { width: 36px; height: 36px; line-height: 36px; font-size: 16px; }
+.hub-close { min-height: 40px; padding: 10px 14px; font-size: 13.5px; }
 
 /* Профиль мощности ЦП: активный сегмент залит бирюзой */
 .seg-group { border-radius: 11px; padding: 3px; }
@@ -1017,16 +1028,17 @@ body:not(.theme-light) .lim-main-btn { background: #0f1729; border-color: rgba(1
 body:not(.theme-light) .lim-main-btn:hover { border-color: rgba(56, 189, 248, 0.42); }
 
 /* Системные инструменты: 2 колонки, иконка ::before и серая подпись ::after (attr(data-sub) не стирается JS) */
+.b-card { height: 196px; }
 .tools-card { font-size: 0; }
-.tools-card .card-hdr { font-size: 10.5px; }
-.tools-card > .clean-btn { position: relative; display: inline-block; vertical-align: top; width: 48.8%; margin: 0 2.4% 6px 0; padding: 6px 8px 6px 26px; border-radius: 10px; text-align: left; font-size: 11px; line-height: 1.2; white-space: normal; word-wrap: break-word; }
+.tools-card .card-hdr { font-size: 10.5px; margin-bottom: 10px; padding-bottom: 8px; }
+.tools-card > .clean-btn { position: relative; display: inline-block; vertical-align: top; width: 48.8%; min-height: 42px; margin: 0 2.4% 7px 0; padding: 8px 10px 8px 29px; border-radius: 10px; text-align: left; font-size: 12px; line-height: 1.2; white-space: normal; word-wrap: break-word; }
 .tools-card > .clean-btn:nth-of-type(2n) { margin-right: 0; }
 .tools-card > .clean-btn.tool-wide { width: 100%; margin-right: 0; margin-bottom: 0; }
-.tools-card > .clean-btn::before { position: absolute; left: 8px; top: 6px; font-size: 12px; line-height: 1.1; color: #38bdf8; }
+.tools-card > .clean-btn::before { position: absolute; left: 9px; top: 9px; font-size: 13px; line-height: 1.1; color: #38bdf8; }
 #btnAiPilot::before, #btnAutoBoost::before { content: "⚡"; }
 .tools-card > .clean-btn.tt-ok::before { content: "✓"; color: #34d399; }
 .tools-card > .clean-btn.tt-shield::before { content: "🛡"; color: #94a3b8; }
-.tools-card > .clean-btn::after { content: attr(data-sub); display: block; font-size: 9.5px; font-weight: 500; color: #64748b; margin-top: 2px; line-height: 1.15; }
+.tools-card > .clean-btn::after { content: attr(data-sub); display: block; font-size: 10px; font-weight: 500; color: #64748b; margin-top: 2px; line-height: 1.15; }
 body:not(.theme-light) .tools-card > .clean-btn { background: #0f1729; border-color: rgba(148, 163, 184, 0.1); }
 body:not(.theme-light) .tools-card > .clean-btn:hover { background: #142038; border-color: rgba(56, 189, 248, 0.38); }
 body:not(.theme-light) .tools-card > .clean-btn.pill-on { background: rgba(16, 185, 129, 0.12); border-color: rgba(52, 211, 153, 0.42); color: #34d399; }
@@ -1040,17 +1052,17 @@ body.theme-light .card-status { border-top-color: #e2e8f0; color: #0284c7; }
 
 /* Ряд 3: высокая карточка RAM слева, стек Лицензия + Сценарии в центре, Быстрый доступ справа */
 .row-bottom .b-col { vertical-align: top; }
-.ram-card-tall, .qa-card-tall { height: 254px; }
-.ram-card-tall .ram-chart { height: 178px; }
-.acc-card-sm { height: 138px; padding: 11px 14px; }
-.acc-card-sm .card-hdr { margin-bottom: 8px; padding-bottom: 6px; }
+.ram-card-tall, .qa-card-tall { height: 260px; }
+.ram-card-tall .ram-chart { height: 184px; }
+.acc-card-sm { height: 132px; padding: 11px 14px; }
+.acc-card-sm .card-hdr { margin-bottom: 7px; padding-bottom: 5px; }
 .acc-card-sm .acc-row { margin-bottom: 4px; }
 .acc-card-sm .acc-acts { margin-top: 6px; }
 .acc-acts .acc-btn { height: 32px; padding: 4px 8px; font-size: 11px; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-.scen-card { height: 108px; margin-top: 8px; padding: 10px 14px; }
-.scen-card .card-hdr { margin-bottom: 7px; padding-bottom: 5px; }
+.scen-card { height: 120px; margin-top: 8px; padding: 10px 14px; }
+.scen-card .card-hdr { margin-bottom: 8px; padding-bottom: 5px; }
 .scen-grid { font-size: 0; }
-.scen-grid .clean-btn { display: inline-block; vertical-align: top; width: 49%; margin: 0 2% 4px 0; padding: 4px 6px; border-radius: 8px; font-size: 10.5px; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scen-grid .clean-btn { display: inline-block; vertical-align: top; width: 49%; min-height: 34px; margin: 0 2% 6px 0; padding: 7px 10px; border-radius: 8px; font-size: 12px; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .scen-grid .clean-btn:nth-child(2n) { margin-right: 0; }
 body:not(.theme-light) .scen-grid .clean-btn { background: #0f1729; border-color: rgba(148, 163, 184, 0.1); }
 body:not(.theme-light) .scen-grid .clean-btn:hover { background: #142038; border-color: rgba(56, 189, 248, 0.38); }
@@ -1140,21 +1152,33 @@ body.theme-light .cm-btn:hover { color: #334155; }
 
 /* Адаптация под компактные окна (1280×640, 1280×680, 1024×600) — без переполнения и прокрутки */
 @media (max-height: 820px) {
-  .tools-card > .clean-btn { padding: 5px 6px 5px 23px; margin-bottom: 5px; font-size: 10.5px; }
-  .tools-card > .clean-btn::before { left: 7px; top: 5px; font-size: 11px; }
+  .b-card { height: 168px; }
+  .hud-pill.sm, .top-bar .opt-pill.sm { height: 26px; line-height: 24px; padding: 0 10px; font-size: 11.5px; }
+  .top-sub-pills .lang-dd-menu { top: 30px; }
+  .top-bar .nav-pill { height: 34px; line-height: 32px; padding: 0 13px; font-size: 12px; }
+  .home-search-inp { height: 34px; font-size: 12px; }
+  .home-search-menu { top: 38px; }
+  .tools-card > .clean-btn { min-height: 0; padding: 5px 7px 5px 24px; margin-bottom: 5px; font-size: 11px; }
+  .tools-card > .clean-btn::before { left: 7px; top: 5px; font-size: 11.5px; }
   .tools-card > .clean-btn::after { font-size: 9px; margin-top: 1px; }
   .ram-card-tall, .qa-card-tall { height: 222px; }
   .ram-card-tall .ram-chart { height: 152px; }
-  .acc-card-sm { height: 124px; padding: 9px 12px; }
+  .acc-card-sm { height: 118px; padding: 9px 12px; }
   .acc-card-sm .card-hdr { margin-bottom: 6px; padding-bottom: 4px; }
   .acc-acts .acc-btn { height: 28px; padding: 3px 6px; font-size: 10.5px; }
-  .scen-card { height: 90px; margin-top: 8px; padding: 8px 12px; }
+  .scen-card { height: 96px; margin-top: 8px; padding: 8px 12px; }
   .scen-card .card-hdr { margin-bottom: 5px; padding-bottom: 4px; }
+  .scen-grid .clean-btn { min-height: 27px; padding: 5px 8px; font-size: 11px; margin-bottom: 4px; }
   .qa-grid .clean-btn { min-height: 38px; }
 }
 @media (max-height: 700px) {
+  .b-card { height: 152px; }
   .top-brand-col .title { font-size: 17px; }
   .top-sub-pills { margin-top: 3px; }
+  .hud-pill.sm, .top-bar .opt-pill.sm { height: 24px; line-height: 22px; padding: 0 9px; font-size: 11px; }
+  .top-bar .nav-pill { height: 30px; line-height: 28px; padding: 0 11px; font-size: 11.5px; }
+  .home-search-inp { height: 30px; font-size: 11.5px; }
+  .kill-x, .safe-btn { width: 24px; height: 24px; font-size: 11.5px; }
   .tools-card > .clean-btn { padding: 4px 6px 4px 21px; margin-bottom: 4px; font-size: 10px; }
   .tools-card > .clean-btn::before { left: 6px; top: 4px; font-size: 10.5px; }
   .tools-card > .clean-btn::after { display: none; }   /* на низких экранах убираем вторую строку, чтобы 5 плиток влезали без overflow */
@@ -1168,14 +1192,14 @@ body.theme-light .cm-btn:hover { color: #334155; }
   .acc-acts .acc-btn { height: 26px; padding: 2px 6px; font-size: 10px; }
   .scen-card { height: 80px; margin-top: 6px; padding: 7px 12px; }
   .scen-card .card-hdr { margin-bottom: 4px; padding-bottom: 3px; }
-  .scen-grid .clean-btn { padding: 3px 5px; font-size: 10px; margin-bottom: 3px; }
+  .scen-grid .clean-btn { min-height: 0; padding: 4px 6px; font-size: 10.5px; margin-bottom: 3px; }
   .qa-grid .clean-btn { min-height: 34px; }
   .ad-banner { padding: 5px 12px; margin-top: 5px; }
 }
 @media (max-width: 1180px) {
   .home-search-wrap { max-width: 185px; min-width: 90px; margin: 0 8px; }
-  .top-bar .nav-pill { padding: 0 8px; font-size: 11px; margin-left: 4px; }
-  .hud-pill.sm { padding: 0 7px; font-size: 10.5px; margin-right: 4px; }
+  .top-bar .nav-pill { height: 32px; line-height: 30px; padding: 0 10px; font-size: 11.5px; margin-left: 4px; }
+  .hud-pill.sm, .top-bar .opt-pill.sm { height: 26px; line-height: 24px; padding: 0 8px; font-size: 11px; margin-right: 4px; }
   .cm-btn { padding: 0 4px; font-size: 9px; }
   .cm-ic { display: none; }
 }
@@ -1286,11 +1310,115 @@ body.theme-light.acc-gold .set-seg-btn.on { border-color: #f59e0b; color: #f59e0
   .set-m-foot { flex-direction: column; align-items: stretch; }
   .set-m-link { margin-bottom: 10px; text-align: center; }
 }
+/* ---------- Окна инструментов крупнее, переключатели вместо галочек (8.1.2) ----------
+   Окна «Полная оптимизация», «Очистка», «Программы», «Автозагрузка» и др. были узкими (520–680 px) с мелким текстом
+   и стандартными галочками Windows, которые налезали на текст. Ширина и высота списков задаются в разметке
+   (style="width:..."), поэтому здесь — !important. Отдельный файл: 17_refresh.css ведёт Antigravity.
+   Строки «значок — текст — размер — переключатель» собирает 44_list_ui.js (класс cl-sw). */
+
+/* Шире и просторнее: ширина окна — до 860 px, но не больше экрана */
+.modal-bg > .modal-card[style*="width:"] { width: 860px !important; padding: 30px 34px !important; border-radius: 24px; }
+.modal-card .m-head { margin-bottom: 16px; }
+.modal-card .m-title { font-size: 22px; letter-spacing: 0.1px; }
+.modal-card .m-sub { font-size: 13.5px; line-height: 1.45; margin-bottom: 18px; }
+.modal-card .m-foot { font-size: 12px; line-height: 1.45; }
+.modal-card .opt-sum { font-size: 14px; padding: 13px 16px; border-radius: 14px; margin-bottom: 14px; }
+/* Списки используют высоту экрана, а не фиксированные 260–380 px (история игр остаётся короткой: под ней второй список) */
+.modal-card .m-list { max-height: 460px !important; max-height: calc(100vh - 340px) !important; padding-right: 4px; }
+.modal-card #gameHist.m-list { max-height: 190px !important; }
+
+/* Плашки-итоги «На диске / Автозагрузка / Обновления» (Полная оптимизация) */
+.opt-sum.opt-tiles { display: flex; padding: 0; background: transparent; border: 0; }
+.opt-tile { flex: 1; display: flex; align-items: center; justify-content: space-between; margin-right: 10px; padding: 13px 16px; border-radius: 13px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.12); }
+.opt-tile:last-child { margin-right: 0; }
+.opt-tile-l { font-size: 12.5px; font-weight: 500; color: #94a3b8; }
+.opt-tile b { font-size: 17px; font-weight: 800; color: #64748b; }
+.opt-tile.hot b { color: #38bdf8; }
+.modal-card .dup-head { font-size: 11.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #64748b; padding: 12px 2px 8px; }
+
+/* Строки списков: карточка со скруглением и подсветкой при наведении */
+.modal-card .cl-row { padding: 12px 14px; margin: 0 0 7px 0; border: 1px solid rgba(148, 163, 184, 0.10); border-radius: 13px; background: rgba(15, 23, 42, 0.55); transition: border-color 0.15s ease, background-color 0.15s ease; }
+.modal-card .cl-row:hover { border-color: rgba(56, 189, 248, 0.40); background: rgba(14, 30, 52, 0.75); }
+.modal-card .cl-row.cl-na:hover { border-color: rgba(148, 163, 184, 0.10); background: rgba(15, 23, 42, 0.55); }
+.modal-card .cl-note { border: 0; background: transparent; padding: 10px 4px 4px; }
+.modal-card .cl-note:hover { background: transparent; }
+.modal-card .cl-t { font-size: 14.5px; line-height: 1.3; word-wrap: break-word; }
+.modal-card .cl-d { font-size: 12.5px; line-height: 1.35; margin-top: 3px; }
+.modal-card .cl-size { font-size: 14.5px; margin: 0 14px 0 14px; }
+.modal-card .cl-size.zero { color: #64748b; font-weight: 600; }
+.modal-card .opt-step, .modal-card .opt-res { font-size: 14px; padding: 10px 4px; }
+.modal-card .proc-row { font-size: 13.5px; }
+
+/* Значок пункта слева — плитка в цвет акцента */
+.cl-ic { flex-shrink: 0; display: inline-block; width: 36px; height: 36px; margin-right: 14px; border-radius: 11px; text-align: center; color: #38bdf8; background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.22); }
+.cl-ic svg { display: inline-block; margin-top: 8px; }
+.cl-ic-lock { color: #64748b; background: rgba(100, 116, 139, 0.10); border-color: rgba(100, 116, 139, 0.22); }
+.cl-ic-crash, .cl-ic-power { color: #fbbf24; background: rgba(251, 191, 36, 0.10); border-color: rgba(251, 191, 36, 0.24); }
+/* Пункт без прав администратора: вместо переключателя — плашка «Админ» */
+.cl-na input[type="checkbox"] { display: none; }
+.cl-badge { flex-shrink: 0; margin-left: 14px; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; color: #94a3b8; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.22); white-space: nowrap; }
+
+/* Переключатели вместо галочек (WebView2 / Chromium): дорожка 42×24 и белый бегунок, включённый — в цвет акцента */
+.modal-card input[type="checkbox"], .proc-row input[type="checkbox"] { -webkit-appearance: none; appearance: none; position: relative; flex-shrink: 0; width: 42px; height: 24px; margin: 0 0 0 14px; border: 0; border-radius: 12px; background: #334155; cursor: pointer; vertical-align: middle; transition: background-color 0.18s ease, box-shadow 0.18s ease; }
+.modal-card input[type="checkbox"]::after, .proc-row input[type="checkbox"]::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #cbd5e1; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); transition: left 0.18s ease, background-color 0.18s ease; }
+.modal-card input[type="checkbox"]:checked, .proc-row input[type="checkbox"]:checked { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+.modal-card input[type="checkbox"]:checked::after, .proc-row input[type="checkbox"]:checked::after { left: 21px; background: #ffffff; }
+.modal-card input[type="checkbox"]:hover { box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+.modal-card input[type="checkbox"]:focus { outline: none; }
+.modal-card input[type="checkbox"]:disabled { opacity: 0.4; cursor: default; }
+/* В строках без значка (остатки программ, крупные файлы) переключатель стоит слева от текста */
+.modal-card .cl-row:not(.cl-sw) input[type="checkbox"] { margin: 0 14px 0 0; }
+.proc-row input[type="checkbox"] { width: 36px; height: 20px; margin: 0 10px 0 0 !important; border-radius: 10px; }
+.proc-row input[type="checkbox"]::after { width: 14px; height: 14px; }
+.proc-row input[type="checkbox"]:checked::after { left: 19px; }
+/* Галочки на экране входа и в «Сетевом радаре» — аккуратный квадрат */
+.chk input[type="checkbox"], .radar-chk input[type="checkbox"] { -webkit-appearance: none; appearance: none; position: relative; width: 18px; height: 18px; margin: 0 8px 0 0; border: 2px solid #475569; border-radius: 6px; background: #0b1220; cursor: pointer; vertical-align: middle; }
+.chk input[type="checkbox"]::after, .radar-chk input[type="checkbox"]::after { content: none; }
+.chk input[type="checkbox"]:checked, .radar-chk input[type="checkbox"]:checked { border-color: #0ea5e9; background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+.chk input[type="checkbox"]:checked::after, .radar-chk input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 4px; top: 0; width: 5px; height: 9px; border-radius: 0; background: transparent; box-shadow: none; border: solid #ffffff; border-width: 0 2px 2px 0; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+/* Классический движок (mshta / IE11): переключатель нарисовать нельзя — аккуратный квадрат через ::-ms-check */
+input[type="checkbox"]::-ms-check { width: 18px; height: 18px; border: 2px solid #475569; border-radius: 5px; background: #0b1220; color: #ffffff; }
+input[type="checkbox"]:checked::-ms-check { border-color: #0ea5e9; background: #0ea5e9; color: #ffffff; }
+input[type="checkbox"]:disabled::-ms-check { border-color: #334155; background: #111827; color: #64748b; }
+
+/* В mshta (IE11) размер переключателя не применять: иначе квадрат растянется в прямоугольник */
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .modal-card input[type="checkbox"], .proc-row input[type="checkbox"] { width: 20px; height: 20px; background: transparent; }
+}
+
+/* Светлая тема */
+body.theme-light .modal-card .cl-row, body.theme-light .opt-tile { background: #f8fafc; border-color: #e2e8f0; }
+body.theme-light .modal-card .cl-row:hover { background: #eff6ff; border-color: #93c5fd; }
+body.theme-light .opt-tile.hot b { color: #0284c7; }
+body.theme-light .cl-ic { color: #0284c7; background: #e0f2fe; border-color: #bae6fd; }
+body.theme-light .cl-ic-lock { color: #64748b; background: #f1f5f9; border-color: #e2e8f0; }
+body.theme-light .modal-card input[type="checkbox"], body.theme-light .proc-row input[type="checkbox"] { background: #cbd5e1; }
+body.theme-light .modal-card input[type="checkbox"]::after, body.theme-light .proc-row input[type="checkbox"]::after { background: #ffffff; }
+body.theme-light .modal-card input[type="checkbox"]:checked, body.theme-light .proc-row input[type="checkbox"]:checked { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+body.theme-light input[type="checkbox"]::-ms-check { background: #ffffff; border-color: #94a3b8; }
+body.theme-light input[type="checkbox"]:checked::-ms-check { background: #0ea5e9; border-color: #0284c7; color: #ffffff; }
+
+/* Невысокие экраны (1366×768, 1280×720): окно чуть компактнее, но крупнее прежнего */
+@media (max-height: 820px) {
+  .modal-bg > .modal-card[style*="width:"] { padding: 22px 26px !important; }
+  .modal-card .m-title { font-size: 20px; }
+  .modal-card .m-sub { margin-bottom: 12px; }
+  .modal-card .m-list { max-height: calc(100vh - 300px) !important; }
+  .modal-card .cl-row { padding: 9px 12px; margin-bottom: 5px; }
+  .cl-ic { width: 32px; height: 32px; border-radius: 10px; }
+  .cl-ic svg { margin-top: 6px; }
+  .opt-tile { padding: 10px 14px; }
+}
+@media (max-height: 700px) {
+  .modal-card .m-list { max-height: calc(100vh - 260px) !important; }
+  .modal-card .cl-t { font-size: 13.5px; }
+  .modal-card .cl-d { font-size: 11.5px; }
+}
 </style>
 
 <script language="JScript">var STORE_BOT_URL="https://t.me/CoolPC_Pro_Store_bot";
 var CONFIG_VERSION=2;
-var APP_VERSION = "8.1.1";
+var APP_VERSION = "8.1.2";
 var UPDATE_MANIFEST_URL="https://raw.githubusercontent.com/arsenzr-ui/coolpc-updates/main/update.json";
 var UPDATE_MIRRORS=[];
 var UPDATE_ALLOW_ANY_PATH=false;
@@ -4236,6 +4364,24 @@ es:["Las notificaciones de Windows muestran el icono y el nombre de Cool PC Pro"
 it:["Le notifiche di Windows mostrano l’icona e il nome di Cool PC Pro"]
 };
 mergeI18n(mergeKeyed(S73_KEYS,S73_VALUES));
+var S74_KEYS=["Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение","Включена схема «Экономия энергии»","Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее","Не напоминать","Включить сбалансированную","Включена сбалансированная схема электропитания","Забытый лимит процессора снимается сам, если настройки программы потерялись","Предупреждение, если от сети работает схема «Экономия энергии»"];
+var S74_VALUES={
+en:["Removed a forgotten {0}% CPU limit: the app was set to “Standard”, but Windows still had the cap","“Power saver” plan is on","The computer is plugged in, but this Windows plan limits the CPU and graphics — games and apps run slower","Don't remind me","Switch to Balanced","Balanced power plan turned on","A forgotten CPU limit is removed automatically if the app's settings were lost","Warning when the “Power saver” plan is on while plugged in"],
+fr:["Limite processeur oubliée de {0} % supprimée : l’appli était sur « Standard », mais Windows gardait la limite","Le mode « Économie d’énergie » est actif","L’ordinateur est branché, mais ce mode Windows limite le processeur et la carte graphique — jeux et applis sont plus lents","Ne plus rappeler","Passer en Équilibré","Mode d’alimentation Équilibré activé","Une limite processeur oubliée est supprimée automatiquement si les réglages de l’appli ont été perdus","Avertissement si le mode « Économie d’énergie » est actif sur secteur"],
+de:["Vergessenes CPU-Limit von {0} % entfernt: In der App war „Standard“ gewählt, Windows hatte aber noch die Begrenzung","Energiesparplan „Energiesparmodus“ ist aktiv","Der Computer hängt am Netz, aber dieser Windows-Plan bremst CPU und Grafik — Spiele und Programme laufen langsamer","Nicht mehr erinnern","Auf Ausbalanciert umstellen","Energiesparplan „Ausbalanciert“ aktiviert","Ein vergessenes CPU-Limit wird automatisch entfernt, wenn die App-Einstellungen verloren gingen","Warnung, wenn am Netz der „Energiesparmodus“-Plan aktiv ist"],
+es:["Se quitó un límite de CPU olvidado del {0} %: la app estaba en «Estándar», pero Windows mantenía la limitación","El plan «Economizador de energía» está activo","El equipo está enchufado, pero este plan de Windows limita la CPU y los gráficos: juegos y programas van más lentos","No recordar","Cambiar a Equilibrado","Plan de energía Equilibrado activado","Un límite de CPU olvidado se quita solo si se perdieron los ajustes de la app","Aviso si el plan «Economizador de energía» está activo con el cargador conectado"],
+it:["Rimosso un limite CPU dimenticato del {0}%: l’app era su «Standard», ma Windows manteneva la limitazione","È attiva la combinazione «Risparmio di energia»","Il computer è collegato alla corrente, ma questa combinazione di Windows limita CPU e grafica: giochi e programmi sono più lenti","Non ricordarmelo","Passa a Bilanciato","Combinazione Bilanciato attivata","Un limite CPU dimenticato viene rimosso da solo se le impostazioni dell’app sono andate perse","Avviso se con l’alimentatore è attiva la combinazione «Risparmio di energia»"]
+};
+mergeI18n(mergeKeyed(S74_KEYS,S74_VALUES));
+var S75_KEYS=["На диске","Админ","Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов","Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»","Крупнее кнопки на главном экране"];
+var S75_VALUES={
+en:["On disk","Admin","Bigger tool windows: switches instead of checkboxes and icons next to items","App icons in the Programs, Updates, Startup and My games lists","Bigger buttons on the home screen"],
+fr:["Sur le disque","Admin","Fenêtres d’outils plus grandes : interrupteurs au lieu de cases à cocher et icônes à côté des éléments","Icônes des applis dans les listes Programmes, Mises à jour, Démarrage et Mes jeux","Boutons plus grands sur l’écran d’accueil"],
+de:["Auf dem Laufwerk","Admin","Größere Werkzeugfenster: Schalter statt Kontrollkästchen und Symbole neben den Einträgen","Programmsymbole in den Listen Programme, Updates, Autostart und Meine Spiele","Größere Schaltflächen auf dem Startbildschirm"],
+es:["En el disco","Admin","Ventanas de herramientas más grandes: interruptores en lugar de casillas e iconos junto a cada elemento","Iconos de programas en las listas Programas, Actualizaciones, Inicio y Mis juegos","Botones más grandes en la pantalla principal"],
+it:["Sul disco","Admin","Finestre degli strumenti più grandi: interruttori al posto delle caselle e icone accanto alle voci","Icone dei programmi negli elenchi Programmi, Aggiornamenti, Avvio e I miei giochi","Pulsanti più grandi nella schermata principale"]
+};
+mergeI18n(mergeKeyed(S75_KEYS,S75_VALUES));
 var LANG_PACKS={
 "ja":{meta:{
 "code":"ja",
@@ -4393,6 +4539,7 @@ s:{
 "Автопилот: ОЗУ {0}% выше порога {1}% — освобождено {2} МБ":"オートパイロット：RAM {0}% がしきい値 {1}% を超過 — {2} MB を解放しました",
 "Автопилот: ОЗУ {0}% выше порога {1}% — программы разгружены на {2} МБ":"オートパイロット: RAM {0}% がしきい値 {1}% を超過 — プログラムを {2} MB 解放",
 "Автоустановка продвигаемых приложений":"宣伝アプリの自動インストール",
+"Админ":"管理者",
 "Аккаунт не найден — зарегистрируйтесь":"アカウントが見つかりません。登録してください",
 "Аккаунт с таким Email уже существует — войдите":"このメールアドレスのアカウントは既に存在します。サインインしてください",
 "Аккаунт:":"アカウント：",
@@ -4514,10 +4661,13 @@ s:{
 "Включать автоматически при заряде:":"自動的にオンにするバッテリー残量：",
 "Включен Fast DNS (1.1.1.1)":"Fast DNS を有効にしました（1.1.1.1）",
 "Включен Фокус-режим":"フォーカス モードを有効にしました",
+"Включена сбалансированная схема электропитания":"電源プラン「バランス」をオンにしました",
+"Включена схема «Экономия энергии»":"「省電力」プランがオンです",
 "Включений Game Boost: {0}":"Game Boost の起動: {0} 回",
 "Включено: {0} из {1}":"オン: {0}/{1}",
 "Включится, когда ноутбук перейдёт на батарею (сейчас на зарядке)":"ノート PC がバッテリー駆動になるとオンになります（現在充電中）",
 "Включить всё (PRO)":"すべてオン (PRO)",
+"Включить сбалансированную":"バランスに切り替える",
 "Включить сейчас":"今すぐオン",
 "Владельцы лицензионного ключа могут в любой момент переключаться между режимами PRO и FREE — ваш ключ остается привязанным к этому аккаунту.":"ライセンス キーをお持ちの方は、いつでも PRO と FREE を切り替えられます。キーはこのアカウントに紐付けられたままです。",
 "Внимание: на диске C: осталось мало места ({0} ГБ) — запустите Шредер!":"警告：ドライブ C: の空き容量が残りわずかです（{0} GB）。シュレッダーを実行してください！",
@@ -4641,6 +4791,7 @@ s:{
 "За 30 дней Cool PC Pro освободил {0} и обновил программ: {1}":"30 日間で Cool PC Pro は {0} を解放し、プログラムを更新しました: {1}",
 "За сеанс освобождено: диск {0} МБ • память {1} МБ":"このセッションで解放: ディスク {0} MB • メモリ {1} MB",
 "Забыли пароль?":"パスワードをお忘れですか？",
+"Забытый лимит процессора снимается сам, если настройки программы потерялись":"アプリの設定が失われた場合、残っていた CPU 制限を自動で解除",
 "Загрузить":"読み込む",
 "Загрузить новое фото":"新しい写真をアップロード",
 "Задержка до дата-центров":"データセンターまでの遅延",
@@ -4692,6 +4843,7 @@ s:{
 "Здоровье батареи: {0}% от заводской емкости":"バッテリーの状態：設計容量の {0}%",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч)":"バッテリーの状態：設計容量の {0}%（{1} / {2} mWh）",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч, циклов заряда: {3})":"バッテリーの状態：設計容量の {0}%（{1} / {2} mWh、充電サイクル：{3}）",
+"Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»":"「プログラム」「更新」「スタートアップ」「マイゲーム」の一覧にアプリのアイコン",
 "Значок в области уведомлений":"通知領域のアイコン",
 "ИГРОВЫХ СЕССИЙ":"ゲームセッション",
 "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ":"表示名の変更",
@@ -4769,10 +4921,12 @@ s:{
 "Компьютер не перезагружался {0} дн.":"コンピューターが {0} 日間再起動されていません",
 "Компьютер перегружен":"PCが過負荷です",
 "Компьютер перезагрузится через 30 секунд":"コンピューターは 30 秒後に再起動します",
+"Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее":"電源に接続中ですが、この Windows プランが CPU とグラフィックスを制限しています — ゲームやアプリが遅くなります",
 "Корзина":"ごみ箱",
 "Короткий сигнал по завершении операций":"操作の完了時に短い通知音を鳴らす",
 "Крио-контроль ЦП":"CPU クライオ制御",
 "Критических ошибок и ошибок не найдено":"重大なエラーやエラーは見つかりませんでした",
+"Крупнее кнопки на главном экране":"ホーム画面のボタンを大きく",
 "Крупные файлы":"大きなファイル",
 "Крупные файлы в Корзину: {0} ({1})":"大きなファイルをごみ箱へ：{0}（{1}）",
 "Крупные файлы и дубликаты":"大きなファイルと重複ファイル",
@@ -4844,6 +4998,7 @@ s:{
 "Мониторинг графиков":"リアルタイム グラフ",
 "НЕ ЗАДАН":"未設定",
 "НЕТ":"なし",
+"На диске":"ディスク",
 "На диске C: осталось {0} ГБ":"Cドライブの空きは残り {0} GB",
 "На экране «Обновления» виден список изменений":"「更新」画面に変更履歴が表示されます",
 "Нагрузка ЦП / ОЗУ":"CPU / RAM 負荷",
@@ -4880,6 +5035,7 @@ s:{
 "Настройки сохранены на рабочий стол: {0}":"設定をデスクトップに保存しました：{0}",
 "Не держите ноутбук постоянно на 100%: если у производителя есть режим «заряд до 80%», включите его":"ノート PC を常に 100% にしないでください。メーカーに「80% まで充電」モードがあればオンにしましょう",
 "Не найден активный сетевой адаптер":"アクティブなネットワーク アダプターが見つかりません",
+"Не напоминать":"今後通知しない",
 "Не обязательно запускать вместе с Windows — откроете, когда понадобится":"Windows と一緒に起動する必要はありません — 必要なときに開けます",
 "Не пришел код? Отправить по SMS":"コードが届きませんか？SMS で送信",
 "Не удалось восстановить DNS":"DNS を復元できませんでした",
@@ -4998,6 +5154,7 @@ s:{
 "Одинаковых файлов не найдено":"同一ファイルは見つかりませんでした",
 "Одинаковых файлов: {0} по {1}":"同一ファイル：{0} 個（各 {1}）",
 "Одной кнопкой, с отчётом «было / стало»":"ワンクリックで、前後の比較レポート付き",
+"Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов":"ツールのウィンドウを大きく：チェックボックスの代わりにスイッチ、項目にアイコン",
 "Окна открываются без подвисаний, трей и удаление программы работают надёжнее":"ウィンドウが遅延なく開き、トレイとアンインストールの信頼性が向上しました",
 "Опишите проблему и приложите файл CoolPC_Support.zip.":"問題の内容を記載し、CoolPC_Support.zip ファイルを添付してください。",
 "Оплата звёздами Telegram из любой страны":"どの国からでも Telegram スターで支払い可能",
@@ -5219,6 +5376,7 @@ s:{
 "Последняя проверка здоровья":"前回のヘルスチェック",
 "Потеряли ключ или переустановили Windows?":"キーをなくした、または Windows を再インストールしましたか?",
 "Права администратора":"管理者権限",
+"Предупреждение, если от сети работает схема «Экономия энергии»":"電源接続中に「省電力」プランがオンのときに警告",
 "Предупреждение: мало места на C:":"警告：C: の空き容量不足",
 "При автозапуске окно не разворачивается на весь экран":"自動起動時にウィンドウを全画面表示しません",
 "При запуске и каждые 6 часов. О новой версии придёт уведомление Windows и появится значок в верхней панели":"起動時と 6 時間ごとに確認します。新しいバージョンがあると Windows の通知が届き、上部バーにアイコンが表示されます",
@@ -5411,6 +5569,7 @@ s:{
 "Сменить фото профиля":"プロファイル写真の変更",
 "Смотрим, что нагружает компьютер (2 секунды)...":"コンピューターに負荷をかけているものを確認中 (2 秒)...",
 "Сначала покажем, что можно улучшить — менять или нет, решаете вы":"まず改善できる点を表示します。変更するかどうかはあなたが決めます",
+"Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение":"忘れられていた CPU 制限 {0}% を解除しました：アプリは「標準」でしたが、Windows に制限が残っていました",
 "Советы":"ヒント",
 "Советы и «приветствие» Windows":"Windows のヒントと「ようこそ」画面",
 "Соглашение и конфиденциальность":"契約とプライバシー",
@@ -5824,6 +5983,7 @@ s:{
 "Автопилот: ОЗУ {0}% выше порога {1}% — освобождено {2} МБ":"Автопилот: ЖЖҚ {0}% — {1}% шегінен жоғары, {2} МБ босатылды",
 "Автопилот: ОЗУ {0}% выше порога {1}% — программы разгружены на {2} МБ":"Автопилот: ЖЖҚ {0}%, шегі {1}% — бағдарламалар {2} МБ-қа босатылды",
 "Автоустановка продвигаемых приложений":"Жарнамаланатын қолданбаларды автоорнату",
+"Админ":"Әкімші",
 "Аккаунт не найден — зарегистрируйтесь":"Аккаунт табылмады — тіркеліңіз",
 "Аккаунт с таким Email уже существует — войдите":"Мұндай Email-мен аккаунт бар — кіріңіз",
 "Аккаунт:":"Аккаунт:",
@@ -5945,10 +6105,13 @@ s:{
 "Включать автоматически при заряде:":"Заряд мынадай болғанда автоматты қосу:",
 "Включен Fast DNS (1.1.1.1)":"Fast DNS қосылды (1.1.1.1)",
 "Включен Фокус-режим":"Фокус-режим қосылды",
+"Включена сбалансированная схема электропитания":"Теңгерімді қуат схемасы қосылды",
+"Включена схема «Экономия энергии»":"«Қуат үнемдеу» схемасы қосулы",
 "Включений Game Boost: {0}":"Game Boost қосылды: {0} рет",
 "Включено: {0} из {1}":"Қосулы: {1} ішінен {0}",
 "Включится, когда ноутбук перейдёт на батарею (сейчас на зарядке)":"Ноутбук батареяға ауысқанда қосылады (қазір зарядталуда)",
 "Включить всё (PRO)":"Барлығын қосу (PRO)",
+"Включить сбалансированную":"Теңгерімдіге ауыстыру",
 "Включить сейчас":"Қазір қосу",
 "Владельцы лицензионного ключа могут в любой момент переключаться между режимами PRO и FREE — ваш ключ остается привязанным к этому аккаунту.":"Лицензиялық кілт иелері кез келген уақытта PRO және FREE режимдері арасында ауыса алады — кілтіңіз осы аккаунтқа байланған күйде қалады.",
 "Внимание: на диске C: осталось мало места ({0} ГБ) — запустите Шредер!":"Назар аударыңыз: C: дискіде орын аз қалды ({0} ГБ) — Шредерді іске қосыңыз!",
@@ -6072,6 +6235,7 @@ s:{
 "За 30 дней Cool PC Pro освободил {0} и обновил программ: {1}":"30 күнде Cool PC Pro {0} босатып, бағдарламаларды жаңартты: {1}",
 "За сеанс освобождено: диск {0} МБ • память {1} МБ":"Сеанста босатылды: диск {0} МБ • жад {1} МБ",
 "Забыли пароль?":"Құпиясөзді ұмыттыңыз ба?",
+"Забытый лимит процессора снимается сам, если настройки программы потерялись":"Бағдарлама баптаулары жоғалса, ұмытылған процессор шектеуі өздігінен алынады",
 "Загрузить":"Жүктеу",
 "Загрузить новое фото":"Жаңа фото жүктеу",
 "Задержка до дата-центров":"Дата-орталықтарға дейінгі кідіріс",
@@ -6123,6 +6287,7 @@ s:{
 "Здоровье батареи: {0}% от заводской емкости":"Батарея денсаулығы: зауыттық сыйымдылықтың {0}%",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч)":"Батарея денсаулығы: зауыттық сыйымдылықтың {0}% ({1} / {2} мВт·сағ)",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч, циклов заряда: {3})":"Батарея денсаулығы: зауыттық сыйымдылықтың {0}% ({1} / {2} мВт·сағ, зарядтау циклдері: {3})",
+"Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»":"«Бағдарламалар», «Жаңартулар», «Автожүктеу» және «Менің ойындарым» тізімдерінде бағдарлама белгішелері",
 "Значок в области уведомлений":"Хабарландыру аймағындағы белгіше",
 "ИГРОВЫХ СЕССИЙ":"ОЙЫН СЕАНСТАРЫ",
 "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ":"КӨРСЕТІЛЕТІН АТТЫ ӨЗГЕРТУ",
@@ -6200,10 +6365,12 @@ s:{
 "Компьютер не перезагружался {0} дн.":"Компьютер {0} күн бойы қайта іске қосылмаған",
 "Компьютер перегружен":"Компьютер шамадан тыс жүктелген",
 "Компьютер перезагрузится через 30 секунд":"Компьютер 30 секундтан кейін қайта іске қосылады",
+"Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее":"Компьютер желіден жұмыс істеп тұр, бірақ бұл Windows схемасы процессор мен бейнекартаны шектейді — ойындар мен бағдарламалар баяу жұмыс істейді",
 "Корзина":"Себет",
 "Короткий сигнал по завершении операций":"Әрекеттер аяқталғанда қысқа дыбыс белгісі",
 "Крио-контроль ЦП":"Процессордың крио-бақылауы",
 "Критических ошибок и ошибок не найдено":"Маңызды қателер мен қателер табылмады",
+"Крупнее кнопки на главном экране":"Басты экрандағы түймелер үлкенірек",
 "Крупные файлы":"Үлкен файлдар",
 "Крупные файлы в Корзину: {0} ({1})":"Үлкен файлдар Себетке: {0} ({1})",
 "Крупные файлы и дубликаты":"Үлкен файлдар мен көшірмелер",
@@ -6275,6 +6442,7 @@ s:{
 "Мониторинг графиков":"Графиктер мониторингі",
 "НЕ ЗАДАН":"ОРНАТЫЛМАҒАН",
 "НЕТ":"ЖОҚ",
+"На диске":"Дискіде",
 "На диске C: осталось {0} ГБ":"C: дискісінде {0} ГБ қалды",
 "На экране «Обновления» виден список изменений":"«Жаңартулар» экранында өзгерістер тізімі көрінеді",
 "Нагрузка ЦП / ОЗУ":"Процессор / ЖЖҚ жүктемесі",
@@ -6311,6 +6479,7 @@ s:{
 "Настройки сохранены на рабочий стол: {0}":"Баптаулар жұмыс үстеліне сақталды: {0}",
 "Не держите ноутбук постоянно на 100%: если у производителя есть режим «заряд до 80%», включите его":"Ноутбукты үнемі 100%-да ұстамаңыз: өндірушіде «80%-ға дейін зарядтау» режимі болса, қосыңыз",
 "Не найден активный сетевой адаптер":"Белсенді желі адаптері табылмады",
+"Не напоминать":"Еске салмау",
 "Не обязательно запускать вместе с Windows — откроете, когда понадобится":"Windows-пен бірге іске қосу міндетті емес — қажет кезде ашасыз",
 "Не пришел код? Отправить по SMS":"Код келмеді ме? SMS арқылы жіберу",
 "Не удалось восстановить DNS":"DNS қалпына келтіру мүмкін болмады",
@@ -6429,6 +6598,7 @@ s:{
 "Одинаковых файлов не найдено":"Бірдей файлдар табылмады",
 "Одинаковых файлов: {0} по {1}":"Бірдей файлдар: {0}, әрқайсысы {1}",
 "Одной кнопкой, с отчётом «было / стало»":"Бір батырмамен, «бұрын / кейін» есебімен",
+"Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов":"Құрал терезелері үлкенірек: белгілеу құсбелгілерінің орнына ауыстырғыштар және тармақтардың белгішелері",
 "Окна открываются без подвисаний, трей и удаление программы работают надёжнее":"Терезелер кідіріссіз ашылады, трей мен бағдарламаны жою сенімдірек жұмыс істейді",
 "Опишите проблему и приложите файл CoolPC_Support.zip.":"Мәселені сипаттап, CoolPC_Support.zip файлын тіркеңіз.",
 "Оплата звёздами Telegram из любой страны":"Кез келген елден Telegram жұлдыздарымен төлеу",
@@ -6650,6 +6820,7 @@ s:{
 "Последняя проверка здоровья":"Денсаулықтың соңғы тексеруі",
 "Потеряли ключ или переустановили Windows?":"Кілтті жоғалттыңыз ба, әлде Windows қайта орнаттыңыз ба?",
 "Права администратора":"Әкімші құқықтары",
+"Предупреждение, если от сети работает схема «Экономия энергии»":"Желіден жұмыс кезінде «Қуат үнемдеу» схемасы қосулы болса, ескерту",
 "Предупреждение: мало места на C:":"Ескерту: C: дискіде орын аз",
 "При автозапуске окно не разворачивается на весь экран":"Автоіске қосу кезінде терезе толық экранға жайылмайды",
 "При запуске и каждые 6 часов. О новой версии придёт уведомление Windows и появится значок в верхней панели":"Іске қосылғанда және әр 6 сағат сайын. Жаңа нұсқа туралы Windows хабарландыруы келеді және жоғарғы панельде белгіше пайда болады",
@@ -6842,6 +7013,7 @@ s:{
 "Сменить фото профиля":"Профиль фотосын өзгерту",
 "Смотрим, что нагружает компьютер (2 секунды)...":"Компьютерді не жүктейтінін қарап жатырмыз (2 секунд)...",
 "Сначала покажем, что можно улучшить — менять или нет, решаете вы":"Алдымен не жақсартуға болатынын көрсетеміз — өзгерту не өзгертпеуді сіз шешесіз",
+"Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение":"Ұмытылған {0}% процессор шектеуі алынды: бағдарламада «Стандарт», ал Windows-та шектеу қалып қойған",
 "Советы":"Кеңестер",
 "Советы и «приветствие» Windows":"Windows кеңестері мен «сәлемдесуі»",
 "Соглашение и конфиденциальность":"Келісім және құпиялылық",
@@ -7255,6 +7427,7 @@ s:{
 "Автопилот: ОЗУ {0}% выше порога {1}% — освобождено {2} МБ":"Autopilot: RAM {0}% powyżej progu {1}% — zwolniono {2} MB",
 "Автопилот: ОЗУ {0}% выше порога {1}% — программы разгружены на {2} МБ":"Autopilot: RAM {0}% powyżej progu {1}% — programy odciążone o {2} MB",
 "Автоустановка продвигаемых приложений":"Automatyczna instalacja promowanych aplikacji",
+"Админ":"Admin",
 "Аккаунт не найден — зарегистрируйтесь":"Nie znaleziono konta — zarejestruj się",
 "Аккаунт с таким Email уже существует — войдите":"Konto z tym adresem e-mail już istnieje — zaloguj się",
 "Аккаунт:":"Konto:",
@@ -7376,10 +7549,13 @@ s:{
 "Включать автоматически при заряде:":"Włączaj automatycznie przy poziomie baterii:",
 "Включен Fast DNS (1.1.1.1)":"Włączono Fast DNS (1.1.1.1)",
 "Включен Фокус-режим":"Włączono tryb skupienia",
+"Включена сбалансированная схема электропитания":"Włączono plan zasilania Zrównoważony",
+"Включена схема «Экономия энергии»":"Włączony jest plan „Oszczędzanie energii”",
 "Включений Game Boost: {0}":"Game Boost włączany: {0} razy",
 "Включено: {0} из {1}":"Włączono: {0} z {1}",
 "Включится, когда ноутбук перейдёт на батарею (сейчас на зарядке)":"Włączy się, gdy laptop przejdzie na baterię (teraz się ładuje)",
 "Включить всё (PRO)":"Włącz wszystko (PRO)",
+"Включить сбалансированную":"Przełącz na Zrównoważony",
 "Включить сейчас":"Włącz teraz",
 "Владельцы лицензионного ключа могут в любой момент переключаться между режимами PRO и FREE — ваш ключ остается привязанным к этому аккаунту.":"Posiadacze klucza licencyjnego mogą w każdej chwili przełączać się między trybami PRO i FREE — Twój klucz pozostaje powiązany z tym kontem.",
 "Внимание: на диске C: осталось мало места ({0} ГБ) — запустите Шредер!":"Uwaga: na dysku C: zostało mało miejsca ({0} GB) — uruchom Niszczarkę!",
@@ -7503,6 +7679,7 @@ s:{
 "За 30 дней Cool PC Pro освободил {0} и обновил программ: {1}":"W 30 dni Cool PC Pro zwolnił {0} i zaktualizował programów: {1}",
 "За сеанс освобождено: диск {0} МБ • память {1} МБ":"Zwolniono w sesji: dysk {0} MB • pamięć {1} MB",
 "Забыли пароль?":"Nie pamiętasz hasła?",
+"Забытый лимит процессора снимается сам, если настройки программы потерялись":"Zapomniany limit procesora jest usuwany automatycznie, jeśli ustawienia aplikacji zostały utracone",
 "Загрузить":"Wczytaj",
 "Загрузить новое фото":"Prześlij nowe zdjęcie",
 "Задержка до дата-центров":"Opóźnienie do centrów danych",
@@ -7554,6 +7731,7 @@ s:{
 "Здоровье батареи: {0}% от заводской емкости":"Kondycja baterii: {0}% pojemności fabrycznej",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч)":"Kondycja baterii: {0}% pojemności fabrycznej ({1} z {2} mWh)",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч, циклов заряда: {3})":"Kondycja baterii: {0}% pojemności fabrycznej ({1} z {2} mWh, cykli ładowania: {3})",
+"Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»":"Ikony programów na listach Programy, Aktualizacje, Autostart i Moje gry",
 "Значок в области уведомлений":"Ikona w obszarze powiadomień",
 "ИГРОВЫХ СЕССИЙ":"SESJE GIER",
 "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ":"ZMIEŃ WYŚWIETLANĄ NAZWĘ",
@@ -7631,10 +7809,12 @@ s:{
 "Компьютер не перезагружался {0} дн.":"Komputer nie był restartowany od {0} dni",
 "Компьютер перегружен":"Komputer jest przeciążony",
 "Компьютер перезагрузится через 30 секунд":"Komputer uruchomi się ponownie za 30 sekund",
+"Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее":"Komputer jest podłączony do zasilania, ale ten plan Windows ogranicza procesor i grafikę — gry i programy działają wolniej",
 "Корзина":"Kosz",
 "Короткий сигнал по завершении операций":"Krótki sygnał po zakończeniu operacji",
 "Крио-контроль ЦП":"Krio-kontrola CPU",
 "Критических ошибок и ошибок не найдено":"Nie znaleziono błędów krytycznych ani innych błędów",
+"Крупнее кнопки на главном экране":"Większe przyciski na ekranie głównym",
 "Крупные файлы":"Duże pliki",
 "Крупные файлы в Корзину: {0} ({1})":"Duże pliki do Kosza: {0} ({1})",
 "Крупные файлы и дубликаты":"Duże pliki i duplikaty",
@@ -7706,6 +7886,7 @@ s:{
 "Мониторинг графиков":"Wykresy na żywo",
 "НЕ ЗАДАН":"NIE USTAWIONO",
 "НЕТ":"BRAK",
+"На диске":"Na dysku",
 "На диске C: осталось {0} ГБ":"Na dysku C: zostało {0} GB",
 "На экране «Обновления» виден список изменений":"Na ekranie «Aktualizacje» widać listę zmian",
 "Нагрузка ЦП / ОЗУ":"Obciążenie CPU / RAM",
@@ -7742,6 +7923,7 @@ s:{
 "Настройки сохранены на рабочий стол: {0}":"Zapisano ustawienia na pulpicie: {0}",
 "Не держите ноутбук постоянно на 100%: если у производителя есть режим «заряд до 80%», включите его":"Nie trzymaj laptopa stale na 100%: jeśli producent ma tryb „ładowanie do 80%”, włącz go",
 "Не найден активный сетевой адаптер":"Nie znaleziono aktywnej karty sieciowej",
+"Не напоминать":"Nie przypominaj",
 "Не обязательно запускать вместе с Windows — откроете, когда понадобится":"Nie musi startować z Windows — otworzysz, gdy będzie potrzebny",
 "Не пришел код? Отправить по SMS":"Nie dotarł kod? Wyślij SMS-em",
 "Не удалось восстановить DNS":"Nie udało się przywrócić DNS",
@@ -7860,6 +8042,7 @@ s:{
 "Одинаковых файлов не найдено":"Nie znaleziono identycznych plików",
 "Одинаковых файлов: {0} по {1}":"Identycznych plików: {0} po {1}",
 "Одной кнопкой, с отчётом «было / стало»":"Jednym kliknięciem, z raportem „przed / po”",
+"Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов":"Większe okna narzędzi: przełączniki zamiast pól wyboru i ikony przy pozycjach",
 "Окна открываются без подвисаний, трей и удаление программы работают надёжнее":"Okna otwierają się bez zacięć, zasobnik i deinstalacja działają niezawodniej",
 "Опишите проблему и приложите файл CoolPC_Support.zip.":"Opisz problem i dołącz plik CoolPC_Support.zip.",
 "Оплата звёздами Telegram из любой страны":"Płatność gwiazdkami Telegrama z dowolnego kraju",
@@ -8081,6 +8264,7 @@ s:{
 "Последняя проверка здоровья":"Ostatnia kontrola kondycji",
 "Потеряли ключ или переустановили Windows?":"Zgubiony klucz lub ponowna instalacja Windows?",
 "Права администратора":"Uprawnienia administratora",
+"Предупреждение, если от сети работает схема «Экономия энергии»":"Ostrzeżenie, gdy przy zasilaniu sieciowym działa plan „Oszczędzanie energii”",
 "Предупреждение: мало места на C:":"Ostrzeżenie: mało miejsca na C:",
 "При автозапуске окно не разворачивается на весь экран":"Przy autostarcie okno nie otwiera się na pełnym ekranie",
 "При запуске и каждые 6 часов. О новой версии придёт уведомление Windows и появится значок в верхней панели":"Przy uruchomieniu i co 6 godzin. O nowej wersji poinformuje powiadomienie Windows, a na górnym pasku pojawi się ikona",
@@ -8273,6 +8457,7 @@ s:{
 "Сменить фото профиля":"Zmień zdjęcie profilu",
 "Смотрим, что нагружает компьютер (2 секунды)...":"Sprawdzamy, co obciąża komputer (2 sekundy)...",
 "Сначала покажем, что можно улучшить — менять или нет, решаете вы":"Najpierw pokażemy, co można poprawić — o zmianach decydujesz Ty",
+"Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение":"Usunięto zapomniany limit procesora {0}%: w aplikacji był „Standard”, ale Windows nadal miał ograniczenie",
 "Советы":"Wskazówki",
 "Советы и «приветствие» Windows":"Porady i ekrany „powitania” Windows",
 "Соглашение и конфиденциальность":"Umowa i prywatność",
@@ -8686,6 +8871,7 @@ s:{
 "Автопилот: ОЗУ {0}% выше порога {1}% — освобождено {2} МБ":"Piloto automático: RAM em {0}%, acima do limite de {1}% — {2} MB liberados",
 "Автопилот: ОЗУ {0}% выше порога {1}% — программы разгружены на {2} МБ":"Piloto automático: RAM {0}% acima do limite de {1}% — programas aliviados em {2} MB",
 "Автоустановка продвигаемых приложений":"Instalação automática de apps promovidos",
+"Админ":"Admin",
 "Аккаунт не найден — зарегистрируйтесь":"Conta não encontrada — cadastre-se",
 "Аккаунт с таким Email уже существует — войдите":"Já existe uma conta com este e-mail — faça login",
 "Аккаунт:":"Conta:",
@@ -8807,10 +8993,13 @@ s:{
 "Включать автоматически при заряде:":"Ativar automaticamente com bateria em:",
 "Включен Fast DNS (1.1.1.1)":"Fast DNS ativado (1.1.1.1)",
 "Включен Фокус-режим":"Modo Foco ativado",
+"Включена сбалансированная схема электропитания":"Plano de energia Equilibrado ativado",
+"Включена схема «Экономия энергии»":"O plano “Economia de energia” está ativo",
 "Включений Game Boost: {0}":"Game Boost ativado: {0} vezes",
 "Включено: {0} из {1}":"Ativado: {0} de {1}",
 "Включится, когда ноутбук перейдёт на батарею (сейчас на зарядке)":"Será ativada quando o notebook passar para a bateria (carregando agora)",
 "Включить всё (PRO)":"Ativar tudo (PRO)",
+"Включить сбалансированную":"Mudar para Equilibrado",
 "Включить сейчас":"Ativar agora",
 "Владельцы лицензионного ключа могут в любой момент переключаться между режимами PRO и FREE — ваш ключ остается привязанным к этому аккаунту.":"Quem tem uma chave de licença pode alternar entre os modos PRO e FREE a qualquer momento — sua chave continua vinculada a esta conta.",
 "Внимание: на диске C: осталось мало места ({0} ГБ) — запустите Шредер!":"Atenção: restam apenas {0} GB no disco C: — execute o Triturador!",
@@ -8934,6 +9123,7 @@ s:{
 "За 30 дней Cool PC Pro освободил {0} и обновил программ: {1}":"Em 30 dias, o Cool PC Pro liberou {0} e atualizou programas: {1}",
 "За сеанс освобождено: диск {0} МБ • память {1} МБ":"Liberado na sessão: disco {0} MB • memória {1} MB",
 "Забыли пароль?":"Esqueceu a senha?",
+"Забытый лимит процессора снимается сам, если настройки программы потерялись":"Um limite de CPU esquecido é removido automaticamente se as configurações do app forem perdidas",
 "Загрузить":"Carregar",
 "Загрузить новое фото":"Enviar nova foto",
 "Задержка до дата-центров":"Latência até data centers",
@@ -8985,6 +9175,7 @@ s:{
 "Здоровье батареи: {0}% от заводской емкости":"Saúde da bateria: {0}% da capacidade original",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч)":"Saúde da bateria: {0}% da capacidade original ({1} de {2} mWh)",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч, циклов заряда: {3})":"Saúde da bateria: {0}% da capacidade original ({1} de {2} mWh, ciclos de carga: {3})",
+"Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»":"Ícones dos programas nas listas Programas, Atualizações, Inicialização e Meus jogos",
 "Значок в области уведомлений":"Ícone na área de notificação",
 "ИГРОВЫХ СЕССИЙ":"SESSÕES DE JOGO",
 "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ":"ALTERAR NOME DE EXIBIÇÃO",
@@ -9062,10 +9253,12 @@ s:{
 "Компьютер не перезагружался {0} дн.":"O computador não é reiniciado há {0} dias",
 "Компьютер перегружен":"Seu PC está muito sobrecarregado",
 "Компьютер перезагрузится через 30 секунд":"O computador será reiniciado em 30 segundos",
+"Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее":"O computador está na tomada, mas este plano do Windows limita a CPU e os gráficos — jogos e programas ficam mais lentos",
 "Корзина":"Lixeira",
 "Короткий сигнал по завершении операций":"Um bipe curto ao concluir as operações",
 "Крио-контроль ЦП":"Crio-controle da CPU",
 "Критических ошибок и ошибок не найдено":"Nenhum erro crítico ou comum encontrado",
+"Крупнее кнопки на главном экране":"Botões maiores na tela inicial",
 "Крупные файлы":"Arquivos grandes",
 "Крупные файлы в Корзину: {0} ({1})":"Arquivos grandes para a Lixeira: {0} ({1})",
 "Крупные файлы и дубликаты":"Arquivos grandes e duplicatas",
@@ -9137,6 +9330,7 @@ s:{
 "Мониторинг графиков":"Gráficos em tempo real",
 "НЕ ЗАДАН":"NÃO DEFINIDA",
 "НЕТ":"NENHUMA",
+"На диске":"No disco",
 "На диске C: осталось {0} ГБ":"Restam {0} GB na unidade C:",
 "На экране «Обновления» виден список изменений":"A tela «Atualizações» mostra a lista de alterações",
 "Нагрузка ЦП / ОЗУ":"Carga de CPU / RAM",
@@ -9173,6 +9367,7 @@ s:{
 "Настройки сохранены на рабочий стол: {0}":"Configurações salvas na área de trabalho: {0}",
 "Не держите ноутбук постоянно на 100%: если у производителя есть режим «заряд до 80%», включите его":"Não mantenha o notebook sempre em 100%: se o fabricante tiver o modo «carregar até 80%», ative-o",
 "Не найден активный сетевой адаптер":"Nenhum adaptador de rede ativo encontrado",
+"Не напоминать":"Não lembrar",
 "Не обязательно запускать вместе с Windows — откроете, когда понадобится":"Não precisa iniciar com o Windows — abra quando precisar",
 "Не пришел код? Отправить по SMS":"Não recebeu o código? Enviar por SMS",
 "Не удалось восстановить DNS":"Não foi possível restaurar o DNS",
@@ -9291,6 +9486,7 @@ s:{
 "Одинаковых файлов не найдено":"Nenhum arquivo idêntico encontrado",
 "Одинаковых файлов: {0} по {1}":"Arquivos idênticos: {0} de {1}",
 "Одной кнопкой, с отчётом «было / стало»":"Com um clique, com relatório antes / depois",
+"Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов":"Janelas de ferramentas maiores: interruptores em vez de caixas de seleção e ícones ao lado dos itens",
 "Окна открываются без подвисаний, трей и удаление программы работают надёжнее":"As janelas abrem sem travar; a bandeja e a desinstalação funcionam de forma mais confiável",
 "Опишите проблему и приложите файл CoolPC_Support.zip.":"Descreva o problema e anexe o arquivo CoolPC_Support.zip.",
 "Оплата звёздами Telegram из любой страны":"Pagamento com estrelas do Telegram de qualquer país",
@@ -9512,6 +9708,7 @@ s:{
 "Последняя проверка здоровья":"Última verificação de saúde",
 "Потеряли ключ или переустановили Windows?":"Perdeu a chave ou reinstalou o Windows?",
 "Права администратора":"Direitos de administrador",
+"Предупреждение, если от сети работает схема «Экономия энергии»":"Aviso quando o plano “Economia de energia” está ativo na tomada",
 "Предупреждение: мало места на C:":"Aviso: pouco espaço em C:",
 "При автозапуске окно не разворачивается на весь экран":"Na inicialização automática, a janela não abre em tela cheia",
 "При запуске и каждые 6 часов. О новой версии придёт уведомление Windows и появится значок в верхней панели":"Ao iniciar e a cada 6 horas. Você receberá uma notificação do Windows sobre a nova versão e um ícone aparecerá na barra superior",
@@ -9704,6 +9901,7 @@ s:{
 "Сменить фото профиля":"Alterar foto do perfil",
 "Смотрим, что нагружает компьютер (2 секунды)...":"Verificando o que está carregando o computador (2 segundos)...",
 "Сначала покажем, что можно улучшить — менять или нет, решаете вы":"Primeiro mostramos o que pode melhorar — você decide o que mudar",
+"Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение":"Removido um limite de CPU esquecido de {0}%: o app estava em “Padrão”, mas o Windows mantinha a limitação",
 "Советы":"Dicas",
 "Советы и «приветствие» Windows":"Dicas e telas de “boas-vindas” do Windows",
 "Соглашение и конфиденциальность":"Contrato e privacidade",
@@ -10117,6 +10315,7 @@ s:{
 "Автопилот: ОЗУ {0}% выше порога {1}% — освобождено {2} МБ":"Otopilot: RAM %{0}, %{1} eşiğinin üzerinde — {2} MB boşaltıldı",
 "Автопилот: ОЗУ {0}% выше порога {1}% — программы разгружены на {2} МБ":"Otopilot: RAM %{0}, eşik %{1} — programlar {2} MB hafifletildi",
 "Автоустановка продвигаемых приложений":"Tanıtılan uygulamaların otomatik yüklenmesi",
+"Админ":"Yönetici",
 "Аккаунт не найден — зарегистрируйтесь":"Hesap bulunamadı — kaydolun",
 "Аккаунт с таким Email уже существует — войдите":"Bu e-postayla bir hesap zaten var — oturum açın",
 "Аккаунт:":"Hesap:",
@@ -10238,10 +10437,13 @@ s:{
 "Включать автоматически при заряде:":"Şu pil seviyesinde otomatik aç:",
 "Включен Fast DNS (1.1.1.1)":"Fast DNS açıldı (1.1.1.1)",
 "Включен Фокус-режим":"Odak Modu açıldı",
+"Включена сбалансированная схема электропитания":"Dengeli güç planı açıldı",
+"Включена схема «Экономия энергии»":"“Güç tasarrufu” planı açık",
 "Включений Game Boost: {0}":"Game Boost açıldı: {0} kez",
 "Включено: {0} из {1}":"Açık: {1} içinden {0}",
 "Включится, когда ноутбук перейдёт на батарею (сейчас на зарядке)":"Dizüstü bilgisayar pile geçtiğinde açılacak (şu an şarjda)",
 "Включить всё (PRO)":"Tümünü aç (PRO)",
+"Включить сбалансированную":"Dengeli plana geç",
 "Включить сейчас":"Şimdi aç",
 "Владельцы лицензионного ключа могут в любой момент переключаться между режимами PRO и FREE — ваш ключ остается привязанным к этому аккаунту.":"Lisans anahtarı sahipleri PRO ve FREE modları arasında istedikleri zaman geçiş yapabilir — anahtarınız bu hesaba bağlı kalır.",
 "Внимание: на диске C: осталось мало места ({0} ГБ) — запустите Шредер!":"Uyarı: C: sürücüsünde yalnızca {0} GB kaldı — Parçalayıcı'yı çalıştırın!",
@@ -10365,6 +10567,7 @@ s:{
 "За 30 дней Cool PC Pro освободил {0} и обновил программ: {1}":"30 günde Cool PC Pro {0} boşalttı ve program güncelledi: {1}",
 "За сеанс освобождено: диск {0} МБ • память {1} МБ":"Bu oturumda boşaltılan: disk {0} MB • bellek {1} MB",
 "Забыли пароль?":"Parolanızı mı unuttunuz?",
+"Забытый лимит процессора снимается сам, если настройки программы потерялись":"Uygulama ayarları kaybolduysa unutulmuş işlemci sınırı otomatik kaldırılır",
 "Загрузить":"İçe aktar",
 "Загрузить новое фото":"Yeni Fotoğraf Yükle",
 "Задержка до дата-центров":"Veri merkezlerine gecikme",
@@ -10416,6 +10619,7 @@ s:{
 "Здоровье батареи: {0}% от заводской емкости":"Pil sağlığı: fabrika kapasitesine göre %{0}",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч)":"Pil sağlığı: fabrika kapasitesine göre %{0} ({1} / {2} mWh)",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч, циклов заряда: {3})":"Pil sağlığı: fabrika kapasitesine göre %{0} ({1} / {2} mWh, şarj döngüsü: {3})",
+"Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»":"Programlar, Güncellemeler, Başlangıç ve Oyunlarım listelerinde uygulama simgeleri",
 "Значок в области уведомлений":"Bildirim alanı simgesi",
 "ИГРОВЫХ СЕССИЙ":"OYUN OTURUMLARI",
 "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ":"GÖRÜNEN ADI DEĞİŞTİR",
@@ -10493,10 +10697,12 @@ s:{
 "Компьютер не перезагружался {0} дн.":"Bilgisayar {0} gündür yeniden başlatılmadı",
 "Компьютер перегружен":"Bilgisayarınız aşırı yüklü",
 "Компьютер перезагрузится через 30 секунд":"Bilgisayar 30 saniye içinde yeniden başlatılacak",
+"Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее":"Bilgisayar prize takılı, ancak bu Windows planı işlemciyi ve grafiği sınırlıyor — oyunlar ve programlar daha yavaş çalışır",
 "Корзина":"Geri Dönüşüm Kutusu",
 "Короткий сигнал по завершении операций":"İşlemler bitince kısa bir sinyal",
 "Крио-контроль ЦП":"Kriyo CPU Kontrolü",
 "Критических ошибок и ошибок не найдено":"Kritik hata veya hata bulunamadı",
+"Крупнее кнопки на главном экране":"Ana ekranda daha büyük düğmeler",
 "Крупные файлы":"Büyük Dosyalar",
 "Крупные файлы в Корзину: {0} ({1})":"Büyük dosyalar Geri Dönüşüm Kutusuna: {0} ({1})",
 "Крупные файлы и дубликаты":"Büyük dosyalar ve yinelenenler",
@@ -10568,6 +10774,7 @@ s:{
 "Мониторинг графиков":"Canlı Grafikler",
 "НЕ ЗАДАН":"BELİRLENMEDİ",
 "НЕТ":"YOK",
+"На диске":"Diskte",
 "На диске C: осталось {0} ГБ":"C: sürücüsünde {0} GB kaldı",
 "На экране «Обновления» виден список изменений":"«Güncellemeler» ekranında değişiklik listesi görünür",
 "Нагрузка ЦП / ОЗУ":"CPU / RAM yükü",
@@ -10604,6 +10811,7 @@ s:{
 "Настройки сохранены на рабочий стол: {0}":"Ayarlar masaüstüne kaydedildi: {0}",
 "Не держите ноутбук постоянно на 100%: если у производителя есть режим «заряд до 80%», включите его":"Dizüstünü sürekli %100'de tutmayın: üreticinin «%80'e kadar şarj» modu varsa açın",
 "Не найден активный сетевой адаптер":"Etkin ağ bağdaştırıcısı bulunamadı",
+"Не напоминать":"Bir daha hatırlatma",
 "Не обязательно запускать вместе с Windows — откроете, когда понадобится":"Windows ile başlaması gerekmez — gerektiğinde açarsınız",
 "Не пришел код? Отправить по SMS":"Kod gelmedi mi? SMS ile gönder",
 "Не удалось восстановить DNS":"DNS geri yüklenemedi",
@@ -10722,6 +10930,7 @@ s:{
 "Одинаковых файлов не найдено":"Özdeş dosya bulunamadı",
 "Одинаковых файлов: {0} по {1}":"Özdeş dosya: {0} adet, her biri {1}",
 "Одной кнопкой, с отчётом «было / стало»":"Tek tıkla, önce / sonra raporuyla",
+"Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов":"Daha büyük araç pencereleri: onay kutuları yerine anahtarlar ve öğelerin yanında simgeler",
 "Окна открываются без подвисаний, трей и удаление программы работают надёжнее":"Pencereler takılmadan açılıyor; tepsi ve program kaldırma daha güvenilir çalışıyor",
 "Опишите проблему и приложите файл CoolPC_Support.zip.":"Sorunu açıklayın ve CoolPC_Support.zip dosyasını ekleyin.",
 "Оплата звёздами Telegram из любой страны":"Her ülkeden Telegram Yıldızları ile ödeme",
@@ -10943,6 +11152,7 @@ s:{
 "Последняя проверка здоровья":"Son sağlık kontrolü",
 "Потеряли ключ или переустановили Windows?":"Anahtarı mı kaybettiniz, Windows'u mu yeniden kurdunuz?",
 "Права администратора":"Yönetici hakları",
+"Предупреждение, если от сети работает схема «Экономия энергии»":"Prizdeyken “Güç tasarrufu” planı açıksa uyarı",
 "Предупреждение: мало места на C:":"Uyarı: C: sürücüsünde az yer var",
 "При автозапуске окно не разворачивается на весь экран":"Otomatik başlatmada pencere tam ekran açılmaz",
 "При запуске и каждые 6 часов. О новой версии придёт уведомление Windows и появится значок в верхней панели":"Açılışta ve her 6 saatte bir. Yeni sürüm için Windows bildirimi gelir ve üst çubukta bir simge görünür",
@@ -11135,6 +11345,7 @@ s:{
 "Сменить фото профиля":"Profil Fotoğrafını Değiştir",
 "Смотрим, что нагружает компьютер (2 секунды)...":"Bilgisayarı neyin yorduğuna bakılıyor (2 saniye)...",
 "Сначала покажем, что можно улучшить — менять или нет, решаете вы":"Önce neyin iyileştirilebileceğini gösteririz — neyi değiştireceğinize siz karar verirsiniz",
+"Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение":"Unutulmuş %{0} işlemci sınırı kaldırıldı: uygulamada “Standart” seçiliydi ama Windows’ta sınır kalmıştı",
 "Советы":"İpuçları",
 "Советы и «приветствие» Windows":"Windows ipuçları ve «hoş geldiniz» ekranları",
 "Соглашение и конфиденциальность":"Sözleşme ve gizlilik",
@@ -11548,6 +11759,7 @@ s:{
 "Автопилот: ОЗУ {0}% выше порога {1}% — освобождено {2} МБ":"Автопілот: ОЗП {0}% вище порогу {1}% — звільнено {2} МБ",
 "Автопилот: ОЗУ {0}% выше порога {1}% — программы разгружены на {2} МБ":"Автопілот: ОЗП {0}% вище порогу {1}% — програми розвантажено на {2} МБ",
 "Автоустановка продвигаемых приложений":"Автовстановлення рекламованих програм",
+"Админ":"Адмін",
 "Аккаунт не найден — зарегистрируйтесь":"Обліковий запис не знайдено — зареєструйтеся",
 "Аккаунт с таким Email уже существует — войдите":"Обліковий запис із таким Email уже існує — увійдіть",
 "Аккаунт:":"Обліковий запис:",
@@ -11669,10 +11881,13 @@ s:{
 "Включать автоматически при заряде:":"Вмикати автоматично при заряді:",
 "Включен Fast DNS (1.1.1.1)":"Увімкнено Fast DNS (1.1.1.1)",
 "Включен Фокус-режим":"Увімкнено Фокус-режим",
+"Включена сбалансированная схема электропитания":"Увімкнено збалансовану схему живлення",
+"Включена схема «Экономия энергии»":"Увімкнено схему «Економія енергії»",
 "Включений Game Boost: {0}":"Game Boost вмикався: {0} разів",
 "Включено: {0} из {1}":"Увімкнено: {0} з {1}",
 "Включится, когда ноутбук перейдёт на батарею (сейчас на зарядке)":"Увімкнеться, коли ноутбук перейде на батарею (зараз на зарядці)",
 "Включить всё (PRO)":"Увімкнути все (PRO)",
+"Включить сбалансированную":"Увімкнути збалансовану",
 "Включить сейчас":"Увімкнути зараз",
 "Владельцы лицензионного ключа могут в любой момент переключаться между режимами PRO и FREE — ваш ключ остается привязанным к этому аккаунту.":"Власники ліцензійного ключа можуть будь-коли перемикатися між режимами PRO і FREE — ваш ключ залишається прив’язаним до цього облікового запису.",
 "Внимание: на диске C: осталось мало места ({0} ГБ) — запустите Шредер!":"Увага: на диску C: залишилося мало місця ({0} ГБ) — запустіть Шредер!",
@@ -11796,6 +12011,7 @@ s:{
 "За 30 дней Cool PC Pro освободил {0} и обновил программ: {1}":"За 30 днів Cool PC Pro звільнив {0} і оновив програм: {1}",
 "За сеанс освобождено: диск {0} МБ • память {1} МБ":"За сеанс звільнено: диск {0} МБ • пам'ять {1} МБ",
 "Забыли пароль?":"Забули пароль?",
+"Забытый лимит процессора снимается сам, если настройки программы потерялись":"Забутий ліміт процесора знімається сам, якщо налаштування програми загубилися",
 "Загрузить":"Завантажити",
 "Загрузить новое фото":"Завантажити нове фото",
 "Задержка до дата-центров":"Затримка до дата-центрів",
@@ -11847,6 +12063,7 @@ s:{
 "Здоровье батареи: {0}% от заводской емкости":"Стан батареї: {0}% від заводської ємності",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч)":"Стан батареї: {0}% від заводської ємності ({1} з {2} мВт·год)",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч, циклов заряда: {3})":"Стан батареї: {0}% від заводської ємності ({1} з {2} мВт·год, циклів заряджання: {3})",
+"Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»":"Значки програм у списках «Програми», «Оновлення», «Автозавантаження» і «Мої ігри»",
 "Значок в области уведомлений":"Значок в області сповіщень",
 "ИГРОВЫХ СЕССИЙ":"ІГРОВИХ СЕСІЙ",
 "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ":"ЗМІНИТИ ВІДОБРАЖУВАНЕ ІМ’Я",
@@ -11924,10 +12141,12 @@ s:{
 "Компьютер не перезагружался {0} дн.":"Комп’ютер не перезавантажувався {0} дн.",
 "Компьютер перегружен":"Комп'ютер перевантажений",
 "Компьютер перезагрузится через 30 секунд":"Комп'ютер перезавантажиться через 30 секунд",
+"Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее":"Комп’ютер працює від мережі, а ця схема Windows обмежує процесор і відеокарту — ігри та програми працюють повільніше",
 "Корзина":"Кошик",
 "Короткий сигнал по завершении операций":"Короткий сигнал після завершення операцій",
 "Крио-контроль ЦП":"Кріо-контроль ЦП",
 "Критических ошибок и ошибок не найдено":"Критичних помилок і помилок не знайдено",
+"Крупнее кнопки на главном экране":"Більші кнопки на головному екрані",
 "Крупные файлы":"Великі файли",
 "Крупные файлы в Корзину: {0} ({1})":"Великі файли в Кошик: {0} ({1})",
 "Крупные файлы и дубликаты":"Великі файли та дублікати",
@@ -11999,6 +12218,7 @@ s:{
 "Мониторинг графиков":"Моніторинг графіків",
 "НЕ ЗАДАН":"НЕ ЗАДАНО",
 "НЕТ":"НЕМАЄ",
+"На диске":"На диску",
 "На диске C: осталось {0} ГБ":"На диску C: залишилося {0} ГБ",
 "На экране «Обновления» виден список изменений":"На екрані «Оновлення» видно список змін",
 "Нагрузка ЦП / ОЗУ":"Навантаження ЦП / ОЗП",
@@ -12035,6 +12255,7 @@ s:{
 "Настройки сохранены на рабочий стол: {0}":"Налаштування збережено на робочий стіл: {0}",
 "Не держите ноутбук постоянно на 100%: если у производителя есть режим «заряд до 80%», включите его":"Не тримайте ноутбук постійно на 100%: якщо у виробника є режим «заряд до 80%», увімкніть його",
 "Не найден активный сетевой адаптер":"Не знайдено активного мережевого адаптера",
+"Не напоминать":"Не нагадувати",
 "Не обязательно запускать вместе с Windows — откроете, когда понадобится":"Не обов'язково запускати разом із Windows — відкриєте, коли знадобиться",
 "Не пришел код? Отправить по SMS":"Не прийшов код? Надіслати SMS",
 "Не удалось восстановить DNS":"Не вдалося відновити DNS",
@@ -12153,6 +12374,7 @@ s:{
 "Одинаковых файлов не найдено":"Однакових файлів не знайдено",
 "Одинаковых файлов: {0} по {1}":"Однакових файлів: {0} по {1}",
 "Одной кнопкой, с отчётом «было / стало»":"Однією кнопкою, зі звітом «було / стало»",
+"Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов":"Вікна інструментів більші: перемикачі замість галочок і значки біля пунктів",
 "Окна открываются без подвисаний, трей и удаление программы работают надёжнее":"Вікна відкриваються без зависань, трей і видалення програми працюють надійніше",
 "Опишите проблему и приложите файл CoolPC_Support.zip.":"Опишіть проблему й додайте файл CoolPC_Support.zip.",
 "Оплата звёздами Telegram из любой страны":"Оплата зірками Telegram з будь-якої країни",
@@ -12374,6 +12596,7 @@ s:{
 "Последняя проверка здоровья":"Остання перевірка стану",
 "Потеряли ключ или переустановили Windows?":"Загубили ключ або перевстановили Windows?",
 "Права администратора":"Права адміністратора",
+"Предупреждение, если от сети работает схема «Экономия энергии»":"Попередження, якщо від мережі працює схема «Економія енергії»",
 "Предупреждение: мало места на C:":"Попередження: мало місця на C:",
 "При автозапуске окно не разворачивается на весь экран":"Під час автозапуску вікно не розгортається на весь екран",
 "При запуске и каждые 6 часов. О новой версии придёт уведомление Windows и появится значок в верхней панели":"Під час запуску та кожні 6 годин. Про нову версію надійде сповіщення Windows і з'явиться значок у верхній панелі",
@@ -12566,6 +12789,7 @@ s:{
 "Сменить фото профиля":"Змінити фото профілю",
 "Смотрим, что нагружает компьютер (2 секунды)...":"Дивимося, що навантажує комп'ютер (2 секунди)...",
 "Сначала покажем, что можно улучшить — менять или нет, решаете вы":"Спочатку покажемо, що можна покращити — змінювати чи ні, вирішуєте ви",
+"Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение":"Знято забутий ліміт процесора {0}%: у програмі «Стандарт», а у Windows залишалося обмеження",
 "Советы":"Поради",
 "Советы и «приветствие» Windows":"Поради та «привітання» Windows",
 "Соглашение и конфиденциальность":"Угода та конфіденційність",
@@ -12979,6 +13203,7 @@ s:{
 "Автопилот: ОЗУ {0}% выше порога {1}% — освобождено {2} МБ":"自动驾驶：内存 {0}% 超过阈值 {1}% — 已释放 {2} MB",
 "Автопилот: ОЗУ {0}% выше порога {1}% — программы разгружены на {2} МБ":"自动驾驶:内存 {0}% 超过阈值 {1}% — 程序已释放 {2} MB",
 "Автоустановка продвигаемых приложений":"自动安装推广应用",
+"Админ":"管理员",
 "Аккаунт не найден — зарегистрируйтесь":"未找到帐户 — 请注册",
 "Аккаунт с таким Email уже существует — войдите":"使用此邮箱的帐户已存在 — 请登录",
 "Аккаунт:":"帐户：",
@@ -13100,10 +13325,13 @@ s:{
 "Включать автоматически при заряде:":"在以下电量时自动开启：",
 "Включен Fast DNS (1.1.1.1)":"已启用 Fast DNS（1.1.1.1）",
 "Включен Фокус-режим":"已开启专注模式",
+"Включена сбалансированная схема электропитания":"已启用平衡电源计划",
+"Включена схема «Экономия энергии»":"已启用“节能”电源计划",
 "Включений Game Boost: {0}":"Game Boost 已开启：{0} 次",
 "Включено: {0} из {1}":"已开启:{0}/{1}",
 "Включится, когда ноутбук перейдёт на батарею (сейчас на зарядке)":"笔记本切换到电池供电时开启（当前正在充电）",
 "Включить всё (PRO)":"全部开启(PRO)",
+"Включить сбалансированную":"切换到平衡",
 "Включить сейчас":"立即开启",
 "Владельцы лицензионного ключа могут в любой момент переключаться между режимами PRO и FREE — ваш ключ остается привязанным к этому аккаунту.":"许可证密钥持有者可随时在 PRO 和 FREE 模式之间切换 — 您的密钥将始终绑定到此帐户。",
 "Внимание: на диске C: осталось мало места ({0} ГБ) — запустите Шредер!":"警告：C: 盘剩余空间不足（{0} GB）— 请运行粉碎机！",
@@ -13227,6 +13455,7 @@ s:{
 "За 30 дней Cool PC Pro освободил {0} и обновил программ: {1}":"30 天内 Cool PC Pro 释放了 {0}，更新了程序：{1}",
 "За сеанс освобождено: диск {0} МБ • память {1} МБ":"本次已释放:磁盘 {0} MB • 内存 {1} MB",
 "Забыли пароль?":"忘记密码？",
+"Забытый лимит процессора снимается сам, если настройки программы потерялись":"如果程序设置丢失，会自动解除遗留的处理器限制",
 "Загрузить":"加载",
 "Загрузить новое фото":"上传新照片",
 "Задержка до дата-центров":"到数据中心的延迟",
@@ -13278,6 +13507,7 @@ s:{
 "Здоровье батареи: {0}% от заводской емкости":"电池健康度：设计容量的 {0}%",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч)":"电池健康度：设计容量的 {0}%（{1}/{2} mWh）",
 "Здоровье батареи: {0}% от заводской ёмкости ({1} из {2} мВт·ч, циклов заряда: {3})":"电池健康度：设计容量的 {0}%（{1}/{2} mWh，充电循环：{3}）",
+"Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»":"“程序”“更新”“启动项”“我的游戏”列表中显示应用图标",
 "Значок в области уведомлений":"通知区域图标",
 "ИГРОВЫХ СЕССИЙ":"游戏会话",
 "ИЗМЕНИТЬ ОТОБРАЖАЕМОЕ ИМЯ":"更改显示名称",
@@ -13355,10 +13585,12 @@ s:{
 "Компьютер не перезагружался {0} дн.":"电脑已 {0} 天未重启",
 "Компьютер перегружен":"电脑负载过高",
 "Компьютер перезагрузится через 30 секунд":"电脑将在 30 秒后重启",
+"Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее":"电脑正在使用电源适配器，但此 Windows 计划限制了处理器和显卡 — 游戏和程序运行更慢",
 "Корзина":"回收站",
 "Короткий сигнал по завершении операций":"操作完成时发出短提示音",
 "Крио-контроль ЦП":"CPU 冷冻控制",
 "Критических ошибок и ошибок не найдено":"未发现严重错误或错误",
+"Крупнее кнопки на главном экране":"主屏幕按钮更大",
 "Крупные файлы":"大文件",
 "Крупные файлы в Корзину: {0} ({1})":"大文件已移到回收站：{0}（{1}）",
 "Крупные файлы и дубликаты":"大文件和重复文件",
@@ -13430,6 +13662,7 @@ s:{
 "Мониторинг графиков":"实时图表",
 "НЕ ЗАДАН":"未设置",
 "НЕТ":"无",
+"На диске":"磁盘上",
 "На диске C: осталось {0} ГБ":"C: 盘仅剩 {0} GB",
 "На экране «Обновления» виден список изменений":"“更新”界面现在显示更新日志",
 "Нагрузка ЦП / ОЗУ":"CPU / 内存负载",
@@ -13466,6 +13699,7 @@ s:{
 "Настройки сохранены на рабочий стол: {0}":"设置已保存到桌面：{0}",
 "Не держите ноутбук постоянно на 100%: если у производителя есть режим «заряд до 80%», включите его":"不要让笔记本一直保持 100%：如果厂商提供“充电至 80%”模式，请开启",
 "Не найден активный сетевой адаптер":"未找到活动的网络适配器",
+"Не напоминать":"不再提醒",
 "Не обязательно запускать вместе с Windows — откроете, когда понадобится":"无需随 Windows 启动 — 需要时再打开",
 "Не пришел код? Отправить по SMS":"没收到验证码？通过短信发送",
 "Не удалось восстановить DNS":"无法恢复 DNS",
@@ -13584,6 +13818,7 @@ s:{
 "Одинаковых файлов не найдено":"未发现相同文件",
 "Одинаковых файлов: {0} по {1}":"相同文件：{0} 个，每个 {1}",
 "Одной кнопкой, с отчётом «было / стало»":"一键完成，附带前后对比报告",
+"Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов":"工具窗口更大：用开关代替复选框，项目旁显示图标",
 "Окна открываются без подвисаний, трей и удаление программы работают надёжнее":"窗口打开不再卡顿，托盘和程序卸载更加可靠",
 "Опишите проблему и приложите файл CoolPC_Support.zip.":"请描述问题并附上 CoolPC_Support.zip 文件。",
 "Оплата звёздами Telegram из любой страны":"可在任何国家使用 Telegram 星星付款",
@@ -13805,6 +14040,7 @@ s:{
 "Последняя проверка здоровья":"上次健康检查",
 "Потеряли ключ или переустановили Windows?":"丢失密钥或重装了 Windows?",
 "Права администратора":"管理员权限",
+"Предупреждение, если от сети работает схема «Экономия энергии»":"接通电源时如果启用了“节能”计划，会发出提醒",
 "Предупреждение: мало места на C:":"警告：C: 盘空间不足",
 "При автозапуске окно не разворачивается на весь экран":"自启动时窗口不会全屏显示",
 "При запуске и каждые 6 часов. О новой версии придёт уведомление Windows и появится значок в верхней панели":"启动时及每 6 小时检查一次。有新版本时会收到 Windows 通知，并在顶部栏显示图标",
@@ -13997,6 +14233,7 @@ s:{
 "Сменить фото профиля":"更换头像",
 "Смотрим, что нагружает компьютер (2 секунды)...":"正在查看是什么在占用电脑(2 秒)...",
 "Сначала покажем, что можно улучшить — менять или нет, решаете вы":"先显示可以改进的地方——是否更改由您决定",
+"Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение":"已解除遗留的 {0}% 处理器限制：程序中为“标准”，但 Windows 中仍保留了限制",
 "Советы":"建议",
 "Советы и «приветствие» Windows":"Windows 提示和“欢迎”屏幕",
 "Соглашение и конфиденциальность":"协议与隐私",
@@ -16345,7 +16582,8 @@ var POWER_SAVER_GUID="a1841308-3541-4fab-bc81-f71556f20b4a";
 function cpuModeGuard(){
 if(!CFG)return;
 var m=curCpuMode(),want=CPU_MODE_PCT[m];
-if(m==="mBal"||!(want>0))return;
+if(m==="mBal"){if(!orphanChecked){orphanChecked=true;fixOrphanThrottle();}return;}
+if(!(want>0))return;
 if((m==="mHard"||m==="mTurbo")&&userPlan!=="PRO")return;
 var all=schemeThrottles(),bad=[],i;
 for(i=0;i<all.length;i++)if(GUID_RE.test(all[i].scheme)&&(all[i].ac!==want||all[i].dc!==want))bad.push(all[i]);
@@ -16354,6 +16592,52 @@ rememberOrigThrottle();rememberAllThrottles(bad);
 var g=[];for(i=0;i<bad.length;i++)g.push(bad[i].scheme);
 applyThrottle(want,want,g);
 addLogF("Профиль ЦП {0}% снова применён: схема питания Windows была изменена",[want]);
+}
+var orphanChecked=false;
+function fixOrphanThrottle(){
+var map=origThrottles(),k,all,v=0,g=[],i,a;
+for(k in map)if(map.hasOwnProperty(k))return 0;
+all=schemeThrottles();
+for(i=0;i<all.length;i++){
+a=all[i];
+if(!GUID_RE.test(a.scheme))continue;
+if(a.ac!==a.dc||(a.ac!==78&&a.ac!==85)||(v&&a.ac!==v))return 0;
+v=a.ac;g.push(a.scheme);
+}
+if(!g.length)return 0;
+applyThrottle(100,100,g);
+addLogF("Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение",[v]);
+setStatusF("Снят забытый лимит процессора {0}%: в программе «Стандарт», а в Windows оставалось ограничение",[v]);
+return v;
+}
+function powerPlanCheck(){
+if(!CFG||CFG.prefs.pwrToastOff||byId("pwrToast")||byId("updToast")||byId("trialToast"))return;
+var out=getConfigDir()+"\\scheme_act.txt",txt;
+try{shellObj().Run("cmd /c powercfg /getactivescheme > \""+out+"\" 2>nul",0,true);}catch(e){return;}
+txt=(readFile(out,false)||"").toLowerCase();deleteFile(out);
+if(txt.indexOf(POWER_SAVER_GUID)===-1)return;
+if(onBatteryNow())return;
+var d=document.createElement("div");
+d.id="pwrToast";d.className="news-toast";
+d.innerHTML="<div class=\"nt-head\">"+trTag("span","Включена схема «Экономия энергии»","class=\"nt-t\"")+
+"<span class=\"nt-x\" onclick=\"closePwrToast(false)\">✕</span></div>"+
+trTag("div","Компьютер работает от сети, а схема Windows ограничивает процессор и видеокарту — игры и программы работают медленнее","class=\"nt-li t-dim\" style=\"font-size:11.5px;\"")+
+"<div class=\"nt-foot\">"+trTag("button","Не напоминать","class=\"clean-btn\" style=\"margin:0 6px 0 0;\" onclick=\"closePwrToast(true)\"")+
+trTag("button","Включить сбалансированную","class=\"primary-btn\" style=\"width:auto;padding:6px 14px;margin:0;font-size:12px;\" onclick=\"setBalancedPlan()\"")+"</div>";
+document.body.appendChild(d);
+}
+function onBatteryNow(){
+try{var b=new Enumerator(getWmi().ExecQuery("SELECT BatteryStatus FROM Win32_Battery"));if(!b.atEnd())return b.item().BatteryStatus===1;}catch(e){}
+return false;
+}
+function closePwrToast(forever){
+var d=byId("pwrToast");if(d)d.parentNode.removeChild(d);
+if(forever&&CFG){CFG.prefs.pwrToastOff=true;saveConfig();}
+}
+function setBalancedPlan(){
+closePwrToast(false);
+try{shellObj().Run("cmd /c powercfg /setactive SCHEME_BALANCED",0,true);}catch(e){return;}
+setStatus("Включена сбалансированная схема электропитания");addLog("Включена сбалансированная схема электропитания");
 }
 function modeFeedback(btnId,pct,all){
 var names={mHard:"Ледяной",mQuiet:"Тихий",mBal:"Стандарт",mTurbo:"Турбо"},st=freshStats(),saver=false,i,msg;
@@ -17434,6 +17718,39 @@ renderStartupList();
 }
 var APPS_PS="param([string]$Out)\r\n"+
 "$ErrorActionPreference = 'SilentlyContinue'\r\n"+
+"$icoDir = Join-Path (Split-Path -Parent $Out) 'wv2_app\\icons'; $icoOk = $false; $icoNew = 0\r\n"+
+"try { Add-Type -AssemblyName System.Drawing; New-Item -ItemType Directory -Force -Path $icoDir | Out-Null; $icoOk = $true } catch {}\r\n"+
+"function Clean-IcoPath([string]$raw) {\r\n"+
+"  if (-not $raw) { return '' }\r\n"+
+"  $s = ($raw.Trim() -replace ',\\s*-?\\d+$', '').Trim().Trim([char]34)\r\n"+
+"  if (-not $s) { return '' }\r\n"+
+"  try { $s = [Environment]::ExpandEnvironmentVariables($s) } catch {}\r\n"+
+"  if ([IO.File]::Exists($s)) { return $s }\r\n"+
+"  return ''\r\n"+
+"}\r\n"+
+"function Save-AppIcon([string]$name, [string]$dispIco, [string]$loc, [string]$un) {\r\n"+
+"  if (-not $icoOk) { return '' }\r\n"+
+"  $h = 0; foreach ($ch in $name.ToLower().ToCharArray()) { $h = (($h * 31) + [int]$ch) -band 0x7FFFFFFF }\r\n"+
+"  $ik = 'app_' + $h.ToString('x8'); $f = Join-Path $icoDir ($ik + '.png')\r\n"+
+"  if ([IO.File]::Exists($f)) { return $ik }\r\n"+
+"  if ($script:icoNew -ge 80) { return '' }\r\n"+
+"  $src = Clean-IcoPath $dispIco\r\n"+
+"  if (-not $src -and $loc -and [IO.Directory]::Exists($loc)) {\r\n"+
+"    $ex = @(Get-ChildItem -LiteralPath $loc -Filter '*.exe' -File | Where-Object { $_.BaseName -notmatch '^(unins|setup|update|crash|helper|redist)' } | Sort-Object Length -Descending | Select-Object -First 1)\r\n"+
+"    if ($ex.Count) { $src = $ex[0].FullName }\r\n"+
+"  }\r\n"+
+"  if (-not $src -and $un) {\r\n"+
+"    $m = [regex]::Match($un, '^\"?([^\"<>|*?]+?\\.exe)', 'IgnoreCase')\r\n"+
+"    if ($m.Success) { $cand = Clean-IcoPath $m.Groups[1].Value; if ($cand -and ([IO.Path]::GetFileNameWithoutExtension($cand) -notmatch '^(msiexec|rundll32|cmd|unins|setup)')) { $src = $cand } }\r\n"+
+"  }\r\n"+
+"  if (-not $src) { return '' }\r\n"+
+"  try {\r\n"+
+"    $script:icoNew++\r\n"+
+"    $ic = if ($src -like '*.ico') { New-Object Drawing.Icon($src, 32, 32) } else { [Drawing.Icon]::ExtractAssociatedIcon($src) }\r\n"+
+"    if ($ic) { $bm = $ic.ToBitmap(); $bm.Save($f, [Drawing.Imaging.ImageFormat]::Png); $bm.Dispose(); $ic.Dispose(); return $ik }\r\n"+
+"  } catch {}\r\n"+
+"  return ''\r\n"+
+"}\r\n"+
 "$roots = @('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall')\r\n"+
 "$seen = @{}; $list = New-Object System.Collections.ArrayList\r\n"+
 "foreach ($r in $roots) {\r\n"+
@@ -17443,7 +17760,9 @@ var APPS_PS="param([string]$Out)\r\n"+
 "    if (-not $n -or -not $u -or $k.PSChildName -eq 'CoolPCPro') { continue }\r\n"+
 "    if ([int]$p.SystemComponent -eq 1 -or $p.ParentKeyName -or @('Update', 'Hotfix', 'Security Update') -contains [string]$p.ReleaseType) { continue }\r\n"+
 "    $id = ($n + '|' + [string]$p.DisplayVersion).ToLower(); if ($seen.ContainsKey($id)) { continue }; $seen[$id] = 1\r\n"+
-"    [void]$list.Add(@{ n = $n; p = ([string]$p.Publisher).Trim(); v = [string]$p.DisplayVersion; s = [long]$p.EstimatedSize; loc = ([string]$p.InstallLocation).Trim().Trim([char]34); u = $u; k = [string]$k.Name })\r\n"+
+"    $loc = ([string]$p.InstallLocation).Trim().Trim([char]34)\r\n"+
+"    $ico = Save-AppIcon $n ([string]$p.DisplayIcon) $loc $u\r\n"+
+"    [void]$list.Add(@{ n = $n; p = ([string]$p.Publisher).Trim(); v = [string]$p.DisplayVersion; s = [long]$p.EstimatedSize; loc = $loc; u = $u; k = [string]$k.Name; ico = $ico })\r\n"+
 "  }\r\n"+
 "}\r\n"+
 "$res = @{ apps = @($list) }\r\n"+PS_ATOMIC;
@@ -18063,9 +18382,11 @@ if(!r){byId("cleanList").innerHTML=trTag("div","Не удалось подсчи
 for(var i=0;i<CLEAN_CATS.length;i++){
 var c=CLEAN_CATS[i],d=r[c.k],mb=d?fmtMB(d.b):0,na=(c.k==="wu"&&!r.admin);
 if(!na)total+=mb;
-html+="<label class=\"cl-row"+(na?" cl-na":"")+"\"><input type=\"checkbox\" id=\"cl_"+c.k+"\""+(na||!mb||c.k==="bin"?"":" checked")+(na?" disabled":"")+" onclick=\"updateCleanTotal()\" />"+
+html+="<label class=\"cl-row cl-sw"+(na?" cl-na":"")+"\">"+listIcon(na?"lock":c.k)+
 "<span class=\"cl-txt\">"+trTag("span",c.t,"class=\"cl-t\"")+trTag("span",na?"Нужны права администратора":c.d,"class=\"cl-d\"")+"</span>"+
-"<span class=\"cl-size\" data-ru=\"{0} МБ\" data-args=\""+(na?"—":mb)+"\">"+escHtml(TF("{0} МБ",[na?"—":mb]))+"</span></label>";
+(na?"":"<span class=\"cl-size\" data-ru=\"{0} МБ\" data-args=\""+mb+(mb?"\">":"\" style=\"color:#64748b\">")+escHtml(TF("{0} МБ",[mb]))+"</span>")+
+"<input type=\"checkbox\" id=\"cl_"+c.k+"\""+(na||!mb||c.k==="bin"?"":" checked")+(na?" disabled":"")+" onclick=\"updateCleanTotal()\" />"+
+(na?listAdminBadge():"")+"</label>";
 }
 html+="<div class=\"cl-row cl-note\">"+trTag("span","Кэш браузеров — в инструменте «Кэш браузеров и DNS» (PRO)","class=\"cl-d\"")+trTag("button","Открыть","class=\"clean-btn no-m\" onclick=\"hideModal('cleanModal');runTool('dns')\"")+"</div>";
 byId("cleanList").innerHTML=html;
@@ -18837,6 +19158,7 @@ setTimeout(function(){if(typeof fpsCheckPerm==="function")fpsCheckPerm();},20000
 setTimeout(function(){if(typeof fpsCleanup==="function")fpsCleanup();},3000);
 setTimeout(function(){if(typeof checkGameLib==="function")checkGameLib();},90000);
 setTimeout(function(){if(typeof cpuModeGuard==="function")cpuModeGuard();},30000);
+setTimeout(function(){if(typeof powerPlanCheck==="function")powerPlanCheck();},35000);
 setInterval(function(){if(typeof cpuModeGuard==="function")cpuModeGuard();},600000);
 setTimeout(function(){touchLastSeen();syncAppsVersion();},3500);
 setTimeout(function(){autoCheckUpdates();},4000);
@@ -19607,6 +19929,7 @@ updRunNext();
 },1200000);
 }
 var NEWS_BY_VERSION={
+"8.1.2":["Забытый лимит процессора снимается сам, если настройки программы потерялись","Предупреждение, если от сети работает схема «Экономия энергии»","Окна инструментов крупнее: переключатели вместо галочек и значки у пунктов","Значки программ в списках «Программы», «Обновления», «Автозагрузка» и «Мои игры»","Крупнее кнопки на главном экране"],
 "8.1.1":["Настоящие значки программ в списке «Активные потребители»","Спокойная пульсация круга оптимизации — в фоне она не нагружает компьютер","«Запас ресурсов» меняется плавно, без скачков",
 "Исправлено: после обновления не открывалась вкладка «Обновления»","Боковое меню целиком помещается на экранах 1280×720","Уведомления Windows показывают значок и имя Cool PC Pro"],
 "8.1.0":["Новый спокойный главный экран: поиск по функциям и наглядное кольцо состояния","Обновлённое окно «Мой профиль»: статистика, надёжность пароля и сведения об устройстве",
@@ -19717,10 +20040,17 @@ for(var i=0;i<updItems.length;i++)if(updState[updItems[i].id]!=="ok"&&updState[u
 return out;
 }
 function optSection(title){return trTag("div",title,"class=\"dup-head\"");}
-function optRow(id,checked,title,desc,size,disabled,notr){
-return "<label class=\"cl-row"+(disabled?" cl-na":"")+"\"><input type=\"checkbox\" id=\""+id+"\""+(checked&&!disabled?" checked":"")+(disabled?" disabled":"")+" onclick=\"updateOptTotal()\" />"+
+function niceStartupName(n){
+var s=String(n||"").replace(/\.lnk$/i,""),m=/^(.*?)(AutoLaunch)?_[0-9A-F]{16,}$/i.exec(s);
+if(m&&m[1])s=m[1].replace(/([a-z])([A-Z])/g,"$1 $2");
+return s;
+}
+function optRow(id,checked,title,desc,size,disabled,notr,icon){
+return "<label class=\"cl-row cl-sw"+(disabled?" cl-na":"")+"\">"+listIcon(disabled?"lock":(icon||"temp"))+
 "<span class=\"cl-txt\">"+(notr?"<span class=\"cl-t\" data-notr=\"1\">"+escHtml(title)+"</span>":trTag("span",title,"class=\"cl-t\""))+trTag("span",desc,"class=\"cl-d\"")+"</span>"+
-(size?"<span class=\"cl-size\" data-notr=\"1\">"+escHtml(size)+"</span>":"")+"</label>";
+(size?"<span class=\"cl-size\" data-notr=\"1\">"+escHtml(size)+"</span>":"")+
+"<input type=\"checkbox\" id=\""+id+"\""+(checked&&!disabled?" checked":"")+(disabled?" disabled":"")+" onclick=\"updateOptTotal()\" />"+
+(disabled?listAdminBadge():"")+"</label>";
 }
 function renderOpt(){
 var box=byId("optList"),foot=byId("optFoot"),sum=byId("optSummary"),html="",i;
@@ -19739,17 +20069,17 @@ if(!r)html+=trTag("div","Не удалось подсчитать файлы","c
 else for(i=0;i<CLEAN_CATS.length;i++){
 var c=CLEAN_CATS[i],d=r[c.k],b=d?Number(d.b)||0:0,na=c.k==="wu"&&!r.admin;
 if(!b&&!na)continue;
-html+=optRow("opt_cl_"+c.k,c.k!=="bin",c.t,na?"Нужны права администратора":c.d,na?"":fmtSize(b),na);
+html+=optRow("opt_cl_"+c.k,c.k!=="bin",c.t,na?"Нужны права администратора":c.d,na?"":fmtSize(b),na,false,c.k);
 }
 html+=optSection("Автозагрузка");
-if(optData.st.length)for(i=0;i<optData.st.length;i++)html+=optRow("opt_st_"+i,true,String(optData.st[i].name).replace(/\.lnk$/i,""),"Не обязательно запускать вместе с Windows — откроете, когда понадобится","",false,true);
+if(optData.st.length)for(i=0;i<optData.st.length;i++)html+=optRow("opt_st_"+i,true,niceStartupName(optData.st[i].name),"Не обязательно запускать вместе с Windows — откроете, когда понадобится","",false,true,"power");
 else html+="<div class=\"t-dim\" style=\"font-size:12px;padding:8px 2px;\">"+trTag("span","Лишних программ в автозагрузке не найдено")+" "+trTag("span","Открыть менеджер автозагрузки","class=\"link\" onclick=\"closeFullOptimize();openStartupManager()\"")+"</div>";
 html+=optSection("Память");
-html+=optRow("opt_ram",true,"Разгрузить память","Освобождает оперативную память; программы не закрываются","",false);
+html+=optRow("opt_ram",true,"Разгрузить память","Освобождает оперативную память; программы не закрываются","",false,false,"ram");
 var ul=optUpdList();
 if(updItems&&!updErr){
 html+=optSection("Обновления программ");
-if(ul.length)html+=optRow("opt_upd",false,"Установить обновления","Открытые программы могут закрыться на время установки",TF("Программ: {0}",[ul.length]),false);
+if(ul.length)html+=optRow("opt_upd",false,"Установить обновления","Открытые программы могут закрыться на время установки",TF("Программ: {0}",[ul.length]),false,false,"upd");
 else html+=trTag("div","Все программы обновлены","class=\"t-dim\" style=\"font-size:12px;padding:8px 2px;\"");
 }
 box.innerHTML=html;
@@ -19783,9 +20113,10 @@ return s;
 function updateOptTotal(){
 if(optStage!=="preview")return;
 var s=optSelected(),sum=byId("optSummary");
-sum.setAttribute("data-ru","Можно освободить на диске: {0} • убрать из автозагрузки: {1} • обновить программ: {2}");
-sum.setAttribute("data-args",[fmtSize(s.b),s.st.length,s.upd.length].join(String.fromCharCode(1)));
-sum.innerText=TF("Можно освободить на диске: {0} • убрать из автозагрузки: {1} • обновить программ: {2}",[fmtSize(s.b),s.st.length,s.upd.length]);
+var tile=function(lbl,val,hot){return "<div class=\"opt-tile"+(hot?" hot":"")+"\">"+trTag("span",lbl,"class=\"opt-tile-l\"")+"<b data-notr=\"1\">"+escHtml(String(val))+"</b></div>";};
+sum.removeAttribute("data-ru");sum.removeAttribute("data-args");
+sum.className="opt-sum opt-tiles";
+sum.innerHTML=tile("На диске",fmtSize(s.b),s.b>0)+tile("Автозагрузка",s.st.length?"−"+s.st.length:"0",s.st.length>0)+tile("Обновления",s.upd.length,s.upd.length>0);
 byId("btnOptGo").disabled=!s.any;
 }
 function closeFullOptimize(){hideModal("optModal");if(optStage==="done")optStage="";}
@@ -21118,9 +21449,145 @@ try{return getConfigDir()+"\\wv2_app\\icons\\"+f;}catch(e){return "";}
 }
 function procIconFail(){
 var av=this.parentNode;if(!av)return;
-var row=av.parentNode,nm=row?row.getElementsByClassName("proc-name")[0]:null,t=nm?trim(nm.innerText||"?"):"?";
+var t=av.getAttribute("data-label")||"";
+if(!t){
+var row=av.parentNode,nm=row?row.getElementsByClassName("proc-name")[0]:null;
+t=nm?trim(nm.innerText||"?"):"?";
 try{delete procIcons[t.toLowerCase()];}catch(e){}
+}
 av.className="proc-av";av.innerHTML="";av.style.backgroundColor=procAvColor(t);av.innerText=t.charAt(0).toUpperCase()||"?";
+}
+var appIconMap={};
+function iconFileUrl(file){
+if(!file)return "";
+if(window.__wv2)return "https://app.coolpc/icons/"+encodeURIComponent(file);
+try{return getConfigDir()+"\\wv2_app\\icons\\"+file;}catch(e){return "";}
+}
+function syncAppIconMap(){
+if(typeof uninstApps==="undefined"||!uninstApps)return;
+for(var i=0;i<uninstApps.length;i++){
+var a=uninstApps[i];
+if(!a||!a.n||!a.ico)continue;
+var low=String(a.n).toLowerCase();
+appIconMap[low]=a.ico+".png";
+var base=low.replace(/\s*\([^)]*\)/g,"").replace(/\s+\d+(\.\d+)+.*$/,"").replace(/^\s+|\s+$/g,"");
+if(base&&!appIconMap[base])appIconMap[base]=a.ico+".png";
+}
+}
+function lookupAppIconUrl(name,exeHint){
+var exe=String(exeHint||"").toLowerCase(),u="";
+if(exe){
+if(exe.indexOf(".exe")===-1)exe+=".exe";
+u=procIconUrl(exe);
+if(u)return u;
+}
+var low=String(name||"").toLowerCase().replace(/^\s+|\s+$/g,"");
+if(low){
+if(/\.exe$/i.test(low)){u=procIconUrl(low);if(u)return u;}
+if(appIconMap[low])return iconFileUrl(appIconMap[low]);
+var base=low.replace(/\.(lnk|exe)$/i,"").replace(/\s*\([^)]*\)/g,"").replace(/\s+\d+(\.\d+)+.*$/,"").replace(/^\s+|\s+$/g,"");
+if(base&&appIconMap[base])return iconFileUrl(appIconMap[base]);
+if(base){u=procIconUrl(base+".exe");if(u)return u;}
+for(var k in appIconMap){
+if(appIconMap.hasOwnProperty(k)&&base.length>=4&&k.length>=4&&(k.indexOf(base)===0||base.indexOf(k)===0)){
+return iconFileUrl(appIconMap[k]);
+}
+}
+}
+return "";
+}
+function extractExeFromCmd(cmd){
+var m=/([^\\/"':*?<>|\s]+\.exe)\b/i.exec(String(cmd||""));
+return m?m[1].toLowerCase():"";
+}
+function makeAppAvatar(label,url){
+var av=document.createElement("span");
+av.className="proc-av";
+av.setAttribute("data-notr","1");
+av.setAttribute("data-label",String(label||"?"));
+if(url){
+av.className="proc-av proc-av-img";
+var im=document.createElement("img");
+im.alt="";im.width=22;im.height=22;
+im.onerror=procIconFail;
+im.src=url;
+av.appendChild(im);
+}else{
+var ch=trim(String(label||"?")).charAt(0).toUpperCase()||"?";
+av.style.backgroundColor=procAvColor(label);
+av.innerText=ch;
+}
+return av;
+}
+function decorateListRows(boxId,resolver){
+var box=byId(boxId);
+if(!box)return;
+var rows=box.getElementsByClassName("proc-row"),i,row,nm,info;
+for(i=0;i<rows.length;i++){
+row=rows[i];
+if(row.getElementsByClassName("proc-av").length)continue;
+nm=row.getElementsByClassName("proc-name")[0];
+if(!nm)continue;
+info=resolver(row,nm,i);
+if(!info||!info.label)continue;
+row.insertBefore(makeAppAvatar(info.label,info.url),nm);
+}
+}
+function decorateUninstList(){
+syncAppIconMap();
+decorateListRows("uninstList",function(row,nm){
+var sp=nm.getElementsByTagName("span")[0];
+var title=trim((sp?sp.innerText:nm.innerText)||"");
+return{label:title,url:lookupAppIconUrl(title,"")};
+});
+}
+function decorateUpdList(){
+syncAppIconMap();
+decorateListRows("updList",function(row,nm){
+var sp=nm.getElementsByTagName("span")[0];
+var title=trim((sp?sp.innerText:nm.innerText)||"");
+return{label:title,url:lookupAppIconUrl(title,"")};
+});
+}
+function decorateStartupList(){
+syncAppIconMap();
+decorateListRows("startupListBox",function(row,nm,i){
+var it=(typeof startupItems!=="undefined"&&startupItems&&startupItems[i])?startupItems[i]:null;
+var sp=nm.getElementsByTagName("span")[0];
+var title=it?String(it.name||""):trim((sp?sp.innerText:nm.innerText)||"");
+var exe=it?extractExeFromCmd(it.data||it.path||""):"";
+return{label:title,url:lookupAppIconUrl(title,exe)};
+});
+}
+function decorateNetRadarList(){
+decorateListRows("netRadarList",function(row,nm){
+var sp=nm.getElementsByTagName("span")[0];
+var title=trim((sp?sp.innerText:nm.innerText)||"");
+return{label:title,url:lookupAppIconUrl(title,extractExeFromCmd(title))};
+});
+}
+function decorateUnloadList(){
+decorateListRows("unloadList",function(row,nm){
+var chk=nm.getElementsByClassName("ul-chk")[0];
+var title=chk?String(chk.getAttribute("data-n")||""):trim(nm.innerText||"");
+return{label:title,url:lookupAppIconUrl(title,extractExeFromCmd(title))};
+});
+}
+function decorateGameLibList(){
+syncAppIconMap();
+var box=byId("gameLibList");
+if(!box)return;
+var rows=box.getElementsByClassName("set-row"),g=(typeof myGames==="function")?myGames():[],i,row,txt;
+for(i=0;i<rows.length;i++){
+row=rows[i];
+if(row.getElementsByClassName("proc-av").length)continue;
+txt=row.getElementsByClassName("set-txt")[0];
+if(!txt)continue;
+var item=g[i]||{},title=String(item.n||"");
+if(!title){var tEl=txt.getElementsByClassName("set-t")[0];title=trim(tEl?tEl.innerText:"");}
+if(!title)continue;
+row.insertBefore(makeAppAvatar(title,lookupAppIconUrl(title,item.exe||"")),txt);
+}
 }
 function syncApBadge(){
 var el=byId("apBadge");
@@ -21258,6 +21725,63 @@ if(t==="ai")syncApBadge();
 return r;
 };
 }
+var origUninst=window.renderUninstList;
+if(typeof origUninst==="function"){
+window.renderUninstList=function(){
+var r=origUninst();
+decorateUninstList();
+return r;
+};
+}
+var origUpd=window.renderUpd;
+if(typeof origUpd==="function"){
+window.renderUpd=function(){
+var r=origUpd();
+decorateUpdList();
+return r;
+};
+}
+var origStart=window.renderStartupList;
+if(typeof origStart==="function"){
+window.renderStartupList=function(){
+var r=origStart();
+decorateStartupList();
+return r;
+};
+}
+var origUnload=window.renderUnload;
+if(typeof origUnload==="function"){
+window.renderUnload=function(){
+var r=origUnload();
+decorateUnloadList();
+return r;
+};
+}
+var origGame=window.renderGameLib;
+if(typeof origGame==="function"){
+window.renderGameLib=function(){
+var r=origGame();
+decorateGameLibList();
+return r;
+};
+}
+var origRadar=window.scanNetRadar;
+if(typeof origRadar==="function"){
+window.scanNetRadar=function(){
+var r=origRadar();
+setTimeout(decorateNetRadarList,220);
+setTimeout(decorateNetRadarList,650);
+return r;
+};
+}
+if(typeof MutationObserver==="function"){
+var nr=byId("netRadarList");
+if(nr){
+try{
+new MutationObserver(function(){decorateNetRadarList();}).observe(nr,{childList:true});
+}catch(e){}
+}
+}
 var origClick=document.onclick;
 document.onclick=function(e){
 var t=e?(e.target||e.srcElement):(window.event?window.event.srcElement:null);
@@ -21265,6 +21789,22 @@ if(t&&typeof isInside==="function"&&!isInside(t,"homeSearchWrap"))homeSearchHide
 if(typeof origClick==="function")return origClick(e);
 };
 })();
+var LIST_ICONS={
+temp:"<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/>",
+bin:"<path d=\"M4 7h16\"/><path d=\"M9 7V4h6v3\"/><path d=\"M6 7l1 13h10l1-13\"/>",
+thumbs:"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"M21 16l-5-5-9 9\"/>",
+crash:"<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5\"/><path d=\"M12 18h.01\"/>",
+wu:"<path d=\"M12 4v11\"/><path d=\"M7 10l5 5 5-5\"/><path d=\"M5 20h14\"/>",
+lock:"<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>",
+power:"<path d=\"M12 3v9\"/><path d=\"M6.3 7a8 8 0 1 0 11.4 0\"/>",
+ram:"<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"2\"/><path d=\"M7 11v2M11 11v2M15 11v2\"/><path d=\"M6 17v3M18 17v3\"/>",
+upd:"<path d=\"M20 11a8 8 0 0 0-14.3-4.9L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14.3 4.9L20 16\"/><path d=\"M20 20v-4h-4\"/>"
+};
+function listIcon(kind){
+var p=LIST_ICONS[kind]||LIST_ICONS.temp;
+return "<span class=\"cl-ic cl-ic-"+kind+"\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">"+p+"</svg></span>";
+}
+function listAdminBadge(){return trTag("span","Админ","class=\"cl-badge\"");}
 </script>
 </head>
 <body>
